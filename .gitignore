@@ -1,4 +1,6 @@
-# v0 sandbox internal files
+# =========================
+# v0 / Vercel
+# =========================
 __v0_runtime_loader.js
 __v0_devtools.tsx
 __v0_jsx-dev-runtime.ts
@@ -6,10 +8,39 @@ __v0_jsx-dev-runtime.ts
 .v0-trash/
 .vercel/
 
-# Environment variables
+# =========================
+# Node / Next.js
+# =========================
+node_modules/
+.next/
+out/
+build/
+
+# =========================
+# Environment Variables
+# =========================
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
 .env*.local
 
-# Common ignores
-node_modules
-.next/
+# =========================
+# TypeScript Build Cache
+# =========================
+tsconfig.tsbuildinfo
+
+# =========================
+# Logs
+# =========================
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# =========================
+# OS Files
+# =========================
 .DS_Store
+Thumbs.db
