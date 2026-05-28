@@ -1,0 +1,1716 @@
+[
+  {
+    "id": "ayushman-bharat-pmjay",
+    "slug": "ayushman-bharat-pmjay",
+    "title": "Ayushman Bharat - Pradhan Mantri Jan Arogya Yojana",
+    "description": "National health insurance scheme providing cashless hospitalization coverage to poor and vulnerable families across India.",
+    "ministry": "Ministry of Health & Family Welfare",
+    "scheme_type": "Central Government",
+    "status": "Active",
+    "launch_date": "2018-09-23",
+    "last_updated": "2026-05-21",
+    "category": [
+      "Healthcare",
+      "Insurance",
+      "Hospitalization"
+    ],
+    "tags": [
+      "Cashless Treatment",
+      "Health Insurance",
+      "PM-JAY",
+      "Hospital Coverage",
+      "Ayushman Bharat"
+    ],
+    "keywords": [
+      "ayushman bharat",
+      "pmjay",
+      "health insurance",
+      "cashless treatment",
+      "hospitalization",
+      "medical coverage",
+      "healthcare"
+    ],
+    "target_beneficiaries": [
+      "Poor Families",
+      "Rural Households",
+      "Urban Workers",
+      "Vulnerable Families"
+    ],
+    "overview": "Ayushman Bharat - PM-JAY is a flagship Government of India healthcare scheme providing cashless health insurance coverage up to \u20b95 lakh per family annually for secondary and tertiary hospitalization through empanelled hospitals across India.",
+    "gender": [
+      "All"
+    ],
+    "state": [
+      "All"
+    ],
+    "social_categories": [
+      "SC",
+      "ST",
+      "OBC",
+      "EWS",
+      "General",
+      "Minority"
+    ],
+    "education_levels": [
+      "All"
+    ],
+    "income_limit": 120000,
+    "occupation_categories": [
+      "Labour",
+      "Farmer",
+      "Worker",
+      "Low Income",
+      "General Public"
+    ],
+    "coverage_amount": 500000,
+    "coverage_type": "Cashless Health Insurance",
+    "benefits": [
+      {
+        "title": "Annual Health Coverage",
+        "amount": 500000,
+        "description": "Cashless hospitalization coverage up to \u20b95 lakh per family annually."
+      },
+      {
+        "title": "Pre and Post Hospitalization",
+        "description": "Covers pre-hospitalization and post-hospitalization expenses."
+      },
+      {
+        "title": "Nationwide Portability",
+        "description": "Treatment available in empanelled hospitals across India."
+      },
+      {
+        "title": "Pre-Existing Disease Coverage",
+        "description": "Pre-existing illnesses covered from day one."
+      }
+    ],
+    "rural_eligibility": [
+      "Single room households with kutcha walls and roof.",
+      "Households without adult member between 16 and 59 years.",
+      "SC/ST households.",
+      "Landless labour households.",
+      "Disabled member with no able-bodied adult."
+    ],
+    "urban_eligibility": [
+      "Ragpickers",
+      "Domestic workers",
+      "Street vendors",
+      "Construction workers",
+      "Drivers and transport workers",
+      "Electricians and mechanics",
+      "Tailors and artisans",
+      "Sanitation workers"
+    ],
+    "eligibility": [
+      "Families identified under SECC database.",
+      "Poor and vulnerable households.",
+      "Eligible rural and urban worker families."
+    ],
+    "exclusions": [
+      "Families owning two, three, or four-wheelers.",
+      "Government employees.",
+      "Families with monthly income above \u20b910,000.",
+      "Families owning mechanized farming equipment.",
+      "Families owning refrigerators or landlines.",
+      "Families owning more than 5 acres of agricultural land."
+    ],
+    "documents_required": [
+      "Aadhaar Card",
+      "PAN Card",
+      "Address Proof",
+      "Income Certificate",
+      "Caste Certificate",
+      "Family Status Documents",
+      "Mobile Number"
+    ],
+    "application_mode": "Online and Offline",
+    "application_process": {
+      "offline": [
+        {
+          "step": 1,
+          "title": "Visit Hospital or CSC",
+          "description": "Visit an empanelled hospital or Common Service Centre."
+        },
+        {
+          "step": 2,
+          "title": "Beneficiary Search",
+          "description": "Arogya Mitra searches beneficiary details in BIS database."
+        },
+        {
+          "step": 3,
+          "title": "Identity Verification",
+          "description": "Submit Aadhaar and family identification documents."
+        },
+        {
+          "step": 4,
+          "title": "Family Verification",
+          "description": "Family records are verified and uploaded."
+        },
+        {
+          "step": 5,
+          "title": "Approval Process",
+          "description": "Insurance company or SHA verifies eligibility."
+        },
+        {
+          "step": 6,
+          "title": "E-Card Generation",
+          "description": "Approved beneficiaries receive PM-JAY e-card."
+        }
+      ],
+      "online": [
+        {
+          "step": 1,
+          "title": "Register on UMANG Portal",
+          "description": "Visit UMANG portal and click Register."
+        },
+        {
+          "step": 2,
+          "title": "Verify Mobile Number",
+          "description": "Complete OTP verification and create MPIN."
+        },
+        {
+          "step": 3,
+          "title": "Login to UMANG",
+          "description": "Login using mobile number and MPIN."
+        },
+        {
+          "step": 4,
+          "title": "Access Services",
+          "description": "Open All Services and select the scheme."
+        },
+        {
+          "step": 5,
+          "title": "Fill Application Form",
+          "description": "Fill mandatory details and upload documents."
+        },
+        {
+          "step": 6,
+          "title": "Review Application",
+          "description": "Verify all information and uploaded documents."
+        },
+        {
+          "step": 7,
+          "title": "Submit Application",
+          "description": "Submit the application and receive confirmation."
+        }
+      ]
+    },
+    "faq": [
+      {
+        "question": "What is the insurance coverage amount?",
+        "answer": "Eligible families receive cashless coverage up to \u20b95 lakh annually."
+      },
+      {
+        "question": "Are pre-existing diseases covered?",
+        "answer": "Yes, pre-existing diseases are covered from day one."
+      },
+      {
+        "question": "Can treatment be taken anywhere in India?",
+        "answer": "Yes, nationwide portability is available in empanelled hospitals."
+      }
+    ],
+    "official_url": "https://pmjay.gov.in/",
+    "portal_name": "Ayushman Bharat PM-JAY Portal",
+    "priority_score": 10,
+    "scheme_name": "Ayushman Bharat - Pradhan Mantri Jan Arogya Yojana"
+  },
+  {
+    "id": "begum-hazrat-mahal",
+    "slug": "begum-hazrat-mahal",
+    "title": "Begum Hazrat Mahal National Scholarship Program",
+    "description": "Scholarship support for minority girl students studying in Classes 9 to 12.",
+    "ministry": "Ministry of Minority Affairs",
+    "scheme_type": "Central Government",
+    "status": "Active",
+    "last_updated": "2026-05-21",
+    "category": [
+      "Student",
+      "Scholarship"
+    ],
+    "tags": [
+      "Minority",
+      "Financial Assistance",
+      "Girls Scholarship",
+      "Education"
+    ],
+    "keywords": [
+      "scholarship",
+      "minority",
+      "girls",
+      "student",
+      "financial assistance",
+      "education",
+      "NSP"
+    ],
+    "target_beneficiaries": [
+      "Minority Girls",
+      "School Students"
+    ],
+    "overview": "The Begum Hazrat Mahal National Scholarship Program is a central government scholarship initiative aimed at supporting meritorious minority girl students studying in Classes 9 to 12. The scheme provides financial assistance to help students continue their education and reduce dropout rates among minority communities.",
+    "gender": [
+      "Female"
+    ],
+    "state": [
+      "All"
+    ],
+    "social_categories": [
+      "Minority"
+    ],
+    "minority_communities": [
+      "Muslim",
+      "Christian",
+      "Sikh",
+      "Buddhist",
+      "Jain",
+      "Parsi"
+    ],
+    "education_levels": [
+      "Class 9",
+      "Class 10",
+      "Class 11",
+      "Class 12"
+    ],
+    "income_limit": 200000,
+    "minimum_marks_required": 50,
+    "occupation_categories": [
+      "Student"
+    ],
+    "benefits": [
+      {
+        "title": "Class 9 and 10 Scholarship",
+        "amount": 5000,
+        "description": "Financial support for eligible students studying in Class 9 and 10."
+      },
+      {
+        "title": "Class 11 and 12 Scholarship",
+        "amount": 6000,
+        "description": "Financial support for eligible students studying in Class 11 and 12."
+      }
+    ],
+    "eligibility": [
+      "Only girl students are eligible.",
+      "Applicant must belong to a notified minority community.",
+      "Student must study in Class 9 to 12.",
+      "Minimum 50% marks in previous examination.",
+      "Annual family income should not exceed \u20b92,00,000.",
+      "Student should not be receiving another central scholarship."
+    ],
+    "documents_required": [
+      "Aadhaar Card",
+      "Income Certificate",
+      "School Verification Form",
+      "Passport Size Photograph",
+      "Previous Year Marksheet",
+      "Minority Community Declaration",
+      "Bank Account Details",
+      "Domicile Certificate"
+    ],
+    "application_mode": "Online",
+    "application_process": [
+      {
+        "step": 1,
+        "title": "Visit NSP Portal",
+        "description": "Open the National Scholarship Portal and begin registration."
+      },
+      {
+        "step": 2,
+        "title": "Mobile Verification",
+        "description": "Verify mobile number using OTP and complete e-KYC."
+      },
+      {
+        "step": 3,
+        "title": "Generate OTR ID",
+        "description": "Generate One Time Registration ID using Aadhaar authentication."
+      },
+      {
+        "step": 4,
+        "title": "Login to Dashboard",
+        "description": "Login using OTR number and password."
+      },
+      {
+        "step": 5,
+        "title": "Fill Application Form",
+        "description": "Enter educational, personal, and bank details carefully."
+      },
+      {
+        "step": 6,
+        "title": "Upload Documents",
+        "description": "Upload required certificates and supporting documents."
+      },
+      {
+        "step": 7,
+        "title": "Final Submission",
+        "description": "Review application and submit successfully."
+      }
+    ],
+    "faq": [
+      {
+        "question": "Who can apply for this scholarship?",
+        "answer": "Minority girl students studying in Classes 9 to 12 with at least 50% marks."
+      },
+      {
+        "question": "Is the application process online?",
+        "answer": "Yes, applications are submitted through the National Scholarship Portal."
+      },
+      {
+        "question": "What is the income limit?",
+        "answer": "Annual family income must not exceed \u20b92,00,000."
+      }
+    ],
+    "official_url": "https://scholarships.gov.in/",
+    "portal_name": "National Scholarship Portal",
+    "priority_score": 8,
+    "scheme_name": "Begum Hazrat Mahal National Scholarship Program"
+  },
+  {
+    "scheme_name": "Central Sector Scheme of Scholarship for College and University Students (CSSS-CUS)",
+    "scheme_short_name": "CSSS-CUS",
+    "scheme_under": "Pradhan Mantri Uchchatar Shiksha Protsahan (PM-USP)",
+    "ministry": "Ministry of Education",
+    "description": "A merit-cum-means scholarship that provides financial support to high-achieving students from low-income families for undergraduate and postgraduate studies.",
+    "benefits": {
+      "undergraduate": {
+        "amount_per_annum": 12000,
+        "duration": "First 3 years of study"
+      },
+      "postgraduate": {
+        "amount_per_annum": 20000,
+        "duration": "2 years of Master's degree"
+      },
+      "integrated_professional_courses": {
+        "amount_per_annum": 20000,
+        "duration": "4th and 5th years"
+      },
+      "technical_courses": {
+        "first_3_years": 12000,
+        "4th_year": 20000
+      }
+    },
+    "eligibility": {
+      "academic_requirement": {
+        "criteria": "Above 80th percentile",
+        "description": "Must score above the 80th percentile of successful candidates in Class 12 board examination."
+      },
+      "family_income": {
+        "maximum_annual_income": 800000,
+        "unit": "INR"
+      },
+      "course_requirements": {
+        "regular_full_time_course": true,
+        "allowed_courses": [
+          "Undergraduate Degree",
+          "Postgraduate Degree",
+          "Professional Degree",
+          "Integrated Degree"
+        ],
+        "excluded_courses": [
+          "Diploma",
+          "Distance Education",
+          "Correspondence Courses"
+        ]
+      },
+      "other_scholarships_allowed": false,
+      "citizenship": "Indian"
+    },
+    "renewal_conditions": {
+      "minimum_marks_percentage": 50,
+      "minimum_attendance_percentage": 75,
+      "discipline_requirement": "Must maintain good conduct and not participate in ragging or political unrest."
+    },
+    "application_process": {
+      "application_mode": "Online",
+      "steps": [
+        {
+          "step": 1,
+          "title": "Check Eligibility",
+          "description": "Verify eligibility through the myScheme portal."
+        },
+        {
+          "step": 2,
+          "title": "Register",
+          "description": "Create a student profile and register on the National Scholarship Portal (NSP)."
+        },
+        {
+          "step": 3,
+          "title": "Submit Application",
+          "description": "Complete and submit the scholarship application online."
+        }
+      ]
+    },
+    "documents_required": [
+      "Class 12 Marksheet",
+      "Income Certificate",
+      "Aadhaar Card",
+      "Bank Account Details",
+      "Admission Proof",
+      "Recent Passport Size Photograph"
+    ],
+    "official_portals": [
+      "myScheme",
+      "National Scholarship Portal (NSP)"
+    ],
+    "id": "central_sector_scholarship",
+    "title": "Central Sector Scheme of Scholarship for College and University Students (CSSS-CUS)",
+    "slug": "central_sector_scholarship"
+  },
+  {
+    "scheme_name": "Jagananna Vidya Deevena",
+    "scheme_type": "Fee Reimbursement Scheme",
+    "state": "Andhra Pradesh",
+    "description": "Provides 100% tuition fee reimbursement to eligible students pursuing higher education. The reimbursement amount is credited directly to the student's mother's bank account in four quarterly installments.",
+    "benefits": {
+      "tuition_fee_reimbursement": "100%",
+      "payment_mode": "Direct Benefit Transfer (DBT)",
+      "installments_per_year": 4
+    },
+    "eligible_categories": [
+      "SC",
+      "ST",
+      "BC",
+      "EWS",
+      "Kapu",
+      "Minority",
+      "Differently Abled"
+    ],
+    "eligibility": {
+      "residency": "Native of Andhra Pradesh",
+      "family_income": {
+        "maximum_annual_income": 250000,
+        "unit": "INR"
+      },
+      "land_holding": {
+        "maximum_wet_land": "10 acres",
+        "maximum_dry_land": "25 acres",
+        "combined_limit": "Less than 25 acres"
+      },
+      "vehicle_ownership": {
+        "allowed": [
+          "Taxi",
+          "Auto Rickshaw",
+          "Tractor used for profession"
+        ],
+        "not_allowed": [
+          "Private Four-Wheeler"
+        ]
+      }
+    },
+    "courses_covered": [
+      "ITI",
+      "Polytechnic",
+      "Degree",
+      "Engineering",
+      "Medical",
+      "Professional Courses",
+      "Non-Professional Courses"
+    ],
+    "exclusions": [
+      "Government Employees",
+      "Income Tax Payers",
+      "Families not meeting asset criteria"
+    ],
+    "special_conditions": {
+      "sanitation_workers": {
+        "income_limit_applicable": false
+      }
+    },
+    "application_process": {
+      "application_mode": "Through Educational Institution",
+      "steps": [
+        {
+          "step": 1,
+          "title": "College Admission",
+          "description": "Student takes admission in an eligible institution."
+        },
+        {
+          "step": 2,
+          "title": "Online Submission",
+          "description": "College principal uploads student details online."
+        },
+        {
+          "step": 3,
+          "title": "Verification",
+          "description": "Student verifies application details."
+        },
+        {
+          "step": 4,
+          "title": "Biometric Authentication",
+          "description": "Complete biometric authentication at a MeeSeva center."
+        }
+      ]
+    },
+    "documents_required": [
+      "Aadhaar Card",
+      "Income Certificate",
+      "Residence Certificate",
+      "Bank Account Details",
+      "College Admission Proof",
+      "Caste Certificate (if applicable)",
+      "Ration Card"
+    ],
+    "official_portals": [
+      "JnanaBhumi Portal",
+      "myScheme Platform"
+    ],
+    "id": "jagananna_vidya_deevena",
+    "title": "Jagananna Vidya Deevena",
+    "slug": "jagananna_vidya_deevena"
+  },
+  {
+    "scheme_name": "Mahila Shakti Kendra (MSK)",
+    "abbreviation": "MSK",
+    "launch_year": 2017,
+    "discontinued_year": 2022,
+    "scheme_type": "Centrally Sponsored Scheme",
+    "implementing_agency": "Government of India",
+    "description": "A women empowerment initiative aimed at empowering rural women through community participation, skill development, employment opportunities, awareness generation, and access to government welfare services.",
+    "objectives": [
+      {
+        "title": "Skill Development and Employment",
+        "description": "Provided training, capacity building, and livelihood opportunities for rural women."
+      },
+      {
+        "title": "Awareness Generation",
+        "description": "Connected rural women with information about government schemes, social welfare programs, health, and nutrition."
+      },
+      {
+        "title": "Community Engagement",
+        "description": "Utilized college student volunteers to promote community service, gender equality, and women's empowerment."
+      }
+    ],
+    "target_beneficiaries": [
+      "Rural Women"
+    ],
+    "services_provided": [
+      "Access to Government Entitlements",
+      "Health Awareness",
+      "Nutrition Awareness",
+      "Skill Development Programs",
+      "Employment Support",
+      "Community Participation Initiatives"
+    ],
+    "operational_structure": {
+      "national_level": {
+        "role": "Provided domain-based knowledge support and policy guidance."
+      },
+      "state_level": {
+        "institution": "State Resource Centres for Women (SRCW)",
+        "role": "Advised state governments on women-centric issues and implementation strategies."
+      },
+      "district_level": {
+        "institution": "District Level Centres for Women (DLCW)",
+        "role": "Integrated and coordinated women's welfare schemes at the district level."
+      },
+      "block_village_level": {
+        "role": "Engaged student volunteers to promote community participation and deliver welfare services to rural women."
+      }
+    },
+    "funding_pattern": {
+      "general_states": {
+        "central_share": "60%",
+        "state_share": "40%"
+      },
+      "north_eastern_and_special_category_states": {
+        "central_share": "90%",
+        "state_share": "10%"
+      },
+      "union_territories": {
+        "central_share": "100%",
+        "state_share": "0%"
+      }
+    },
+    "application_process": {
+      "application_mode": "Not Applicable",
+      "description": "Benefits were delivered through government institutions, District Level Centres for Women, and community outreach programs rather than direct individual applications."
+    },
+    "status": "Discontinued",
+    "official_information_source": "Vikaspedia",
+    "id": "mahila_shakti_kendra",
+    "title": "Mahila Shakti Kendra (MSK)",
+    "slug": "mahila_shakti_kendra"
+  },
+  {
+    "id": "pradhan-mantri-mudra-yojana",
+    "slug": "pradhan-mantri-mudra-yojana",
+    "title": "Pradhan Mantri Mudra Yojana (PMMY)",
+    "description": "Micro-credit scheme providing business loans to non-corporate and non-farm micro enterprises across India.",
+    "ministry": "Ministry of Finance",
+    "scheme_type": "Central Government",
+    "status": "Active",
+    "last_updated": "2026-05-21",
+    "category": [
+      "Business",
+      "Loan",
+      "Entrepreneurship"
+    ],
+    "tags": [
+      "MUDRA",
+      "Business Loan",
+      "Startup",
+      "Self Employment",
+      "MSME"
+    ],
+    "keywords": [
+      "mudra loan",
+      "business loan",
+      "startup loan",
+      "entrepreneurship",
+      "self employment",
+      "micro enterprise",
+      "small business"
+    ],
+    "target_beneficiaries": [
+      "Entrepreneurs",
+      "Small Business Owners",
+      "Self Employed Individuals",
+      "Micro Enterprises"
+    ],
+    "overview": "Pradhan Mantri Mudra Yojana (PMMY) is a flagship Government of India scheme designed to provide collateral-free business loans to micro and small enterprises engaged in manufacturing, trading, service sectors, and allied agricultural activities.",
+    "gender": [
+      "All"
+    ],
+    "state": [
+      "All"
+    ],
+    "social_categories": [
+      "All"
+    ],
+    "education_levels": [
+      "All"
+    ],
+    "income_limit": 99999999,
+    "occupation_categories": [
+      "Business",
+      "Entrepreneur",
+      "Self Employed",
+      "Startup"
+    ],
+    "loan_categories": [
+      {
+        "name": "Shishu",
+        "loan_limit": 50000,
+        "description": "Loans up to \u20b950,000 for early-stage businesses."
+      },
+      {
+        "name": "Kishore",
+        "loan_limit": 500000,
+        "description": "Loans above \u20b950,000 and up to \u20b95 lakh for growing businesses."
+      },
+      {
+        "name": "Tarun",
+        "loan_limit": 1000000,
+        "description": "Loans above \u20b95 lakh and up to \u20b910 lakh for established businesses."
+      },
+      {
+        "name": "Tarun Plus",
+        "loan_limit": 2000000,
+        "description": "Loans up to \u20b920 lakh for entrepreneurs with successful repayment history."
+      }
+    ],
+    "benefits": [
+      {
+        "title": "Collateral-Free Business Loans",
+        "description": "Business loans provided without collateral requirements."
+      },
+      {
+        "title": "Micro Enterprise Support",
+        "description": "Supports manufacturing, trading, service, and allied agricultural businesses."
+      },
+      {
+        "title": "Flexible Loan Categories",
+        "description": "Multiple loan slabs available based on business growth stage."
+      }
+    ],
+    "eligibility": [
+      "Individuals can apply.",
+      "Proprietorship firms are eligible.",
+      "Partnership firms are eligible.",
+      "Private and public companies can apply.",
+      "Applicant should not be a bank defaulter.",
+      "Applicant should possess skills or knowledge related to proposed business activity."
+    ],
+    "exclusions": [
+      "Applicants with poor credit history may be rejected.",
+      "Bank defaulters are not eligible.",
+      "Fraudulent or illegal businesses are not supported."
+    ],
+    "documents_required": [
+      "Aadhaar Card",
+      "PAN Card",
+      "Address Proof",
+      "Passport Size Photograph",
+      "Business Address Proof",
+      "Business Registration Documents",
+      "Bank Statements",
+      "Project Report"
+    ],
+    "application_mode": "Online",
+    "application_process": [
+      {
+        "step": 1,
+        "title": "Visit Official Portal",
+        "description": "Open PMMY or Jan Samarth portal."
+      },
+      {
+        "step": 2,
+        "title": "Select Apply Now",
+        "description": "Choose Mudra Loan application option."
+      },
+      {
+        "step": 3,
+        "title": "Register Account",
+        "description": "Register using mobile number and OTP verification."
+      },
+      {
+        "step": 4,
+        "title": "Choose Loan Category",
+        "description": "Select Shishu, Kishore, Tarun, or Tarun Plus."
+      },
+      {
+        "step": 5,
+        "title": "Fill Business Information",
+        "description": "Provide business and financial details."
+      },
+      {
+        "step": 6,
+        "title": "Upload Documents",
+        "description": "Upload identity, address, and business documents."
+      },
+      {
+        "step": 7,
+        "title": "Submit Application",
+        "description": "Submit application and save reference number."
+      }
+    ],
+    "faq": [
+      {
+        "question": "Is collateral required for Mudra loans?",
+        "answer": "No, Mudra loans are generally collateral-free."
+      },
+      {
+        "question": "Can startups apply?",
+        "answer": "Yes, startups and small businesses can apply."
+      },
+      {
+        "question": "What is the maximum loan amount?",
+        "answer": "Up to \u20b920 lakh under Tarun Plus category."
+      }
+    ],
+    "official_url": "https://www.mudra.org.in/",
+    "portal_name": "PMMY Portal",
+    "priority_score": 10,
+    "scheme_name": "Pradhan Mantri Mudra Yojana (PMMY)"
+  },
+  {
+    "scheme_name": "National Scholarship Portal (NSP)",
+    "abbreviation": "NSP",
+    "scheme_type": "Scholarship Portal",
+    "implementing_agency": "Government of India",
+    "description": "A digital platform that streamlines the application, verification, and disbursement of central and state government scholarships for meritorious and economically disadvantaged students.",
+    "scholarship_categories": [
+      {
+        "category": "Pre-Matric Scholarships",
+        "eligible_classes": "Class 1 to Class 10"
+      },
+      {
+        "category": "Post-Matric Scholarships",
+        "eligible_classes": "Class 11 to PhD"
+      },
+      {
+        "category": "Merit-Cum-Means Scholarships",
+        "eligible_classes": "Higher Education and Professional Courses"
+      }
+    ],
+    "eligibility": {
+      "academic_merit": {
+        "minimum_marks_percentage": 50
+      },
+      "family_income": {
+        "minimum_limit": 100000,
+        "maximum_limit": 250000,
+        "unit": "INR",
+        "note": "Income limits vary depending on the scholarship scheme."
+      },
+      "target_categories": [
+        "SC",
+        "ST",
+        "OBC",
+        "EWS",
+        "Minority Communities",
+        "Persons with Disabilities"
+      ]
+    },
+    "application_process": {
+      "application_mode": "Online",
+      "steps": [
+        {
+          "step": 1,
+          "title": "One-Time Registration (OTR)",
+          "description": "Create an OTR profile using Aadhaar or Aadhaar Enrollment ID and complete biometric/face authentication."
+        },
+        {
+          "step": 2,
+          "title": "Login",
+          "description": "Sign in using the generated OTR credentials."
+        },
+        {
+          "step": 3,
+          "title": "Select Scholarship",
+          "description": "Choose the eligible scholarship scheme."
+        },
+        {
+          "step": 4,
+          "title": "Fill Application",
+          "description": "Enter required academic, personal, and financial details."
+        },
+        {
+          "step": 5,
+          "title": "Submit Application",
+          "description": "Review and submit the completed application."
+        }
+      ]
+    },
+    "documents_required": [
+      "Educational Marksheets and Certificates",
+      "Aadhaar Card of Student",
+      "Aadhaar Card of Parent/Guardian",
+      "Income Certificate",
+      "Caste/Community Certificate (if applicable)",
+      "Bonafide Student Certificate",
+      "Bank Account Passbook (Aadhaar-linked)"
+    ],
+    "document_upload_rules": {
+      "scholarship_amount_above_50000": {
+        "document_upload_required": true
+      },
+      "scholarship_amount_below_50000": {
+        "document_upload_required": false,
+        "submission_method": "Submit documents to the institution for verification."
+      }
+    },
+    "verification_process": [
+      {
+        "level": "Institute Level",
+        "authority": "School or College"
+      },
+      {
+        "level": "District/State Level",
+        "authority": "District or State Nodal Officer"
+      },
+      {
+        "level": "Ministry Level",
+        "authority": "Concerned Ministry"
+      }
+    ],
+    "fund_disbursement": {
+      "method": "Direct Benefit Transfer (DBT)",
+      "recipient": "Student's Aadhaar-seeded bank account"
+    },
+    "renewal_information": {
+      "eligible": true,
+      "description": "Existing beneficiaries should submit a renewal application using their previous application credentials instead of creating a fresh application."
+    },
+    "id": "nsp_scholarship",
+    "title": "National Scholarship Portal (NSP)",
+    "slug": "nsp_scholarship"
+  },
+  {
+    "scheme_name": "Pradhan Mantri Fasal Bima Yojana",
+    "abbreviation": "PMFBY",
+    "launch_date": "2016-02-18",
+    "ministry": "Ministry of Agriculture and Farmers Welfare",
+    "department": "Department of Agriculture, Cooperation and Farmers' Welfare",
+    "scheme_type": "Crop Insurance Scheme",
+    "description": "A crop insurance scheme that provides financial protection to farmers against crop loss due to natural disasters, pests, and diseases while ensuring affordable insurance premiums.",
+    "objectives": [
+      "Provide financial assistance to farmers suffering crop loss or damage due to unforeseen events.",
+      "Stabilize farmers' income and ensure continuity in farming.",
+      "Encourage adoption of modern and innovative agricultural practices.",
+      "Promote crop diversification and enhance agricultural competitiveness.",
+      "Protect farmers from production risks and improve credit-worthiness."
+    ],
+    "benefits": {
+      "affordable_premiums": {
+        "kharif_food_and_oilseed_crops": "2%",
+        "rabi_food_and_oilseed_crops": "1.5%",
+        "commercial_and_horticultural_crops": "5%",
+        "government_subsidy": "Remaining premium amount is subsidized by the government."
+      },
+      "special_premium_support": {
+        "north_eastern_states": "100% premium support by government",
+        "jammu_and_kashmir": "100% premium support by government",
+        "himachal_pradesh": "100% premium support by government"
+      },
+      "comprehensive_coverage": true,
+      "timely_compensation": "Claims targeted to be settled within two months after harvest.",
+      "technology_enabled": [
+        "Satellite Imaging",
+        "Drones",
+        "Mobile Applications"
+      ]
+    },
+    "risks_covered": {
+      "yield_losses": [
+        "Natural Fire",
+        "Lightning",
+        "Storm",
+        "Hailstorm",
+        "Tornado",
+        "Flood",
+        "Inundation",
+        "Landslide",
+        "Pests",
+        "Diseases",
+        "Drought"
+      ],
+      "prevented_sowing": {
+        "coverage": true,
+        "maximum_indemnity": "25% of Sum Insured"
+      },
+      "post_harvest_losses": {
+        "coverage": true,
+        "coverage_period": "Up to 14 days after harvesting",
+        "covered_events": [
+          "Cyclone",
+          "Cyclonic Rain"
+        ]
+      },
+      "localized_calamities": [
+        "Hailstorm",
+        "Landslide",
+        "Inundation"
+      ]
+    },
+    "eligibility": {
+      "eligible_beneficiaries": [
+        "Farmers",
+        "Tenant Farmers",
+        "Sharecroppers"
+      ],
+      "conditions": [
+        "Must cultivate notified crops in notified areas.",
+        "Must have insurable interest in the crop.",
+        "Must possess valid land ownership documents or land tenure agreement.",
+        "Must apply within the prescribed application period.",
+        "Must not have received compensation for the same crop loss from another source."
+      ]
+    },
+    "exclusions": [
+      "Crop losses in non-notified areas",
+      "Losses occurring outside the crop cycle",
+      "Farmer negligence",
+      "Non-compliance with recommended agricultural practices",
+      "Losses beyond specified limits",
+      "Failure to pay premium"
+    ],
+    "application_process": {
+      "application_modes": [
+        "Online",
+        "Offline",
+        "CSC"
+      ],
+      "online": [
+        {
+          "step": 1,
+          "title": "Visit PMFBY Website",
+          "description": "Visit the official PMFBY portal and click on Farmer Corner."
+        },
+        {
+          "step": 2,
+          "title": "Register",
+          "description": "Select Guest Farmer and complete registration if not already registered."
+        },
+        {
+          "step": 3,
+          "title": "Login",
+          "description": "Login using mobile number and OTP."
+        },
+        {
+          "step": 4,
+          "title": "Fill Application",
+          "description": "Complete the application form and upload required documents."
+        },
+        {
+          "step": 5,
+          "title": "Submit Application",
+          "description": "Review details and submit the application."
+        },
+        {
+          "step": 6,
+          "title": "Payment",
+          "description": "Choose Pay Later or Make Payment and pay the applicable premium."
+        },
+        {
+          "step": 7,
+          "title": "Receipt",
+          "description": "Download or print the payment receipt."
+        }
+      ],
+      "offline": [
+        {
+          "step": 1,
+          "title": "Visit Bank or Insurance Office",
+          "description": "Collect the prescribed application form from a participating bank or insurance office."
+        },
+        {
+          "step": 2,
+          "title": "Fill Application Form",
+          "description": "Fill all mandatory fields, paste photograph, and attach required documents."
+        },
+        {
+          "step": 3,
+          "title": "Submit Application",
+          "description": "Submit the application form and pay the applicable premium amount."
+        },
+        {
+          "step": 4,
+          "title": "Receive Reference Number",
+          "description": "Obtain the application reference number for future tracking."
+        }
+      ],
+      "csc": [
+        {
+          "step": 1,
+          "title": "Visit CSC",
+          "description": "Visit the nearest Common Service Centre."
+        },
+        {
+          "step": 2,
+          "title": "Inform VLE",
+          "description": "Tell the Village Level Entrepreneur that you wish to apply for PMFBY."
+        },
+        {
+          "step": 3,
+          "title": "Provide Details",
+          "description": "Share required information and soft copies of documents."
+        },
+        {
+          "step": 4,
+          "title": "Pay Premium",
+          "description": "Pay the applicable premium amount through the CSC."
+        },
+        {
+          "step": 5,
+          "title": "Receive Acknowledgement",
+          "description": "Collect the acknowledgement receipt as proof of submission."
+        }
+      ]
+    },
+    "application_tracking": {
+      "available": true,
+      "method": "Track application through the 'Application Status' option on the PMFBY website."
+    },
+    "documents_required": [
+      "Passport Size Photograph",
+      "Bank Passbook",
+      "Aadhaar Card",
+      "PAN Card",
+      "Voter ID",
+      "Kisan Photo Book",
+      "NREGA Job Card",
+      "Address Proof",
+      "Land Records (RoR)",
+      "Land Possession Certificate (LPC)",
+      "Land Tenure Agreement (if applicable)",
+      "Crop Sown Declaration"
+    ],
+    "official_portal": "https://pmfby.gov.in",
+    "coverage_scope": {
+      "farmers_covered": "50+ Crore",
+      "crops_covered": "50+ Crops"
+    },
+    "id": "pm_fasal_bima",
+    "title": "Pradhan Mantri Fasal Bima Yojana",
+    "slug": "pm_fasal_bima"
+  },
+  {
+    "id": "pm-kisan",
+    "slug": "pm-kisan",
+    "title": "Pradhan Mantri Kisan Samman Nidhi (PM-KISAN)",
+    "description": "Income support scheme providing direct financial assistance to eligible farmer families across India.",
+    "ministry": "Ministry of Agriculture and Farmers Welfare",
+    "scheme_type": "Central Government",
+    "status": "Active",
+    "last_updated": "2026-05-21",
+    "category": [
+      "Agriculture",
+      "Farmers",
+      "Income Support"
+    ],
+    "tags": [
+      "Kisan",
+      "Farmers",
+      "Agricultural Inputs",
+      "Financial Assistance",
+      "DBT"
+    ],
+    "keywords": [
+      "pm kisan",
+      "farmers",
+      "income support",
+      "agriculture",
+      "financial assistance",
+      "direct benefit transfer",
+      "kisan scheme"
+    ],
+    "target_beneficiaries": [
+      "Farmers",
+      "Landholding Farmer Families"
+    ],
+    "overview": "Pradhan Mantri Kisan Samman Nidhi (PM-KISAN) is a central government scheme aimed at supporting the financial needs of landholding farmer families by providing direct income support for agricultural and domestic expenses.",
+    "gender": [
+      "All"
+    ],
+    "state": [
+      "All"
+    ],
+    "social_categories": [
+      "All"
+    ],
+    "education_levels": [
+      "All"
+    ],
+    "income_limit": 99999999,
+    "occupation_categories": [
+      "Farmer",
+      "Agriculture"
+    ],
+    "benefits": [
+      {
+        "title": "Annual Financial Assistance",
+        "amount": 6000,
+        "description": "Eligible farmer families receive \u20b96,000 annually through Direct Benefit Transfer."
+      },
+      {
+        "title": "Installment Support",
+        "amount": 2000,
+        "description": "Amount is released in 3 equal installments every four months."
+      }
+    ],
+    "eligibility": [
+      "Applicant must belong to a landholding farmer family.",
+      "Cultivable land should be registered in the applicant's name.",
+      "Scheme applies across all states of India."
+    ],
+    "exclusions": [
+      "Institutional landholders are not eligible.",
+      "Current or former constitutional post holders are excluded.",
+      "Current or former Ministers, MPs, MLAs, MLCs, Mayors, and District Panchayat Chairpersons are excluded.",
+      "Serving or retired government officers and employees are excluded except Group D/MTS staff.",
+      "Pensioners receiving \u20b910,000 or more monthly pension are excluded.",
+      "Income tax payers are excluded.",
+      "Doctors, Engineers, Lawyers, Chartered Accountants, and Architects practicing professionally are excluded."
+    ],
+    "documents_required": [
+      "Aadhaar Card",
+      "Landholding Papers",
+      "Savings Bank Account Details"
+    ],
+    "application_mode": "Online",
+    "application_process": [
+      {
+        "step": 1,
+        "title": "Visit PM-KISAN Portal",
+        "description": "Open the official PM-KISAN portal."
+      },
+      {
+        "step": 2,
+        "title": "Farmer Registration",
+        "description": "Click on 'New Farmer Registration'."
+      },
+      {
+        "step": 3,
+        "title": "Enter Aadhaar Details",
+        "description": "Provide Aadhaar number and mobile number."
+      },
+      {
+        "step": 4,
+        "title": "OTP Verification",
+        "description": "Verify Aadhaar using OTP authentication."
+      },
+      {
+        "step": 5,
+        "title": "Fill Application Form",
+        "description": "Enter landholding and personal details carefully."
+      },
+      {
+        "step": 6,
+        "title": "Upload Documents",
+        "description": "Upload mandatory documents and submit the form."
+      }
+    ],
+    "faq": [
+      {
+        "question": "What financial benefit is provided?",
+        "answer": "Eligible farmers receive \u20b96,000 annually in three installments."
+      },
+      {
+        "question": "Can income tax payers apply?",
+        "answer": "No, income tax payers are excluded from the scheme."
+      },
+      {
+        "question": "Is the scheme available across India?",
+        "answer": "Yes, PM-KISAN is a central government scheme available nationwide."
+      }
+    ],
+    "official_url": "https://pmkisan.gov.in/",
+    "portal_name": "PM-KISAN Portal",
+    "priority_score": 10,
+    "scheme_name": "Pradhan Mantri Kisan Samman Nidhi (PM-KISAN)"
+  },
+  {
+    "scheme_name": "Postmatric Scholarship",
+    "state": "Tamil Nadu",
+    "department": "Backward Classes, Most Backward Classes and Minorities Welfare Department",
+    "scheme_type": "Scholarship",
+    "description": "Financial assistance scheme for students belonging to Backward Classes (BC), Most Backward Classes (MBC), and Denotified Communities (DNC) studying in 11th and 12th standards in English medium schools.",
+    "benefits": {
+      "tuition_fee_assistance": {
+        "amount": 500,
+        "currency": "INR",
+        "breakup": "\u20b950 per month for 10 months"
+      },
+      "examination_fee": {
+        "coverage": "Full examination fee",
+        "applicable_for": "12th Standard Students"
+      }
+    },
+    "eligibility": {
+      "student": true,
+      "residency": "Tamil Nadu",
+      "eligible_categories": [
+        "BC",
+        "MBC",
+        "DNC"
+      ],
+      "education_level": [
+        "11th Standard",
+        "12th Standard"
+      ],
+      "medium_of_instruction": "English Medium",
+      "bc_specific_conditions": {
+        "maximum_parental_income": 100000,
+        "unit": "INR",
+        "no_graduate_in_family": true
+      }
+    },
+    "application_process": {
+      "application_mode": "Offline",
+      "steps": [
+        {
+          "step": 1,
+          "title": "Collect Application Form",
+          "description": "Obtain the application form from the concerned educational institution."
+        },
+        {
+          "step": 2,
+          "title": "Fill Application Form",
+          "description": "Complete all mandatory fields, paste photograph, and attach required documents."
+        },
+        {
+          "step": 3,
+          "title": "Submit Application",
+          "description": "Submit the completed application form along with supporting documents to the institution."
+        },
+        {
+          "step": 4,
+          "title": "Receive Acknowledgement",
+          "description": "Collect the receipt or acknowledgement containing submission details."
+        }
+      ]
+    },
+    "documents_required": [
+      "Aadhaar Card or Identity Proof",
+      "BC/MBC/DNC Community Certificate",
+      "Income Certificate (for BC students)",
+      "Admission Letter or Enrollment Proof",
+      "Bank Account Details",
+      "No Graduate Certificate (for BC students)",
+      "Any Other Documents Required by the Authority"
+    ],
+    "target_beneficiaries": [
+      "Backward Classes (BC)",
+      "Most Backward Classes (MBC)",
+      "Denotified Communities (DNC)"
+    ],
+    "scholarship_duration": "One Academic Year",
+    "status": "Active",
+    "id": "post_matric_scholarship",
+    "title": "Postmatric Scholarship",
+    "slug": "post_matric_scholarship"
+  },
+  {
+    "scheme_name": "Pre-Matric Scholarship Scheme",
+    "state": "Tamil Nadu",
+    "department": "Backward Classes, Most Backward Classes and Minorities Welfare Department",
+    "scheme_type": "Scholarship",
+    "description": "A scholarship scheme that provides tuition fee assistance and examination fee support to students belonging to Backward Classes (BC), Most Backward Classes (MBC), and Denotified Communities (DNC) studying from 6th to 10th standard.",
+    "benefits": {
+      "class_6_to_8": {
+        "tuition_fee": {
+          "amount": 200,
+          "currency": "INR",
+          "frequency": "Per Year",
+          "breakup": "\u20b920 per month for 10 months"
+        }
+      },
+      "class_9_to_10": {
+        "tuition_fee": {
+          "amount": 250,
+          "currency": "INR",
+          "frequency": "Per Year",
+          "breakup": "\u20b925 per month for 10 months"
+        }
+      },
+      "class_10": {
+        "examination_fee": {
+          "coverage": "Full Examination Fee"
+        }
+      }
+    },
+    "eligibility": {
+      "student": true,
+      "residency": "Tamil Nadu",
+      "eligible_categories": [
+        "BC",
+        "MBC",
+        "DNC"
+      ],
+      "education_level": [
+        "6th Standard",
+        "7th Standard",
+        "8th Standard",
+        "9th Standard",
+        "10th Standard"
+      ],
+      "bc_specific_conditions": {
+        "maximum_parental_income": 100000,
+        "unit": "INR",
+        "no_graduate_in_family": true
+      }
+    },
+    "application_process": {
+      "application_mode": "Offline",
+      "steps": [
+        {
+          "step": 1,
+          "title": "Collect Application Form",
+          "description": "Obtain the application form from the concerned educational institution."
+        },
+        {
+          "step": 2,
+          "title": "Fill Application Form",
+          "description": "Fill all mandatory fields, paste a passport-sized photograph, and attach required documents."
+        },
+        {
+          "step": 3,
+          "title": "Submit Application",
+          "description": "Submit the completed application form along with supporting documents to the institution."
+        },
+        {
+          "step": 4,
+          "title": "Receive Acknowledgement",
+          "description": "Collect the acknowledgement receipt containing submission details."
+        }
+      ]
+    },
+    "documents_required": [
+      "Aadhaar Card or Other Identity Proof",
+      "BC/MBC/DNC Community Certificate",
+      "Income Certificate (for BC students)",
+      "Admission Letter or Enrollment Proof (6th to 10th Standard)",
+      "Bank Account Details",
+      "No Graduate Certificate (for BC students)",
+      "Any Other Documents Required by the Authority"
+    ],
+    "target_beneficiaries": [
+      "Backward Classes (BC)",
+      "Most Backward Classes (MBC)",
+      "Denotified Communities (DNC)"
+    ],
+    "status": "Active",
+    "id": "pre_matric_minority",
+    "title": "Pre-Matric Scholarship Scheme",
+    "slug": "pre_matric_minority"
+  },
+  {
+    "id": "stand-up-india",
+    "slug": "stand-up-india",
+    "title": "Stand-Up India",
+    "description": "Scheme by Ministry of Finance to facilitate bank loans for SC/ST and Women entrepreneurs for setting up greenfield enterprises in manufacturing, services, trading, and agriculture allied sectors.",
+    "ministry": "Ministry of Finance",
+    "scheme_type": "Central Government",
+    "status": "Active",
+    "category": [
+      "Business",
+      "Entrepreneurship",
+      "Finance",
+      "Loan"
+    ],
+    "tags": [
+      "Women Entrepreneurs",
+      "SC Entrepreneurs",
+      "ST Entrepreneurs",
+      "Business Loan",
+      "Greenfield Enterprise",
+      "Startup Funding"
+    ],
+    "keywords": [
+      "stand up india",
+      "business loan",
+      "women entrepreneur",
+      "sc entrepreneur",
+      "st entrepreneur",
+      "greenfield project",
+      "startup loan"
+    ],
+    "target_beneficiaries": [
+      "Women Entrepreneurs",
+      "SC Entrepreneurs",
+      "ST Entrepreneurs"
+    ],
+    "overview": "Stand-Up India facilitates bank loans ranging from \u20b910 lakh to \u20b91 crore for SC/ST and women entrepreneurs to establish greenfield enterprises in manufacturing, services, trading, and allied agricultural activities.",
+    "gender": [
+      "Female",
+      "Male (SC/ST)"
+    ],
+    "state": [
+      "All"
+    ],
+    "social_categories": [
+      "SC",
+      "ST",
+      "Women"
+    ],
+    "education_levels": [
+      "All"
+    ],
+    "age_min": 18,
+    "occupation_categories": [
+      "Entrepreneur",
+      "Business",
+      "Self Employed"
+    ],
+    "loan_min_amount": 1000000,
+    "loan_max_amount": 10000000,
+    "benefits": [
+      {
+        "title": "Composite Loan",
+        "amount_min": 1000000,
+        "amount_max": 10000000,
+        "description": "Bank loan ranging from \u20b910 lakh to \u20b91 crore including term loan and working capital."
+      },
+      {
+        "title": "RuPay Debit Card",
+        "description": "RuPay debit card issued for borrower convenience."
+      },
+      {
+        "title": "Handholding Support",
+        "description": "Support for training, mentoring, project reports, application filling, utility services and subsidy guidance."
+      }
+    ],
+    "eligibility": [
+      "Applicant must be at least 18 years old.",
+      "Finance is provided only for Greenfield Enterprises.",
+      "Male applicants must belong to SC or ST category.",
+      "Women applicants are eligible irrespective of category.",
+      "Applicant should not be a defaulter to any bank or financial institution.",
+      "For non-individual enterprises, at least 51% ownership and controlling stake must be held by a woman or SC/ST entrepreneur."
+    ],
+    "exclusions": [
+      "Applicants below 18 years of age.",
+      "Applicants who have defaulted on bank or financial institution loans.",
+      "Existing businesses that are not greenfield enterprises."
+    ],
+    "documents_required": [
+      "Identity Proof",
+      "Residence Proof",
+      "Business Address Proof",
+      "Bank Non-Default Certificate",
+      "Company Incorporation Documents",
+      "Partnership Deed",
+      "Income Tax Returns",
+      "Assets and Liabilities Statement",
+      "Rent Agreement (if applicable)",
+      "SSI/MSME Registration (if applicable)",
+      "Projected Financial Statements",
+      "Property Documents for Security",
+      "SC/ST Certificate (if applicable)",
+      "Certificate of Incorporation showing 51% ownership",
+      "Project Report"
+    ],
+    "application_mode": "Online and Offline",
+    "application_process": {
+      "online": [
+        {
+          "step": 1,
+          "title": "Visit Portal",
+          "description": "Visit the Stand-Up India portal."
+        },
+        {
+          "step": 2,
+          "title": "Enter Business Details",
+          "description": "Provide business location and enterprise information."
+        },
+        {
+          "step": 3,
+          "title": "Select Category",
+          "description": "Choose SC, ST, or Woman category and ownership details."
+        },
+        {
+          "step": 4,
+          "title": "Provide Business Information",
+          "description": "Enter loan amount, business nature and premises details."
+        },
+        {
+          "step": 5,
+          "title": "Add Experience Information",
+          "description": "Provide previous business experience details."
+        },
+        {
+          "step": 6,
+          "title": "Request Handholding Support",
+          "description": "Select if mentoring or training support is required."
+        },
+        {
+          "step": 7,
+          "title": "Complete Registration",
+          "description": "Submit registration and initiate loan application."
+        }
+      ],
+      "offline": [
+        {
+          "step": 1,
+          "title": "Visit Bank Branch",
+          "description": "Approach a participating bank branch."
+        },
+        {
+          "step": 2,
+          "title": "Contact LDM",
+          "description": "Approach the Lead District Manager for guidance."
+        },
+        {
+          "step": 3,
+          "title": "Submit Documents",
+          "description": "Provide required documents and loan proposal."
+        },
+        {
+          "step": 4,
+          "title": "Loan Processing",
+          "description": "Bank evaluates eligibility and project viability."
+        }
+      ]
+    },
+    "faq": [
+      {
+        "question": "What is the nature and size of the loan under the Stand-Up India Scheme?"
+      },
+      {
+        "question": "How much will be the interest rate for the loan?"
+      },
+      {
+        "question": "By when am I expected to repay the loan?"
+      },
+      {
+        "question": "Who are the eligible lending institutions?"
+      },
+      {
+        "question": "What is Hand-holding Support?"
+      }
+    ],
+    "official_url": "https://www.standupmitra.in",
+    "portal_name": "Stand-Up Mitra Portal",
+    "priority_score": 9,
+    "scheme_name": "Stand-Up India"
+  },
+  {
+    "scheme_name": "Sukanya Samriddhi Yojana",
+    "abbreviation": "SSY",
+    "scheme_type": "Small Savings Scheme",
+    "target_beneficiaries": [
+      "Girl Children"
+    ],
+    "description": "A government-backed savings scheme designed to encourage long-term savings for the education and future needs of girl children in India.",
+    "interest_rate": {
+      "rate": 8.2,
+      "unit": "% per annum",
+      "compounding": "Annually"
+    },
+    "deposit_details": {
+      "minimum_annual_deposit": 250,
+      "maximum_annual_deposit": 150000,
+      "currency": "INR"
+    },
+    "account_tenure": {
+      "maturity_period_years": 21,
+      "deposit_period_years": 15
+    },
+    "eligibility": {
+      "gender": "Female",
+      "age_limit": {
+        "minimum_age": 0,
+        "maximum_age": 10,
+        "unit": "Years"
+      },
+      "residential_status": "Indian Resident",
+      "maximum_accounts_per_family": 2,
+      "exceptions": [
+        "Twins",
+        "Triplets"
+      ]
+    },
+    "withdrawal_rules": {
+      "partial_withdrawal": {
+        "eligible_after_age": 18,
+        "or_after": "Passing 10th Standard",
+        "maximum_withdrawal_percentage": 50,
+        "purpose": "Higher Education"
+      },
+      "premature_closure": [
+        {
+          "condition": "Marriage of the Girl Child",
+          "minimum_age": 18
+        },
+        {
+          "condition": "Medical Emergency"
+        },
+        {
+          "condition": "Death of the Account Holder"
+        }
+      ]
+    },
+    "maturity_benefit": {
+      "description": "Entire accumulated corpus including principal and interest is paid to the girl child after maturity."
+    },
+    "tax_benefits": {
+      "tax_status": "EEE (Exempt-Exempt-Exempt)",
+      "section": "Section 80C",
+      "deposit_tax_deduction": true,
+      "interest_tax_free": true,
+      "maturity_amount_tax_free": true
+    },
+    "application_process": {
+      "application_mode": [
+        "Offline",
+        "Bank",
+        "Post Office"
+      ],
+      "where_to_apply": [
+        "India Post Branches",
+        "State Bank of India (SBI)",
+        "HDFC Bank",
+        "ICICI Bank",
+        "Axis Bank",
+        "Other Authorized Commercial Banks"
+      ]
+    },
+    "documents_required": [
+      "Birth Certificate of the Girl Child",
+      "Identity Proof of Parent/Guardian",
+      "Address Proof of Parent/Guardian",
+      "Passport Size Photographs"
+    ],
+    "status": "Active",
+    "id": "sukanya_samriddhi",
+    "title": "Sukanya Samriddhi Yojana",
+    "slug": "sukanya_samriddhi"
+  }
+]

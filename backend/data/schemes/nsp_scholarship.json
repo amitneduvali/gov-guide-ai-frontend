@@ -1,0 +1,219 @@
+{
+    "id": "national-scholarship-portal",
+    "slug": "national-scholarship-portal",
+    "scheme_name": "National Scholarship Portal",
+    "abbreviation": "NSP",
+    "aliases": [
+        "NSP",
+        "Scholarship Portal",
+        "Government Scholarship Portal",
+        "National Scholarships Portal"
+    ],
+    "description": "A digital platform that streamlines the application, verification, and disbursement of central and state government scholarships for meritorious and economically disadvantaged students.",
+    "overview": "The National Scholarship Portal (NSP) is a Government of India digital platform that integrates multiple scholarship schemes offered by central ministries, state governments, and other agencies. It provides a single-window system for scholarship application, verification, approval, and Direct Benefit Transfer (DBT) disbursement.",
+    "ministry": "Government of India",
+    "implementing_agency": "National Informatics Centre (NIC)",
+    "scheme_type": "Scholarship Portal",
+    "status": "Active",
+    "launch_date": "2015",
+    "last_updated": "2026-05-27",
+    "category": [
+        "Education",
+        "Scholarship",
+        "Student Welfare",
+        "Financial Assistance"
+    ],
+    "tags": [
+        "Scholarship",
+        "NSP",
+        "Education",
+        "Student Financial Aid",
+        "DBT",
+        "Government Scholarships"
+    ],
+    "keywords": [
+        "nsp",
+        "national scholarship portal",
+        "government scholarship",
+        "student scholarship",
+        "education assistance",
+        "dbt scholarship",
+        "scholarship portal"
+    ],
+    "target_beneficiaries": [
+        "School Students",
+        "College Students",
+        "Higher Education Students",
+        "Economically Weaker Students"
+    ],
+    "gender": [
+        "All"
+    ],
+    "state": [
+        "All"
+    ],
+    "social_categories": [
+        "SC",
+        "ST",
+        "OBC",
+        "EWS",
+        "Minority",
+        "Persons with Disabilities"
+    ],
+    "education_levels": [
+        "Class 1",
+        "Class 2",
+        "Class 3",
+        "Class 4",
+        "Class 5",
+        "Class 6",
+        "Class 7",
+        "Class 8",
+        "Class 9",
+        "Class 10",
+        "Class 11",
+        "Class 12",
+        "Undergraduate",
+        "Postgraduate",
+        "PhD",
+        "Professional Courses"
+    ],
+    "income_limit": 250000,
+    "minimum_marks_required": 50,
+    "occupation_categories": [
+        "Student"
+    ],
+    "scholarship_categories": [
+        {
+            "category": "Pre-Matric Scholarships",
+            "eligible_classes": "Class 1 to Class 10"
+        },
+        {
+            "category": "Post-Matric Scholarships",
+            "eligible_classes": "Class 11 to PhD"
+        },
+        {
+            "category": "Merit-Cum-Means Scholarships",
+            "eligible_classes": "Higher Education and Professional Courses"
+        }
+    ],
+    "benefits": [
+        {
+            "title": "Single Scholarship Platform",
+            "description": "Provides a unified portal for multiple central and state government scholarships."
+        },
+        {
+            "title": "Direct Benefit Transfer",
+            "description": "Scholarship amounts are directly credited to Aadhaar-linked bank accounts."
+        },
+        {
+            "title": "Online Verification System",
+            "description": "Enables digital application verification through institutions and government authorities."
+        },
+        {
+            "title": "Renewal Facility",
+            "description": "Existing beneficiaries can renew scholarship applications online."
+        }
+    ],
+    "eligibility": [
+        "Applicant must be a student enrolled in a recognized educational institution.",
+        "Minimum academic performance requirements vary depending on scholarship scheme.",
+        "Annual family income limits depend on the selected scholarship.",
+        "Scholarships are available for SC, ST, OBC, EWS, Minority, and PwD students.",
+        "Students must satisfy eligibility criteria of the respective scholarship scheme."
+    ],
+    "documents_required": [
+        "Educational Marksheets and Certificates",
+        "Aadhaar Card of Student",
+        "Aadhaar Card of Parent or Guardian",
+        "Income Certificate",
+        "Caste or Community Certificate",
+        "Bonafide Student Certificate",
+        "Bank Account Passbook"
+    ],
+    "document_upload_rules": {
+        "scholarship_amount_above_50000": {
+            "document_upload_required": true
+        },
+        "scholarship_amount_below_50000": {
+            "document_upload_required": false,
+            "submission_method": "Submit documents to institution for verification."
+        }
+    },
+    "verification_process": [
+        {
+            "level": "Institute Level",
+            "authority": "School or College"
+        },
+        {
+            "level": "District or State Level",
+            "authority": "District or State Nodal Officer"
+        },
+        {
+            "level": "Ministry Level",
+            "authority": "Concerned Ministry"
+        }
+    ],
+    "fund_disbursement": {
+        "method": "Direct Benefit Transfer",
+        "recipient": "Student's Aadhaar-seeded bank account"
+    },
+    "renewal_information": {
+        "eligible": true,
+        "description": "Existing beneficiaries should apply for renewal using previous credentials."
+    },
+    "application_mode": "Online",
+    "application_process": {
+        "online": [
+            {
+                "step": 1,
+                "title": "One-Time Registration",
+                "description": "Create an OTR profile using Aadhaar or Aadhaar Enrollment ID."
+            },
+            {
+                "step": 2,
+                "title": "Login to Portal",
+                "description": "Sign in using generated OTR credentials."
+            },
+            {
+                "step": 3,
+                "title": "Select Scholarship",
+                "description": "Choose the eligible scholarship scheme."
+            },
+            {
+                "step": 4,
+                "title": "Fill Application Form",
+                "description": "Enter academic, personal, and financial details."
+            },
+            {
+                "step": 5,
+                "title": "Upload Documents",
+                "description": "Upload required certificates and supporting documents."
+            },
+            {
+                "step": 6,
+                "title": "Submit Application",
+                "description": "Review and submit the completed application."
+            }
+        ],
+        "offline": []
+    },
+    "faq": [
+        {
+            "question": "What is NSP?",
+            "answer": "NSP is a centralized portal for applying to multiple government scholarship schemes."
+        },
+        {
+            "question": "How are scholarship amounts transferred?",
+            "answer": "Scholarship amounts are transferred through Direct Benefit Transfer to Aadhaar-linked bank accounts."
+        },
+        {
+            "question": "Can students renew scholarships through NSP?",
+            "answer": "Yes, eligible students can submit renewal applications using existing credentials."
+        }
+    ],
+    "official_url": "https://scholarships.gov.in/",
+    "application_url": "https://scholarships.gov.in/",
+    "portal_name": "National Scholarship Portal",
+    "priority_score": 10
+}

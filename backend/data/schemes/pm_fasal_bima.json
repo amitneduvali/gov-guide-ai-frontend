@@ -1,0 +1,274 @@
+{
+    "id": "pradhan-mantri-fasal-bima-yojana",
+    "slug": "pradhan-mantri-fasal-bima-yojana",
+    "scheme_name": "Pradhan Mantri Fasal Bima Yojana",
+    "abbreviation": "PMFBY",
+    "aliases": [
+        "PMFBY",
+        "Fasal Bima Yojana",
+        "Crop Insurance Scheme",
+        "Farmer Crop Insurance",
+        "Pradhan Mantri Crop Insurance Scheme"
+    ],
+    "description": "A crop insurance scheme that provides financial protection to farmers against crop loss due to natural disasters, pests, and diseases while ensuring affordable insurance premiums.",
+    "overview": "Pradhan Mantri Fasal Bima Yojana (PMFBY) is a Government of India crop insurance scheme launched to provide financial support to farmers in case of crop failure due to natural calamities, pests, and diseases. The scheme offers affordable premium rates and technology-driven claim settlement mechanisms.",
+    "ministry": "Ministry of Agriculture and Farmers Welfare",
+    "department": "Department of Agriculture, Cooperation and Farmers' Welfare",
+    "scheme_type": "Crop Insurance Scheme",
+    "status": "Active",
+    "launch_date": "2016-02-18",
+    "last_updated": "2026-05-27",
+    "category": [
+        "Agriculture",
+        "Insurance",
+        "Farmers",
+        "Crop Protection"
+    ],
+    "tags": [
+        "Crop Insurance",
+        "PMFBY",
+        "Farmers",
+        "Agriculture",
+        "Insurance Scheme",
+        "Crop Loss Compensation"
+    ],
+    "keywords": [
+        "pmfby",
+        "fasal bima yojana",
+        "crop insurance",
+        "farmer insurance",
+        "crop loss",
+        "agriculture insurance",
+        "farmer compensation"
+    ],
+    "target_beneficiaries": [
+        "Farmers",
+        "Tenant Farmers",
+        "Sharecroppers"
+    ],
+    "gender": [
+        "All"
+    ],
+    "state": [
+        "All"
+    ],
+    "social_categories": [
+        "All"
+    ],
+    "education_levels": [
+        "All"
+    ],
+    "income_limit": null,
+    "occupation_categories": [
+        "Farmer",
+        "Agriculture"
+    ],
+    "benefits": [
+        {
+            "title": "Affordable Premiums",
+            "description": "Farmers pay low insurance premiums while the remaining premium is subsidized by the government."
+        },
+        {
+            "title": "Comprehensive Crop Coverage",
+            "description": "Coverage for crop losses caused by natural disasters, pests, diseases, and localized calamities."
+        },
+        {
+            "title": "Post-Harvest Protection",
+            "description": "Coverage for crop losses occurring up to 14 days after harvesting."
+        },
+        {
+            "title": "Technology-Based Assessment",
+            "description": "Uses satellite imaging, drones, and mobile applications for accurate crop assessment."
+        },
+        {
+            "title": "Timely Compensation",
+            "description": "Claims are targeted to be settled within two months after harvest."
+        }
+    ],
+    "premium_rates": {
+        "kharif_food_and_oilseed_crops": "2%",
+        "rabi_food_and_oilseed_crops": "1.5%",
+        "commercial_and_horticultural_crops": "5%"
+    },
+    "special_premium_support": {
+        "north_eastern_states": "100% premium support by government",
+        "jammu_and_kashmir": "100% premium support by government",
+        "himachal_pradesh": "100% premium support by government"
+    },
+    "risks_covered": {
+        "yield_losses": [
+            "Natural Fire",
+            "Lightning",
+            "Storm",
+            "Hailstorm",
+            "Tornado",
+            "Flood",
+            "Inundation",
+            "Landslide",
+            "Pests",
+            "Diseases",
+            "Drought"
+        ],
+        "prevented_sowing": {
+            "coverage": true,
+            "maximum_indemnity": "25% of Sum Insured"
+        },
+        "post_harvest_losses": {
+            "coverage": true,
+            "coverage_period": "Up to 14 days after harvesting",
+            "covered_events": [
+                "Cyclone",
+                "Cyclonic Rain"
+            ]
+        },
+        "localized_calamities": [
+            "Hailstorm",
+            "Landslide",
+            "Inundation"
+        ]
+    },
+    "eligibility": [
+        "Farmers, tenant farmers, and sharecroppers are eligible.",
+        "Applicant must cultivate notified crops in notified areas.",
+        "Applicant must possess insurable interest in the crop.",
+        "Applicant should possess valid land ownership or tenancy documents.",
+        "Application must be submitted within the prescribed period.",
+        "Applicant should not have received compensation for the same crop loss from another source."
+    ],
+    "exclusions": [
+        "Crop losses in non-notified areas are excluded.",
+        "Losses occurring outside the crop cycle are not covered.",
+        "Farmer negligence is not covered.",
+        "Non-compliance with recommended agricultural practices may lead to rejection.",
+        "Losses beyond specified limits are excluded.",
+        "Failure to pay premium leads to ineligibility."
+    ],
+    "documents_required": [
+        "Passport Size Photograph",
+        "Bank Passbook",
+        "Aadhaar Card",
+        "PAN Card",
+        "Voter ID",
+        "Kisan Photo Book",
+        "Address Proof",
+        "Land Records",
+        "Land Possession Certificate",
+        "Land Tenure Agreement",
+        "Crop Sown Declaration"
+    ],
+    "application_mode": "Online, Offline, CSC",
+    "application_process": {
+        "online": [
+            {
+                "step": 1,
+                "title": "Visit PMFBY Portal",
+                "description": "Visit the official PMFBY website and open Farmer Corner."
+            },
+            {
+                "step": 2,
+                "title": "Register",
+                "description": "Complete registration as a guest farmer if not already registered."
+            },
+            {
+                "step": 3,
+                "title": "Login",
+                "description": "Login using mobile number and OTP."
+            },
+            {
+                "step": 4,
+                "title": "Fill Application",
+                "description": "Complete application form and upload required documents."
+            },
+            {
+                "step": 5,
+                "title": "Submit Application",
+                "description": "Review and submit the application."
+            },
+            {
+                "step": 6,
+                "title": "Pay Premium",
+                "description": "Pay the applicable insurance premium online."
+            },
+            {
+                "step": 7,
+                "title": "Download Receipt",
+                "description": "Download acknowledgement and payment receipt."
+            }
+        ],
+        "offline": [
+            {
+                "step": 1,
+                "title": "Visit Bank or Insurance Office",
+                "description": "Collect the PMFBY application form from participating institutions."
+            },
+            {
+                "step": 2,
+                "title": "Fill Application Form",
+                "description": "Provide all mandatory details and attach documents."
+            },
+            {
+                "step": 3,
+                "title": "Submit Application",
+                "description": "Submit application and pay premium amount."
+            },
+            {
+                "step": 4,
+                "title": "Receive Reference Number",
+                "description": "Collect acknowledgement and reference number."
+            }
+        ],
+        "csc": [
+            {
+                "step": 1,
+                "title": "Visit CSC Centre",
+                "description": "Visit the nearest Common Service Centre."
+            },
+            {
+                "step": 2,
+                "title": "Provide Information",
+                "description": "Share personal, crop, and land details with the operator."
+            },
+            {
+                "step": 3,
+                "title": "Upload Documents",
+                "description": "Provide required supporting documents."
+            },
+            {
+                "step": 4,
+                "title": "Pay Premium",
+                "description": "Pay insurance premium through CSC."
+            },
+            {
+                "step": 5,
+                "title": "Receive Acknowledgement",
+                "description": "Collect receipt and application acknowledgement."
+            }
+        ]
+    },
+    "application_tracking": {
+        "available": true,
+        "method": "Track status through the Application Status section on the PMFBY portal."
+    },
+    "coverage_scope": {
+        "farmers_covered": "50+ Crore",
+        "crops_covered": "50+ Crops"
+    },
+    "faq": [
+        {
+            "question": "What crops are covered under PMFBY?",
+            "answer": "Food crops, oilseeds, commercial crops, and horticultural crops notified by the government are covered."
+        },
+        {
+            "question": "What is the farmer premium for Kharif crops?",
+            "answer": "Farmers pay only 2% premium for Kharif food and oilseed crops."
+        },
+        {
+            "question": "Can tenant farmers apply?",
+            "answer": "Yes, tenant farmers and sharecroppers are eligible."
+        }
+    ],
+    "official_url": "https://pmfby.gov.in/",
+    "application_url": "https://pmfby.gov.in/",
+    "portal_name": "PMFBY Portal",
+    "priority_score": 10
+}

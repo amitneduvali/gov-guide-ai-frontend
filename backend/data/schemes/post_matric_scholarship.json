@@ -1,0 +1,143 @@
+{
+    "id": "tn-postmatric-scholarship",
+    "slug": "tn-postmatric-scholarship",
+    "scheme_name": "Postmatric Scholarship",
+    "abbreviation": "PMS",
+    "aliases": [
+        "Tamil Nadu Postmatric Scholarship",
+        "Postmatric Scholarship Tamil Nadu",
+        "BC Scholarship Tamil Nadu",
+        "MBC Scholarship Tamil Nadu",
+        "DNC Scholarship Tamil Nadu",
+        "TN PMS"
+    ],
+    "description": "Financial assistance scheme for students belonging to Backward Classes (BC), Most Backward Classes (MBC), and Denotified Communities (DNC) studying in 11th and 12th standards in English medium schools.",
+    "overview": "The Tamil Nadu Postmatric Scholarship scheme provides financial assistance to eligible BC, MBC, and DNC students studying in Classes 11 and 12 in English medium schools. The scheme supports tuition and examination expenses to encourage continuation of higher secondary education.",
+    "ministry": "Backward Classes, Most Backward Classes and Minorities Welfare Department",
+    "scheme_type": "State Government",
+    "state": [
+        "Tamil Nadu"
+    ],
+    "status": "Active",
+    "last_updated": "2026-05-27",
+    "category": [
+        "Scholarship",
+        "Education",
+        "Student"
+    ],
+    "tags": [
+        "Postmatric Scholarship",
+        "BC Scholarship",
+        "MBC Scholarship",
+        "DNC Scholarship",
+        "Tamil Nadu Scholarship"
+    ],
+    "keywords": [
+        "postmatric scholarship",
+        "tamil nadu scholarship",
+        "bc scholarship",
+        "mbc scholarship",
+        "dnc scholarship",
+        "student financial assistance",
+        "11th scholarship",
+        "12th scholarship",
+        "tn scholarship"
+    ],
+    "target_beneficiaries": [
+        "Backward Classes (BC)",
+        "Most Backward Classes (MBC)",
+        "Denotified Communities (DNC)"
+    ],
+    "gender": [
+        "All"
+    ],
+    "social_categories": [
+        "BC",
+        "MBC",
+        "DNC"
+    ],
+    "education_levels": [
+        "11th Standard",
+        "12th Standard"
+    ],
+    "income_limit": 100000,
+    "occupation_categories": [
+        "Student"
+    ],
+    "benefits": [
+        {
+            "title": "Tuition Fee Assistance",
+            "amount": 500,
+            "description": "₹50 per month for 10 months."
+        },
+        {
+            "title": "Examination Fee Coverage",
+            "description": "Full examination fee reimbursement for 12th standard students."
+        }
+    ],
+    "eligibility": [
+        "Applicant must be a resident of Tamil Nadu.",
+        "Applicant must belong to BC, MBC, or DNC category.",
+        "Student must study in 11th or 12th standard.",
+        "Student must study in English medium school.",
+        "For BC students, annual parental income should not exceed ₹1,00,000.",
+        "For BC students, no graduate should exist in the family."
+    ],
+    "exclusions": [
+        "Students studying outside Tamil Nadu are not eligible.",
+        "Students not studying in English medium are not eligible."
+    ],
+    "documents_required": [
+        "Aadhaar Card or Identity Proof",
+        "BC/MBC/DNC Community Certificate",
+        "Income Certificate",
+        "Admission Letter or Enrollment Proof",
+        "Bank Account Details",
+        "No Graduate Certificate",
+        "Passport Size Photograph"
+    ],
+    "application_mode": "Offline",
+    "application_process": {
+        "online": [],
+        "offline": [
+            {
+                "step": 1,
+                "title": "Collect Application Form",
+                "description": "Obtain the application form from the educational institution."
+            },
+            {
+                "step": 2,
+                "title": "Fill Application Form",
+                "description": "Complete all required details and attach documents."
+            },
+            {
+                "step": 3,
+                "title": "Submit Application",
+                "description": "Submit the completed form to the institution."
+            },
+            {
+                "step": 4,
+                "title": "Receive Acknowledgement",
+                "description": "Collect the acknowledgement receipt after submission."
+            }
+        ]
+    },
+    "faq": [
+        {
+            "question": "Who can apply for this scholarship?",
+            "answer": "Students belonging to BC, MBC, and DNC communities studying in 11th or 12th standard in Tamil Nadu."
+        },
+        {
+            "question": "Is there an income limit?",
+            "answer": "Yes, BC students must have annual parental income below ₹1,00,000."
+        },
+        {
+            "question": "Is the scheme available online?",
+            "answer": "No, the application process is currently offline."
+        }
+    ],
+    "official_url": "",
+    "application_url": "",
+    "portal_name": "Tamil Nadu BCM Welfare Department",
+    "priority_score": 7
+}

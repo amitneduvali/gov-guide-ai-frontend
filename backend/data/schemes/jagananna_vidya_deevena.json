@@ -1,0 +1,160 @@
+{
+    "id": "jagananna-vidya-deevena",
+    "slug": "jagananna-vidya-deevena",
+    "scheme_name": "Jagananna Vidya Deevena",
+    "abbreviation": "JVD",
+    "aliases": [
+        "Vidya Deevena",
+        "JVD Scheme",
+        "AP Fee Reimbursement",
+        "Andhra Pradesh Fee Reimbursement",
+        "Jagananna Fee Reimbursement"
+    ],
+    "description": "Provides 100% tuition fee reimbursement to eligible students pursuing higher education in Andhra Pradesh.",
+    "overview": "Jagananna Vidya Deevena is an Andhra Pradesh government fee reimbursement scheme that provides full tuition fee reimbursement for eligible students pursuing higher education. The reimbursement amount is credited directly to the student's mother's bank account through Direct Benefit Transfer in four quarterly installments.",
+    "ministry": "Government of Andhra Pradesh",
+    "scheme_type": "State Government",
+    "status": "Active",
+    "launch_date": "",
+    "last_updated": "2026-05-27",
+    "category": [
+        "Education",
+        "Scholarship",
+        "Fee Reimbursement",
+        "Higher Education"
+    ],
+    "tags": [
+        "Fee Reimbursement",
+        "DBT",
+        "Higher Education",
+        "Andhra Pradesh",
+        "Student Financial Assistance"
+    ],
+    "keywords": [
+        "jagananna vidya deevena",
+        "vidya deevena",
+        "fee reimbursement",
+        "ap scholarship",
+        "andhra pradesh students",
+        "jvd",
+        "jnanabhumi"
+    ],
+    "target_beneficiaries": [
+        "College Students",
+        "Professional Course Students",
+        "Economically Weaker Students"
+    ],
+    "gender": [
+        "All"
+    ],
+    "state": [
+        "Andhra Pradesh"
+    ],
+    "social_categories": [
+        "SC",
+        "ST",
+        "BC",
+        "EWS",
+        "Kapu",
+        "Minority",
+        "Differently Abled"
+    ],
+    "education_levels": [
+        "ITI",
+        "Polytechnic",
+        "Degree",
+        "Engineering",
+        "Medical",
+        "Professional Courses",
+        "Non-Professional Courses"
+    ],
+    "income_limit": 250000,
+    "occupation_categories": [
+        "Student"
+    ],
+    "benefits": [
+        {
+            "title": "Full Tuition Fee Reimbursement",
+            "description": "Provides 100% tuition fee reimbursement for eligible students."
+        },
+        {
+            "title": "Direct Benefit Transfer",
+            "description": "Fee reimbursement amount is credited directly to the student's mother's bank account."
+        },
+        {
+            "title": "Quarterly Installments",
+            "description": "Amount is released in four installments every year."
+        }
+    ],
+    "eligibility": [
+        "Applicant must be a native resident of Andhra Pradesh.",
+        "Annual family income should not exceed ₹2,50,000.",
+        "Student must be enrolled in an eligible higher education course.",
+        "Applicable for ITI, Polytechnic, Degree, Engineering, Medical, and Professional courses.",
+        "Wet land ownership should not exceed 10 acres.",
+        "Dry land ownership should not exceed 25 acres.",
+        "Combined land holding should be less than 25 acres.",
+        "Private four-wheelers are not allowed except taxis and profession-based vehicles."
+    ],
+    "special_conditions": [
+        "Income limit is not applicable for sanitation worker families."
+    ],
+    "exclusions": [
+        "Government employees are not eligible.",
+        "Income tax payers are not eligible.",
+        "Families not meeting asset criteria are excluded."
+    ],
+    "documents_required": [
+        "Aadhaar Card",
+        "Income Certificate",
+        "Residence Certificate",
+        "Bank Account Details",
+        "College Admission Proof",
+        "Caste Certificate",
+        "Ration Card"
+    ],
+    "application_mode": "Through Educational Institution",
+    "application_process": {
+        "online": [
+            {
+                "step": 1,
+                "title": "College Admission",
+                "description": "Student takes admission in an eligible institution."
+            },
+            {
+                "step": 2,
+                "title": "Online Submission",
+                "description": "College principal uploads student details online."
+            },
+            {
+                "step": 3,
+                "title": "Verification",
+                "description": "Student verifies application details."
+            },
+            {
+                "step": 4,
+                "title": "Biometric Authentication",
+                "description": "Complete biometric authentication at a MeeSeva center."
+            }
+        ],
+        "offline": []
+    },
+    "faq": [
+        {
+            "question": "What expenses are covered under Jagananna Vidya Deevena?",
+            "answer": "The scheme provides 100% tuition fee reimbursement for eligible higher education courses."
+        },
+        {
+            "question": "How is the reimbursement amount paid?",
+            "answer": "The amount is transferred directly to the student's mother's bank account through DBT."
+        },
+        {
+            "question": "Who is eligible for the scheme?",
+            "answer": "Eligible Andhra Pradesh students from approved social categories meeting income and asset criteria can apply."
+        }
+    ],
+    "official_url": "https://jnanabhumi.ap.gov.in/",
+    "application_url": "https://jnanabhumi.ap.gov.in/",
+    "portal_name": "JnanaBhumi Portal",
+    "priority_score": 9
+}

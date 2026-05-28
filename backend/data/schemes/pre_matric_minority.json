@@ -1,0 +1,150 @@
+{
+    "id": "tn-pre-matric-scholarship",
+    "slug": "tn-pre-matric-scholarship",
+    "scheme_name": "Pre-Matric Scholarship Scheme",
+    "abbreviation": "PMS",
+    "aliases": [
+        "Tamil Nadu Pre-Matric Scholarship",
+        "Pre Matric Scholarship Tamil Nadu",
+        "BC Pre Matric Scholarship",
+        "MBC Pre Matric Scholarship",
+        "DNC Pre Matric Scholarship",
+        "TN Pre Matric Scholarship"
+    ],
+    "description": "A scholarship scheme that provides tuition fee assistance and examination fee support to students belonging to Backward Classes (BC), Most Backward Classes (MBC), and Denotified Communities (DNC) studying from 6th to 10th standard.",
+    "overview": "The Tamil Nadu Pre-Matric Scholarship Scheme supports BC, MBC, and DNC students studying from Classes 6 to 10 by providing tuition fee assistance and examination fee support. The scheme aims to reduce dropout rates and encourage school education among socially disadvantaged communities.",
+    "ministry": "Backward Classes, Most Backward Classes and Minorities Welfare Department",
+    "scheme_type": "State Government",
+    "state": [
+        "Tamil Nadu"
+    ],
+    "status": "Active",
+    "last_updated": "2026-05-27",
+    "category": [
+        "Scholarship",
+        "Education",
+        "Student"
+    ],
+    "tags": [
+        "Pre-Matric Scholarship",
+        "BC Scholarship",
+        "MBC Scholarship",
+        "DNC Scholarship",
+        "Tamil Nadu Scholarship"
+    ],
+    "keywords": [
+        "pre matric scholarship",
+        "tamil nadu scholarship",
+        "bc scholarship",
+        "mbc scholarship",
+        "dnc scholarship",
+        "school scholarship",
+        "6th scholarship",
+        "10th scholarship",
+        "tn scholarship"
+    ],
+    "target_beneficiaries": [
+        "Backward Classes (BC)",
+        "Most Backward Classes (MBC)",
+        "Denotified Communities (DNC)"
+    ],
+    "gender": [
+        "All"
+    ],
+    "social_categories": [
+        "BC",
+        "MBC",
+        "DNC"
+    ],
+    "education_levels": [
+        "6th Standard",
+        "7th Standard",
+        "8th Standard",
+        "9th Standard",
+        "10th Standard"
+    ],
+    "income_limit": 100000,
+    "occupation_categories": [
+        "Student"
+    ],
+    "benefits": [
+        {
+            "title": "Class 6 to 8 Tuition Fee Assistance",
+            "amount": 200,
+            "description": "₹20 per month for 10 months."
+        },
+        {
+            "title": "Class 9 to 10 Tuition Fee Assistance",
+            "amount": 250,
+            "description": "₹25 per month for 10 months."
+        },
+        {
+            "title": "Class 10 Examination Fee Coverage",
+            "description": "Full examination fee reimbursement for Class 10 students."
+        }
+    ],
+    "eligibility": [
+        "Applicant must be a resident of Tamil Nadu.",
+        "Applicant must belong to BC, MBC, or DNC category.",
+        "Student must study between 6th and 10th standard.",
+        "For BC students, annual parental income should not exceed ₹1,00,000.",
+        "For BC students, no graduate should exist in the family."
+    ],
+    "exclusions": [
+        "Students studying outside Tamil Nadu are not eligible.",
+        "Students outside Classes 6 to 10 are not eligible."
+    ],
+    "documents_required": [
+        "Aadhaar Card or Other Identity Proof",
+        "BC/MBC/DNC Community Certificate",
+        "Income Certificate",
+        "Admission Letter or Enrollment Proof",
+        "Bank Account Details",
+        "No Graduate Certificate",
+        "Passport Size Photograph"
+    ],
+    "application_mode": "Offline",
+    "application_process": {
+        "online": [],
+        "offline": [
+            {
+                "step": 1,
+                "title": "Collect Application Form",
+                "description": "Obtain the application form from the educational institution."
+            },
+            {
+                "step": 2,
+                "title": "Fill Application Form",
+                "description": "Complete all required details and attach documents."
+            },
+            {
+                "step": 3,
+                "title": "Submit Application",
+                "description": "Submit the completed form to the institution."
+            },
+            {
+                "step": 4,
+                "title": "Receive Acknowledgement",
+                "description": "Collect the acknowledgement receipt after submission."
+            }
+        ]
+    },
+    "faq": [
+        {
+            "question": "Who can apply for this scholarship?",
+            "answer": "Students belonging to BC, MBC, and DNC communities studying from Classes 6 to 10 in Tamil Nadu."
+        },
+        {
+            "question": "Is there an income limit?",
+            "answer": "Yes, BC students must have annual parental income below ₹1,00,000."
+        },
+        {
+            "question": "Is the scheme available online?",
+            "answer": "No, the application process is currently offline."
+        }
+    ],
+    "official_url": "",
+    "application_url": "",
+    "portal_name": "Tamil Nadu BCM Welfare Department",
+    "priority_score": 7
+}

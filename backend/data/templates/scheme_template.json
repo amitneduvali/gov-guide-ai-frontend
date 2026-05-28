@@ -1,0 +1,49 @@
+{
+  "id": "",
+  "slug": "",
+  "scheme_name": "",
+  "abbreviation": "",
+  "aliases": [],
+  "description": "",
+  "overview": "",
+  "ministry": "",
+  "department": "",
+  "scheme_type": "",
+  "status": "Active",
+  "launch_date": "",
+  "last_updated": "",
+  "category": [],
+  "tags": [],
+  "keywords": [],
+  "target_beneficiaries": [],
+  "gender": [
+    "All"
+  ],
+  "state": [
+    "All"
+  ],
+  "social_categories": [
+    "All"
+  ],
+  "education_levels": [
+    "All"
+  ],
+  "income_limit": null,
+  "age_min": null,
+  "age_max": null,
+  "occupation_categories": [],
+  "benefits": [],
+  "eligibility": [],
+  "exclusions": [],
+  "documents_required": [],
+  "application_mode": "",
+  "application_process": {
+    "online": [],
+    "offline": []
+  },
+  "faq": [],
+  "official_url": "",
+  "application_url": "",
+  "portal_name": "",
+  "priority_score": 5
+}

@@ -1,0 +1,366 @@
+"use client"
+
+import Link from "next/link"
+import { motion } from "framer-motion"
+import CountUp from "react-countup"
+import { TypeAnimation } from "react-type-animation"
+import { Button } from "@/components/ui/button"
+import { Card, CardContent } from "@/components/ui/card"
+import { Badge } from "@/components/ui/badge"
+import { Navbar } from "@/components/navbar"
+import { Footer } from "@/components/footer"
+import { SchemeCard } from "@/components/scheme-card"
+import { schemes } from "@/lib/data"
+import { 
+  ArrowRight, 
+  Bot, 
+  CheckCircle2, 
+  FileSearch, 
+  Lightbulb, 
+  MessageSquare, 
+  Shield, 
+  Sparkles,
+  Users,
+  Zap,
+  TrendingUp,
+  Award,
+  Sprout,
+  GraduationCap,
+  Activity,
+  Coins
+} from "lucide-react"
+
+const features = [
+  {
+    icon: MessageSquare,
+    title: "AI Chat Assistant",
+    description: "Get instant answers about government schemes through natural conversation with our AI."
+  },
+  {
+    icon: FileSearch,
+    title: "Eligibility Checker",
+    description: "Find schemes you qualify for by answering a few simple questions about yourself."
+  },
+  {
+    icon: Lightbulb,
+    title: "Smart Recommendations",
+    description: "AI-powered suggestions based on your profile, location, and specific needs."
+  },
+  {
+    icon: Shield,
+    title: "Verified Information",
+    description: "All scheme details are sourced from official government portals and regularly updated."
+  },
+]
+
+const stats = [
+  { value: "500+", label: "Government Schemes", icon: Award },
+  { value: "10M+", label: "Citizens Helped", icon: Users },
+  { value: "98%", label: "Accuracy Rate", icon: TrendingUp },
+  { value: "24/7", label: "AI Assistance", icon: Zap },
+]
+
+export default function HomePage() {
+  return (
+    <div className="flex min-h-screen flex-col">
+      <Navbar />
+      
+      <main className="flex-1">
+        {/* Hero Section */}
+        <section className="relative overflow-hidden">
+          <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-background to-accent/10" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-primary/20 via-transparent to-transparent" />
+          
+          <div className="container relative mx-auto px-4 py-16 md:py-24 lg:py-28">
+            <div className="grid lg:grid-cols-12 gap-12 items-center">
+              {/* Left Column: Text & Stats */}
+              <div className="lg:col-span-7 flex flex-col text-left">
+                <div className="flex items-center gap-3 mb-6">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-full bg-background p-1.5 shadow border border-border/80 glow">
+                    <img
+                      src="https://upload.wikimedia.org/wikipedia/commons/5/55/Emblem_of_India.svg"
+                      alt="National Emblem of India"
+                      className="h-full w-auto object-contain dark:invert"
+                    />
+                  </div>
+                  <Badge variant="secondary" className="px-3 py-1">
+                    <Sparkles className="mr-2 h-3.5 w-3.5 text-amber-500 animate-pulse" />
+                    Official AI Government Services
+                  </Badge>
+                </div>
+                
+                <h1 className="mb-6 text-4xl font-bold tracking-tight md:text-5xl lg:text-6xl text-left leading-[1.15]">
+                  National Portal for
+                  <br />
+                  <span className="gradient-text">AI Government Schemes</span>
+                </h1>
+                
+                <div className="mb-8 text-left text-base text-muted-foreground md:text-lg max-w-xl leading-relaxed h-[60px] sm:h-[84px] md:h-[60px]">
+                  One-stop AI eligibility checker and welfare advisor. Find{" "}
+                  <TypeAnimation
+                    sequence={[
+                      "Scholarships", 2500,
+                      "Farmer Subsidies", 2500,
+                      "Startup Loans", 2500,
+                      "Women Welfare", 2500,
+                      "Student Benefits", 2500,
+                    ]}
+                    wrapper="span"
+                    speed={50}
+                    className="font-semibold text-foreground underline decoration-primary/30 underline-offset-4"
+                    repeat={Infinity}
+                  />
+                  {" "}tailored directly to your profile.
+                </div>
+                
+                <div className="flex flex-col sm:flex-row gap-4 mb-10 justify-start">
+                  <Link href="/chat">
+                    <Button size="lg" className="w-full sm:w-auto gap-2 px-8 py-6 text-base transition-all duration-300 hover:scale-[1.05] hover:shadow-lg active:scale-[0.97] hover:bg-primary/95">
+                      <Bot className="h-5 w-5 animate-bounce" />
+                      Start Chat Assistant
+                    </Button>
+                  </Link>
+                  <Link href="/eligibility">
+                    <Button size="lg" variant="outline" className="w-full sm:w-auto gap-2 px-8 py-6 text-base transition-all duration-300 hover:scale-[1.05] hover:shadow-md active:scale-[0.97] bg-background">
+                      Check Eligibility
+                      <ArrowRight className="h-4 w-4" />
+                    </Button>
+                  </Link>
+                </div>
+
+                <motion.div 
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.5, duration: 0.8 }}
+                  className="mb-10 flex flex-col gap-1 text-sm text-muted-foreground border-l-2 border-primary/50 pl-4"
+                >
+                  <p className="font-medium text-foreground">Trusted AI for Indian Welfare Discovery</p>
+                  <p>Powered by AI + Government Data</p>
+                </motion.div>
+
+                {/* Left side stats - matching reference image */}
+                <div className="flex flex-wrap items-center gap-8 border-t border-border/60 pt-8 text-sm">
+                  <div className="flex flex-col">
+                    <span className="text-2xl font-bold text-foreground">
+                      <CountUp end={500} duration={2.5} />+
+                    </span>
+                    <span className="text-[10px] text-muted-foreground uppercase tracking-wider font-semibold">Schemes Enrolled</span>
+                  </div>
+                  <div className="h-8 w-px bg-border/60 hidden sm:block" />
+                  <div className="flex flex-col">
+                    <span className="text-2xl font-bold text-foreground">
+                      <CountUp end={28} duration={2.5} /> States
+                    </span>
+                    <span className="text-[10px] text-muted-foreground uppercase tracking-wider font-semibold">Regional Coverage</span>
+                  </div>
+                  <div className="h-8 w-px bg-border/60 hidden sm:block" />
+                  <div className="flex flex-col">
+                    <span className="text-2xl font-bold text-foreground">
+                      <CountUp end={24} duration={2.5} />/7 Live
+                    </span>
+                    <span className="text-[10px] text-muted-foreground uppercase tracking-wider font-semibold">Instant AI Analysis</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Right Column: Premium Banner Card */}
+              <div className="lg:col-span-5 relative group w-full max-w-md mx-auto lg:max-w-none">
+                <div className="absolute inset-0 bg-gradient-to-tr from-primary/20 via-accent/15 to-emerald-500/10 rounded-[2rem] blur-2xl group-hover:scale-105 transition-all duration-500 opacity-80" />
+                <Card className="relative overflow-hidden border-border/80 bg-background/50 backdrop-blur-xl rounded-[1.75rem] shadow-2xl transition-all duration-500 hover:scale-[1.02] hover:-translate-y-1 hover:border-primary/30">
+                  <CardContent className="p-2">
+                    <div className="relative overflow-hidden rounded-[1.5rem] bg-muted/20 aspect-[16/10] flex items-center justify-center">
+                      <img
+                        src="/national_welfare_banner.png"
+                        alt="National Digital Welfare Portal Banner"
+                        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      />
+                      <div className="absolute top-3 left-3 bg-background/90 backdrop-blur px-2.5 py-1 rounded-full border border-border/60 shadow flex items-center gap-1.5 text-[9px] font-semibold text-muted-foreground uppercase tracking-wider">
+                        <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+                        Direct Benefits Enabled
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Stats Section */}
+        <section className="border-y border-border bg-card/50">
+          <div className="container mx-auto px-4 py-12">
+            <div className="grid grid-cols-2 gap-8 md:grid-cols-4">
+              {stats.map((stat) => {
+                const Icon = stat.icon
+                return (
+                  <div key={stat.label} className="text-center">
+                    <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10">
+                      <Icon className="h-6 w-6 text-primary" />
+                    </div>
+                    <div className="text-3xl font-bold">
+                       {stat.value.includes('+') && !stat.value.includes('M') ? (
+                         <><CountUp end={parseInt(stat.value)} duration={2.5} />+</>
+                       ) : stat.value.includes('%') ? (
+                         <><CountUp end={parseInt(stat.value)} duration={2.5} />%</>
+                       ) : stat.value.includes('M') ? (
+                         <><CountUp end={parseInt(stat.value)} duration={2.5} />M+</>
+                       ) : stat.value}
+                    </div>
+                    <div className="text-sm text-muted-foreground">{stat.label}</div>
+                  </div>
+                )
+              })}
+            </div>
+          </div>
+        </section>
+
+        {/* Features Section */}
+        <section className="py-20 md:py-28">
+          <div className="container mx-auto px-4">
+            <div className="mx-auto mb-12 max-w-2xl text-center">
+              <Badge variant="secondary" className="mb-4">Features</Badge>
+              <h2 className="mb-4 text-3xl font-bold md:text-4xl">
+                Everything You Need to Find Benefits
+              </h2>
+              <p className="text-muted-foreground">
+                Our AI-powered platform makes it easy to discover, understand, and apply for government schemes.
+              </p>
+            </div>
+
+            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+              {features.map((feature) => {
+                const Icon = feature.icon
+                return (
+                  <Card key={feature.title} className="group relative overflow-hidden border-border/50 bg-card transition-all duration-300 hover:border-primary/30 hover:shadow-lg">
+                    <CardContent className="p-6">
+                      <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 transition-colors group-hover:bg-primary/20">
+                        <Icon className="h-6 w-6 text-primary" />
+                      </div>
+                      <h3 className="mb-2 font-semibold">{feature.title}</h3>
+                      <p className="text-sm text-muted-foreground">{feature.description}</p>
+                    </CardContent>
+                  </Card>
+                )
+              })}
+            </div>
+          </div>
+        </section>
+
+        {/* Government Sectors & Initiative Support */}
+        <section className="border-t border-border bg-card/65 py-20 relative overflow-hidden">
+          <div className="absolute inset-0 bg-gradient-to-br from-amber-500/5 via-transparent to-emerald-500/5 opacity-50" />
+          <div className="container relative mx-auto px-4">
+            <div className="mx-auto mb-16 max-w-2xl text-center">
+              <Badge variant="secondary" className="mb-4">National Portals</Badge>
+              <h2 className="mb-4 text-3xl font-bold md:text-4xl">
+                Official Scheme Portals We Track
+              </h2>
+              <p className="text-muted-foreground">
+                We synthesize, verify, and cross-reference welfare initiatives, benefits, and loans across key sectors.
+              </p>
+            </div>
+
+            <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+              <div className="flex flex-col items-center text-center p-6 bg-background/90 backdrop-blur rounded-2xl border border-border shadow-sm transition-all duration-300 hover:border-amber-500/30 hover:-translate-y-1">
+                <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-500">
+                  <Sprout className="h-8 w-8" />
+                </div>
+                <h3 className="font-semibold text-lg mb-2">Agriculture & Farmers</h3>
+                <p className="text-xs text-muted-foreground">PM Kisan installments, crop insurance subsidies, and rural development grants.</p>
+              </div>
+
+              <div className="flex flex-col items-center text-center p-6 bg-background/90 backdrop-blur rounded-2xl border border-border shadow-sm transition-all duration-300 hover:border-blue-500/30 hover:-translate-y-1">
+                <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-500">
+                  <GraduationCap className="h-8 w-8" />
+                </div>
+                <h3 className="font-semibold text-lg mb-2">Education & Scholarships</h3>
+                <p className="text-xs text-muted-foreground">National scholarship portals, state fellowships, and educational subsidies.</p>
+              </div>
+
+              <div className="flex flex-col items-center text-center p-6 bg-background/90 backdrop-blur rounded-2xl border border-border shadow-sm transition-all duration-300 hover:border-rose-500/30 hover:-translate-y-1">
+                <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-rose-500/10 text-rose-600 dark:text-rose-500">
+                  <Activity className="h-8 w-8" />
+                </div>
+                <h3 className="font-semibold text-lg mb-2">Healthcare & Wellness</h3>
+                <p className="text-xs text-muted-foreground">Ayushman Bharat insurance coverage, cashless facilities, and child welfares.</p>
+              </div>
+
+              <div className="flex flex-col items-center text-center p-6 bg-background/90 backdrop-blur rounded-2xl border border-border shadow-sm transition-all duration-300 hover:border-emerald-500/30 hover:-translate-y-1">
+                <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-500">
+                  <Coins className="h-8 w-8" />
+                </div>
+                <h3 className="font-semibold text-lg mb-2">Subsidies & Direct Benefits</h3>
+                <p className="text-xs text-muted-foreground">LPG cooking gas reliefs, affordable housing PMAY subsidies, and DBT benefits.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Popular Schemes Section */}
+        <section className="border-t border-border bg-muted/30 py-20 md:py-28">
+          <div className="container mx-auto px-4">
+            <div className="mx-auto mb-12 max-w-2xl text-center">
+              <Badge variant="secondary" className="mb-4">Popular Schemes</Badge>
+              <h2 className="mb-4 text-3xl font-bold md:text-4xl">
+                Trending Government Schemes
+              </h2>
+              <p className="text-muted-foreground">
+                Explore the most popular welfare programs and benefits available to Indian citizens.
+              </p>
+            </div>
+
+            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {schemes.slice(0, 6).map((scheme) => (
+                <SchemeCard key={scheme.id} scheme={scheme} />
+              ))}
+            </div>
+
+            <div className="mt-12 text-center">
+              <Link href="/eligibility">
+                <Button variant="outline" size="lg" className="gap-2 transition-all duration-300 hover:scale-[1.05] hover:shadow-md active:scale-[0.97]">
+                  View All Schemes
+                  <ArrowRight className="h-4 w-4" />
+                </Button>
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        {/* CTA Section */}
+        <section className="py-20 md:py-28">
+          <div className="container mx-auto px-4">
+            <Card className="relative overflow-hidden border-0 bg-gradient-to-br from-primary/90 to-primary">
+              <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-accent/30 via-transparent to-transparent" />
+              <CardContent className="relative p-8 md:p-12 lg:p-16">
+                <div className="mx-auto max-w-2xl text-center text-primary-foreground">
+                  <h2 className="mb-4 text-3xl font-bold md:text-4xl">
+                    Ready to Find Your Benefits?
+                  </h2>
+                  <p className="mb-8 text-primary-foreground/80">
+                    Start a conversation with our AI assistant and discover government schemes 
+                    you may be eligible for. It only takes a few minutes.
+                  </p>
+                  <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
+                    <Link href="/chat">
+                      <Button size="lg" variant="secondary" className="gap-2 px-8 transition-all duration-300 hover:scale-[1.05] hover:shadow-lg active:scale-[0.97]">
+                        <MessageSquare className="h-5 w-5" />
+                        Chat with AI
+                      </Button>
+                    </Link>
+                    <Link href="/eligibility">
+                      <Button size="lg" variant="outline" className="gap-2 border-primary-foreground/30 bg-transparent px-8 text-primary-foreground hover:scale-[1.05] hover:bg-primary-foreground/10 hover:text-primary-foreground transition-all duration-300 active:scale-[0.97]">
+                        Check Eligibility
+                      </Button>
+                    </Link>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        </section>
+      </main>
+
+      <Footer />
+    </div>
+  )
+}

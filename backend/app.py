@@ -1,0 +1,43 @@
+from flask import Flask, jsonify
+from flask_cors import CORS
+from config import Config
+from database.db import init_db
+from middleware.error_handler import register_error_handlers
+
+# Import Blueprints
+from routes.auth_routes import auth_bp
+from routes.scheme_routes import scheme_bp
+from routes.chat_routes import chat_bp
+from routes.user_routes import user_bp
+
+def create_app():
+    app = Flask(__name__)
+    app.config.from_object(Config)
+
+    # Enable CORS
+    CORS(app, resources={r"/api/*": {"origins": "*"}})
+
+    # Initialize Database
+    init_db(app)
+
+    # Register Error Handlers
+    register_error_handlers(app)
+
+    # Register Blueprints
+    app.register_blueprint(auth_bp, url_prefix='/api/auth')
+    app.register_blueprint(scheme_bp, url_prefix='/api/schemes')
+    app.register_blueprint(chat_bp, url_prefix='/api/chat')
+    app.register_blueprint(user_bp, url_prefix='/api/user')
+
+    @app.route('/', methods=['GET'])
+    def health_check():
+        return jsonify({
+            "status": "success",
+            "message": "GovGuide AI Backend is running!"
+        }), 200
+
+    return app
+
+if __name__ == '__main__':
+    app = create_app()
+    app.run(host='0.0.0.0', port=Config.PORT, debug=Config.DEBUG)

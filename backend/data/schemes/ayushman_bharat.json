@@ -1,0 +1,86 @@
+{
+  "id": "ayushman-bharat-pmjay",
+  "slug": "ayushman-bharat-pmjay",
+  "scheme_name": "Ayushman Bharat - Pradhan Mantri Jan Arogya Yojana",
+  "abbreviation": "PM-JAY",
+  "aliases": [
+    "Ayushman Bharat",
+    "PM-JAY",
+    "Pradhan Mantri Jan Arogya Yojana",
+    "AB-PMJAY"
+  ],
+  "description": "National health insurance scheme providing cashless hospitalization coverage to poor and vulnerable families across India.",
+  "overview": "Ayushman Bharat - PM-JAY is a flagship Government of India healthcare scheme providing cashless health insurance coverage up to ₹5 lakh per family annually for secondary and tertiary hospitalization through empanelled hospitals across India.",
+  "ministry": "Ministry of Health & Family Welfare",
+  "scheme_type": "Central Government",
+  "status": "Active",
+  "launch_date": "2018-09-23",
+  "last_updated": "2026-05-21",
+  "category": [
+    "Healthcare",
+    "Insurance",
+    "Hospitalization"
+  ],
+  "tags": [
+    "Cashless Treatment",
+    "Health Insurance",
+    "PM-JAY",
+    "Hospital Coverage",
+    "Ayushman Bharat"
+  ],
+  "keywords": [
+    "ayushman bharat",
+    "pmjay",
+    "health insurance",
+    "cashless treatment",
+    "hospitalization",
+    "medical coverage",
+    "healthcare"
+  ],
+  "target_beneficiaries": [
+    "Poor Families",
+    "Rural Households",
+    "Urban Workers",
+    "Vulnerable Families"
+  ],
+  "gender": [
+    "All"
+  ],
+  "state": [
+    "All"
+  ],
+  "social_categories": [
+    "SC",
+    "ST",
+    "OBC",
+    "EWS",
+    "General",
+    "Minority"
+  ],
+  "education_levels": [
+    "All"
+  ],
+  "income_limit": 120000,
+  "occupation_categories": [
+    "Labour",
+    "Farmer",
+    "Worker",
+    "Low Income",
+    "General Public"
+  ],
+  "coverage_amount": 500000,
+  "coverage_type": "Cashless Health Insurance",
+  "benefits": [],
+  "eligibility": [],
+  "exclusions": [],
+  "documents_required": [],
+  "application_mode": "Online and Offline",
+  "application_process": {
+    "online": [],
+    "offline": []
+  },
+  "faq": [],
+  "official_url": "https://pmjay.gov.in/",
+  "application_url": "",
+  "priority_score": 10
+}

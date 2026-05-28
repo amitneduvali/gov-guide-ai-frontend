@@ -1,0 +1,182 @@
+{
+    "id": "mahila-shakti-kendra",
+    "slug": "mahila-shakti-kendra",
+    "scheme_name": "Mahila Shakti Kendra",
+    "abbreviation": "MSK",
+    "aliases": [
+        "MSK",
+        "Mahila Shakti Kendra Scheme",
+        "Women Empowerment Scheme",
+        "Rural Women Empowerment Program"
+    ],
+    "description": "A women empowerment initiative aimed at empowering rural women through community participation, skill development, employment opportunities, awareness generation, and access to government welfare services.",
+    "overview": "Mahila Shakti Kendra (MSK) was a centrally sponsored women empowerment scheme launched by the Government of India in 2017. The scheme focused on empowering rural women through skill development, employment support, awareness generation, and access to government welfare services using community participation and institutional support mechanisms.",
+    "ministry": "Ministry of Women and Child Development",
+    "implementing_agency": "Government of India",
+    "scheme_type": "Centrally Sponsored Scheme",
+    "status": "Discontinued",
+    "launch_date": "2017",
+    "discontinued_year": "2022",
+    "last_updated": "2026-05-27",
+    "category": [
+        "Women Empowerment",
+        "Skill Development",
+        "Employment",
+        "Community Welfare"
+    ],
+    "tags": [
+        "Women Empowerment",
+        "Rural Women",
+        "Skill Development",
+        "Employment Support",
+        "Community Participation"
+    ],
+    "keywords": [
+        "mahila shakti kendra",
+        "msk",
+        "women empowerment",
+        "rural women",
+        "skill development",
+        "employment support",
+        "government welfare"
+    ],
+    "target_beneficiaries": [
+        "Rural Women"
+    ],
+    "gender": [
+        "Female"
+    ],
+    "state": [
+        "All"
+    ],
+    "social_categories": [
+        "All"
+    ],
+    "education_levels": [
+        "All"
+    ],
+    "income_limit": null,
+    "occupation_categories": [
+        "Women",
+        "Rural Workers",
+        "Self Help Groups"
+    ],
+    "benefits": [
+        {
+            "title": "Skill Development Programs",
+            "description": "Provided training and capacity building opportunities for rural women."
+        },
+        {
+            "title": "Employment Support",
+            "description": "Supported livelihood and employment opportunities for women."
+        },
+        {
+            "title": "Government Scheme Awareness",
+            "description": "Connected women with welfare schemes, entitlements, and public services."
+        },
+        {
+            "title": "Health and Nutrition Awareness",
+            "description": "Promoted awareness regarding health, nutrition, and social welfare."
+        }
+    ],
+    "objectives": [
+        {
+            "title": "Skill Development and Employment",
+            "description": "Provided training, capacity building, and livelihood opportunities for rural women."
+        },
+        {
+            "title": "Awareness Generation",
+            "description": "Connected rural women with information about government schemes, social welfare programs, health, and nutrition."
+        },
+        {
+            "title": "Community Engagement",
+            "description": "Utilized college student volunteers to promote community service, gender equality, and women's empowerment."
+        }
+    ],
+    "services_provided": [
+        "Access to Government Entitlements",
+        "Health Awareness",
+        "Nutrition Awareness",
+        "Skill Development Programs",
+        "Employment Support",
+        "Community Participation Initiatives"
+    ],
+    "eligibility": [
+        "Primarily targeted rural women across India.",
+        "Women seeking access to skill development, employment, and welfare services could benefit through local centers and outreach activities."
+    ],
+    "exclusions": [
+        "The scheme did not support direct individual financial applications.",
+        "Benefits were provided institutionally through government centers and outreach programs."
+    ],
+    "documents_required": [],
+    "application_mode": "Not Applicable",
+    "application_process": {
+        "online": [],
+        "offline": [
+            {
+                "step": 1,
+                "title": "Visit Local Women Centre",
+                "description": "Women could approach District Level Centres for Women or local outreach programs."
+            },
+            {
+                "step": 2,
+                "title": "Awareness and Guidance",
+                "description": "Officials and volunteers provided information about government welfare schemes and services."
+            },
+            {
+                "step": 3,
+                "title": "Participation in Programs",
+                "description": "Women could participate in skill development, employment, and awareness initiatives."
+            }
+        ]
+    },
+    "operational_structure": {
+        "national_level": {
+            "role": "Provided domain-based knowledge support and policy guidance."
+        },
+        "state_level": {
+            "institution": "State Resource Centres for Women (SRCW)",
+            "role": "Advised state governments on women-centric issues and implementation strategies."
+        },
+        "district_level": {
+            "institution": "District Level Centres for Women (DLCW)",
+            "role": "Integrated and coordinated women's welfare schemes at the district level."
+        },
+        "block_village_level": {
+            "role": "Engaged student volunteers to promote community participation and deliver welfare services to rural women."
+        }
+    },
+    "funding_pattern": {
+        "general_states": {
+            "central_share": "60%",
+            "state_share": "40%"
+        },
+        "north_eastern_and_special_category_states": {
+            "central_share": "90%",
+            "state_share": "10%"
+        },
+        "union_territories": {
+            "central_share": "100%",
+            "state_share": "0%"
+        }
+    },
+    "faq": [
+        {
+            "question": "Who benefited from Mahila Shakti Kendra?",
+            "answer": "The scheme primarily targeted rural women across India."
+        },
+        {
+            "question": "Was Mahila Shakti Kendra a direct cash benefit scheme?",
+            "answer": "No, it focused on awareness, empowerment, skill development, and institutional support."
+        },
+        {
+            "question": "Is the scheme currently active?",
+            "answer": "No, the scheme was discontinued in 2022."
+        }
+    ],
+    "official_url": "https://vikaspedia.in/",
+    "application_url": "",
+    "portal_name": "Vikaspedia",
+    "priority_score": 5
+}

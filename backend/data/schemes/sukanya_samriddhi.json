@@ -1,0 +1,188 @@
+{
+    "id": "sukanya-samriddhi-yojana",
+    "slug": "sukanya-samriddhi-yojana",
+    "scheme_name": "Sukanya Samriddhi Yojana",
+    "abbreviation": "SSY",
+    "aliases": [
+        "Sukanya Samriddhi",
+        "SSY",
+        "Girl Child Savings Scheme",
+        "Sukanya Yojana",
+        "Beti Savings Scheme"
+    ],
+    "description": "A government-backed savings scheme designed to encourage long-term savings for the education and future needs of girl children in India.",
+    "overview": "Sukanya Samriddhi Yojana (SSY) is a small savings scheme launched under the Beti Bachao Beti Padhao initiative to promote financial security for girl children. The scheme offers high interest rates, tax benefits, and long-term savings support for education and marriage expenses.",
+    "ministry": "Ministry of Finance",
+    "scheme_type": "Central Government",
+    "status": "Active",
+    "launch_date": "2015-01-22",
+    "last_updated": "2026-05-27",
+    "category": [
+        "Savings",
+        "Girl Child",
+        "Investment",
+        "Tax Benefit"
+    ],
+    "tags": [
+        "Girl Child Savings",
+        "Small Savings Scheme",
+        "Tax Saving",
+        "Beti Bachao Beti Padhao",
+        "SSY"
+    ],
+    "keywords": [
+        "sukanya samriddhi yojana",
+        "ssy",
+        "girl child savings",
+        "sukanya account",
+        "small savings scheme",
+        "girl child investment",
+        "tax saving scheme",
+        "beti bachao scheme"
+    ],
+    "target_beneficiaries": [
+        "Girl Children"
+    ],
+    "gender": [
+        "Female"
+    ],
+    "state": [
+        "All"
+    ],
+    "social_categories": [
+        "All"
+    ],
+    "education_levels": [
+        "All"
+    ],
+    "income_limit": null,
+    "occupation_categories": [
+        "Parents",
+        "Guardians"
+    ],
+    "interest_rate": {
+        "rate": 8.2,
+        "unit": "% per annum",
+        "compounding": "Annually"
+    },
+    "deposit_details": {
+        "minimum_annual_deposit": 250,
+        "maximum_annual_deposit": 150000,
+        "currency": "INR"
+    },
+    "account_tenure": {
+        "maturity_period_years": 21,
+        "deposit_period_years": 15
+    },
+    "benefits": [
+        {
+            "title": "High Interest Rate",
+            "description": "Earns 8.2% annual compounded interest."
+        },
+        {
+            "title": "Tax Benefits",
+            "description": "Deposits qualify for tax deduction under Section 80C and maturity amount is tax-free."
+        },
+        {
+            "title": "Long-Term Savings",
+            "description": "Encourages financial planning for education and marriage of girl children."
+        }
+    ],
+    "eligibility": [
+        "Account can be opened only for a girl child.",
+        "Girl child should be below 10 years of age.",
+        "Only Indian residents are eligible.",
+        "Maximum two accounts allowed per family except in case of twins or triplets."
+    ],
+    "exclusions": [
+        "Girl children above 10 years of age are not eligible.",
+        "Non-resident Indians are not eligible."
+    ],
+    "withdrawal_rules": {
+        "partial_withdrawal": {
+            "eligible_after_age": 18,
+            "or_after": "Passing 10th Standard",
+            "maximum_withdrawal_percentage": 50,
+            "purpose": "Higher Education"
+        },
+        "premature_closure": [
+            {
+                "condition": "Marriage of the Girl Child",
+                "minimum_age": 18
+            },
+            {
+                "condition": "Medical Emergency"
+            },
+            {
+                "condition": "Death of the Account Holder"
+            }
+        ]
+    },
+    "tax_benefits": {
+        "tax_status": "EEE (Exempt-Exempt-Exempt)",
+        "section": "Section 80C",
+        "deposit_tax_deduction": true,
+        "interest_tax_free": true,
+        "maturity_amount_tax_free": true
+    },
+    "documents_required": [
+        "Birth Certificate of the Girl Child",
+        "Identity Proof of Parent/Guardian",
+        "Address Proof of Parent/Guardian",
+        "Passport Size Photographs"
+    ],
+    "application_mode": "Offline",
+    "application_process": {
+        "online": [],
+        "offline": [
+            {
+                "step": 1,
+                "title": "Visit Authorized Bank or Post Office",
+                "description": "Visit a participating bank branch or India Post office."
+            },
+            {
+                "step": 2,
+                "title": "Collect Application Form",
+                "description": "Obtain the Sukanya Samriddhi Yojana account opening form."
+            },
+            {
+                "step": 3,
+                "title": "Fill Application Form",
+                "description": "Provide details of the girl child and parent/guardian."
+            },
+            {
+                "step": 4,
+                "title": "Submit Documents",
+                "description": "Attach required identity and birth proof documents."
+            },
+            {
+                "step": 5,
+                "title": "Initial Deposit",
+                "description": "Deposit the minimum opening amount."
+            },
+            {
+                "step": 6,
+                "title": "Account Activation",
+                "description": "Account is opened and passbook is issued."
+            }
+        ]
+    },
+    "faq": [
+        {
+            "question": "What is the current interest rate under SSY?",
+            "answer": "The scheme currently offers 8.2% annual interest compounded yearly."
+        },
+        {
+            "question": "How many accounts can be opened in one family?",
+            "answer": "A maximum of two accounts are allowed per family except in cases of twins or triplets."
+        },
+        {
+            "question": "Is the maturity amount taxable?",
+            "answer": "No, the maturity amount is completely tax-free under EEE status."
+        }
+    ],
+    "official_url": "https://www.indiapost.gov.in/",
+    "application_url": "https://www.indiapost.gov.in/",
+    "portal_name": "India Post Savings Schemes",
+    "priority_score": 10
+}

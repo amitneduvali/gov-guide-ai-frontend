@@ -1,0 +1,167 @@
+{
+    "id": "csss-cus",
+    "slug": "csss-cus",
+    "scheme_name": "Central Sector Scheme of Scholarship for College and University Students",
+    "abbreviation": "CSSS-CUS",
+    "aliases": [
+        "CSSS-CUS",
+        "Central Sector Scholarship",
+        "PM-USP Scholarship",
+        "College Scholarship Scheme",
+        "University Scholarship Scheme"
+    ],
+    "scheme_under": "Pradhan Mantri Uchchatar Shiksha Protsahan (PM-USP)",
+    "description": "A merit-cum-means scholarship that provides financial support to high-achieving students from low-income families for undergraduate and postgraduate studies.",
+    "overview": "The Central Sector Scheme of Scholarship for College and University Students (CSSS-CUS) is a Government of India merit-cum-means scholarship scheme under PM-USP that supports academically outstanding students from economically weaker families pursuing higher education.",
+    "ministry": "Ministry of Education",
+    "scheme_type": "Central Government",
+    "status": "Active",
+    "launch_date": "",
+    "last_updated": "2026-05-27",
+    "category": [
+        "Education",
+        "Scholarship",
+        "Higher Education",
+        "Students"
+    ],
+    "tags": [
+        "Merit Scholarship",
+        "Higher Education",
+        "Financial Assistance",
+        "College Students",
+        "University Students",
+        "PM-USP"
+    ],
+    "keywords": [
+        "csss-cus",
+        "central sector scholarship",
+        "college scholarship",
+        "higher education",
+        "student scholarship",
+        "pm usp",
+        "nsp scholarship"
+    ],
+    "target_beneficiaries": [
+        "College Students",
+        "University Students",
+        "Economically Weaker Students"
+    ],
+    "gender": [
+        "All"
+    ],
+    "state": [
+        "All"
+    ],
+    "social_categories": [
+        "All"
+    ],
+    "education_levels": [
+        "Undergraduate",
+        "Postgraduate",
+        "Professional Courses",
+        "Integrated Courses"
+    ],
+    "income_limit": 800000,
+    "minimum_marks_required": 80,
+    "occupation_categories": [
+        "Student"
+    ],
+    "benefits": [
+        {
+            "title": "Undergraduate Scholarship",
+            "amount": 12000,
+            "description": "₹12,000 per annum for the first three years of undergraduate study."
+        },
+        {
+            "title": "Postgraduate Scholarship",
+            "amount": 20000,
+            "description": "₹20,000 per annum for postgraduate students."
+        },
+        {
+            "title": "Integrated Professional Course Support",
+            "amount": 20000,
+            "description": "₹20,000 annually for 4th and 5th years of integrated professional courses."
+        },
+        {
+            "title": "Technical Course Assistance",
+            "description": "₹12,000 annually for first three years and ₹20,000 in the fourth year."
+        }
+    ],
+    "eligibility": [
+        "Applicant must be above the 80th percentile in Class 12 board examinations.",
+        "Annual family income should not exceed ₹8,00,000.",
+        "Student must be enrolled in a regular full-time course.",
+        "Applicable for undergraduate, postgraduate, professional, and integrated degree programs.",
+        "Distance education and diploma courses are not eligible.",
+        "Applicant must be an Indian citizen.",
+        "Student should not be receiving another scholarship."
+    ],
+    "renewal_conditions": [
+        "Student must maintain at least 50% marks.",
+        "Student must maintain minimum 75% attendance.",
+        "Student must maintain good conduct and discipline."
+    ],
+    "exclusions": [
+        "Distance education students are not eligible.",
+        "Correspondence course students are not eligible.",
+        "Diploma students are not eligible.",
+        "Students already receiving another scholarship are not eligible."
+    ],
+    "documents_required": [
+        "Class 12 Marksheet",
+        "Income Certificate",
+        "Aadhaar Card",
+        "Bank Account Details",
+        "Admission Proof",
+        "Recent Passport Size Photograph"
+    ],
+    "application_mode": "Online",
+    "application_process": {
+        "online": [
+            {
+                "step": 1,
+                "title": "Check Eligibility",
+                "description": "Verify eligibility criteria through the myScheme portal."
+            },
+            {
+                "step": 2,
+                "title": "Register on NSP",
+                "description": "Create a student profile on the National Scholarship Portal."
+            },
+            {
+                "step": 3,
+                "title": "Complete Application",
+                "description": "Fill in academic, personal, and financial details."
+            },
+            {
+                "step": 4,
+                "title": "Upload Documents",
+                "description": "Upload required supporting documents."
+            },
+            {
+                "step": 5,
+                "title": "Submit Application",
+                "description": "Review and submit the scholarship application online."
+            }
+        ],
+        "offline": []
+    },
+    "faq": [
+        {
+            "question": "What is the income limit for CSSS-CUS?",
+            "answer": "Annual family income should not exceed ₹8,00,000."
+        },
+        {
+            "question": "Can diploma students apply?",
+            "answer": "No, diploma and distance education students are not eligible."
+        },
+        {
+            "question": "Is this scholarship renewable?",
+            "answer": "Yes, subject to academic performance, attendance, and discipline requirements."
+        }
+    ],
+    "official_url": "https://scholarships.gov.in/",
+    "application_url": "https://scholarships.gov.in/",
+    "portal_name": "National Scholarship Portal",
+    "priority_score": 9
+}

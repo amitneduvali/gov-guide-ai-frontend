@@ -1,0 +1,208 @@
+{
+  "id": "stand-up-india",
+  "slug": "stand-up-india",
+  "scheme_name": "Stand-Up India",
+  "abbreviation": "SUI",
+  "aliases": [
+    "Stand Up India",
+    "Stand-Up India Scheme",
+    "Standup India",
+    "Women Startup Loan Scheme",
+    "SC ST Startup Loan Scheme",
+    "Stand Up Mitra"
+  ],
+  "description": "Scheme by Ministry of Finance to facilitate bank loans for SC/ST and Women entrepreneurs for setting up greenfield enterprises in manufacturing, services, trading, and agriculture allied sectors.",
+  "overview": "Stand-Up India facilitates bank loans ranging from ₹10 lakh to ₹1 crore for SC/ST and women entrepreneurs to establish greenfield enterprises in manufacturing, services, trading, and allied agricultural activities.",
+  "ministry": "Ministry of Finance",
+  "scheme_type": "Central Government",
+  "status": "Active",
+  "launch_date": "2016-04-05",
+  "last_updated": "2026-05-27",
+  "category": [
+    "Business",
+    "Entrepreneurship",
+    "Finance",
+    "Loan"
+  ],
+  "tags": [
+    "Women Entrepreneurs",
+    "SC Entrepreneurs",
+    "ST Entrepreneurs",
+    "Business Loan",
+    "Greenfield Enterprise",
+    "Startup Funding"
+  ],
+  "keywords": [
+    "stand up india",
+    "standup india",
+    "business loan",
+    "women entrepreneur",
+    "sc entrepreneur",
+    "st entrepreneur",
+    "greenfield project",
+    "startup loan",
+    "women business loan",
+    "startup funding",
+    "sc st business scheme"
+  ],
+  "target_beneficiaries": [
+    "Women Entrepreneurs",
+    "SC Entrepreneurs",
+    "ST Entrepreneurs"
+  ],
+  "gender": [
+    "Female",
+    "Male"
+  ],
+  "state": [
+    "All"
+  ],
+  "social_categories": [
+    "SC",
+    "ST",
+    "Women"
+  ],
+  "education_levels": [
+    "All"
+  ],
+  "age_min": 18,
+  "income_limit": null,
+  "occupation_categories": [
+    "Entrepreneur",
+    "Business",
+    "Self Employed",
+    "Startup"
+  ],
+  "loan_min_amount": 1000000,
+  "loan_max_amount": 10000000,
+  "benefits": [
+    {
+      "title": "Composite Loan",
+      "amount_min": 1000000,
+      "amount_max": 10000000,
+      "description": "Bank loan ranging from ₹10 lakh to ₹1 crore including term loan and working capital."
+    },
+    {
+      "title": "RuPay Debit Card",
+      "description": "RuPay debit card issued for borrower convenience."
+    },
+    {
+      "title": "Handholding Support",
+      "description": "Support for training, mentoring, project reports, application filling, utility services and subsidy guidance."
+    }
+  ],
+  "eligibility": [
+    "Applicant must be at least 18 years old.",
+    "Finance is provided only for Greenfield Enterprises.",
+    "Male applicants must belong to SC or ST category.",
+    "Women applicants are eligible irrespective of category.",
+    "Applicant should not be a defaulter to any bank or financial institution.",
+    "For non-individual enterprises, at least 51% ownership and controlling stake must be held by a woman or SC/ST entrepreneur."
+  ],
+  "exclusions": [
+    "Applicants below 18 years of age.",
+    "Applicants who have defaulted on bank or financial institution loans.",
+    "Existing businesses that are not greenfield enterprises."
+  ],
+  "documents_required": [
+    "Identity Proof",
+    "Residence Proof",
+    "Business Address Proof",
+    "Bank Non-Default Certificate",
+    "Company Incorporation Documents",
+    "Partnership Deed",
+    "Income Tax Returns",
+    "Assets and Liabilities Statement",
+    "Rent Agreement (if applicable)",
+    "SSI/MSME Registration (if applicable)",
+    "Projected Financial Statements",
+    "Property Documents for Security",
+    "SC/ST Certificate (if applicable)",
+    "Certificate of Incorporation showing 51% ownership",
+    "Project Report"
+  ],
+  "application_mode": "Online and Offline",
+  "application_process": {
+    "online": [
+      {
+        "step": 1,
+        "title": "Visit Portal",
+        "description": "Visit the Stand-Up India portal."
+      },
+      {
+        "step": 2,
+        "title": "Enter Business Details",
+        "description": "Provide business location and enterprise information."
+      },
+      {
+        "step": 3,
+        "title": "Select Category",
+        "description": "Choose SC, ST, or Woman category and ownership details."
+      },
+      {
+        "step": 4,
+        "title": "Provide Business Information",
+        "description": "Enter loan amount, business nature and premises details."
+      },
+      {
+        "step": 5,
+        "title": "Add Experience Information",
+        "description": "Provide previous business experience details."
+      },
+      {
+        "step": 6,
+        "title": "Request Handholding Support",
+        "description": "Select if mentoring or training support is required."
+      },
+      {
+        "step": 7,
+        "title": "Complete Registration",
+        "description": "Submit registration and initiate loan application."
+      }
+    ],
+    "offline": [
+      {
+        "step": 1,
+        "title": "Visit Bank Branch",
+        "description": "Approach a participating bank branch."
+      },
+      {
+        "step": 2,
+        "title": "Contact LDM",
+        "description": "Approach the Lead District Manager for guidance."
+      },
+      {
+        "step": 3,
+        "title": "Submit Documents",
+        "description": "Provide required documents and loan proposal."
+      },
+      {
+        "step": 4,
+        "title": "Loan Processing",
+        "description": "Bank evaluates eligibility and project viability."
+      }
+    ]
+  },
+  "faq": [
+    {
+      "question": "What is the loan amount available under Stand-Up India?",
+      "answer": "Eligible applicants can receive loans from ₹10 lakh to ₹1 crore."
+    },
+    {
+      "question": "Who can apply for the scheme?",
+      "answer": "Women entrepreneurs and SC/ST entrepreneurs above 18 years of age can apply."
+    },
+    {
+      "question": "Is collateral required?",
+      "answer": "Collateral requirements depend on bank policies and CGFSI coverage."
+    },
+    {
+      "question": "What is Handholding Support?",
+      "answer": "It includes mentoring, training, project preparation, and guidance for starting the business."
+    }
+  ],
+  "official_url": "https://www.standupmitra.in",
+  "application_url": "https://www.standupmitra.in",
+  "portal_name": "Stand-Up Mitra Portal",
+  "priority_score": 9
+}
