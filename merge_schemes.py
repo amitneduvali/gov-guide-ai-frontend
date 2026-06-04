@@ -3,7 +3,7 @@ import json
 
 def merge_schemes():
     backend_dir = r"c:\Users\AMITH\Downloads\gov-guide-ai-frontend\backend\data\schemes"
-    target_dir = r"c:\Users\AMITH\Downloads\gov-guide-ai-frontend\app\data"
+    target_dir = r"c:\Users\AMITH\Downloads\gov-guide-ai-frontend\data"
     os.makedirs(target_dir, exist_ok=True)
     
     merged_schemes = []
@@ -24,7 +24,8 @@ def merge_schemes():
                 
                 # Assign an id if missing
                 if 'id' not in data:
-                    data['id'] = filename.replace('.json', '')
+                    import re
+                    data['id'] = re.sub(r'[^a-z0-9]+', '-', filename.replace('.json', '').lower()).strip('-')
                 
                 # Make sure both 'title' and 'scheme_name' exist for compatibility
                 if 'title' in data and 'scheme_name' not in data:
@@ -35,6 +36,9 @@ def merge_schemes():
                 # Make sure slug is present
                 if 'slug' not in data:
                     data['slug'] = data['id']
+                else:
+                    import re
+                    data['slug'] = re.sub(r'[^a-z0-9]+', '-', data['slug'].lower()).strip('-')
                     
                 merged_schemes.append(data)
                 print(f"Merged: {filename}")

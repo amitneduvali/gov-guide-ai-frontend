@@ -1,23 +1,30 @@
 {
     "id": "csss-cus",
     "slug": "csss-cus",
-    "scheme_name": "Central Sector Scheme of Scholarship for College and University Students",
+    "scheme_name": "Pradhan Mantri Uchchatar Shiksha Protsahan (PM-USP) Central Sector Scheme of Scholarship for College and University Students",
     "abbreviation": "CSSS-CUS",
     "aliases": [
         "CSSS-CUS",
         "Central Sector Scholarship",
         "PM-USP Scholarship",
         "College Scholarship Scheme",
-        "University Scholarship Scheme"
+        "University Scholarship Scheme",
+        "PM USP",
+        "PM-USP",
+        "Central Sector Scheme",
+        "College and University Scholarship",
+        "Higher Education Scholarship",
+        "Pradhan Mantri Uchchatar Shiksha Protsahan",
+        "CSS Scholarship"
     ],
     "scheme_under": "Pradhan Mantri Uchchatar Shiksha Protsahan (PM-USP)",
-    "description": "A merit-cum-means scholarship that provides financial support to high-achieving students from low-income families for undergraduate and postgraduate studies.",
-    "overview": "The Central Sector Scheme of Scholarship for College and University Students (CSSS-CUS) is a Government of India merit-cum-means scholarship scheme under PM-USP that supports academically outstanding students from economically weaker families pursuing higher education.",
+    "description": "A merit-cum-means scholarship providing financial assistance to meritorious students from economically weaker families pursuing higher education.",
+    "overview": "The PM-USP Central Sector Scheme of Scholarship for College and University Students is a Government of India scholarship scheme that provides financial assistance to meritorious students from low-income families to meet day-to-day expenses while pursuing undergraduate, postgraduate and professional courses.",
     "ministry": "Ministry of Education",
     "scheme_type": "Central Government",
     "status": "Active",
-    "launch_date": "",
-    "last_updated": "2026-05-27",
+    "launch_date": "2008-01-01",
+    "last_updated": "2026-05-31",
     "category": [
         "Education",
         "Scholarship",
@@ -26,19 +33,22 @@
     ],
     "tags": [
         "Merit Scholarship",
-        "Higher Education",
         "Financial Assistance",
         "College Students",
         "University Students",
-        "PM-USP"
+        "PM-USP",
+        "Higher Education"
     ],
     "keywords": [
         "csss-cus",
         "central sector scholarship",
+        "css scholarship",
+        "pm usp scholarship",
         "college scholarship",
-        "higher education",
+        "university scholarship",
+        "higher education scholarship",
         "student scholarship",
-        "pm usp",
+        "central sector scheme",
         "nsp scholarship"
     ],
     "target_beneficiaries": [
@@ -61,77 +71,77 @@
         "Professional Courses",
         "Integrated Courses"
     ],
-    "income_limit": 800000,
-    "minimum_marks_required": 80,
+    "income_limit": 450000,
+    "selection_criteria": "Student must be above the 80th percentile of successful candidates in the relevant stream of Class 12 Board Examination.",
     "occupation_categories": [
         "Student"
     ],
+    "benefit_type": "Direct Benefit Transfer (DBT)",
     "benefits": [
         {
-            "title": "Undergraduate Scholarship",
+            "title": "Graduation Scholarship",
             "amount": 12000,
-            "description": "₹12,000 per annum for the first three years of undergraduate study."
+            "description": "₹12,000 per annum for the first three years of graduation courses."
         },
         {
-            "title": "Postgraduate Scholarship",
+            "title": "Post Graduation Scholarship",
             "amount": 20000,
-            "description": "₹20,000 per annum for postgraduate students."
+            "description": "₹20,000 per annum for postgraduate studies."
         },
         {
-            "title": "Integrated Professional Course Support",
+            "title": "Integrated Professional Courses",
             "amount": 20000,
-            "description": "₹20,000 annually for 4th and 5th years of integrated professional courses."
+            "description": "₹20,000 per annum during the 4th and 5th year of integrated professional courses."
         },
         {
-            "title": "Technical Course Assistance",
-            "description": "₹12,000 annually for first three years and ₹20,000 in the fourth year."
+            "title": "Technical Courses",
+            "description": "Students pursuing technical courses receive ₹12,000 annually for first three years and ₹20,000 in the fourth year."
         }
     ],
     "eligibility": [
-        "Applicant must be above the 80th percentile in Class 12 board examinations.",
-        "Annual family income should not exceed ₹8,00,000.",
-        "Student must be enrolled in a regular full-time course.",
-        "Applicable for undergraduate, postgraduate, professional, and integrated degree programs.",
-        "Distance education and diploma courses are not eligible.",
-        "Applicant must be an Indian citizen.",
-        "Student should not be receiving another scholarship."
+        "Applicant must be above the 80th percentile in Class 12 Board Examination.",
+        "Applicant must be pursuing a regular degree course.",
+        "Applicant must be studying in a recognized college or institution.",
+        "Annual family income should not exceed ₹4,50,000.",
+        "Applicant must possess an Aadhaar-seeded bank account.",
+        "For renewal, student must secure at least 50% marks annually.",
+        "For renewal, student must maintain minimum 75% attendance."
     ],
     "renewal_conditions": [
-        "Student must maintain at least 50% marks.",
-        "Student must maintain minimum 75% attendance.",
-        "Student must maintain good conduct and discipline."
+        "Minimum 50% marks in annual examination.",
+        "Minimum 75% attendance.",
+        "Satisfactory academic progress."
     ],
     "exclusions": [
-        "Distance education students are not eligible.",
-        "Correspondence course students are not eligible.",
-        "Diploma students are not eligible.",
-        "Students already receiving another scholarship are not eligible."
+        "Students pursuing correspondence courses.",
+        "Students pursuing distance education courses.",
+        "Students pursuing diploma courses.",
+        "Students already receiving another scholarship, fee reimbursement, or fee waiver scheme."
     ],
     "documents_required": [
         "Class 12 Marksheet",
-        "Income Certificate",
-        "Aadhaar Card",
-        "Bank Account Details",
-        "Admission Proof",
-        "Recent Passport Size Photograph"
+        "Family Income Certificate",
+        "Category Certificate (if applicable)",
+        "Disability Certificate (if applicable)",
+        "Previous Year Marksheet (for renewal)"
     ],
     "application_mode": "Online",
     "application_process": {
         "online": [
             {
                 "step": 1,
-                "title": "Check Eligibility",
-                "description": "Verify eligibility criteria through the myScheme portal."
+                "title": "Generate OTR",
+                "description": "Register on National Scholarship Portal and generate One Time Registration (OTR) number."
             },
             {
                 "step": 2,
-                "title": "Register on NSP",
-                "description": "Create a student profile on the National Scholarship Portal."
+                "title": "Login",
+                "description": "Login using OTR number and password."
             },
             {
                 "step": 3,
-                "title": "Complete Application",
-                "description": "Fill in academic, personal, and financial details."
+                "title": "Fill Application Form",
+                "description": "Enter personal, academic and income details."
             },
             {
                 "step": 4,
@@ -141,27 +151,32 @@
             {
                 "step": 5,
                 "title": "Submit Application",
-                "description": "Review and submit the scholarship application online."
+                "description": "Review and submit the application."
             }
         ],
         "offline": []
     },
     "faq": [
         {
-            "question": "What is the income limit for CSSS-CUS?",
-            "answer": "Annual family income should not exceed ₹8,00,000."
+            "question": "What is the income limit?",
+            "answer": "Annual family income should not exceed ₹4,50,000."
         },
         {
             "question": "Can diploma students apply?",
-            "answer": "No, diploma and distance education students are not eligible."
+            "answer": "No, diploma students are not eligible."
         },
         {
-            "question": "Is this scholarship renewable?",
-            "answer": "Yes, subject to academic performance, attendance, and discipline requirements."
+            "question": "Can distance education students apply?",
+            "answer": "No, correspondence and distance education students are not eligible."
+        },
+        {
+            "question": "Is the scholarship renewable?",
+            "answer": "Yes, subject to securing at least 50% marks and maintaining 75% attendance."
         }
     ],
     "official_url": "https://scholarships.gov.in/",
     "application_url": "https://scholarships.gov.in/",
     "portal_name": "National Scholarship Portal",
-    "priority_score": 9
+    "priority_score": 10,
+    "title": "Pradhan Mantri Uchchatar Shiksha Protsahan (PM-USP) Central Sector Scheme of Scholarship for College and University Students"
 }

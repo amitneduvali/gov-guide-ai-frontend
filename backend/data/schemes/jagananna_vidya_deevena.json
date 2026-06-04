@@ -4,19 +4,23 @@
     "scheme_name": "Jagananna Vidya Deevena",
     "abbreviation": "JVD",
     "aliases": [
+        "JVD",
         "Vidya Deevena",
         "JVD Scheme",
+        "Jagananna Vidya Deevena Scheme",
+        "Jagananna Fee Reimbursement",
         "AP Fee Reimbursement",
         "Andhra Pradesh Fee Reimbursement",
-        "Jagananna Fee Reimbursement"
+        "Post Matric Scholarship RTF",
+        "RTF Scheme AP"
     ],
     "description": "Provides 100% tuition fee reimbursement to eligible students pursuing higher education in Andhra Pradesh.",
-    "overview": "Jagananna Vidya Deevena is an Andhra Pradesh government fee reimbursement scheme that provides full tuition fee reimbursement for eligible students pursuing higher education. The reimbursement amount is credited directly to the student's mother's bank account through Direct Benefit Transfer in four quarterly installments.",
-    "ministry": "Government of Andhra Pradesh",
+    "overview": "Jagananna Vidya Deevena is an Andhra Pradesh Government fee reimbursement scheme that provides full tuition fee reimbursement for eligible students pursuing higher education. The reimbursement amount is credited directly to the student's mother's bank account through Direct Benefit Transfer (DBT) in quarterly installments.",
+    "ministry": "Department of Social Welfare, Government of Andhra Pradesh",
     "scheme_type": "State Government",
     "status": "Active",
-    "launch_date": "",
-    "last_updated": "2026-05-27",
+    "launch_date": "2020-04-28",
+    "last_updated": "2026-05-31",
     "category": [
         "Education",
         "Scholarship",
@@ -37,7 +41,9 @@
         "ap scholarship",
         "andhra pradesh students",
         "jvd",
-        "jnanabhumi"
+        "jnanabhumi",
+        "rtf",
+        "post matric scholarship"
     ],
     "target_beneficiaries": [
         "College Students",
@@ -54,7 +60,7 @@
         "SC",
         "ST",
         "BC",
-        "EWS",
+        "EBC",
         "Kapu",
         "Minority",
         "Differently Abled"
@@ -83,18 +89,27 @@
         },
         {
             "title": "Quarterly Installments",
-            "description": "Amount is released in four installments every year."
+            "description": "Amount is released in quarterly installments every year."
         }
     ],
     "eligibility": [
         "Applicant must be a native resident of Andhra Pradesh.",
         "Annual family income should not exceed ₹2,50,000.",
+        "Applicant must belong to eligible social categories.",
         "Student must be enrolled in an eligible higher education course.",
-        "Applicable for ITI, Polytechnic, Degree, Engineering, Medical, and Professional courses.",
+        "Applicable for ITI, Polytechnic, Degree, Engineering, Medical and Professional courses.",
         "Wet land ownership should not exceed 10 acres.",
         "Dry land ownership should not exceed 25 acres.",
         "Combined land holding should be less than 25 acres.",
-        "Private four-wheelers are not allowed except taxis and profession-based vehicles."
+        "Family should not own municipal property exceeding 1500 square feet.",
+        "Applicant must maintain at least 75% attendance.",
+        "Private four-wheelers are not allowed except taxis, autos and profession-based vehicles.",
+        "Children of sanitation workers are eligible irrespective of income."
+    ],
+    "renewal_conditions": [
+        "Student must maintain at least 75% attendance.",
+        "Student must successfully progress to the next academic year.",
+        "Biometric authentication may be required for benefit release."
     ],
     "special_conditions": [
         "Income limit is not applicable for sanitation worker families."
@@ -102,14 +117,18 @@
     "exclusions": [
         "Government employees are not eligible.",
         "Income tax payers are not eligible.",
-        "Families not meeting asset criteria are excluded."
+        "Students admitted through management quota are not eligible.",
+        "Students pursuing distance education or correspondence courses are not eligible.",
+        "Families not meeting prescribed asset criteria are excluded."
     ],
     "documents_required": [
-        "Aadhaar Card",
+        "Student Aadhaar Card",
+        "Mother Aadhaar Card",
         "Income Certificate",
         "Residence Certificate",
-        "Bank Account Details",
         "College Admission Proof",
+        "Bonafide Certificate",
+        "Bank Account Details",
         "Caste Certificate",
         "Ration Card"
     ],
@@ -124,17 +143,17 @@
             {
                 "step": 2,
                 "title": "Online Submission",
-                "description": "College principal uploads student details online."
+                "description": "College principal uploads student details on the JnanaBhumi portal."
             },
             {
                 "step": 3,
                 "title": "Verification",
-                "description": "Student verifies application details."
+                "description": "Student verifies application details and submitted documents."
             },
             {
                 "step": 4,
                 "title": "Biometric Authentication",
-                "description": "Complete biometric authentication at a MeeSeva center."
+                "description": "Complete biometric authentication at MeeSeva or designated centers."
             }
         ],
         "offline": []
@@ -156,5 +175,6 @@
     "official_url": "https://jnanabhumi.ap.gov.in/",
     "application_url": "https://jnanabhumi.ap.gov.in/",
     "portal_name": "JnanaBhumi Portal",
-    "priority_score": 9
+    "priority_score": 9,
+    "title": "Jagananna Vidya Deevena"
 }

@@ -68,8 +68,8 @@ class ChatController:
         print("LOAD SESSION KEY:", session_key)
         session_state = SessionService.get_session(session_key)
 
-        # Merge database/initial profile into main_profile
-        session_state["main_profile"] = {**db_profile, **session_state.get("main_profile", {})}
+        # Merge database/initial profile into main_profile (explicit frontend updates take precedence)
+        session_state["main_profile"] = {**session_state.get("main_profile", {}), **db_profile}
 
         # Extract current profile details from message
         current_profile = ProfileExtractor.extract_profile(user_query)

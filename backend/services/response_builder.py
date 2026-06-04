@@ -100,16 +100,122 @@ class ResponseBuilder:
                 state_str = ", ".join(state_val)
             else:
                 state_str = str(state_val)
+                
+            # Standardize benefits formatting to prevent undefined messages
+            benefits_raw = s.get('benefits')
+            benefits_str = ""
+            if isinstance(benefits_raw, list):
+                processed_benefits = []
+                for b in benefits_raw:
+                    if isinstance(b, str):
+                        processed_benefits.append(b.strip())
+                    elif isinstance(b, dict):
+                        title = b.get('title') or b.get('course_type') or b.get('category') or b.get('description')
+                        amount = b.get('amount') or b.get('total_amount')
+                        if title and amount:
+                            processed_benefits.append(f"{title}: ₹{amount}")
+                        elif title:
+                            processed_benefits.append(title)
+                        elif amount:
+                            processed_benefits.append(f"₹{amount}")
+                        else:
+                            processed_benefits.append(str(b))
+                benefits_str = "; ".join(processed_benefits) if processed_benefits else "Available as per scheme rules."
+            elif isinstance(benefits_raw, dict):
+                processed_benefits = []
+                for k, v in benefits_raw.items():
+                    processed_benefits.append(f"{k}: {v}")
+                benefits_str = "; ".join(processed_benefits)
+            elif isinstance(benefits_raw, str):
+                benefits_str = benefits_raw
+            else:
+                benefits_str = "Available as per scheme rules."
+
             schemes_list.append({
                 "name": s.get('scheme_name'),
                 "match_label": label,
-                "benefits": s.get('benefits'),
+                "benefits": benefits_str,
                 "state": state_str,
-                "link": s.get('official_link'),
+                "link": s.get('official_link') or s.get('official_url'),
                 "match_percent": pct,
                 "reasoning": s.get('reasoning')
             })
         return json.dumps({"message": response_msg, "schemes": schemes_list}, ensure_ascii=False)
+
+    @staticmethod
+    def build_scheme_details_response(scheme):
+        """Formats detailed scheme information conversationally when matching a scheme."""
+        name = scheme.get("scheme_name") or scheme.get("title")
+        desc = scheme.get("description") or scheme.get("overview") or ""
+        
+        # Format benefits list
+        benefits_raw = scheme.get("benefits")
+        benefits_list = []
+        if isinstance(benefits_raw, list):
+            for b in benefits_raw:
+                if isinstance(b, str):
+                    benefits_list.append(f"- {b}")
+                elif isinstance(b, dict):
+                    title = b.get("title") or b.get("course_type") or b.get("category") or b.get("description")
+                    amount = b.get("amount") or b.get("total_amount")
+                    if title and amount:
+                        benefits_list.append(f"- {title}: ₹{amount}")
+                    elif title:
+                        benefits_list.append(f"- {title}")
+                    elif amount:
+                        benefits_list.append(f"- ₹{amount}")
+                    else:
+                        benefits_list.append(f"- {b}")
+        elif isinstance(benefits_raw, str):
+            benefits_list.append(f"- {benefits_raw}")
+        else:
+            benefits_list.append("- Available as per scheme rules.")
+        benefits_str = "\n".join(benefits_list)
+        
+        # Format eligibility list
+        elig_raw = scheme.get("eligibility")
+        elig_list = []
+        if isinstance(elig_raw, list):
+            for e in elig_raw:
+                elig_list.append(f"- {e}")
+        elif isinstance(elig_raw, str):
+            elig_list.append(f"- {elig_raw}")
+        elig_str = "\n".join(elig_list)
+        
+        # Format documents required
+        docs_raw = scheme.get("documents_required") or scheme.get("required_documents") or scheme.get("documents")
+        if isinstance(docs_raw, list):
+            docs_str = ", ".join(docs_raw)
+        elif isinstance(docs_raw, str):
+            docs_str = docs_raw
+        else:
+            docs_str = "Aadhaar Card, Identity Proof, Address Proof"
+            
+        link = scheme.get("official_url") or scheme.get("official_link") or "#"
+        
+        msg = f"""Here are the details for **{name}**:
+
+{desc}
+
+**Key Benefits:**
+{benefits_str}
+
+**Eligibility Criteria:**
+{elig_str}
+
+**Required Documents:** {docs_str}
+"""
+        
+        return json.dumps({
+            "message": msg.strip(),
+            "schemes": [{
+                "name": name,
+                "match_label": "Verified Scheme",
+                "benefits": "; ".join([b[2:] for b in benefits_list]) if benefits_list else "Standard benefits",
+                "state": scheme.get("state", "All India") if isinstance(scheme.get("state"), str) else ", ".join(scheme.get("state", ["All India"])),
+                "link": link
+            }]
+        }, ensure_ascii=False)
 
     @staticmethod
     def build_structured_response(profile, matched_schemes):

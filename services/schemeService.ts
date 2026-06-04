@@ -39,7 +39,12 @@ export function normalizeScheme(raw: any): Scheme {
     benefits = raw.benefits.map((b: any) => {
       if (typeof b === 'string') return b;
       if (b && typeof b === 'object') {
-        return b.title ? `${b.title}: ${b.description || ''}` : JSON.stringify(b);
+        const title = b.title || b.course_type || b.category || b.name || '';
+        const desc = b.description || b.desc || (b.total_amount ? `Total: ₹${b.total_amount}` : '') || '';
+        if (title && desc) return `${title} (${desc})`;
+        if (title) return title;
+        if (desc) return desc;
+        return JSON.stringify(b);
       }
       return '';
     }).filter(Boolean);
@@ -75,17 +80,22 @@ export function normalizeScheme(raw: any): Scheme {
 
   // Normalize documents
   let documents: string[] = [];
+  let docsFieldPresent = false;
   if (Array.isArray(raw.documents_required)) {
     documents = raw.documents_required;
+    docsFieldPresent = true;
   } else if (Array.isArray(raw.documents)) {
     documents = raw.documents;
+    docsFieldPresent = true;
   } else if (Array.isArray(raw.required_documents)) {
     // some files might have required_documents as a comma-separated string
     documents = raw.required_documents;
+    docsFieldPresent = true;
   } else if (typeof raw.required_documents === 'string') {
     documents = raw.required_documents.split(',').map((d: string) => d.trim());
+    docsFieldPresent = true;
   }
-  if (documents.length === 0) {
+  if (documents.length === 0 && !docsFieldPresent) {
     documents = ["Aadhaar Card", "Identity Proof", "Address Proof"];
   }
 
@@ -144,7 +154,17 @@ export function normalizeScheme(raw: any): Scheme {
     states: raw.state || raw.states || ["All India"],
     documents,
     faq,
-    officialUrl: raw.official_url || raw.officialUrl || "#",
+    officialUrl: (() => {
+      let url = raw.official_url || raw.officialUrl || "#";
+      if (url !== "#" && url.trim() !== "") {
+        url = url.trim();
+        if (!/^https?:\/\//i.test(url)) {
+          return `https://${url}`;
+        }
+        return url;
+      }
+      return "#";
+    })(),
     lastVerified: raw.last_updated || raw.lastVerified || "May 2026",
     schemeType: raw.scheme_type || raw.schemeType || "Central Government",
     launchYear: raw.launch_date ? raw.launch_date.split('-')[0] : (String(raw.launch_year || raw.launchYear || "N/A")),
@@ -210,7 +230,7 @@ export const schemeService = {
       });
       
       if (!response.ok) {
-        throw new Error(`Server error: ${response.status}`);
+        throw new Error(`Server error: status ${response.status}`);
       }
       
       const result = await response.json();
@@ -229,8 +249,12 @@ export const schemeService = {
           };
         });
       }
-    } catch (error) {
-      console.warn("Flask backend eligibility API offline. Computing via highly-accurate client-side logic...", error);
+    } catch (error: any) {
+      if (error && error.message && error.message.includes("Server error")) {
+        console.warn("Flask backend eligibility API returned an error:", error.message);
+      } else {
+        console.warn("Flask backend eligibility API offline. Computing via highly-accurate client-side logic...", error);
+      }
     }
 
     // Client-side exact implementation of Eligibility Matching & Scoring (Step 7 and 8)
@@ -412,14 +436,59 @@ export const schemeService = {
 
       // 7. Education check
       const edus = (rawScheme.education_levels || ["All"]).map((e: string) => e.toLowerCase());
-      const isAllEdu = edus.includes("all") || edus.includes("any");
+      const isAllEdu = edus.includes("all") || edus.includes("any") || edus.includes("not applicable");
 
       if (isAllEdu) {
         score += WEIGHTS.education;
         matched_on.push("Education Level");
       } else if (userEducation) {
-        // check sub-string match since education categories vary
-        const hasEduMatch = edus.some((e: string) => e.includes(userEducation) || userEducation.includes(e));
+        const userEduLower = userEducation.toLowerCase().trim();
+        let hasEduMatch = false;
+
+        for (const se of edus) {
+          if (userEduLower === se) {
+            hasEduMatch = true;
+            break;
+          }
+          if (userEduLower === "primary school") {
+            if (/\b(class|standard|std)\s+[1-5]\b/.test(se)) {
+              hasEduMatch = true;
+              break;
+            }
+          } else if (userEduLower === "middle school") {
+            if (/\b(class|standard|std)\s+[6-8]\b/.test(se) || se.includes("8th")) {
+              hasEduMatch = true;
+              break;
+            }
+          } else if (userEduLower === "high school") {
+            if (/\b(class|standard|std)\s+(9|10)\b/.test(se) || se.includes("9th") || se.includes("10th") || se.includes("secondary")) {
+              hasEduMatch = true;
+              break;
+            }
+          } else if (userEduLower === "higher secondary") {
+            if (/\b(class|standard|std)\s+(11|12)\b/.test(se) || se.includes("11th") || se.includes("12th") || 
+                ["intermediate", "diploma", "iti", "polytechnic"].some(w => se.includes(w))) {
+              hasEduMatch = true;
+              break;
+            }
+          } else if (userEduLower === "graduate") {
+            if (["undergraduate", "degree", "graduate", "bachelor", "b.pharma", "engineering", "diploma", "polytechnic", "iti", "technical", "professional"].some(w => se.includes(w))) {
+              hasEduMatch = true;
+              break;
+            }
+          } else if (userEduLower === "post graduate") {
+            if (["postgraduate", "master", "integrated", "professional", "post graduate"].some(w => se.includes(w))) {
+              hasEduMatch = true;
+              break;
+            }
+          } else if (userEduLower === "doctorate") {
+            if (["phd", "doctorate", "doctor"].some(w => se.includes(w))) {
+              hasEduMatch = true;
+              break;
+            }
+          }
+        }
+
         if (hasEduMatch) {
           score += WEIGHTS.education;
           matched_on.push("Education Level");

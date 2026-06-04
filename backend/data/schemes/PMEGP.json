@@ -1,0 +1,218 @@
+{
+    "id": "prime-ministers-employment-generation-programme",
+    "slug": "prime-ministers-employment-generation-programme",
+    "scheme_name": "Prime Minister's Employment Generation Programme",
+    "abbreviation": "PMEGP",
+    "aliases": [
+        "PMEGP",
+        "Prime Minister Employment Generation Programme",
+        "Prime Minister's Employment Generation Programme",
+        "Employment Generation Scheme",
+        "PMEGP Loan Scheme",
+        "PMEGP Subsidy Scheme"
+    ],
+    "scheme_under": "Ministry of Micro, Small and Medium Enterprises",
+    "description": "A credit-linked subsidy scheme that promotes self-employment and entrepreneurship by supporting the establishment of new micro-enterprises in rural and urban areas.",
+    "overview": "Prime Minister's Employment Generation Programme (PMEGP) is a flagship credit-linked subsidy scheme implemented by KVIC under the Ministry of MSME to generate employment opportunities through the establishment of new micro-enterprises and support the growth of existing eligible units.",
+    "ministry": "Ministry of Micro, Small and Medium Enterprises",
+    "scheme_type": "Central Government",
+    "status": "Active",
+    "launch_date": "2008",
+    "last_updated": "2026-05-30",
+    "category": [
+        "Entrepreneurship",
+        "Employment",
+        "Financial Assistance",
+        "MSME"
+    ],
+    "tags": [
+        "Self Employment",
+        "Micro Enterprise",
+        "Business Loan",
+        "Subsidy",
+        "Entrepreneur",
+        "MSME",
+        "KVIC"
+    ],
+    "keywords": [
+        "pmegp",
+        "employment generation",
+        "micro enterprise",
+        "business subsidy",
+        "entrepreneur loan",
+        "kvic",
+        "msme scheme"
+    ],
+    "target_beneficiaries": [
+        "Entrepreneurs",
+        "Unemployed Youth",
+        "Traditional Artisans",
+        "Self-Help Groups",
+        "Micro Enterprise Owners"
+    ],
+    "gender": [
+        "All"
+    ],
+    "state": [
+        "All"
+    ],
+    "social_categories": [
+        "General",
+        "SC",
+        "ST",
+        "OBC",
+        "Minority",
+        "Women",
+        "Ex-Servicemen",
+        "Transgender",
+        "PwD"
+    ],
+    "education_levels": [
+        "8th Pass",
+        "10th Pass",
+        "12th Pass",
+        "Graduate",
+        "Postgraduate"
+    ],
+    "income_limit": null,
+    "minimum_marks_required": null,
+    "occupation_categories": [
+        "Entrepreneur",
+        "Business Owner",
+        "Artisan",
+        "Self Employed",
+        "Unemployed Youth"
+    ],
+    "benefits": [
+        {
+            "title": "Urban Subsidy - General Category",
+            "description": "15% subsidy on project cost for new enterprises in urban areas."
+        },
+        {
+            "title": "Rural Subsidy - General Category",
+            "description": "25% subsidy on project cost for new enterprises in rural areas."
+        },
+        {
+            "title": "Urban Subsidy - Special Category",
+            "description": "25% subsidy on project cost for SC, ST, OBC, Women, Minorities, PwD, Ex-Servicemen and other eligible special categories."
+        },
+        {
+            "title": "Rural Subsidy - Special Category",
+            "description": "35% subsidy on project cost for eligible special category beneficiaries in rural areas."
+        },
+        {
+            "title": "Manufacturing Project Support",
+            "amount": 5000000,
+            "description": "Maximum project cost eligible for subsidy in manufacturing sector is ₹50 lakh."
+        },
+        {
+            "title": "Service Project Support",
+            "amount": 2000000,
+            "description": "Maximum project cost eligible for subsidy in business/service sector is ₹20 lakh."
+        }
+    ],
+    "eligibility": [
+        "Applicant must be at least 18 years old.",
+        "No income ceiling is prescribed under the scheme.",
+        "For manufacturing projects above ₹10 lakh, applicant must have passed at least Class 8.",
+        "For service/business projects above ₹5 lakh, applicant must have passed at least Class 8.",
+        "Assistance is available only for new projects under PMEGP.",
+        "Existing units that have already availed subsidy under any Government scheme are not eligible."
+    ],
+    "renewal_conditions": [
+        "For second loan assistance, previous PMEGP/REGP/MUDRA loan must be successfully repaid.",
+        "Existing unit must be profit-making with good turnover and growth potential.",
+        "Margin money subsidy from the first loan must have completed the lock-in period."
+    ],
+    "exclusions": [
+        "Existing units that have already received Government subsidy are not eligible for new PMEGP assistance.",
+        "Only one person from one family can avail assistance under PMEGP.",
+        "Projects involving tobacco products are not eligible.",
+        "Projects involving liquor sales are not eligible.",
+        "Projects involving meat processing and sale are not eligible.",
+        "Activities prohibited by local authorities are not eligible.",
+        "Direct crop cultivation, plantation, animal husbandry, horticulture and floriculture activities are not eligible, though value-added activities may be permitted."
+    ],
+    "documents_required": [
+        "Caste Certificate",
+        "Special Category Certificate",
+        "Rural Area Certificate",
+        "Project Report",
+        "Education Certificate",
+        "EDP Training Certificate",
+        "Skill Development Training Certificate",
+        "Identity Proof",
+        "Address Proof",
+        "Any Other Applicable Supporting Document"
+    ],
+    "application_mode": "Online, Offline",
+    "application_process": {
+        "online": [
+            {
+                "step": 1,
+                "title": "Visit PMEGP Portal",
+                "description": "Open the official PMEGP portal."
+            },
+            {
+                "step": 2,
+                "title": "Select Application Type",
+                "description": "Choose New Unit or Existing Unit (Second Loan)."
+            },
+            {
+                "step": 3,
+                "title": "Fill Application Form",
+                "description": "Enter personal, project, and business details."
+            },
+            {
+                "step": 4,
+                "title": "Upload Documents",
+                "description": "Upload project report and supporting documents."
+            },
+            {
+                "step": 5,
+                "title": "Submit Application",
+                "description": "Review details and submit the application online."
+            }
+        ],
+        "offline": [
+            {
+                "step": 1,
+                "title": "Fill Application Form",
+                "description": "Furnish all the required details in the PMEGP Application Form."
+            },
+            {
+                "step": 2,
+                "title": "Submit Application",
+                "description": "Submit the filled original application form to the concerned KVIC, KVIB, DIC, or Coir Board office in the State."
+            },
+            {
+                "step": 3,
+                "title": "Receive Acknowledgement",
+                "description": "Obtain the acknowledgement slip from the concerned KVIC, KVIB, DIC, or Coir Board office after submission."
+            }
+        ]
+    },
+    "faq": [
+        {
+            "question": "What is the minimum age to apply for PMEGP?",
+            "answer": "The applicant must be at least 18 years old."
+        },
+        {
+            "question": "Can existing businesses apply under PMEGP?",
+            "answer": "No, PMEGP assistance for new units is only available for new enterprises."
+        },
+        {
+            "question": "Is collateral security mandatory?",
+            "answer": "Collateral requirements depend on bank guidelines and applicable RBI norms."
+        },
+        {
+            "question": "Can I apply online?",
+            "answer": "Yes, applications can be submitted through the PMEGP online portal."
+        }
+    ],
+    "official_url": "https://www.kviconline.gov.in/pmegp/",
+    "application_url": "https://www.kviconline.gov.in/pmegp/",
+    "portal_name": "PMEGP e-Portal",
+    "priority_score": 9,
+    "title": "Prime Minister's Employment Generation Programme"
+}

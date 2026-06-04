@@ -1,0 +1,142 @@
+{
+    "id": "village-level-soil-testing-lab",
+    "slug": "village-level-soil-testing-lab",
+    "scheme_name": "RKVY Soil Health and Fertility Village level Soil Testing Lab",
+    "abbreviation": "VLSTL",
+    "aliases": [
+        "Village Level Soil Testing Lab",
+        "RKVY VLSTL"
+    ],
+    "description": "Scheme to establish village-level soil testing laboratories for providing affordable soil testing services to farmers.",
+    "overview": "The scheme under the Ministry of Agriculture and Farmers Welfare supports rural youth, SHGs, PACS, agriculture graduates, and entrepreneurs to establish Village Level Soil Testing Labs with financial assistance for improving soil health management and farmer awareness.",
+    "ministry": "Ministry Of Agriculture and Farmers Welfare",
+    "department": "RKVY Soil Health and Fertility",
+    "scheme_type": "Agriculture Support Scheme",
+    "status": "Active",
+    "launch_date": "",
+    "last_updated": "2026-05-29",
+    "category": [
+        "Agriculture",
+        "Soil Health",
+        "Rural Entrepreneurship"
+    ],
+    "tags": [
+        "RKVY",
+        "Soil Health",
+        "Soil Testing",
+        "Village Lab",
+        "Entrepreneur"
+    ],
+    "keywords": [
+        "VLSTL",
+        "Soil Testing Lab",
+        "RKVY",
+        "Soil Health Card",
+        "Agriculture Lab"
+    ],
+    "target_beneficiaries": [
+        "Farmers",
+        "Rural Youth",
+        "SHGs",
+        "Agriculture Graduates",
+        "Village Entrepreneurs"
+    ],
+    "gender": [
+        "All"
+    ],
+    "state": [
+        "All"
+    ],
+    "social_categories": [
+        "All"
+    ],
+    "education_levels": [
+        "10th Pass"
+    ],
+    "income_limit": null,
+    "age_min": 18,
+    "age_max": 27,
+    "occupation_categories": [
+        "Farmer",
+        "Rural Entrepreneur",
+        "Student"
+    ],
+    "benefits": [
+        "One-time financial assistance of ₹1.5 lakh for setting up village-level soil testing lab",
+        "Affordable soil testing services for farmers",
+        "Customized soil nutrient recommendations",
+        "Employment generation for rural youth",
+        "Support through Direct Benefit Transfer (DBT)"
+    ],
+    "eligibility": [
+        "Applicant age should be between 18 and 27 years",
+        "Applicant should be 10th pass with science background and computer knowledge",
+        "Applicant or entrepreneur group should have own premises or rented building with minimum four-year lease agreement",
+        "Village-level entrepreneurs, SHGs, PACS, agriculture graduates, schools, and Krishi Sakhis are eligible"
+    ],
+    "exclusions": [],
+    "documents_required": [
+        "Aadhaar Card",
+        "Land Documents",
+        "Bank Account Details",
+        "Photographs",
+        "Lease Agreement if premises are rented"
+    ],
+    "application_mode": "Offline",
+    "application_process": {
+        "online": [],
+        "offline": [
+            {
+                "step": 1,
+                "title": "Identification of beneficiary entrepreneur or organization"
+            },
+            {
+                "step": 2,
+                "title": "Identification of premises for lab establishment"
+            },
+            {
+                "step": 3,
+                "title": "Verification of land and equipment proof"
+            },
+            {
+                "step": 4,
+                "title": "Proposal approval by SLEC"
+            },
+            {
+                "step": 5,
+                "title": "Release of financial assistance by state government"
+            },
+            {
+                "step": 6,
+                "title": "Submission of procurement receipts to DLEC"
+            }
+        ]
+    },
+    "faq": [
+        {
+            "question": "What is the financial assistance provided under the scheme?",
+            "answer": "A one-time financial assistance of ₹1.5 lakh is provided."
+        },
+        {
+            "question": "Who can establish a village-level soil testing lab?",
+            "answer": "Rural youth, SHGs, PACS, Krishi Sakhis, agriculture graduates, and schools can establish VLSTLs."
+        },
+        {
+            "question": "What is the minimum qualification required?",
+            "answer": "Applicants should be 10th pass with science background and computer knowledge."
+        },
+        {
+            "question": "What is the age limit for applicants?",
+            "answer": "Applicants must be between 18 and 27 years old."
+        },
+        {
+            "question": "How is financial assistance provided?",
+            "answer": "Financial assistance is provided through DBT mode."
+        }
+    ],
+    "official_url": "",
+    "application_url": "",
+    "portal_name": "",
+    "priority_score": 6,
+    "title": "RKVY Soil Health and Fertility Village level Soil Testing Lab"
+}

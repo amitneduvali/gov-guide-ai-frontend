@@ -2,6 +2,7 @@
     "id": "national-scholarship-portal",
     "slug": "national-scholarship-portal",
     "scheme_name": "National Scholarship Portal",
+    "is_active": false,
     "abbreviation": "NSP",
     "aliases": [
         "NSP",
@@ -215,5 +216,6 @@
     "official_url": "https://scholarships.gov.in/",
     "application_url": "https://scholarships.gov.in/",
     "portal_name": "National Scholarship Portal",
-    "priority_score": 10
+    "priority_score": 10,
+    "title": "National Scholarship Portal"
 }

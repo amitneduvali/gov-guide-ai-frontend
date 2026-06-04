@@ -1,5 +1,6 @@
 "use client"
 
+import { useState, useEffect } from "react"
 import Link from "next/link"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
@@ -8,7 +9,9 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Badge } from "@/components/ui/badge"
 import { Progress } from "@/components/ui/progress"
 import { SchemeCard } from "@/components/scheme-card"
-import { schemes } from "@/lib/data"
+import { getBookmarkedIds, getRecentSearches, getUserProfile } from "@/lib/utils"
+import { schemeService } from "@/services/schemeService"
+import { Scheme } from "@/types/scheme"
 import {
   LayoutDashboard,
   FileText,
@@ -23,38 +26,7 @@ import {
   Calendar
 } from "lucide-react"
 
-const stats = [
-  {
-    title: "Total Schemes",
-    value: "547",
-    change: "+12 this month",
-    icon: FileText,
-    trend: "up"
-  },
-  {
-    title: "Recommended",
-    value: "24",
-    change: "Based on profile",
-    icon: Sparkles,
-    trend: "neutral"
-  },
-  {
-    title: "Recently Viewed",
-    value: "8",
-    change: "Last 7 days",
-    icon: Clock,
-    trend: "neutral"
-  },
-  {
-    title: "Saved Schemes",
-    value: "5",
-    change: "2 new applications",
-    icon: BookmarkCheck,
-    trend: "up"
-  }
-]
-
-const recentActivity = [
+const recentActivityMock = [
   {
     type: "viewed",
     scheme: "PM Kisan Samman Nidhi",
@@ -103,6 +75,117 @@ const notifications = [
 ]
 
 export default function DashboardPage() {
+  const [stats, setStats] = useState([
+    {
+      title: "Total Schemes",
+      value: "...",
+      change: "Loading catalog...",
+      icon: FileText,
+      trend: "up"
+    },
+    {
+      title: "Recommended",
+      value: "...",
+      change: "Based on profile",
+      icon: Sparkles,
+      trend: "neutral"
+    },
+    {
+      title: "Recently Viewed",
+      value: "...",
+      change: "Last 7 days",
+      icon: Clock,
+      trend: "neutral"
+    },
+    {
+      title: "Saved Schemes",
+      value: "...",
+      change: "Saved catalog",
+      icon: BookmarkCheck,
+      trend: "up"
+    }
+  ])
+
+  const [recommendedSchemes, setRecommendedSchemes] = useState<Scheme[]>([])
+  const [profile, setProfile] = useState<any>(null)
+  const [profileExists, setProfileExists] = useState(false)
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    async function loadDashboardData() {
+      try {
+        const allNormalized = await schemeService.getAllSchemes()
+        const savedIds = getBookmarkedIds()
+        const recentQueries = getRecentSearches()
+        const userProfile = getUserProfile()
+
+        setProfile(userProfile)
+        const hasProfile = userProfile && Object.values(userProfile).some(v => v !== undefined && v !== null && v !== "")
+        setProfileExists(!!hasProfile)
+
+        let recommended: Scheme[] = []
+        if (hasProfile) {
+          recommended = await schemeService.checkEligibility(userProfile)
+        } else {
+          // fallback to first 4 schemes as popular schemes
+          recommended = allNormalized.slice(0, 4)
+        }
+        setRecommendedSchemes(recommended)
+
+        setStats([
+          {
+            title: "Total Schemes",
+            value: allNormalized.length.toString(),
+            change: "Active catalog",
+            icon: FileText,
+            trend: "up"
+          },
+          {
+            title: "Recommended",
+            value: hasProfile ? recommended.length.toString() : "0",
+            change: hasProfile ? "Matching your profile" : "Set up profile",
+            icon: Sparkles,
+            trend: "neutral"
+          },
+          {
+            title: "Recently Viewed",
+            value: recentQueries.length.toString(),
+            change: "Recent searches",
+            icon: Clock,
+            trend: "neutral"
+          },
+          {
+            title: "Saved Schemes",
+            value: savedIds.length.toString(),
+            change: "Bookmarked schemes",
+            icon: BookmarkCheck,
+            trend: "up"
+          }
+        ])
+      } catch (err) {
+        console.error("Error loading dashboard metrics:", err)
+      } finally {
+        setLoading(false)
+      }
+    }
+
+    loadDashboardData()
+  }, [])
+
+  // Calculate profile completion metrics
+  let filledFields = 0
+  const totalFields = 7
+  if (profile) {
+    if (profile.age) filledFields++
+    if (profile.gender) filledFields++
+    if (profile.state) filledFields++
+    if (profile.occupation) filledFields++
+    if (profile.income !== undefined && profile.income !== "") filledFields++
+    if (profile.category) filledFields++
+    if (profile.education) filledFields++
+  }
+  const completionPercent = profileExists ? Math.round((filledFields / totalFields) * 100) : 0
+
   return (
     <div className="flex min-h-screen flex-col">
       <Navbar />
@@ -176,10 +259,10 @@ export default function DashboardPage() {
                     <div>
                       <CardTitle className="flex items-center gap-2">
                         <Sparkles className="h-5 w-5 text-primary" />
-                        AI Recommendations
+                        {profileExists ? "AI Recommendations" : "Popular Schemes"}
                       </CardTitle>
                       <CardDescription>
-                        Schemes matching your profile
+                        {profileExists ? "Schemes matching your profile" : "Explore popular government welfare schemes"}
                       </CardDescription>
                     </div>
                     <Link href="/eligibility">
@@ -192,9 +275,19 @@ export default function DashboardPage() {
                 </CardHeader>
                 <CardContent>
                   <div className="grid gap-4 md:grid-cols-2">
-                    {schemes.slice(0, 4).map((scheme) => (
+                    {recommendedSchemes.slice(0, 4).map((scheme) => (
                       <SchemeCard key={scheme.id} scheme={scheme} variant="compact" />
                     ))}
+                    {recommendedSchemes.length === 0 && !loading && (
+                      <div className="col-span-2 py-8 text-center text-muted-foreground text-sm">
+                        No schemes found matching your criteria. Try updating your profile details.
+                      </div>
+                    )}
+                    {loading && (
+                      <div className="col-span-2 py-8 text-center text-muted-foreground text-sm">
+                        Loading recommendations...
+                      </div>
+                    )}
                   </div>
                 </CardContent>
               </Card>
@@ -209,20 +302,23 @@ export default function DashboardPage() {
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <div className="flex items-center justify-between">
-                    <span className="text-sm font-medium">65% Complete</span>
-                    <span className="text-sm text-muted-foreground">6 of 10 fields</span>
+                    <span className="text-sm font-medium">{completionPercent}% Complete</span>
+                    <span className="text-sm text-muted-foreground">{filledFields} of 7 fields</span>
                   </div>
-                  <Progress value={65} className="h-2" />
+                  <Progress value={completionPercent} className="h-2" />
                   <div className="flex flex-wrap gap-2">
-                    <Badge variant="secondary">Basic Info</Badge>
-                    <Badge variant="secondary">Income Details</Badge>
-                    <Badge variant="outline">Documents</Badge>
-                    <Badge variant="outline">Bank Details</Badge>
-                    <Badge variant="outline">Address Proof</Badge>
+                    <Badge variant={profile?.age && profile?.gender ? "secondary" : "outline"}>Basic Info</Badge>
+                    <Badge variant={profile?.income !== undefined && profile?.income !== "" ? "secondary" : "outline"}>Income Details</Badge>
+                    <Badge variant={profile?.state ? "secondary" : "outline"}>State</Badge>
+                    <Badge variant={profile?.occupation ? "secondary" : "outline"}>Occupation</Badge>
+                    <Badge variant={profile?.category ? "secondary" : "outline"}>Social Category</Badge>
+                    <Badge variant={profile?.education ? "secondary" : "outline"}>Education</Badge>
                   </div>
-                  <Button variant="outline" className="w-full">
-                    Complete Profile
-                  </Button>
+                  <Link href="/eligibility" className="w-full block">
+                    <Button variant="outline" className="w-full">
+                      {profileExists ? "Update Profile" : "Complete Profile"}
+                    </Button>
+                  </Link>
                 </CardContent>
               </Card>
 
@@ -236,7 +332,7 @@ export default function DashboardPage() {
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-4">
-                    {recentActivity.map((activity, index) => {
+                    {recentActivityMock.map((activity, index) => {
                       const Icon = activity.icon
                       return (
                         <div key={index} className="flex items-center gap-4">

@@ -1,0 +1,189 @@
+{
+    "id": "aicte-swanath-scholarship-scheme",
+    "slug": "aicte-swanath-scholarship-scheme",
+    "scheme_name": "AICTE-Swanath Scholarship Scheme For Students",
+    "abbreviation": "SWANATH",
+    "aliases": [
+        "AICTE Swanath Scholarship",
+        "Swanath Scholarship",
+        "AICTE Orphan Scholarship",
+        "Covid Orphan Scholarship",
+        "Shaheed Ward Scholarship",
+        "AICTE Student Development Cell Scholarship",
+        "AICTE Scholarship",
+        "AICTE"
+    ],
+    "scheme_under": "All India Council for Technical Education (AICTE)",
+    "description": "A scholarship scheme providing financial support to orphan students, wards of parents who died due to COVID-19, and wards of Armed Forces or Central Paramilitary Forces martyred in action pursuing AICTE-approved technical education.",
+    "overview": "The AICTE-Swanath Scholarship Scheme supports students facing difficult circumstances by providing financial assistance for technical education in AICTE-approved institutions. The scheme covers degree and diploma students who are orphans, COVID-19 affected, or children of martyred armed forces personnel.",
+    "ministry": "Ministry of Education",
+    "scheme_type": "Central Government",
+    "status": "Active",
+    "launch_date": "",
+    "last_updated": "2026-05-30",
+    "category": [
+        "Education",
+        "Scholarship",
+        "Technical Education",
+        "Student Welfare"
+    ],
+    "tags": [
+        "Scholarship",
+        "Orphan",
+        "COVID-19",
+        "Shaheed Ward",
+        "AICTE",
+        "Technical Education",
+        "Financial Assistance"
+    ],
+    "keywords": [
+        "swanath scholarship",
+        "aicte scholarship",
+        "orphan scholarship",
+        "covid orphan scholarship",
+        "technical education scholarship",
+        "shaheed ward scholarship",
+        "student financial aid"
+    ],
+    "target_beneficiaries": [
+        "Orphan Students",
+        "COVID-19 Affected Students",
+        "Wards of Martyred Armed Forces Personnel",
+        "Wards of Martyred Central Paramilitary Forces Personnel",
+        "Degree Students",
+        "Diploma Students"
+    ],
+    "gender": [
+        "All"
+    ],
+    "state": [
+        "All"
+    ],
+    "social_categories": [
+        "General",
+        "SC",
+        "ST",
+        "OBC"
+    ],
+    "education_levels": [
+        "Diploma",
+        "Undergraduate Degree"
+    ],
+    "income_limit": 800000,
+    "minimum_marks_required": null,
+    "occupation_categories": [
+        "Student"
+    ],
+    "benefits": [
+        {
+            "title": "Annual Scholarship Assistance",
+            "amount": 50000,
+            "description": "₹50,000 per annum as a lump sum amount for tuition fees, books, stationery, computer, software, and educational expenses."
+        },
+        {
+            "title": "Degree Student Support",
+            "amount": 50000,
+            "description": "Scholarship for a maximum of 4 years for first-year degree students."
+        },
+        {
+            "title": "Diploma Student Support",
+            "amount": 50000,
+            "description": "Scholarship for a maximum of 3 years for first-year diploma students."
+        }
+    ],
+    "eligibility": [
+        "Applicant must be an orphan, OR",
+        "Applicant must be a ward whose either or both parents died due to COVID-19, OR",
+        "Applicant must be a ward of Armed Forces or Central Paramilitary Forces martyred in action.",
+        "Annual family income should not exceed ₹8,00,000.",
+        "Applicant must be studying in an AICTE-approved institution and course.",
+        "Applicant must be pursuing a Degree or Diploma course in regular mode.",
+        "Applicant may be studying in 1st, 2nd, 3rd, or 4th year.",
+        "Applicant must not be receiving any Central Government, State Government, or AICTE-sponsored scholarship."
+    ],
+    "renewal_conditions": [
+        "Scholarship continues for the remaining duration of the approved course subject to continued enrollment in the AICTE-approved institution."
+    ],
+    "exclusions": [
+        "Students receiving any Central Government scholarship are not eligible.",
+        "Students receiving any State Government scholarship are not eligible.",
+        "Students receiving any AICTE-sponsored scholarship are not eligible.",
+        "Students enrolled in non-AICTE approved institutions are not eligible."
+    ],
+    "documents_required": [
+        "Death Certificate(s) of Parent(s) or Guardian",
+        "COVID-19 Death Certificate (where applicable)",
+        "Shaheed Certificate (for Armed Forces/Paramilitary wards)",
+        "Income Certificate",
+        "Bonafide Certificate",
+        "10th Marksheet",
+        "12th Marksheet (for Degree applicants)",
+        "Category Certificate (SC/ST/OBC-NCL)",
+        "Aadhaar Card",
+        "Bank Account Details"
+    ],
+    "application_mode": "Online",
+    "application_process": {
+        "online": [
+            {
+                "step": 1,
+                "title": "Visit Scholarship Portal",
+                "description": "Open the official AICTE scholarship portal and review the registration guidelines."
+            },
+            {
+                "step": 2,
+                "title": "Register",
+                "description": "Complete registration by entering personal, academic, and bank details."
+            },
+            {
+                "step": 3,
+                "title": "Receive Credentials",
+                "description": "Application ID and password will be generated and sent via SMS."
+            },
+            {
+                "step": 4,
+                "title": "Login",
+                "description": "Login using Application ID and password, verify OTP, and reset password."
+            },
+            {
+                "step": 5,
+                "title": "Complete Application Form",
+                "description": "Fill in all required personal, academic, and scholarship-related information."
+            },
+            {
+                "step": 6,
+                "title": "Upload Documents",
+                "description": "Upload supporting documents as per the applicable category."
+            },
+            {
+                "step": 7,
+                "title": "Submit Application",
+                "description": "Review details carefully and submit the application online."
+            }
+        ],
+        "offline": []
+    },
+    "faq": [
+        {
+            "question": "How many scholarships are awarded every year?",
+            "answer": "A maximum of 2,000 scholarships are awarded annually, including 1,000 for degree students and 1,000 for diploma students."
+        },
+        {
+            "question": "What is the scholarship amount?",
+            "answer": "Eligible students receive ₹50,000 per year."
+        },
+        {
+            "question": "Can students receiving another scholarship apply?",
+            "answer": "No. Students already receiving Central Government, State Government, or AICTE scholarships are not eligible."
+        },
+        {
+            "question": "Is Aadhaar mandatory?",
+            "answer": "Applicants should follow the latest AICTE guidelines regarding Aadhaar and identification requirements."
+        }
+    ],
+    "official_url": "https://www.aicte-india.org/",
+    "application_url": "https://scholarships.gov.in/",
+    "portal_name": "National Scholarship Portal",
+    "priority_score": 8,
+    "title": "AICTE-Swanath Scholarship Scheme For Students"
+}

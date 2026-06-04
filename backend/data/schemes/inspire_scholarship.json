@@ -1,0 +1,209 @@
+{
+    "id": "inspire-scholarship-she",
+    "slug": "inspire-scholarship-she",
+    "scheme_name": "Innovation in Science Pursuit for Inspired Research (INSPIRE) - Scholarship for Higher Education (SHE)",
+    "abbreviation": "INSPIRE SHE",
+    "aliases": [
+        "INSPIRE Scholarship",
+        "INSPIRE SHE",
+        "Scholarship for Higher Education",
+        "DST INSPIRE",
+        "INSPIRE Higher Education Scholarship",
+        "Innovation in Science Pursuit for Inspired Research"
+    ],
+    "description": "Scholarship scheme for students pursuing higher education in Basic and Natural Sciences.",
+    "overview": "INSPIRE Scholarship for Higher Education (SHE) is a flagship programme of the Department of Science and Technology (DST), Government of India, aimed at attracting talented students towards Basic and Natural Sciences and encouraging research careers. The scheme provides 12,000 scholarships annually to meritorious students pursuing eligible science courses.",
+    "ministry": "Ministry Of Science And Technology",
+    "department": "Department of Science and Technology",
+    "scheme_type": "Central Government Scholarship",
+    "status": "Active",
+    "launch_date": "2008",
+    "last_updated": "2026-05-29",
+    "category": [
+        "Education",
+        "Scholarship",
+        "Science",
+        "Research"
+    ],
+    "tags": [
+        "Science",
+        "Scholarship",
+        "Research",
+        "Student",
+        "Higher Education",
+        "DST",
+        "INSPIRE"
+    ],
+    "keywords": [
+        "INSPIRE",
+        "INSPIRE SHE",
+        "Science Scholarship",
+        "DST Scholarship",
+        "Higher Education Scholarship",
+        "Research Scholarship",
+        "Basic Science Scholarship"
+    ],
+    "target_beneficiaries": [
+        "Science Students",
+        "Undergraduate Students",
+        "Postgraduate Students",
+        "Integrated MSc Students"
+    ],
+    "gender": [
+        "All"
+    ],
+    "state": [
+        "All"
+    ],
+    "social_categories": [
+        "All"
+    ],
+    "education_levels": [
+        "Undergraduate",
+        "Postgraduate",
+        "Integrated MSc",
+        "Integrated MS"
+    ],
+    "income_limit": null,
+    "age_min": null,
+    "age_max": null,
+    "occupation_categories": [
+        "Student"
+    ],
+    "scholarship_duration": "Maximum 5 years or until completion of the course, whichever is earlier",
+    "benefits": [
+        {
+            "title": "Annual Scholarship",
+            "amount": 60000,
+            "description": "₹5,000 per month totaling ₹60,000 annually."
+        },
+        {
+            "title": "Summer Research Mentorship Grant",
+            "amount": 20000,
+            "description": "₹20,000 per year for undertaking summer research projects under active researchers."
+        },
+        {
+            "title": "Total Annual Support",
+            "amount": 80000,
+            "description": "Total scholarship support of ₹80,000 per annum."
+        }
+    ],
+    "eligible_subjects": [
+        "Physics",
+        "Chemistry",
+        "Mathematics",
+        "Biology",
+        "Statistics",
+        "Geology",
+        "Astrophysics",
+        "Astronomy",
+        "Electronics",
+        "Botany",
+        "Zoology",
+        "Biochemistry",
+        "Anthropology",
+        "Microbiology",
+        "Geophysics",
+        "Geochemistry",
+        "Atmospheric Sciences",
+        "Oceanic Sciences"
+    ],
+    "eligibility": [
+        "Student must be pursuing B.Sc., B.S., Integrated M.Sc. or Integrated M.S. in Basic or Natural Sciences.",
+        "Student must be in the top 1% of successful candidates in Class XII examination of a State or Central Board.",
+        "OR student must be within the top 10,000 ranks in JEE or AIPMT and pursuing Basic or Natural Sciences.",
+        "OR student must be pursuing Integrated M.S. courses at IISERs, NISER, DAE-CBS, University of Mumbai or Visva-Bharati under eligible criteria.",
+        "OR student must be a KVPY scholar pursuing Natural Sciences.",
+        "OR student must be an NTSE scholar, JBNSTS scholar or International Olympiad medalist pursuing Natural Sciences."
+    ],
+    "exclusions": [
+        "Engineering courses",
+        "Medical courses",
+        "Military Science",
+        "Defence Studies",
+        "Agriculture",
+        "Psychology",
+        "Seed Technology",
+        "Home Science",
+        "Geography",
+        "Economics",
+        "Education",
+        "B.Sc.-B.Ed. courses",
+        "Biotechnology",
+        "Computer Science",
+        "Computer Applications",
+        "Bioinformatics",
+        "Instrumentation",
+        "Information Technology",
+        "Physical Education",
+        "Distance Education courses",
+        "Open University courses",
+        "Professional courses not listed under Basic and Natural Sciences"
+    ],
+    "documents_required": [
+        "Class XII Mark Sheet",
+        "Class X Mark Sheet or Certificate",
+        "Endorsement Certificate signed by Principal/Director/Registrar",
+        "SBI Passbook Front Page",
+        "B.Sc./Integrated M.Sc. Performance Report",
+        "Semester or Annual Mark Sheets"
+    ],
+    "application_mode": "Online",
+    "application_process": {
+        "online": [
+            {
+                "step": 1,
+                "title": "Visit INSPIRE Web Portal",
+                "description": "Visit the INSPIRE online portal and log in using registered credentials."
+            },
+            {
+                "step": 2,
+                "title": "Access Scholarship Section",
+                "description": "Click on the Scholarship section and review the offer letter if selected."
+            },
+            {
+                "step": 3,
+                "title": "Enter SBI Account Details",
+                "description": "Provide SBI account details and upload the first page of the passbook."
+            },
+            {
+                "step": 4,
+                "title": "Upload Documents",
+                "description": "Upload performance reports, mark sheets and other required documents."
+            },
+            {
+                "step": 5,
+                "title": "Submit Application",
+                "description": "Review information and submit the application online."
+            }
+        ],
+        "offline": []
+    },
+    "faq": [
+        {
+            "question": "What is the scholarship amount?",
+            "answer": "The scholarship provides total annual support of ₹80,000 including scholarship and mentorship grant."
+        },
+        {
+            "question": "What is the duration of the scholarship?",
+            "answer": "The scholarship is awarded for a maximum of five years or until completion of the course."
+        },
+        {
+            "question": "Which subjects are covered?",
+            "answer": "Basic and Natural Science subjects such as Physics, Chemistry, Mathematics, Biology, Statistics and related sciences."
+        },
+        {
+            "question": "How is the scholarship amount paid?",
+            "answer": "The scholarship is transferred directly to the student's SBI account through DBT."
+        },
+        {
+            "question": "Can engineering students apply?",
+            "answer": "No. Engineering and other professional courses are not covered under INSPIRE SHE."
+        }
+    ],
+    "official_url": "https://online-inspire.gov.in",
+    "application_url": "https://online-inspire.gov.in",
+    "portal_name": "INSPIRE Web Portal",
+    "priority_score": 9,
+    "title": "Innovation in Science Pursuit for Inspired Research (INSPIRE) - Scholarship for Higher Education (SHE)"
+}

@@ -1,0 +1,194 @@
+{
+    "id": "pre-matric-scholarship-for-scheduled-tribe-students",
+    "slug": "pre-matric-scholarship-for-scheduled-tribe-students",
+    "scheme_name": "Pre Matric Scholarship For Scheduled Tribe Students",
+    "abbreviation": "PMSS-ST",
+    "aliases": [
+        "Pre Matric ST Scholarship",
+        "ST Pre Matric Scholarship",
+        "Pre Matric Scholarship for ST Students"
+    ],
+    "scheme_under": "Ministry of Tribal Affairs",
+    "description": "A scholarship scheme for Scheduled Tribe students studying in Class 9 and Class 10 to reduce dropout rates and support continuation of secondary education.",
+    "overview": "The scheme supports regular full-time Scheduled Tribe students studying in Class 9th and 10th in Government or Government-recognized schools. It aims to improve educational participation and reduce dropout rates among tribal students by providing scholarship assistance and additional support for students with disabilities.",
+    "ministry": "Ministry of Tribal Affairs",
+    "scheme_type": "Central Government",
+    "status": "Active",
+    "launch_date": null,
+    "last_updated": "2026-05-30",
+    "category": [
+        "Scholarship",
+        "Education",
+        "Social Welfare"
+    ],
+    "tags": [
+        "Scheduled Tribe",
+        "Scholarship",
+        "Student",
+        "Education",
+        "Pre Matric",
+        "ST",
+        "PwD"
+    ],
+    "keywords": [
+        "st scholarship",
+        "pre matric scholarship",
+        "tribal student scholarship",
+        "class 9 scholarship",
+        "class 10 scholarship",
+        "scheduled tribe"
+    ],
+    "target_beneficiaries": [
+        "Scheduled Tribe Students",
+        "Class 9 Students",
+        "Class 10 Students",
+        "Students with Disabilities"
+    ],
+    "gender": [
+        "All"
+    ],
+    "state": [
+        "All"
+    ],
+    "social_categories": [
+        "ST"
+    ],
+    "education_levels": [
+        "Class 9",
+        "Class 10"
+    ],
+    "income_limit": 250000,
+    "minimum_marks_required": null,
+    "occupation_categories": [
+        "Student"
+    ],
+    "benefits": [
+        {
+            "title": "Day Scholar Scholarship",
+            "amount": 2250,
+            "description": "₹225 per month for 10 months."
+        },
+        {
+            "title": "Hosteller Scholarship",
+            "amount": 5250,
+            "description": "₹525 per month for 10 months."
+        },
+        {
+            "title": "Day Scholar Books Grant",
+            "amount": 750,
+            "description": "Annual books and ad-hoc grant."
+        },
+        {
+            "title": "Hosteller Books Grant",
+            "amount": 1000,
+            "description": "Annual books and ad-hoc grant."
+        },
+        {
+            "title": "Reader Allowance",
+            "amount": 160,
+            "description": "For blind students."
+        },
+        {
+            "title": "Transport Allowance",
+            "amount": 160,
+            "description": "For students with disabilities not residing in hostels."
+        },
+        {
+            "title": "Escort Allowance",
+            "amount": 160,
+            "description": "For severely disabled day scholars."
+        },
+        {
+            "title": "Helper Allowance",
+            "amount": 160,
+            "description": "For severely orthopedically disabled hostel students."
+        },
+        {
+            "title": "Coaching Allowance",
+            "amount": 240,
+            "description": "For mentally challenged students."
+        }
+    ],
+    "eligibility": [
+        "Applicant must be studying in Class 9 or Class 10.",
+        "Applicant must belong to a Scheduled Tribe community.",
+        "Annual family income should not exceed ₹2,50,000.",
+        "Applicant should be studying in a Government School or a Government-recognized school.",
+        "Applicant should not be receiving another Government scholarship."
+    ],
+    "renewal_conditions": [
+        "Scholarship is generally awarded for one academic year at a time.",
+        "Fresh application may be required as per State Government guidelines."
+    ],
+    "exclusions": [
+        "Students belonging to non-ST categories.",
+        "Students whose family income exceeds ₹2,50,000 annually.",
+        "Students already receiving another Government scholarship."
+    ],
+    "documents_required": [
+        "Aadhaar Number",
+        "Passport Size Photograph",
+        "Scheduled Tribe Certificate",
+        "Income Certificate or Income Affidavit",
+        "Previous Scholarship Receipt (if applicable)"
+    ],
+    "application_mode": "Offline",
+    "application_process": {
+        "online": [],
+        "offline": [
+            {
+                "step": 1,
+                "title": "Obtain Application Form",
+                "description": "Get the prescribed application form from the State Government portal or institution."
+            },
+            {
+                "step": 2,
+                "title": "Fill Application Form",
+                "description": "Complete the application form with all required details and attach supporting documents."
+            },
+            {
+                "step": 3,
+                "title": "Submit to School",
+                "description": "Submit the completed form to the Head of the Institution or School."
+            },
+            {
+                "step": 4,
+                "title": "Verification",
+                "description": "The Head of Institution verifies and recommends the application."
+            },
+            {
+                "step": 5,
+                "title": "Forwarding to Authorities",
+                "description": "The application is forwarded to Block or District authorities for processing."
+            },
+            {
+                "step": 6,
+                "title": "Approval and Sanction",
+                "description": "Competent authority sanctions the scholarship as per State Government procedures."
+            }
+        ]
+    },
+    "faq": [
+        {
+            "question": "Who can apply for this scholarship?",
+            "answer": "Scheduled Tribe students studying in Class 9 or Class 10."
+        },
+        {
+            "question": "What is the family income limit?",
+            "answer": "The annual family income must not exceed ₹2,50,000."
+        },
+        {
+            "question": "Can students receiving another Government scholarship apply?",
+            "answer": "No, students receiving another Government scholarship are not eligible."
+        },
+        {
+            "question": "Is there any support for students with disabilities?",
+            "answer": "Yes, additional allowances are available for eligible PwD students."
+        }
+    ],
+    "official_url": "",
+    "application_url": "",
+    "portal_name": "State Scholarship Portal",
+    "priority_score": 7,
+    "title": "Pre Matric Scholarship For Scheduled Tribe Students"
+}

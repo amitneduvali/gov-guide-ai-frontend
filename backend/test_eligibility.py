@@ -48,7 +48,7 @@ for s in matched_farmer:
 
 # Kisan Samman Nidhi must be recommended for farmer
 farmer_matched_names = [s["scheme_name"] for s in matched_farmer]
-assert "PM Kisan Samman Nidhi" in farmer_matched_names, "PM Kisan Samman Nidhi should match farmer!"
+assert "Pradhan Mantri Kisan Samman Nidhi" in farmer_matched_names, "Pradhan Mantri Kisan Samman Nidhi should match farmer!"
 # Sukanya Samriddhi must NOT match male farmer (gender mismatch)
 assert "Sukanya Samriddhi Yojana" not in farmer_matched_names, "Sukanya Samriddhi Yojana must be filtered out for male user!"
 
@@ -61,9 +61,9 @@ for s in matched_student:
     print(f"- {s['scheme_name']}: {s['match_percent']}% Compatibility (Matched on: {s['reasoning']['matched_on']})")
 
 student_matched_names = [s["scheme_name"] for s in matched_student]
-assert "PM YASASVI Scholarship" in student_matched_names, "PM YASASVI Scholarship should match student!"
+assert any("PM-YASASVI" in name for name in student_matched_names), "PM YASASVI Scholarship should match student!"
 # PM Kisan Samman Nidhi must NOT match student (occupation mismatch)
-assert "PM Kisan Samman Nidhi" not in student_matched_names, "PM Kisan Samman Nidhi must be filtered out for student!"
+assert "Pradhan Mantri Kisan Samman Nidhi" not in student_matched_names, "Pradhan Mantri Kisan Samman Nidhi must be filtered out for student!"
 
 
 # 3. Test High Income Student (Hard Limit Exclusion)

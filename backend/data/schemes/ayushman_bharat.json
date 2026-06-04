@@ -1,86 +1,242 @@
 {
-  "id": "ayushman-bharat-pmjay",
-  "slug": "ayushman-bharat-pmjay",
-  "scheme_name": "Ayushman Bharat - Pradhan Mantri Jan Arogya Yojana",
-  "abbreviation": "PM-JAY",
-  "aliases": [
-    "Ayushman Bharat",
-    "PM-JAY",
-    "Pradhan Mantri Jan Arogya Yojana",
-    "AB-PMJAY"
-  ],
-  "description": "National health insurance scheme providing cashless hospitalization coverage to poor and vulnerable families across India.",
-  "overview": "Ayushman Bharat - PM-JAY is a flagship Government of India healthcare scheme providing cashless health insurance coverage up to ₹5 lakh per family annually for secondary and tertiary hospitalization through empanelled hospitals across India.",
-  "ministry": "Ministry of Health & Family Welfare",
-  "scheme_type": "Central Government",
-  "status": "Active",
-  "launch_date": "2018-09-23",
-  "last_updated": "2026-05-21",
-  "category": [
-    "Healthcare",
-    "Insurance",
-    "Hospitalization"
-  ],
-  "tags": [
-    "Cashless Treatment",
-    "Health Insurance",
-    "PM-JAY",
-    "Hospital Coverage",
-    "Ayushman Bharat"
-  ],
-  "keywords": [
-    "ayushman bharat",
-    "pmjay",
-    "health insurance",
-    "cashless treatment",
-    "hospitalization",
-    "medical coverage",
-    "healthcare"
-  ],
-  "target_beneficiaries": [
-    "Poor Families",
-    "Rural Households",
-    "Urban Workers",
-    "Vulnerable Families"
-  ],
-  "gender": [
-    "All"
-  ],
-  "state": [
-    "All"
-  ],
-  "social_categories": [
-    "SC",
-    "ST",
-    "OBC",
-    "EWS",
-    "General",
-    "Minority"
-  ],
-  "education_levels": [
-    "All"
-  ],
-  "income_limit": 120000,
-  "occupation_categories": [
-    "Labour",
-    "Farmer",
-    "Worker",
-    "Low Income",
-    "General Public"
-  ],
-  "coverage_amount": 500000,
-  "coverage_type": "Cashless Health Insurance",
-  "benefits": [],
-  "eligibility": [],
-  "exclusions": [],
-  "documents_required": [],
-  "application_mode": "Online and Offline",
-  "application_process": {
-    "online": [],
-    "offline": []
-  },
-  "faq": [],
-  "official_url": "https://pmjay.gov.in/",
-  "application_url": "",
-  "priority_score": 10
+    "id": "ayushman-bharat-pmjay",
+    "slug": "ayushman-bharat-pmjay",
+    "scheme_name": "Ayushman Bharat - Pradhan Mantri Jan Arogya Yojana",
+    "abbreviation": "PM-JAY",
+    "aliases": [
+        "Ayushman Bharat",
+        "PM-JAY",
+        "AB-PMJAY",
+        "Pradhan Mantri Jan Arogya Yojana",
+        "Ayushman Card",
+        "Ayushman Bharat Yojana",
+        "Health Insurance Scheme",
+        "PMJAY",
+        "Ayushman Bharat PMJAY",
+        "Ayushman Health Insurance Scheme",
+        "Ayushman Card Scheme"
+    ],
+    "scheme_under": "National Health Authority",
+    "ministry": "Ministry of Health & Family Welfare",
+    "scheme_type": "Central Government",
+    "status": "Active",
+    "launch_date": "2018-09-23",
+    "last_updated": "2026-05-31",
+    "description": "National health assurance scheme providing cashless hospitalization coverage to eligible families across India.",
+    "overview": "Ayushman Bharat - Pradhan Mantri Jan Arogya Yojana (PM-JAY) provides cashless health insurance coverage of up to ₹5 lakh per family per year for secondary and tertiary hospitalization through empanelled hospitals across India.",
+    "category": [
+        "Healthcare",
+        "Insurance",
+        "Hospitalization",
+        "Social Welfare"
+    ],
+    "tags": [
+        "Ayushman Bharat",
+        "PM-JAY",
+        "Cashless Treatment",
+        "Health Insurance",
+        "Hospital Coverage",
+        "Ayushman Card",
+        "Medical Assistance",
+        "NHA"
+    ],
+    "keywords": [
+        "ayushman bharat",
+        "pmjay",
+        "pm-jay",
+        "ayushman card",
+        "health insurance",
+        "cashless treatment",
+        "hospitalization",
+        "medical cover"
+    ],
+    "target_beneficiaries": [
+        "Poor Families",
+        "Rural Households",
+        "Urban Workers",
+        "Vulnerable Families"
+    ],
+    "gender": [
+        "All"
+    ],
+    "state": [
+        "All"
+    ],
+    "social_categories": [
+        "SC",
+        "ST",
+        "OBC",
+        "EWS",
+        "General",
+        "Minority",
+        "Economically Weaker Sections"
+    ],
+    "education_levels": [
+        "Not Applicable"
+    ],
+    "income_limit": null,
+    "occupation_categories": [
+        "Rural Poor",
+        "Urban Informal Workers",
+        "Labourers",
+        "Street Vendors",
+        "Domestic Workers",
+        "Agricultural Labourers",
+        "Construction Workers",
+        "Transport Workers",
+        "Artisans",
+        "Casual Labourers",
+        "Unorganized Sector Workers"
+    ],
+    "coverage_amount": 500000,
+    "coverage_type": "Cashless Health Insurance",
+    "benefits": [
+        {
+            "title": "Annual Health Coverage",
+            "amount": 500000,
+            "description": "Cashless hospitalization coverage of up to ₹5,00,000 per family per year."
+        },
+        {
+            "title": "Comprehensive Medical Treatment",
+            "description": "Covers consultation, medicines, diagnostics, surgery, ICU, implants, accommodation and food."
+        },
+        {
+            "title": "Pre and Post Hospitalization Coverage",
+            "description": "Includes 3 days pre-hospitalization and 15 days post-hospitalization expenses."
+        },
+        {
+            "title": "Pre-existing Disease Coverage",
+            "description": "All pre-existing diseases are covered from day one."
+        },
+        {
+            "title": "Nationwide Portability",
+            "description": "Treatment available in empanelled hospitals across India."
+        },
+        {
+            "title": "Extensive Procedure Coverage",
+            "description": "Coverage available for approximately 1,929 medical procedures."
+        }
+    ],
+    "eligibility": [
+        "Families identified under SECC database.",
+        "Rural households meeting deprivation criteria.",
+        "SC/ST households.",
+        "Landless households dependent on manual labour.",
+        "Households without shelter.",
+        "Manual scavenger families.",
+        "Primitive tribal groups.",
+        "Legally released bonded labourers.",
+        "Eligible urban occupational worker categories."
+    ],
+    "exclusions": [
+        "Families owning two, three or four wheelers.",
+        "Families owning mechanized farming equipment.",
+        "Government employees.",
+        "Families owning refrigerators and landlines.",
+        "Families owning 5 acres or more agricultural land.",
+        "Families with monthly income above prescribed exclusion limits."
+    ],
+    "documents_required": [
+        "Aadhaar Card",
+        "Ration Card",
+        "Identity Proof",
+        "Address Proof",
+        "Mobile Number",
+        "Family Identification Documents"
+    ],
+    "application_mode": "Online and Offline",
+    "application_process": {
+        "online": [
+            {
+                "step": 1,
+                "title": "Register on UMANG Portal",
+                "description": "Visit UMANG and register using your mobile number."
+            },
+            {
+                "step": 2,
+                "title": "Verify Mobile Number",
+                "description": "Verify your mobile number through OTP and create MPIN."
+            },
+            {
+                "step": 3,
+                "title": "Login to UMANG",
+                "description": "Login using your mobile number and MPIN."
+            },
+            {
+                "step": 4,
+                "title": "Select PM-JAY Service",
+                "description": "Navigate to All Services and choose PM-JAY related services."
+            },
+            {
+                "step": 5,
+                "title": "Fill Application Details",
+                "description": "Complete all mandatory fields and upload required documents."
+            },
+            {
+                "step": 6,
+                "title": "Review Application",
+                "description": "Verify information, declarations and uploaded documents."
+            },
+            {
+                "step": 7,
+                "title": "Submit Application",
+                "description": "Submit the application and receive confirmation."
+            }
+        ],
+        "offline": [
+            {
+                "step": 1,
+                "title": "Visit CSC or Empanelled Hospital",
+                "description": "Approach a Common Service Centre or PM-JAY empanelled hospital."
+            },
+            {
+                "step": 2,
+                "title": "Beneficiary Search",
+                "description": "Arogya Mitra searches beneficiary records using Aadhaar, ration card, mobile number or RSBY URN."
+            },
+            {
+                "step": 3,
+                "title": "Individual Verification",
+                "description": "Identity documents are verified and uploaded."
+            },
+            {
+                "step": 4,
+                "title": "Family Verification",
+                "description": "Family details are verified using ration card or family identification documents."
+            },
+            {
+                "step": 5,
+                "title": "Approval Process",
+                "description": "State Health Agency or insurance provider verifies beneficiary eligibility."
+            },
+            {
+                "step": 6,
+                "title": "E-Card Issuance",
+                "description": "PM-JAY e-card is generated after approval."
+            }
+        ]
+    },
+    "faq": [
+        {
+            "question": "How much health coverage is provided under PM-JAY?",
+            "answer": "Eligible families receive cashless hospitalization coverage of up to ₹5 lakh per family per year."
+        },
+        {
+            "question": "Are pre-existing diseases covered?",
+            "answer": "Yes, all pre-existing diseases are covered from the first day."
+        },
+        {
+            "question": "Is there any family size limit?",
+            "answer": "No, there is no cap on family size or age of family members."
+        },
+        {
+            "question": "Can I use it in private hospitals?",
+            "answer": "Yes, you can avail cashless treatment at any public or empaneled private hospital."
+        }
+    ],
+    "official_url": "https://pmjay.gov.in",
+    "application_url": "https://web.umang.gov.in",
+    "portal_name": "PM-JAY / UMANG",
+    "priority_score": 10,
+    "title": "Ayushman Bharat - Pradhan Mantri Jan Arogya Yojana"
 }

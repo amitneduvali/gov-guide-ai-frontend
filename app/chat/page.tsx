@@ -24,6 +24,38 @@ interface Message {
 
 // Removed hardcoded aiResponses
 
+function getLevenshteinDistance(a: string, b: string): number {
+  const matrix: number[][] = [];
+  for (let i = 0; i <= b.length; i++) {
+    matrix[i] = [i];
+  }
+  for (let j = 0; j <= a.length; j++) {
+    matrix[0][j] = j;
+  }
+  for (let i = 1; i <= b.length; i++) {
+    for (let j = 1; j <= a.length; j++) {
+      if (b.charAt(i - 1) === a.charAt(j - 1)) {
+        matrix[i][j] = matrix[i - 1][j - 1];
+      } else {
+        matrix[i][j] = Math.min(
+          matrix[i - 1][j - 1] + 1,
+          Math.min(
+            matrix[i][j - 1] + 1,
+            matrix[i - 1][j] + 1
+          )
+        );
+      }
+    }
+  }
+  return matrix[b.length][a.length];
+}
+
+function getSimilarityRatio(a: string, b: string): number {
+  const maxLength = Math.max(a.length, b.length);
+  if (maxLength === 0) return 1.0;
+  return 1.0 - getLevenshteinDistance(a, b) / maxLength;
+}
+
 export default function ChatPage() {
   const router = useRouter()
   const [sessions, setSessions] = useState<ChatSession[]>([])
@@ -55,8 +87,14 @@ export default function ChatPage() {
           messages: s.messages.map((m: any) => ({ ...m, timestamp: new Date(m.timestamp) }))
         }))
         setSessions(parsedSessions)
-        if (parsedSessions.length > 0) {
-          setActiveSessionId(parsedSessions[0].id)
+        
+        // Dynamic opening of sessions via URL search param
+        const params = new URLSearchParams(window.location.search)
+        const sessionParam = params.get("session")
+        if (sessionParam && parsedSessions.some((s: any) => s.id === sessionParam)) {
+          setActiveSessionId(sessionParam)
+        } else {
+          setActiveSessionId(null)
         }
       } catch (e) {
         console.error("Failed to parse sessions", e)
@@ -143,133 +181,298 @@ export default function ChatPage() {
     // Step 6 & 8: Connect Chatbot to schemes.json (Local retrieval check)
     const userMessageLower = content.toLowerCase().trim();
 
-    // We clean common introductory phrases to get the core query
-    const cleanedMessage = userMessageLower
-      .replace(/tell me about|what is|explain|details on|info about|show me/gi, "")
-      .trim();
+    // Detect personal eligibility check vs general info check
+    const personalTriggers = ["am i", "can i", "my", "check my", "check if i", "eligible for me", "qualify for me"];
+    const isPersonalCheck = personalTriggers.some(t => {
+      const regex = new RegExp(`\\b${t.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&')}\\b`, 'i');
+      return regex.test(userMessageLower);
+    });
 
-    /// Improved multi-level scheme matching
-    let matchedScheme = null;
+    const docTriggers = ["documents", "required documents", "what documents", "papers needed", "papers"];
+    const isDocQuery = docTriggers.some(t => {
+      const regex = new RegExp(`\\b${t.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&')}\\b`, 'i');
+      return regex.test(userMessageLower);
+    });
 
-    // 1. Exact scheme_name match
-    matchedScheme = schemes.find((s: any) =>
-      (s.scheme_name || s.title || "")
-        .toLowerCase()
-        .trim() === cleanedMessage
-    );
+    // Clean query: strip document, eligibility, and general info triggers
+    const infoWords = [
+      "required documents", "what documents", "papers needed", "documents required", "documents", "papers",
+      "eligibility criteria", "eligibility", "eligible", "criteria", "requirements", "who can apply", "who is eligible", "qualify",
+      "who can"
+    ];
+    let cleanQuery = userMessageLower;
+    for (const w of infoWords) {
+      const regex = new RegExp(`\\b${w.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&')}\\b`, 'gi');
+      cleanQuery = cleanQuery.replace(regex, ' ');
+    }
+    cleanQuery = cleanQuery.trim();
 
+    // Find matching scheme
+    const findMatchingSchemeLocal = (query: string, schemesList: any[]) => {
+      if (!query || !schemesList) return null;
 
+      let q = query.toLowerCase().trim();
+      q = q.replace(/[^\w\s\-]/g, ' ');
 
-    // 2. Abbreviation match
-    if (!matchedScheme) {
-      matchedScheme = schemes.find((s: any) =>
-        (s.abbreviation || "")
-          .toLowerCase()
-          .trim() === cleanedMessage
-      );
+      const prefixes = [
+        "what is the", "what is", "tell me about the", "tell me about", 
+        "explain the", "explain", "details on", "info about", "show me", "about"
+      ];
+      for (const p of prefixes) {
+        if (q.startsWith(p + " ") || q === p) {
+          q = q.slice(p.length).trim();
+          break;
+        }
+      }
+
+      if (q.endsWith(" scheme")) {
+        q = q.slice(0, -7).trim();
+      } else if (q === "scheme") {
+        q = "";
+      }
+      if (q.endsWith(" yojana")) {
+        q = q.slice(0, -7).trim();
+      } else if (q === "yojana") {
+        q = "";
+      }
+
+      const normalize = (text: string) => {
+        if (!text) return "";
+        let t = text.toLowerCase().trim();
+        t = t.replace("pradhan mantri", "pm");
+        t = t.replace(/[^a-z0-9]+/g, ' ');
+        return t.split(/\s+/).filter(Boolean).join(' ');
+      };
+
+      const qNorm = normalize(q);
+      if (!qNorm) return null;
+
+      const qNoSpace = qNorm.replace(/\s+/g, '');
+      const qWords = qNorm.split(' ');
+      const candidates: { scheme: any; score: number }[] = [];
+
+      for (const s of schemesList) {
+        const nameVal = s.scheme_name || s.title || "";
+        const nameNorm = normalize(nameVal);
+        const abbrVal = s.abbreviation || "";
+        const abbrNorm = normalize(abbrVal);
+        const aliases = s.aliases || [];
+        const keywords = s.keywords || [];
+        const tags = s.tags || [];
+
+        // 1. Exact Name Match
+        if (qNorm === nameNorm) {
+          candidates.push({ scheme: s, score: 100 });
+          continue;
+        }
+
+        // 2. Exact Abbr Match
+        if (abbrNorm && qNorm === abbrNorm) {
+          candidates.push({ scheme: s, score: 95 });
+          continue;
+        }
+
+        // 3. Exact Alias Match
+        let aliasMatched = false;
+        for (const alias of aliases) {
+          if (qNorm === normalize(alias)) {
+            candidates.push({ scheme: s, score: 90 });
+            aliasMatched = true;
+            break;
+          }
+        }
+        if (aliasMatched) continue;
+
+        // 4. Space-removed exact matching
+        if (qNoSpace === nameNorm.replace(/\s+/g, '')) {
+          candidates.push({ scheme: s, score: 85 });
+          continue;
+        }
+        if (abbrNorm && qNoSpace === abbrNorm.replace(/\s+/g, '')) {
+          candidates.push({ scheme: s, score: 80 });
+          continue;
+        }
+        let aliasNoSpaceMatched = false;
+        for (const alias of aliases) {
+          if (qNoSpace === normalize(alias).replace(/\s+/g, '')) {
+            candidates.push({ scheme: s, score: 75 });
+            aliasNoSpaceMatched = true;
+            break;
+          }
+        }
+        if (aliasNoSpaceMatched) continue;
+
+        // 5. Fuzzy string similarity matching
+        let bestRatio = getSimilarityRatio(qNorm, nameNorm);
+        bestRatio = Math.max(bestRatio, getSimilarityRatio(qNoSpace, nameNorm.replace(/\s+/g, '')));
+        
+        if (abbrNorm) {
+          bestRatio = Math.max(bestRatio, getSimilarityRatio(qNorm, abbrNorm), getSimilarityRatio(qNoSpace, abbrNorm.replace(/\s+/g, '')));
+        }
+        
+        for (const alias of aliases) {
+          const aliasNorm = normalize(alias);
+          bestRatio = Math.max(bestRatio, getSimilarityRatio(qNorm, aliasNorm), getSimilarityRatio(qNoSpace, aliasNorm.replace(/\s+/g, '')));
+        }
+
+        if (bestRatio >= 0.75) {
+          candidates.push({ scheme: s, score: bestRatio * 70 });
+          continue;
+        }
+
+        // 6. Fuzzy word subset matching
+        const nameWords = nameNorm.split(' ');
+        let matchedWordsCount = 0;
+        for (const qw of qWords) {
+          let wordMatched = false;
+          for (const nw of nameWords) {
+            if (qw === nw || getSimilarityRatio(qw, nw) >= 0.70) {
+              wordMatched = true;
+              break;
+            }
+          }
+          if (!wordMatched) {
+            for (const alias of aliases) {
+              const aliasWords = normalize(alias).split(' ');
+              for (const aw of aliasWords) {
+                if (qw === aw || getSimilarityRatio(qw, aw) >= 0.70) {
+                  wordMatched = true;
+                  break;
+                }
+              }
+              if (wordMatched) break;
+            }
+          }
+          if (wordMatched) {
+            matchedWordsCount++;
+          }
+        }
+
+        if (matchedWordsCount === qWords.length) {
+          const ratio = qWords.length / Math.max(nameWords.length, 1);
+          candidates.push({ scheme: s, score: 40 + ratio * 20 });
+          continue;
+        }
+      }
+
+      if (candidates.length === 0) return null;
+      candidates.sort((a, b) => {
+        if (b.score !== a.score) {
+          return b.score - a.score;
+        }
+        return (b.scheme.priority_score || 0) - (a.scheme.priority_score || 0);
+      });
+      return candidates[0].scheme;
+    };
+
+    const matchedScheme = findMatchingSchemeLocal(cleanQuery, schemes);
+
+    // We only intercept client-side if a scheme is matched AND it is NOT a personal check
+    if (matchedScheme && !isPersonalCheck) {
+      // Format benefits list
+      let benefitsText = "Available as per scheme rules.";
+      if (Array.isArray(matchedScheme.benefits)) {
+        benefitsText = matchedScheme.benefits
+          .map((b: any) => {
+            if (typeof b === 'string') return "- " + b;
+            if (b && typeof b === 'object') {
+              const title = b.title || b.course_type || b.category || b.name || '';
+              const desc = b.description || b.desc || (b.total_amount ? `Total: ₹${b.total_amount}` : '') || '';
+              if (title && desc) return `- ${title}: ${desc}`;
+              if (title) return `- ${title}`;
+              if (desc) return `- ${desc}`;
+              return "- " + JSON.stringify(b);
+            }
+            return "";
+          })
+          .filter(Boolean)
+          .join("\n");
+      } else if (typeof matchedScheme.benefits === 'string') {
+        benefitsText = "- " + matchedScheme.benefits;
+      }
+
+      // Format eligibility list
+      let eligibilityText = "Standard eligibility rules apply.";
+      if (Array.isArray(matchedScheme.eligibility)) {
+        eligibilityText = matchedScheme.eligibility.map((e: any) => typeof e === 'string' ? "- " + e : "- " + JSON.stringify(e)).join("\n");
+      } else if (typeof matchedScheme.eligibility === 'string') {
+        eligibilityText = "- " + matchedScheme.eligibility;
+      }
+
+      // Format documents required
+      let docsText = "Aadhaar Card, Identity Proof, Address Proof";
+      const docsVal = matchedScheme.documents_required || matchedScheme.documents || matchedScheme.required_documents;
+      if (Array.isArray(docsVal)) {
+        docsText = docsVal.join(", ");
+      } else if (typeof docsVal === 'string') {
+        docsText = docsVal;
+      }
+
+      let responseText = "";
+      if (isDocQuery) {
+        responseText = `Here are the required documents for **${matchedScheme.scheme_name || matchedScheme.title}**:
+
+${docsText}
+
+To apply, you will typically need these documents ready.`;
+      } else {
+        responseText = `Here are the details for **${matchedScheme.scheme_name || matchedScheme.title}**:
+
+${matchedScheme.description || matchedScheme.overview || ""}
+
+**Key Benefits:**
+${benefitsText}
+
+**Eligibility Criteria:**
+${eligibilityText}
+
+**Required Documents:** ${docsText}`;
+      }
+
+      const aiMessage: Message = {
+        id: (Date.now() + 1).toString(),
+        role: "assistant",
+        content: responseText.trim(),
+        timestamp: new Date(),
+      }
+
+      setSessions(prev => prev.map(s => {
+        if (s.id === currentSessionId) {
+          return { ...s, messages: [...s.messages, aiMessage], updatedAt: new Date() }
+        }
+        return s
+      }))
+      setIsLoading(false)
+      return;
     }
 
-
-
-    // 3. Alias match
-    if (!matchedScheme) {
-      matchedScheme = schemes.find((s: any) =>
-        (s.aliases || []).some(
-          (alias: string) =>
-            alias.toLowerCase().trim() === cleanedMessage
-        )
-      );
-    }
-
-
-
-    // 4. Keyword match
-    if (!matchedScheme) {
-      matchedScheme = schemes.find((s: any) =>
-        (s.keywords || []).some(
-          (keyword: string) =>
-            cleanedMessage.includes(keyword.toLowerCase()) ||
-            keyword.toLowerCase().includes(cleanedMessage)
-        )
-      );
-    }
-
-
-
-    // 5. Partial scheme name match
-    if (!matchedScheme) {
-      matchedScheme = schemes.find((s: any) =>
-      (
-        (s.scheme_name || "").toLowerCase().includes(cleanedMessage) ||
-        (s.title || "").toLowerCase().includes(cleanedMessage)
-      )
-      );
-    }
-
-    // Check if user is explicitly asking about a scheme
+    // If explicit query for scheme details but not found
     const isExplicitRequest =
       userMessageLower.includes("tell me about") ||
       userMessageLower.includes("what is") ||
       userMessageLower.includes("explain") ||
-      userMessageLower.includes("yojana") ||
-      userMessageLower.includes("scheme");
+      userMessageLower.includes("details on") ||
+      userMessageLower.includes("info about") ||
+      userMessageLower.includes("about") ||
+      (userMessageLower.includes("scheme") && !isPersonalCheck) ||
+      (userMessageLower.includes("yojana") && !isPersonalCheck);
 
-    if (isExplicitRequest) {
-      if (matchedScheme) {
-        // Step 6: If found, return scheme.description
-        const responseText = `
-${matchedScheme.scheme_name || matchedScheme.title}
-
-${matchedScheme.description || matchedScheme.overview || ""}
-
-Benefits:
-${Array.isArray(matchedScheme.benefits)
-            ? matchedScheme.benefits
-              .map((b: any) => "- " + (b.title || b.description))
-              .join("\n")
-            : "Available as per scheme rules."
-          }
-
-Documents Required:
-${matchedScheme.documents_required
-            ? matchedScheme.documents_required.join(", ")
-            : "Not specified"
-          }
-`;
-
-        const aiMessage: Message = {
-          id: (Date.now() + 1).toString(),
-          role: "assistant",
-          content: responseText,
-          timestamp: new Date(),
-        }
-
-        setSessions(prev => prev.map(s => {
-          if (s.id === currentSessionId) {
-            return { ...s, messages: [...s.messages, aiMessage], updatedAt: new Date() }
-          }
-          return s
-        }))
-        setIsLoading(false)
-        return;
-      } else {
-        // Step 6: Otherwise, return "Scheme not found"
-        const aiMessage: Message = {
-          id: (Date.now() + 1).toString(),
-          role: "assistant",
-          content: "Scheme not found",
-          timestamp: new Date(),
-        }
-
-        setSessions(prev => prev.map(s => {
-          if (s.id === currentSessionId) {
-            return { ...s, messages: [...s.messages, aiMessage], updatedAt: new Date() }
-          }
-          return s
-        }))
-        setIsLoading(false)
-        return;
+    if (isExplicitRequest && !matchedScheme) {
+      const aiMessage: Message = {
+        id: (Date.now() + 1).toString(),
+        role: "assistant",
+        content: "Sorry, I couldn't identify the scheme. Try another name.",
+        timestamp: new Date(),
       }
+
+      setSessions(prev => prev.map(s => {
+        if (s.id === currentSessionId) {
+          return { ...s, messages: [...s.messages, aiMessage], updatedAt: new Date() }
+        }
+        return s
+      }))
+      setIsLoading(false)
+      return;
     }
 
     try {

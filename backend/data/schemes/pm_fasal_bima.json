@@ -11,13 +11,13 @@
         "Pradhan Mantri Crop Insurance Scheme"
     ],
     "description": "A crop insurance scheme that provides financial protection to farmers against crop loss due to natural disasters, pests, and diseases while ensuring affordable insurance premiums.",
-    "overview": "Pradhan Mantri Fasal Bima Yojana (PMFBY) is a Government of India crop insurance scheme launched to provide financial support to farmers in case of crop failure due to natural calamities, pests, and diseases. The scheme offers affordable premium rates and technology-driven claim settlement mechanisms.",
+    "overview": "Launched on 18 February 2016, Pradhan Mantri Fasal Bima Yojana (PMFBY) is a crop insurance scheme of the Ministry of Agriculture and Farmers Welfare that provides financial support to farmers in case of crop failure due to natural calamities, pests, and diseases through affordable premiums and technology-driven claim settlement mechanisms.",
     "ministry": "Ministry of Agriculture and Farmers Welfare",
-    "department": "Department of Agriculture, Cooperation and Farmers' Welfare",
+    "department": "Department of Agriculture, Cooperation and Farmers Welfare",
     "scheme_type": "Crop Insurance Scheme",
     "status": "Active",
     "launch_date": "2016-02-18",
-    "last_updated": "2026-05-27",
+    "last_updated": "2026-05-31",
     "category": [
         "Agriculture",
         "Insurance",
@@ -63,26 +63,28 @@
         "Farmer",
         "Agriculture"
     ],
+    "objectives": [
+        "Provide financial assistance and support to farmers suffering from crop damage or loss arising out of unforeseen events.",
+        "Stabilize the income of farmers and ensure continuance in farming.",
+        "Encourage farmers to adopt modern and innovative agricultural practices.",
+        "Enhance crop diversification, creditworthiness and competitiveness of the agriculture sector."
+    ],
     "benefits": [
         {
             "title": "Affordable Premiums",
-            "description": "Farmers pay low insurance premiums while the remaining premium is subsidized by the government."
+            "description": "Farmers pay only 2% premium for Kharif food and oilseed crops, 1.5% for Rabi food and oilseed crops and 5% for commercial and horticultural crops. The remaining premium is subsidized by the government."
         },
         {
             "title": "Comprehensive Crop Coverage",
-            "description": "Coverage for crop losses caused by natural disasters, pests, diseases, and localized calamities."
-        },
-        {
-            "title": "Post-Harvest Protection",
-            "description": "Coverage for crop losses occurring up to 14 days after harvesting."
-        },
-        {
-            "title": "Technology-Based Assessment",
-            "description": "Uses satellite imaging, drones, and mobile applications for accurate crop assessment."
+            "description": "Coverage against natural disasters, pests, diseases, localized calamities and post-harvest losses."
         },
         {
             "title": "Timely Compensation",
-            "description": "Claims are targeted to be settled within two months after harvest."
+            "description": "Claims are targeted to be processed quickly to provide financial relief to farmers."
+        },
+        {
+            "title": "Technology Driven Assessment",
+            "description": "Uses satellite imagery, drones, mobile applications and modern technologies for crop loss assessment."
         }
     ],
     "premium_rates": {
@@ -128,19 +130,19 @@
         ]
     },
     "eligibility": [
-        "Farmers, tenant farmers, and sharecroppers are eligible.",
-        "Applicant must cultivate notified crops in notified areas.",
-        "Applicant must possess insurable interest in the crop.",
-        "Applicant should possess valid land ownership or tenancy documents.",
+        "All farmers including tenant farmers and sharecroppers growing notified crops in notified areas.",
+        "Farmer must have an insurable interest in the insured crop.",
+        "Farmer must possess valid land ownership documents or a valid land tenure agreement.",
+        "Farmer must be a cultivator or sharecropper of the insured land.",
         "Application must be submitted within the prescribed period.",
-        "Applicant should not have received compensation for the same crop loss from another source."
+        "Farmer must not have received compensation for the same crop loss from any other source."
     ],
     "exclusions": [
-        "Crop losses in non-notified areas are excluded.",
-        "Losses occurring outside the crop cycle are not covered.",
-        "Farmer negligence is not covered.",
-        "Non-compliance with recommended agricultural practices may lead to rejection.",
-        "Losses beyond specified limits are excluded.",
+        "Crop losses in non-notified areas are not covered.",
+        "Losses occurring outside the crop cycle are excluded.",
+        "Losses due to farmer negligence are excluded.",
+        "Non-compliance with recommended agricultural practices may result in claim rejection.",
+        "Losses beyond specified limits may not be covered.",
         "Failure to pay premium leads to ineligibility."
     ],
     "documents_required": [
@@ -150,9 +152,10 @@
         "PAN Card",
         "Voter ID",
         "Kisan Photo Book",
+        "NREGA Job Card",
         "Address Proof",
-        "Land Records",
-        "Land Possession Certificate",
+        "Land Records (RoR)",
+        "Land Possession Certificate (LPC)",
         "Land Tenure Agreement",
         "Crop Sown Declaration"
     ],
@@ -166,8 +169,8 @@
             },
             {
                 "step": 2,
-                "title": "Register",
-                "description": "Complete registration as a guest farmer if not already registered."
+                "title": "Register as Farmer",
+                "description": "Create a user account by providing personal, residential and bank details."
             },
             {
                 "step": 3,
@@ -176,13 +179,13 @@
             },
             {
                 "step": 4,
-                "title": "Fill Application",
-                "description": "Complete application form and upload required documents."
+                "title": "Fill Application Form",
+                "description": "Enter crop, land and insurance details and upload documents."
             },
             {
                 "step": 5,
-                "title": "Submit Application",
-                "description": "Review and submit the application."
+                "title": "Review and Submit",
+                "description": "Preview all details and submit the application."
             },
             {
                 "step": 6,
@@ -198,23 +201,23 @@
         "offline": [
             {
                 "step": 1,
-                "title": "Visit Bank or Insurance Office",
-                "description": "Collect the PMFBY application form from participating institutions."
+                "title": "Visit Participating Bank or Insurance Office",
+                "description": "Collect the prescribed application form."
             },
             {
                 "step": 2,
                 "title": "Fill Application Form",
-                "description": "Provide all mandatory details and attach documents."
+                "description": "Complete all required details and attach documents."
             },
             {
                 "step": 3,
                 "title": "Submit Application",
-                "description": "Submit application and pay premium amount."
+                "description": "Submit form along with documents and pay premium."
             },
             {
                 "step": 4,
                 "title": "Receive Reference Number",
-                "description": "Collect acknowledgement and reference number."
+                "description": "Collect acknowledgement and application reference number."
             }
         ],
         "csc": [
@@ -225,29 +228,29 @@
             },
             {
                 "step": 2,
-                "title": "Provide Information",
-                "description": "Share personal, crop, and land details with the operator."
+                "title": "Provide Details",
+                "description": "Share personal, crop and land information with the VLE."
             },
             {
                 "step": 3,
-                "title": "Upload Documents",
+                "title": "Submit Documents",
                 "description": "Provide required supporting documents."
             },
             {
                 "step": 4,
                 "title": "Pay Premium",
-                "description": "Pay insurance premium through CSC."
+                "description": "Pay the insurance premium through the CSC."
             },
             {
                 "step": 5,
                 "title": "Receive Acknowledgement",
-                "description": "Collect receipt and application acknowledgement."
+                "description": "Collect acknowledgement receipt for future reference."
             }
         ]
     },
     "application_tracking": {
         "available": true,
-        "method": "Track status through the Application Status section on the PMFBY portal."
+        "method": "Track application status through the Application Status section on the PMFBY portal."
     },
     "coverage_scope": {
         "farmers_covered": "50+ Crore",
@@ -255,20 +258,25 @@
     },
     "faq": [
         {
-            "question": "What crops are covered under PMFBY?",
-            "answer": "Food crops, oilseeds, commercial crops, and horticultural crops notified by the government are covered."
-        },
-        {
-            "question": "What is the farmer premium for Kharif crops?",
+            "question": "What is the premium for Kharif crops?",
             "answer": "Farmers pay only 2% premium for Kharif food and oilseed crops."
         },
         {
-            "question": "Can tenant farmers apply?",
-            "answer": "Yes, tenant farmers and sharecroppers are eligible."
+            "question": "What is the premium for Rabi crops?",
+            "answer": "Farmers pay only 1.5% premium for Rabi food and oilseed crops."
+        },
+        {
+            "question": "Are tenant farmers eligible?",
+            "answer": "Yes, tenant farmers and sharecroppers are eligible under PMFBY."
+        },
+        {
+            "question": "Are post-harvest losses covered?",
+            "answer": "Yes, post-harvest losses due to cyclone and cyclonic rains are covered for up to 14 days after harvest."
         }
     ],
     "official_url": "https://pmfby.gov.in/",
     "application_url": "https://pmfby.gov.in/",
     "portal_name": "PMFBY Portal",
-    "priority_score": 10
+    "priority_score": 10,
+    "title": "Pradhan Mantri Fasal Bima Yojana"
 }

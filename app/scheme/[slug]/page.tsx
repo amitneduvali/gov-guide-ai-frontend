@@ -172,13 +172,15 @@ export default async function SingularSchemeDetailsPage({ params }: SchemeDetail
               </section>
 
               {/* Documents Checklist Section */}
-              <section className="space-y-4">
-                <div className="flex items-center gap-2">
-                  <FileText className="h-5 w-5 text-primary shrink-0" />
-                  <h2 className="text-xl font-bold tracking-tight">Required Documents</h2>
-                </div>
-                <DocumentChecklist documents={scheme.documents} />
-              </section>
+              {scheme.documents && scheme.documents.length > 0 && (
+                <section className="space-y-4">
+                  <div className="flex items-center gap-2">
+                    <FileText className="h-5 w-5 text-primary shrink-0" />
+                    <h2 className="text-xl font-bold tracking-tight">Required Documents</h2>
+                  </div>
+                  <DocumentChecklist documents={scheme.documents} />
+                </section>
+              )}
 
               {/* Apply Process Timeline / Vertical Stepper */}
               {scheme.applyProcess && scheme.applyProcess.length > 0 && (
@@ -229,12 +231,18 @@ export default async function SingularSchemeDetailsPage({ params }: SchemeDetail
                 </p>
 
                 <div className="space-y-3">
-                  <Button className="w-full gap-2 text-sm h-11 font-semibold group hover:shadow transition-all duration-300" asChild>
-                    <a href={scheme.officialUrl} target="_blank" rel="noreferrer">
-                      Apply on Official Website 
-                      <ExternalLink className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                    </a>
-                  </Button>
+                  {scheme.officialUrl && scheme.officialUrl !== "#" ? (
+                    <Button className="w-full gap-2 text-sm h-11 font-semibold group hover:shadow transition-all duration-300" asChild>
+                      <a href={scheme.officialUrl} target="_blank" rel="noreferrer">
+                        Apply on Official Website 
+                        <ExternalLink className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                      </a>
+                    </Button>
+                  ) : (
+                    <Button className="w-full gap-2 text-sm h-11 font-semibold cursor-not-allowed opacity-50" disabled>
+                      Official Link Not Available
+                    </Button>
+                  )}
                 </div>
 
                 <div className="border-t border-border/40 mt-6 pt-4 space-y-2">

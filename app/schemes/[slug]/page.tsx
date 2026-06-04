@@ -103,15 +103,19 @@ export default async function SchemeDetailsPage({ params }: SchemeDetailsProps) 
 
                   <div className="p-4 rounded-xl border border-border/40 bg-card/30">
                     <p className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider">Official Portal</p>
-                    <a 
-                      href={scheme.officialUrl} 
-                      target="_blank" 
-                      rel="noopener noreferrer" 
-                      className="inline-flex items-center gap-1 font-semibold text-sm mt-1 text-primary hover:underline"
-                    >
-                      {new URL(scheme.officialUrl).hostname}
-                      <ExternalLink className="h-3.5 w-3.5" />
-                    </a>
+                    {scheme.officialUrl && scheme.officialUrl !== "#" ? (
+                      <a 
+                        href={scheme.officialUrl} 
+                        target="_blank" 
+                        rel="noopener noreferrer" 
+                        className="inline-flex items-center gap-1 font-semibold text-sm mt-1 text-primary hover:underline"
+                      >
+                        {scheme.officialUrl.includes("http") ? new URL(scheme.officialUrl).hostname : "Official Link"}
+                        <ExternalLink className="h-3.5 w-3.5" />
+                      </a>
+                    ) : (
+                      <span className="font-semibold text-sm mt-1 text-muted-foreground">Not Available</span>
+                    )}
                   </div>
 
                 </div>
@@ -173,16 +177,18 @@ export default async function SchemeDetailsPage({ params }: SchemeDetailsProps) 
               </section>
 
               {/* Documents Checklist Section */}
-              <section className="space-y-4">
-                <div className="flex items-center gap-2">
-                  <FileText className="h-5 w-5 text-primary shrink-0" />
-                  <h2 className="text-xl font-bold tracking-tight">Required Documents</h2>
-                </div>
-                <DocumentChecklist documents={scheme.documents} />
-              </section>
+              {scheme.documents && scheme.documents.length > 0 && (
+                <section className="space-y-4">
+                  <div className="flex items-center gap-2">
+                    <FileText className="h-5 w-5 text-primary shrink-0" />
+                    <h2 className="text-xl font-bold tracking-tight">Required Documents</h2>
+                  </div>
+                  <DocumentChecklist documents={scheme.documents} />
+                </section>
+              )}
 
               {/* Apply Process Timeline / Vertical Stepper */}
-              <section className="space-y-4">
+              <section id="how-to-apply" className="space-y-4">
                 <div className="flex items-center gap-2">
                   <Laptop className="h-5 w-5 text-primary shrink-0" />
                   <h2 className="text-xl font-bold tracking-tight">How to Apply (Process Flow)</h2>
@@ -228,17 +234,20 @@ export default async function SchemeDetailsPage({ params }: SchemeDetailsProps) 
                 </p>
 
                 <div className="space-y-3">
-                  <Button className="w-full gap-2 text-sm h-11 font-semibold group hover:shadow transition-all duration-300" asChild>
-                    <a href={scheme.officialUrl} target="_blank" rel="noreferrer">
-                      Apply on Official Website 
-                      <ExternalLink className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                    </a>
-                  </Button>
+                  {scheme.officialUrl && scheme.officialUrl !== "#" ? (
+                    <Button className="w-full gap-2 text-sm h-11 font-semibold group hover:shadow transition-all duration-300" asChild>
+                      <a href={scheme.officialUrl} target="_blank" rel="noreferrer">
+                        Apply on Official Website 
+                        <ExternalLink className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                      </a>
+                    </Button>
+                  ) : (
+                    <Button className="w-full gap-2 text-sm h-11 font-semibold cursor-not-allowed opacity-50" disabled>
+                      Official Link Not Available
+                    </Button>
+                  )}
                   <Button variant="outline" className="w-full text-xs h-10 font-semibold" asChild>
-                    <a href="#how-to-apply" onClick={(e) => {
-                      e.preventDefault()
-                      document.querySelector('h2:has-text("How to Apply")')?.scrollIntoView({ behavior: 'smooth' })
-                    }}>
+                    <a href="#how-to-apply">
                       View Walkthrough Guide
                     </a>
                   </Button>

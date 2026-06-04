@@ -1,12 +1,86 @@
+"use client"
+
+import { useState, useEffect, useMemo } from "react"
 import { Badge } from "@/components/ui/badge"
-import { Building2, CalendarCheck, ShieldCheck } from "lucide-react"
+import { Building2, CalendarCheck, ShieldCheck, Sparkles } from "lucide-react"
 import { Scheme } from "@/types/scheme"
+import { getUserProfile } from "@/lib/utils"
 
 interface SchemeHeaderProps {
   scheme: Scheme
 }
 
 export function SchemeHeader({ scheme }: SchemeHeaderProps) {
+  const [profile, setProfile] = useState<any>(null)
+
+  useEffect(() => {
+    setProfile(getUserProfile())
+  }, [])
+
+  const qualificationReasons = useMemo(() => {
+    if (!profile) return []
+    const reasons: string[] = []
+
+    // 1. Income Check
+    if (profile.income && scheme.maxIncome) {
+      const pIncome = parseInt(profile.income)
+      if (pIncome <= scheme.maxIncome) {
+        const readableLimit = scheme.maxIncome >= 100000 
+          ? `${scheme.maxIncome / 100000} Lakh` 
+          : scheme.maxIncome.toLocaleString('en-IN')
+        reasons.push(`Income below ₹${readableLimit}`)
+      }
+    }
+
+    // 2. Gender Check
+    if (profile.gender && scheme.targetGroup) {
+      const pGen = profile.gender.toLowerCase()
+      const isFemaleScheme = scheme.targetGroup.some(g => g.toLowerCase().includes('women') || g.toLowerCase().includes('girl') || g.toLowerCase().includes('female'))
+      if (pGen === 'female' && isFemaleScheme) {
+        reasons.push("Female applicant priority")
+      } else if (pGen === 'male' && !isFemaleScheme) {
+        reasons.push("Gender eligibility satisfied")
+      }
+    }
+
+    // 3. Occupation Check
+    if (profile.occupation) {
+      const pOcc = profile.occupation.toLowerCase()
+      const targets = scheme.targetGroup.map(t => t.toLowerCase())
+      const isFarmerScheme = targets.some(t => t.includes('farmer') || t.includes('agriculture') || t.includes('rural') || t.includes('kisan'))
+      const isStudentScheme = targets.some(t => t.includes('student') || t.includes('youth') || t.includes('child') || t.includes('sc/st/obc') || t.includes('scholarship'))
+      
+      if (pOcc === 'farmer' && isFarmerScheme) {
+        reasons.push("Farmer target group benefits")
+      } else if (pOcc === 'student' && isStudentScheme) {
+        reasons.push("Student category criteria")
+      } else if (targets.some(t => t.includes(pOcc))) {
+        reasons.push(`${profile.occupation} target group matches`)
+      }
+    }
+
+    // 4. Category Check
+    if (profile.category) {
+      const pCat = profile.category.toLowerCase()
+      const categoryMatches = scheme.category?.toLowerCase() === pCat || 
+                               scheme.targetGroup.some(t => t.toLowerCase().includes(pCat))
+      if (categoryMatches) {
+        reasons.push(`${profile.category} social category`)
+      }
+    }
+
+    // 5. State Check
+    if (profile.state && scheme.states) {
+      const pState = profile.state.toLowerCase()
+      const stateMatches = scheme.states.some(s => s.toLowerCase() === pState || s.toLowerCase() === 'all india')
+      if (stateMatches) {
+        reasons.push(`Resident of ${profile.state}`)
+      }
+    }
+
+    return reasons
+  }, [profile, scheme])
+
   return (
     <div className="space-y-6">
       <div>
@@ -52,6 +126,27 @@ export function SchemeHeader({ scheme }: SchemeHeaderProps) {
           </div>
         </div>
       </div>
+
+      {qualificationReasons.length > 0 && (
+        <div className="mt-6 flex flex-col gap-3 rounded-2xl border border-emerald-500/20 bg-emerald-500/5 dark:bg-emerald-500/10 p-5 shadow-sm">
+          <div className="flex items-center gap-2">
+            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-500/20 text-emerald-500">
+              <Sparkles className="h-4 w-4" />
+            </div>
+            <h4 className="font-bold text-sm text-emerald-700 dark:text-emerald-400">
+              Why you qualify for this scheme:
+            </h4>
+          </div>
+          <ul className="grid sm:grid-cols-2 md:grid-cols-3 gap-2 pl-2">
+            {qualificationReasons.map((reason, index) => (
+              <li key={index} className="flex items-center gap-2 text-xs font-semibold text-muted-foreground">
+                <span className="text-emerald-500 font-bold text-sm">✓</span>
+                {reason}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </div>
   )
 }

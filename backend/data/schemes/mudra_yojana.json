@@ -1,216 +1,264 @@
 {
-  "id": "pradhan-mantri-mudra-yojana",
-  "slug": "pradhan-mantri-mudra-yojana",
-  "scheme_name": "Pradhan Mantri Mudra Yojana",
-  "abbreviation": "PMMY",
-  "aliases": [
-    "Mudra Loan",
-    "PMMY",
-    "Mudra Yojana",
-    "Pradhan Mantri Mudra Loan",
-    "Business Loan Scheme",
-    "Mudra Scheme"
-  ],
-  "description": "Micro-credit scheme providing collateral-free business loans to non-corporate and non-farm micro enterprises across India.",
-  "overview": "Pradhan Mantri Mudra Yojana (PMMY) is a flagship Government of India scheme designed to provide collateral-free business loans to micro and small enterprises engaged in manufacturing, trading, service sectors, and allied agricultural activities.",
-  "ministry": "Ministry of Finance",
-  "scheme_type": "Central Government",
-  "status": "Active",
-  "launch_date": "2015-04-08",
-  "last_updated": "2026-05-27",
-  "category": [
-    "Business",
-    "Loan",
-    "Entrepreneurship",
-    "MSME"
-  ],
-  "tags": [
-    "MUDRA",
-    "Business Loan",
-    "Startup",
-    "Self Employment",
-    "MSME"
-  ],
-  "keywords": [
-    "mudra loan",
-    "business loan",
-    "startup loan",
-    "entrepreneurship",
-    "self employment",
-    "micro enterprise",
-    "small business"
-  ],
-  "target_beneficiaries": [
-    "Entrepreneurs",
-    "Small Business Owners",
-    "Self Employed Individuals",
-    "Micro Enterprises"
-  ],
-  "gender": [
-    "All"
-  ],
-  "state": [
-    "All"
-  ],
-  "social_categories": [
-    "All"
-  ],
-  "education_levels": [
-    "All"
-  ],
-  "income_limit": null,
-  "occupation_categories": [
-    "Business",
-    "Entrepreneur",
-    "Self Employed",
-    "Startup"
-  ],
-  "loan_categories": [
-    {
-      "name": "Shishu",
-      "loan_limit": 50000,
-      "description": "Loans up to ₹50,000 for early-stage businesses."
-    },
-    {
-      "name": "Kishore",
-      "loan_limit": 500000,
-      "description": "Loans above ₹50,000 and up to ₹5 lakh for growing businesses."
-    },
-    {
-      "name": "Tarun",
-      "loan_limit": 1000000,
-      "description": "Loans above ₹5 lakh and up to ₹10 lakh for established businesses."
-    },
-    {
-      "name": "Tarun Plus",
-      "loan_limit": 2000000,
-      "description": "Loans up to ₹20 lakh for entrepreneurs with successful repayment history."
-    }
-  ],
-  "benefits": [
-    {
-      "title": "Collateral-Free Business Loans",
-      "description": "Business loans are generally provided without collateral requirements."
-    },
-    {
-      "title": "Micro Enterprise Support",
-      "description": "Supports manufacturing, trading, service, and allied agricultural businesses."
-    },
-    {
-      "title": "Flexible Loan Categories",
-      "description": "Multiple loan slabs are available based on business growth stage."
-    },
-    {
-      "title": "Startup Assistance",
-      "description": "Encourages entrepreneurship and self-employment opportunities."
-    }
-  ],
-  "eligibility": [
-    "Individuals can apply.",
-    "Proprietorship firms are eligible.",
-    "Partnership firms are eligible.",
-    "Private and public companies can apply.",
-    "Applicant should not be a bank defaulter.",
-    "Applicant should possess skills or knowledge related to proposed business activity."
-  ],
-  "exclusions": [
-    "Bank defaulters are not eligible.",
-    "Applicants with poor credit history may be rejected.",
-    "Fraudulent or illegal businesses are not supported."
-  ],
-  "documents_required": [
-    "Aadhaar Card",
-    "PAN Card",
-    "Address Proof",
-    "Passport Size Photograph",
-    "Business Address Proof",
-    "Business Registration Documents",
-    "Bank Statements",
-    "Project Report"
-  ],
-  "application_mode": "Online and Offline",
-  "application_process": {
-    "online": [
-      {
-        "step": 1,
-        "title": "Visit Official Portal",
-        "description": "Open PMMY or Jan Samarth portal."
-      },
-      {
-        "step": 2,
-        "title": "Select Apply Now",
-        "description": "Choose Mudra Loan application option."
-      },
-      {
-        "step": 3,
-        "title": "Register Account",
-        "description": "Register using mobile number and OTP verification."
-      },
-      {
-        "step": 4,
-        "title": "Choose Loan Category",
-        "description": "Select Shishu, Kishore, Tarun, or Tarun Plus category."
-      },
-      {
-        "step": 5,
-        "title": "Fill Business Information",
-        "description": "Provide business and financial details."
-      },
-      {
-        "step": 6,
-        "title": "Upload Documents",
-        "description": "Upload identity, address, and business documents."
-      },
-      {
-        "step": 7,
-        "title": "Submit Application",
-        "description": "Submit the application and save the reference number."
-      }
+    "id": "pradhan-mantri-mudra-yojana",
+    "slug": "pradhan-mantri-mudra-yojana",
+    "scheme_name": "Pradhan Mantri Mudra Yojana",
+    "abbreviation": "PMMY",
+    "aliases": [
+        "Mudra Loan",
+        "PMMY",
+        "Mudra Yojana",
+        "Pradhan Mantri Mudra Loan",
+        "Business Loan Scheme",
+        "Mudra Scheme"
     ],
-    "offline": [
-      {
-        "step": 1,
-        "title": "Visit Bank",
-        "description": "Visit a participating bank, NBFC, or microfinance institution."
-      },
-      {
-        "step": 2,
-        "title": "Collect Application Form",
-        "description": "Obtain and fill out the Mudra Loan application form."
-      },
-      {
-        "step": 3,
-        "title": "Submit Documents",
-        "description": "Submit identity, address, and business-related documents."
-      },
-      {
-        "step": 4,
-        "title": "Loan Verification",
-        "description": "Bank verifies eligibility and business feasibility."
-      },
-      {
-        "step": 5,
-        "title": "Loan Approval",
-        "description": "Approved applicants receive the sanctioned loan amount."
-      }
-    ]
-  },
-  "faq": [
-    {
-      "question": "Is collateral required for Mudra loans?",
-      "answer": "No, Mudra loans are generally collateral-free."
+    "scheme_under": "Micro Units Development and Refinance Agency (MUDRA) Ltd.",
+    "description": "Micro-credit scheme providing collateral-free business loans to non-corporate and non-farm micro enterprises across India.",
+    "overview": "Pradhan Mantri Mudra Yojana (PMMY) is a flagship scheme of the Government of India that facilitates micro-credit up to ₹20 lakh to income-generating micro enterprises engaged in non-farm sectors such as manufacturing, trading, services, and allied agricultural activities including poultry, dairy, beekeeping and similar activities. Financial assistance is provided through eligible Member Lending Institutions (MLIs).",
+    "ministry": "Ministry of Finance",
+    "scheme_type": "Central Government",
+    "status": "Active",
+    "launch_date": "2015-04-08",
+    "last_updated": "2026-05-31",
+    "category": [
+        "Business",
+        "Loan",
+        "Entrepreneurship",
+        "MSME"
+    ],
+    "tags": [
+        "MUDRA",
+        "Business Loan",
+        "Startup",
+        "Self Employment",
+        "MSME",
+        "Micro Enterprise",
+        "Entrepreneurship"
+    ],
+    "keywords": [
+        "mudra loan",
+        "business loan",
+        "startup loan",
+        "entrepreneurship",
+        "self employment",
+        "micro enterprise",
+        "small business",
+        "pmmy",
+        "mudra scheme",
+        "tarun plus"
+    ],
+    "target_beneficiaries": [
+        "Entrepreneurs",
+        "Micro Enterprises",
+        "Small Business Owners",
+        "Self Employed Individuals",
+        "Shopkeepers",
+        "Street Vendors",
+        "Artisans",
+        "Food Processors",
+        "Service Providers",
+        "Transport Operators"
+    ],
+    "gender": [
+        "All"
+    ],
+    "state": [
+        "All"
+    ],
+    "social_categories": [
+        "All"
+    ],
+    "education_levels": [
+        "All"
+    ],
+    "income_limit": null,
+    "occupation_categories": [
+        "Entrepreneur",
+        "Business Owner",
+        "Self Employed",
+        "Trader",
+        "Manufacturer",
+        "Service Provider",
+        "Artisan",
+        "Farmer (Allied Activities)"
+    ],
+    "loan_categories": [
+        {
+            "name": "Shishu",
+            "loan_limit": 50000,
+            "description": "Loans up to ₹50,000 for starting micro enterprises."
+        },
+        {
+            "name": "Kishore",
+            "loan_limit": 500000,
+            "description": "Loans above ₹50,000 and up to ₹5 lakh for growing businesses."
+        },
+        {
+            "name": "Tarun",
+            "loan_limit": 1000000,
+            "description": "Loans above ₹5 lakh and up to ₹10 lakh for established businesses."
+        },
+        {
+            "name": "Tarun Plus",
+            "loan_limit": 2000000,
+            "description": "Loans up to ₹20 lakh for entrepreneurs who have successfully repaid previous Tarun loans."
+        }
+    ],
+    "benefits": [
+        {
+            "title": "Shishu Loan",
+            "description": "Loans up to ₹50,000 for starting micro enterprises."
+        },
+        {
+            "title": "Kishore Loan",
+            "description": "Loans above ₹50,000 and up to ₹5 lakh for expanding businesses."
+        },
+        {
+            "title": "Tarun Loan",
+            "description": "Loans above ₹5 lakh and up to ₹10 lakh for established enterprises."
+        },
+        {
+            "title": "Tarun Plus Loan",
+            "description": "Loans up to ₹20 lakh for entrepreneurs who have successfully repaid previous Tarun loans."
+        },
+        {
+            "title": "Collateral-Free Credit",
+            "description": "Loans are generally provided without collateral, subject to lender guidelines."
+        },
+        {
+            "title": "Wide Lending Network",
+            "description": "Loans are available through Public Sector Banks, Private Banks, Regional Rural Banks, Cooperative Banks, NBFCs, MFIs and Small Finance Banks."
+        }
+    ],
+    "eligibility": [
+        "Individuals are eligible.",
+        "Proprietorship firms are eligible.",
+        "Partnership firms are eligible.",
+        "Private Limited Companies are eligible.",
+        "Public Limited Companies are eligible.",
+        "Other legally recognized business entities are eligible.",
+        "Applicant must not be a defaulter of any bank or financial institution.",
+        "Applicant should possess skills, experience or knowledge relevant to the proposed business activity.",
+        "Educational qualifications may be required depending on the nature of the proposed activity."
+    ],
+    "special_conditions": [
+        "Interest rates are determined by the lending institution as per RBI guidelines.",
+        "Processing fees for Shishu loans are generally waived by most banks.",
+        "There are no agents or middlemen authorized by MUDRA for sanctioning loans."
+    ],
+    "exclusions": [
+        "Bank defaulters are not eligible.",
+        "Applicants with poor credit history may be rejected.",
+        "Fraudulent or illegal businesses are not supported."
+    ],
+    "documents_required": [
+        "Aadhaar Card",
+        "PAN Card",
+        "Voter ID Card",
+        "Driving License",
+        "Passport",
+        "Passport Size Photographs",
+        "Address Proof",
+        "Business Address Proof",
+        "Business Registration Documents",
+        "Bank Account Statements",
+        "Project Report",
+        "Quotation of Machinery or Equipment",
+        "Income Tax Returns (for higher loan categories where applicable)",
+        "Balance Sheets (for existing businesses)",
+        "Partnership Deed or Memorandum and Articles of Association (if applicable)"
+    ],
+    "application_mode": "Online and Offline",
+    "application_process": {
+        "online": [
+            {
+                "step": 1,
+                "title": "Visit Official Portal",
+                "description": "Visit the PMMY portal and open the UdyamiMitra or Jan Samarth loan application portal."
+            },
+            {
+                "step": 2,
+                "title": "Apply for Mudra Loan",
+                "description": "Select Apply Now and choose New Entrepreneur, Existing Entrepreneur, or Self-Employed Professional."
+            },
+            {
+                "step": 3,
+                "title": "Register Account",
+                "description": "Register using your name, mobile number, email address and OTP verification."
+            },
+            {
+                "step": 4,
+                "title": "Choose Loan Category",
+                "description": "Select Shishu, Kishore, Tarun or Tarun Plus based on your funding requirement."
+            },
+            {
+                "step": 5,
+                "title": "Fill Business Information",
+                "description": "Provide business details, activity type, financial requirements and preferred lender."
+            },
+            {
+                "step": 6,
+                "title": "Upload Documents",
+                "description": "Upload identity proof, address proof, photographs and business-related documents."
+            },
+            {
+                "step": 7,
+                "title": "Submit Application",
+                "description": "Submit the application and save the generated application reference number."
+            }
+        ],
+        "offline": [
+            {
+                "step": 1,
+                "title": "Visit Participating Institution",
+                "description": "Visit a participating bank, NBFC, Small Finance Bank or Micro Finance Institution."
+            },
+            {
+                "step": 2,
+                "title": "Collect Application Form",
+                "description": "Obtain the appropriate Mudra Loan application form."
+            },
+            {
+                "step": 3,
+                "title": "Fill Application Form",
+                "description": "Provide personal, business and financial information."
+            },
+            {
+                "step": 4,
+                "title": "Submit Documents",
+                "description": "Submit required identity, address and business documents."
+            },
+            {
+                "step": 5,
+                "title": "Verification and Approval",
+                "description": "The lender verifies eligibility, business viability and creditworthiness before sanctioning the loan."
+            }
+        ]
     },
-    {
-      "question": "Can startups apply for PMMY?",
-      "answer": "Yes, startups and small businesses can apply."
-    },
-    {
-      "question": "What is the maximum loan amount available?",
-      "answer": "Eligible borrowers can receive up to ₹20 lakh under the Tarun Plus category."
-    }
-  ],
-  "official_url": "https://www.mudra.org.in/",
-  "application_url": "https://www.jansamarth.in/",
-  "portal_name": "PMMY Portal",
-  "priority_score": 10
+    "faq": [
+        {
+            "question": "Is collateral required for Mudra loans?",
+            "answer": "Mudra loans are generally collateral-free, subject to lender guidelines."
+        },
+        {
+            "question": "Can startups apply for PMMY?",
+            "answer": "Yes. New entrepreneurs, startups and small businesses can apply under PMMY."
+        },
+        {
+            "question": "What is the maximum loan amount available?",
+            "answer": "Eligible borrowers can receive up to ₹20 lakh under the Tarun Plus category."
+        },
+        {
+            "question": "Who decides the interest rate?",
+            "answer": "Interest rates are determined by the lending institution as per RBI guidelines."
+        },
+        {
+            "question": "Can allied agricultural activities receive Mudra loans?",
+            "answer": "Yes. Activities such as dairy, poultry, beekeeping and similar allied agricultural businesses are eligible."
+        }
+    ],
+    "official_url": "https://www.mudra.org.in/",
+    "application_url": "https://www.jansamarth.in/",
+    "portal_name": "UdyamiMitra / Jan Samarth Portal",
+    "priority_score": 10,
+    "title": "Pradhan Mantri Mudra Yojana"
 }

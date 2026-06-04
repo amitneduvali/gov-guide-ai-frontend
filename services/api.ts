@@ -37,12 +37,42 @@ export const apiService = {
         headers['Authorization'] = `Bearer ${token}`;
       }
 
+      // Get user profile from localStorage if available
+      let userProfile: any = null;
+      if (typeof window !== 'undefined') {
+        const storedProfile = localStorage.getItem('user_profile');
+        if (storedProfile) {
+          try {
+            const rawProfile = JSON.parse(storedProfile);
+            userProfile = {};
+            const keyMap: Record<string, string> = {
+              "age": "age",
+              "gender": "gender",
+              "state": "state",
+              "occupation": "occupation",
+              "income": "income",
+              "category": "category",
+              "education": "education_level"
+            };
+            for (const [key, val] of Object.entries(rawProfile)) {
+              if (val !== undefined && val !== null && String(val).trim() !== "" && String(val).trim().toUpperCase() !== "N/A") {
+                const backendKey = keyMap[key] || key;
+                userProfile[backendKey] = val;
+              }
+            }
+          } catch (e) {
+            console.error('Error parsing user profile from localStorage', e);
+          }
+        }
+      }
+
       const response = await fetch(`${API_BASE_URL}/chat/`, {
         method: 'POST',
         headers: headers,
         body: JSON.stringify({ 
           message,
-          session_id: sessionId
+          session_id: sessionId,
+          profile: userProfile
         }),
       });
 

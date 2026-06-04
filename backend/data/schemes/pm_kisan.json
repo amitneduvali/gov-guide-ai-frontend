@@ -1,147 +1,196 @@
 {
-  "id": "pm-kisan",
-  "slug": "pm-kisan",
-  "scheme_name": "Pradhan Mantri Kisan Samman Nidhi",
-  "abbreviation": "PM-KISAN",
-  "aliases": [
-    "PM Kisan",
-    "PM-KISAN",
-    "Kisan Samman Nidhi",
-    "Pradhan Mantri Kisan",
-    "PM किसान"
-  ],
-  "description": "Income support scheme providing direct financial assistance to eligible farmer families across India.",
-  "overview": "Pradhan Mantri Kisan Samman Nidhi (PM-KISAN) is a central government scheme aimed at supporting the financial needs of landholding farmer families by providing direct income support for agricultural and domestic expenses.",
-  "ministry": "Ministry of Agriculture and Farmers Welfare",
-  "scheme_type": "Central Government",
-  "status": "Active",
-  "launch_date": "2019-02-24",
-  "last_updated": "2026-05-21",
-  "category": [
-    "Agriculture",
-    "Farmers",
-    "Income Support"
-  ],
-  "tags": [
-    "Kisan",
-    "Farmers",
-    "Agricultural Inputs",
-    "Financial Assistance",
-    "DBT"
-  ],
-  "keywords": [
-    "pm kisan",
-    "farmers",
-    "income support",
-    "agriculture",
-    "financial assistance",
-    "direct benefit transfer",
-    "kisan scheme"
-  ],
-  "target_beneficiaries": [
-    "Farmers",
-    "Landholding Farmer Families"
-  ],
-  "gender": [
-    "All"
-  ],
-  "state": [
-    "All"
-  ],
-  "social_categories": [
-    "All"
-  ],
-  "education_levels": [
-    "All"
-  ],
-  "income_limit": null,
-  "occupation_categories": [
-    "Farmer",
-    "Agriculture"
-  ],
-  "benefits": [
-    {
-      "title": "Annual Financial Assistance",
-      "amount": 6000,
-      "description": "Eligible farmer families receive ₹6,000 annually through Direct Benefit Transfer."
-    },
-    {
-      "title": "Installment Support",
-      "amount": 2000,
-      "description": "Amount is released in 3 equal installments every four months."
-    }
-  ],
-  "eligibility": [
-    "Applicant must belong to a landholding farmer family.",
-    "Cultivable land should be registered in the applicant's name.",
-    "Scheme applies across all states of India."
-  ],
-  "exclusions": [
-    "Institutional landholders are not eligible.",
-    "Current or former constitutional post holders are excluded.",
-    "Current or former Ministers, MPs, MLAs, MLCs, Mayors, and District Panchayat Chairpersons are excluded.",
-    "Serving or retired government officers and employees are excluded except Group D/MTS staff.",
-    "Pensioners receiving ₹10,000 or more monthly pension are excluded.",
-    "Income tax payers are excluded.",
-    "Doctors, Engineers, Lawyers, Chartered Accountants, and Architects practicing professionally are excluded."
-  ],
-  "documents_required": [
-    "Aadhaar Card",
-    "Landholding Papers",
-    "Savings Bank Account Details"
-  ],
-  "application_mode": "Online",
-  "application_process": {
-    "online": [
-      {
-        "step": 1,
-        "title": "Visit PM-KISAN Portal",
-        "description": "Open the official PM-KISAN portal."
-      },
-      {
-        "step": 2,
-        "title": "Farmer Registration",
-        "description": "Click on 'New Farmer Registration'."
-      },
-      {
-        "step": 3,
-        "title": "Enter Aadhaar Details",
-        "description": "Provide Aadhaar number and mobile number."
-      },
-      {
-        "step": 4,
-        "title": "OTP Verification",
-        "description": "Verify Aadhaar using OTP authentication."
-      },
-      {
-        "step": 5,
-        "title": "Fill Application Form",
-        "description": "Enter landholding and personal details carefully."
-      },
-      {
-        "step": 6,
-        "title": "Upload Documents",
-        "description": "Upload mandatory documents and submit the form."
-      }
+    "id": "pm-kisan",
+    "slug": "pm-kisan",
+    "scheme_name": "Pradhan Mantri Kisan Samman Nidhi",
+    "abbreviation": "PM-KISAN",
+    "aliases": [
+        "PM Kisan",
+        "PM-KISAN",
+        "Kisan Samman Nidhi",
+        "Pradhan Mantri Kisan",
+        "PM Kisan Yojana",
+        "PM किसान"
     ],
-    "offline": []
-  },
-  "faq": [
-    {
-      "question": "What financial benefit is provided?",
-      "answer": "Eligible farmers receive ₹6,000 annually in three installments."
+    "description": "Income support scheme providing direct financial assistance to eligible landholding farmer families across India.",
+    "overview": "Pradhan Mantri Kisan Samman Nidhi (PM-KISAN) is a Central Sector Scheme implemented by the Ministry of Agriculture and Farmers Welfare to provide income support to landholding farmer families. Eligible farmers receive ₹6,000 annually through Direct Benefit Transfer (DBT) to support agricultural inputs, crop health, and household needs.",
+    "ministry": "Ministry of Agriculture and Farmers Welfare",
+    "department": "Department of Agriculture and Farmers Welfare",
+    "scheme_type": "Central Government",
+    "status": "Active",
+    "launch_date": "2019-02-24",
+    "last_updated": "2026-05-31",
+    "category": [
+        "Agriculture",
+        "Farmers",
+        "Income Support"
+    ],
+    "tags": [
+        "Kisan",
+        "Farmers",
+        "Agricultural Inputs",
+        "Financial Assistance",
+        "DBT",
+        "Income Support"
+    ],
+    "keywords": [
+        "pm kisan",
+        "pm-kisan",
+        "kisan samman nidhi",
+        "farmer income support",
+        "dbt for farmers",
+        "farmer assistance",
+        "agriculture support",
+        "pm kisan registration"
+    ],
+    "target_beneficiaries": [
+        "Farmers",
+        "Landholding Farmer Families"
+    ],
+    "gender": [
+        "All"
+    ],
+    "state": [
+        "All"
+    ],
+    "social_categories": [
+        "All"
+    ],
+    "education_levels": [
+        "All"
+    ],
+    "income_limit": null,
+    "minimum_marks_required": null,
+    "occupation_categories": [
+        "Farmer",
+        "Agriculture"
+    ],
+    "benefits": [
+        {
+            "title": "Annual Income Support",
+            "amount": 6000,
+            "description": "₹6,000 per year is transferred directly to eligible farmer families through Direct Benefit Transfer (DBT)."
+        },
+        {
+            "title": "Three Installments",
+            "amount": 2000,
+            "description": "The benefit is paid in three equal installments of ₹2,000 every four months."
+        }
+    ],
+    "eligibility": [
+        "Applicant must belong to a landholding farmer family.",
+        "Cultivable land must be registered in the farmer family's name.",
+        "Farmer family includes husband, wife, and minor children.",
+        "Applicant must possess valid Aadhaar and bank account details."
+    ],
+    "renewal_conditions": [
+        "Beneficiary details must remain valid and updated.",
+        "Aadhaar and bank account details must be correctly linked.",
+        "Land ownership records should remain eligible under scheme guidelines."
+    ],
+    "exclusions": [
+        "Institutional landholders are not eligible.",
+        "Former and present holders of constitutional posts are not eligible.",
+        "Former and present Ministers, State Ministers, MPs, MLAs, MLCs, Mayors, and District Panchayat Chairpersons are not eligible.",
+        "Serving or retired officers and employees of Central or State Government departments, PSUs, autonomous bodies, and local bodies are not eligible, except Multi Tasking Staff, Class IV, and Group D employees.",
+        "Retired pensioners receiving a monthly pension of ₹10,000 or more are not eligible, except Multi Tasking Staff, Class IV, and Group D employees.",
+        "Income tax payers are not eligible.",
+        "Professionals such as Doctors, Engineers, Lawyers, Chartered Accountants, and Architects engaged in professional practice are not eligible."
+    ],
+    "documents_required": [
+        "Aadhaar Card",
+        "Landholding Papers",
+        "Bank Passbook",
+        "Mobile Number"
+    ],
+    "application_mode": "Online, CSC",
+    "application_process": {
+        "online": [
+            {
+                "step": 1,
+                "title": "Visit PM-KISAN Portal",
+                "description": "Visit the official PM-KISAN portal."
+            },
+            {
+                "step": 2,
+                "title": "New Farmer Registration",
+                "description": "Click on the 'New Farmer Registration' option."
+            },
+            {
+                "step": 3,
+                "title": "Enter Aadhaar Details",
+                "description": "Enter Aadhaar number and mobile number."
+            },
+            {
+                "step": 4,
+                "title": "OTP Verification",
+                "description": "Authenticate Aadhaar using OTP verification."
+            },
+            {
+                "step": 5,
+                "title": "Fill Application Form",
+                "description": "Provide personal, bank account, and landholding details."
+            },
+            {
+                "step": 6,
+                "title": "Upload Documents",
+                "description": "Upload mandatory supporting documents."
+            },
+            {
+                "step": 7,
+                "title": "Submit Application",
+                "description": "Review and submit the application."
+            }
+        ],
+        "offline": [],
+        "csc": [
+            {
+                "step": 1,
+                "title": "Visit CSC Centre",
+                "description": "Visit the nearest Common Service Centre."
+            },
+            {
+                "step": 2,
+                "title": "Provide Farmer Details",
+                "description": "Provide Aadhaar, personal, bank, and land details to the VLE."
+            },
+            {
+                "step": 3,
+                "title": "Upload Documents",
+                "description": "Upload Aadhaar, land records, and bank passbook."
+            },
+            {
+                "step": 4,
+                "title": "Accept Self Declaration",
+                "description": "Verify details and accept the self-declaration."
+            },
+            {
+                "step": 5,
+                "title": "Submit Application",
+                "description": "CSC operator submits the application and generates acknowledgement."
+            }
+        ]
     },
-    {
-      "question": "Can income tax payers apply?",
-      "answer": "No, income tax payers are excluded from the scheme."
-    },
-    {
-      "question": "Is the scheme available across India?",
-      "answer": "Yes, PM-KISAN is a central government scheme available nationwide."
-    }
-  ],
-  "official_url": "https://pmkisan.gov.in/",
-  "application_url": "https://pmkisan.gov.in/",
-  "portal_name": "PM-KISAN Portal",
-  "priority_score": 10
+    "faq": [
+        {
+            "question": "What benefit is provided under PM-KISAN?",
+            "answer": "Eligible farmer families receive ₹6,000 annually in three equal installments of ₹2,000."
+        },
+        {
+            "question": "Who is eligible for PM-KISAN?",
+            "answer": "All eligible landholding farmer families with cultivable land registered in their names are eligible."
+        },
+        {
+            "question": "Are income tax payers eligible?",
+            "answer": "No, income tax payers are excluded from the scheme."
+        },
+        {
+            "question": "How is the benefit transferred?",
+            "answer": "The amount is transferred directly into the beneficiary's bank account through DBT."
+        }
+    ],
+    "official_url": "https://pmkisan.gov.in/",
+    "application_url": "https://pmkisan.gov.in/",
+    "portal_name": "PM-KISAN Portal",
+    "priority_score": 10,
+    "title": "Pradhan Mantri Kisan Samman Nidhi"
 }

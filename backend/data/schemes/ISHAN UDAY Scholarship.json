@@ -1,0 +1,184 @@
+{
+    "id": "ishan-uday-special-scholarship-scheme-for-north-eastern-region",
+    "slug": "ishan-uday-special-scholarship-scheme-for-north-eastern-region",
+    "scheme_name": "Ishan Uday Special Scholarship Scheme For North Eastern Region",
+    "abbreviation": "Ishan Uday",
+    "aliases": [
+        "Ishan Uday",
+        "Ishan Uday Scholarship",
+        "Ishan Uday NER Scholarship",
+        "NER Scholarship",
+        "North Eastern Region Scholarship",
+        "North East Scholarship",
+        "UGC Ishan Uday Scholarship",
+        "UGC NER Scholarship",
+        "Special Scholarship Scheme for North Eastern Region"
+    ],
+    "scheme_under": "University Grants Commission (UGC)",
+    "description": "A scholarship scheme for students from the North Eastern Region to pursue higher education in recognized institutions across India.",
+    "overview": "The Ishan Uday Scholarship Scheme was launched by the University Grants Commission under the Ministry of Education to promote higher education among students from the North Eastern Region, increase Gross Enrolment Ratio (GER), and support economically weaker students pursuing undergraduate, technical, professional, medical, and paramedical courses.",
+    "ministry": "Ministry of Education",
+    "scheme_type": "Central Government",
+    "status": "Active",
+    "launch_date": "2014-07-01",
+    "last_updated": "2026-05-31",
+    "category": [
+        "Education",
+        "Scholarship",
+        "Higher Education",
+        "Students"
+    ],
+    "tags": [
+        "North Eastern Region",
+        "UGC Scholarship",
+        "Higher Education",
+        "Financial Assistance",
+        "Undergraduate Students",
+        "Professional Courses"
+    ],
+    "keywords": [
+        "ishan uday",
+        "ishan uday scholarship",
+        "ner scholarship",
+        "north east scholarship",
+        "north eastern region scholarship",
+        "ugc scholarship",
+        "ugc ner scholarship",
+        "higher education",
+        "student scholarship",
+        "nsp scholarship",
+        "undergraduate scholarship",
+        "professional course scholarship"
+    ],
+    "target_beneficiaries": [
+        "Students from North Eastern Region",
+        "Undergraduate Students",
+        "Professional Course Students",
+        "Medical Students",
+        "Paramedical Students"
+    ],
+    "gender": [
+        "All"
+    ],
+    "state": [
+        "Arunachal Pradesh",
+        "Assam",
+        "Manipur",
+        "Meghalaya",
+        "Mizoram",
+        "Nagaland",
+        "Sikkim",
+        "Tripura"
+    ],
+    "social_categories": [
+        "All"
+    ],
+    "education_levels": [
+        "Undergraduate",
+        "Professional Courses",
+        "Medical Courses",
+        "Paramedical Courses",
+        "Technical Courses",
+        "Integrated Degree Courses"
+    ],
+    "income_limit": 450000,
+    "occupation_categories": [
+        "Student"
+    ],
+    "benefits": [
+        {
+            "title": "General Degree Course Scholarship",
+            "amount": 5400,
+            "description": "₹5,400 per month for students pursuing general degree courses."
+        },
+        {
+            "title": "Professional and Technical Course Scholarship",
+            "amount": 7800,
+            "description": "₹7,800 per month for students pursuing technical, professional, medical and paramedical courses."
+        },
+        {
+            "title": "Scholarship Availability",
+            "description": "10,000 fresh scholarships are awarded every year."
+        },
+        {
+            "title": "Direct Benefit Transfer",
+            "description": "Scholarship amount is transferred directly to the beneficiary's bank account through PFMS."
+        }
+    ],
+    "eligibility": [
+        "Applicant must be a domicile of any North Eastern Region state.",
+        "Parental annual income from all sources should not exceed ₹4,50,000.",
+        "Applicant must have passed Class 12 or equivalent in the preceding academic year.",
+        "Applicant must have secured admission in the first year of a recognized undergraduate degree course.",
+        "Institution must possess a valid AISHE code.",
+        "Course must be recognized by UGC or other statutory councils.",
+        "Scholarship is available for general degree, technical, professional, medical and paramedical courses.",
+        "Transgender candidates are eligible as per Government of India norms."
+    ],
+    "renewal_conditions": [
+        "Student must maintain satisfactory academic progress.",
+        "Student must maintain prescribed attendance.",
+        "Student must be promoted to the next academic year.",
+        "Annual progress report must be certified by the institution.",
+        "Change of course is not permitted.",
+        "Failure to obtain promotion to the next level will result in discontinuation of the scholarship."
+    ],
+    "exclusions": [
+        "Students pursuing courses through Open Universities are not eligible.",
+        "Students already receiving another undergraduate scholarship are not eligible.",
+        "Students admitted through management quota are not eligible.",
+        "Students pursuing diploma courses are not eligible.",
+        "Applicants whose parental income exceeds ₹4,50,000 are not eligible."
+    ],
+    "documents_required": [
+        "Domicile Certificate",
+        "Income Certificate",
+        "Class 12 Marksheet",
+        "Admission Proof",
+        "Aadhaar Card",
+        "Bank Account Details",
+        "Annual Progress Report (for renewal)",
+        "Any Other Required Documents"
+    ],
+    "application_mode": "Online",
+    "application_process": {
+        "online": [
+            {
+                "step": 1,
+                "title": "Register on NSP",
+                "description": "Create a new account on the National Scholarship Portal."
+            },
+            {
+                "step": 2,
+                "title": "Login",
+                "description": "Login using Application ID and password."
+            },
+            {
+                "step": 3,
+                "title": "Fill Application Form",
+                "description": "Enter personal, academic and income details."
+            },
+            {
+                "step": 4,
+                "title": "Upload Documents",
+                "description": "Upload all required supporting documents."
+            },
+            {
+                "step": 5,
+                "title": "Submit Application",
+                "description": "Review and submit the application."
+            },
+            {
+                "step": 6,
+                "title": "Track Scholarship Status",
+                "description": "Track scholarship payment through PFMS using Aadhaar, Bank Account Number or NSP Application ID."
+            }
+        ],
+        "offline": []
+    },
+    "official_url": "https://scholarships.gov.in/",
+    "application_url": "https://scholarships.gov.in/",
+    "portal_name": "National Scholarship Portal",
+    "priority_score": 9,
+    "title": "Ishan Uday Special Scholarship Scheme For North Eastern Region"
+}

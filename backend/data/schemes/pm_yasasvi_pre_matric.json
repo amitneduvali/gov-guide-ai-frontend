@@ -1,0 +1,203 @@
+{
+    "id": "pm-yasasvi-pre-matric-scholarship",
+    "slug": "pm-yasasvi-pre-matric-scholarship",
+    "scheme_name": "PM-YASASVI: Pre-Matric Scholarship for OBC, EBC and DNT Students",
+    "abbreviation": "PM-YASASVI",
+    "aliases": [
+        "PM YASASVI Pre-Matric Scholarship",
+        "Pre-Matric Scholarship for OBC EBC DNT",
+        "PM-YASASVI Pre-Matric",
+        "OBC Pre-Matric Scholarship",
+        "EBC Pre-Matric Scholarship",
+        "DNT Pre-Matric Scholarship"
+    ],
+    "description": "A centrally sponsored scholarship scheme providing financial assistance to OBC, EBC, and DNT students studying in Classes IX and X in Government Schools.",
+    "overview": "PM-YASASVI Pre-Matric Scholarship is a sub-scheme under the PM Young Achievers Scholarship Award Scheme for Vibrant India (PM-YASASVI). Implemented by the Ministry of Social Justice and Empowerment, it provides financial support to OBC, EBC, and DNT students studying in Classes IX and X in Government Schools to encourage continuation of education.",
+    "ministry": "Ministry of Social Justice and Empowerment",
+    "department": "Department of Social Justice and Empowerment",
+    "scheme_type": "Scholarship",
+    "status": "Active",
+    "launch_date": "",
+    "last_updated": "2026-05-31",
+    "category": [
+        "Education",
+        "Scholarship",
+        "Student Welfare"
+    ],
+    "tags": [
+        "PM-YASASVI",
+        "Pre-Matric",
+        "Scholarship",
+        "OBC",
+        "EBC",
+        "DNT",
+        "Class 9",
+        "Class 10",
+        "Student"
+    ],
+    "keywords": [
+        "pm yasasvi",
+        "pre matric scholarship",
+        "obc scholarship",
+        "ebc scholarship",
+        "dnt scholarship",
+        "class 9 scholarship",
+        "class 10 scholarship",
+        "student financial assistance"
+    ],
+    "target_beneficiaries": [
+        "OBC Students",
+        "EBC Students",
+        "DNT Students"
+    ],
+    "gender": [
+        "All"
+    ],
+    "state": [
+        "All"
+    ],
+    "social_categories": [
+        "OBC",
+        "EBC",
+        "DNT"
+    ],
+    "education_levels": [
+        "Class 9",
+        "Class 10"
+    ],
+    "income_limit": 250000,
+    "occupation_categories": [
+        "Student"
+    ],
+    "benefits": [
+        {
+            "title": "Academic Allowance",
+            "amount": 4000,
+            "description": "A consolidated academic allowance of ₹4,000 per annum."
+        },
+        {
+            "title": "Direct Benefit Transfer",
+            "description": "Scholarship amount is transferred directly to the student's or parent's bank account through DBT."
+        }
+    ],
+    "eligibility": [
+        "Applicant must be a citizen of India.",
+        "Applicant must belong to OBC, EBC, or DNT category through a valid certificate.",
+        "Applicant must be studying full-time in Class IX or Class X.",
+        "Applicant must study in a Government School.",
+        "Annual family income from all sources should not exceed ₹2,50,000.",
+        "Applicant should not hold another educational scholarship for Class IX or X."
+    ],
+    "exclusions": [
+        "Students studying in private schools.",
+        "Students receiving another educational scholarship for Classes IX and X.",
+        "Students with attendance below 75%.",
+        "Students who obtained scholarship through false information.",
+        "Students repeating the same class are not eligible for scholarship again for that class."
+    ],
+    "documents_required": [
+        "Aadhaar Card",
+        "Passport Size Photograph",
+        "Educational Marksheets or Certificates",
+        "Income Certificate",
+        "Domicile Certificate",
+        "Caste or Community Certificate",
+        "Disability Certificate (if applicable)",
+        "Bank Account Details",
+        "Any Other Documents Required by State Government"
+    ],
+    "special_conditions": [
+        "Only two boys from the same parents or guardians can receive scholarship benefits.",
+        "This restriction does not apply to girls.",
+        "At least 30% of beneficiaries should be girls.",
+        "At least 5% of scholarships should be provided to students with disabilities.",
+        "Minimum attendance requirement is 75%."
+    ],
+    "renewal_information": {
+        "eligible": true,
+        "description": "Scholarship may be renewed every year until completion of Class X subject to satisfactory academic performance and minimum 75% attendance.",
+        "attendance_requirement": "75%",
+        "repeat_class_allowed": false
+    },
+    "application_mode": "Online",
+    "application_process": {
+        "online": [
+            {
+                "step": 1,
+                "title": "Visit National Scholarship Portal",
+                "description": "Open the official NSP website."
+            },
+            {
+                "step": 2,
+                "title": "New Registration",
+                "description": "Click on New Registration and complete registration."
+            },
+            {
+                "step": 3,
+                "title": "Login",
+                "description": "Login using Application ID and Password."
+            },
+            {
+                "step": 4,
+                "title": "Select Scholarship",
+                "description": "Choose PM-YASASVI Pre-Matric Scholarship."
+            },
+            {
+                "step": 5,
+                "title": "Fill Application Form",
+                "description": "Provide personal, educational, and income details."
+            },
+            {
+                "step": 6,
+                "title": "Upload Documents",
+                "description": "Upload all required supporting documents."
+            },
+            {
+                "step": 7,
+                "title": "Submit Application",
+                "description": "Review and submit the application."
+            }
+        ],
+        "offline": []
+    },
+    "application_timeline": {
+        "registration_start": "1 April",
+        "registration_end": "30 June",
+        "institution_verification": "31 July",
+        "state_verification": "15 August",
+        "central_assistance_release": "31 August",
+        "scholarship_disbursement": "30 September"
+    },
+    "fund_disbursement": {
+        "method": "Direct Benefit Transfer",
+        "recipient": "Student or Parent Bank Account",
+        "aadhaar_based": true
+    },
+    "faq": [
+        {
+            "question": "What is the scholarship amount?",
+            "answer": "Eligible students receive ₹4,000 per annum as academic allowance."
+        },
+        {
+            "question": "Who can apply?",
+            "answer": "OBC, EBC, and DNT students studying full-time in Classes IX and X in Government Schools."
+        },
+        {
+            "question": "What is the income limit?",
+            "answer": "Annual family income should not exceed ₹2,50,000."
+        },
+        {
+            "question": "Can students studying in private schools apply?",
+            "answer": "No, the scheme is only for students studying in Government Schools."
+        },
+        {
+            "question": "How is the scholarship paid?",
+            "answer": "The amount is transferred directly through DBT to the student's or parent's bank account."
+        }
+    ],
+    "official_url": "https://socialjustice.gov.in",
+    "application_url": "https://scholarships.gov.in",
+    "portal_name": "National Scholarship Portal",
+    "priority_score": 8,
+    "title": "PM-YASASVI: Pre-Matric Scholarship for OBC, EBC and DNT Students"
+}

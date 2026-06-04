@@ -1,0 +1,204 @@
+{
+    "id": "kisan-credit-card",
+    "slug": "kisan-credit-card",
+    "scheme_name": "Kisan Credit Card",
+    "abbreviation": "KCC",
+    "aliases": [
+        "KCC",
+        "KCC Scheme",
+        "Kisan Credit Card",
+        "Kisan Credit Card Scheme",
+        "Farmer Credit Card",
+        "Agriculture Credit Card"
+    ],
+    "description": "A government scheme providing timely and affordable credit support to farmers for agriculture and allied activities.",
+    "overview": "The Kisan Credit Card (KCC) Scheme was introduced to provide farmers with adequate and timely credit support for crop cultivation, post-harvest expenses, farm maintenance, allied activities, and investment needs through simplified banking procedures.",
+    "ministry": "Ministry Of Agriculture and Farmers Welfare",
+    "department": "",
+    "scheme_type": "Credit Scheme",
+    "status": "Active",
+    "launch_date": "1998",
+    "last_updated": "2026-05-31",
+    "category": [
+        "Agriculture",
+        "Credit",
+        "Loan",
+        "Farmer Welfare"
+    ],
+    "tags": [
+        "KCC",
+        "Agriculture Loan",
+        "Farmer Credit",
+        "Crop Loan",
+        "Banking"
+    ],
+    "keywords": [
+        "kisan credit card",
+        "kcc",
+        "kcc scheme",
+        "farmer loan",
+        "crop loan",
+        "agriculture loan",
+        "agriculture credit",
+        "farmer credit card",
+        "kisan card",
+        "interest subvention"
+    ],
+    "target_beneficiaries": [
+        "Farmers",
+        "Owner Cultivator Farmers",
+        "Tenant Farmers",
+        "Share Croppers",
+        "SHGs",
+        "JLGs"
+    ],
+    "gender": [
+        "All"
+    ],
+    "state": [
+        "All"
+    ],
+    "social_categories": [
+        "All"
+    ],
+    "education_levels": [
+        "All"
+    ],
+    "income_limit": null,
+    "age_min": null,
+    "age_max": null,
+    "occupation_categories": [
+        "Farmer"
+    ],
+    "benefits": [
+        {
+            "title": "Interest Subvention",
+            "description": "Government of India provides 2% interest subvention on eligible crop loans."
+        },
+        {
+            "title": "Prompt Repayment Incentive",
+            "description": "Additional 3% incentive is provided for prompt repayment of loans."
+        },
+        {
+            "title": "Low Effective Interest Rate",
+            "description": "Eligible farmers can avail crop loans at an effective interest rate of 4% per annum."
+        },
+        {
+            "title": "Agricultural Credit Support",
+            "description": "Credit support is available for crop cultivation, post-harvest expenses, farm maintenance and allied activities."
+        },
+        {
+            "title": "Investment Credit",
+            "description": "Credit support is available for agriculture and allied sector investments such as irrigation, farm equipment and land development."
+        }
+    ],
+    "eligibility": [
+        "Individual or joint borrower farmers who are owner cultivators.",
+        "Tenant farmers, oral lessees and share croppers.",
+        "Self Help Groups (SHGs) of farmers.",
+        "Joint Liability Groups (JLGs) of farmers including tenant farmers and share croppers."
+    ],
+    "exclusions": [],
+    "documents_required": [
+        "Application Form",
+        "Passport Size Photographs",
+        "Aadhaar Card",
+        "Voter ID Card",
+        "Driving License",
+        "Passport",
+        "Address Proof",
+        "Proof of Landholding certified by revenue authorities",
+        "Cropping Pattern Details",
+        "Security Documents for higher loan limits",
+        "Any other document required by the sanctioning bank"
+    ],
+    "application_mode": "Online and Offline",
+    "application_process": {
+        "online": [
+            {
+                "step": 1,
+                "title": "Visit Bank Website",
+                "description": "Visit the website of the bank where you wish to apply for a Kisan Credit Card."
+            },
+            {
+                "step": 2,
+                "title": "Select KCC Option",
+                "description": "Choose the Kisan Credit Card option from the available services."
+            },
+            {
+                "step": 3,
+                "title": "Fill Application Form",
+                "description": "Enter all required details in the online application form."
+            },
+            {
+                "step": 4,
+                "title": "Submit Application",
+                "description": "Submit the completed application form online."
+            },
+            {
+                "step": 5,
+                "title": "Receive Reference Number",
+                "description": "An application reference number will be generated and shared."
+            },
+            {
+                "step": 6,
+                "title": "Bank Verification",
+                "description": "The bank will verify eligibility and contact the applicant for further processing."
+            }
+        ],
+        "offline": [
+            {
+                "step": 1,
+                "title": "Visit Bank Branch",
+                "description": "Visit the branch of the bank where you wish to apply for a Kisan Credit Card."
+            },
+            {
+                "step": 2,
+                "title": "Collect Application Form",
+                "description": "Obtain the KCC application form from the bank or download it from the bank website."
+            },
+            {
+                "step": 3,
+                "title": "Fill Application Form",
+                "description": "Complete the application form with all required details."
+            },
+            {
+                "step": 4,
+                "title": "Submit Documents",
+                "description": "Submit the application form along with supporting documents to the bank representative."
+            },
+            {
+                "step": 5,
+                "title": "Application Processing",
+                "description": "The bank will verify the details and process the KCC application."
+            }
+        ]
+    },
+    "faq": [
+        {
+            "question": "What is the purpose of the Kisan Credit Card Scheme?",
+            "answer": "The scheme provides timely and affordable credit support to farmers for agricultural and allied activities."
+        },
+        {
+            "question": "What is the interest rate under KCC?",
+            "answer": "Eligible farmers can get crop loans at an effective interest rate of 4% per annum through interest subvention and prompt repayment incentives."
+        },
+        {
+            "question": "Who can apply for KCC?",
+            "answer": "Farmers, tenant farmers, share croppers, SHGs and JLGs can apply."
+        },
+        {
+            "question": "Can KCC be used for allied agricultural activities?",
+            "answer": "Yes, KCC can be used for allied agricultural and investment activities."
+        },
+        {
+            "question": "How can farmers withdraw money using KCC?",
+            "answer": "Farmers can withdraw funds through ATMs, Micro ATMs, Business Correspondents, PoS machines and mobile banking channels."
+        }
+    ],
+    "official_url": "https://www.myscheme.gov.in/schemes/kcc",
+    "application_url": "",
+    "portal_name": "Participating Banks",
+    "priority_score": 9,
+    "title": "Kisan Credit Card"
+}

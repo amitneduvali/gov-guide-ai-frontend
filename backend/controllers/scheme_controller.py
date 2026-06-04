@@ -57,29 +57,41 @@ class SchemeController:
         """
         if not isinstance(profile, dict):
             raise APIError("Invalid payload format: expected JSON object", 400)
-        # Income numeric check
-        if 'income' in profile:
+            
+        # Income numeric check: only validate if present and has actual value
+        income_val = profile.get('income')
+        if income_val is not None and str(income_val).strip() not in ("", "None", "null"):
             try:
-                int(profile['income'])
+                int(income_val)
             except Exception:
                 raise APIError("Income must be numeric", 400)
-        # Age numeric check (if provided)
-        if 'age' in profile:
+                
+        # Age numeric check (if provided): only validate if present and has actual value
+        age_val = profile.get('age')
+        if age_val is not None and str(age_val).strip() not in ("", "None", "null"):
             try:
-                int(profile['age'])
+                int(age_val)
             except Exception:
                 raise APIError("Age must be numeric", 400)
-        # Gender canonical check
-        gender_raw = str(profile.get('gender', '')).strip().lower()
-        if gender_raw:
-            if gender_raw not in ['male', 'female', 'other', 'm', 'f', 'o']:
-                raise APIError("Gender must be one of male, female, other", 400)
-        # State optional but if provided ensure non-empty string
-        if 'state' in profile:
-            state_val = str(profile['state']).strip()
-            if not state_val:
+                
+        # Gender canonical check: ignore empty, null, or "none"
+        gender_val = profile.get('gender')
+        if gender_val is not None:
+            gender_raw = str(gender_val).strip().lower()
+            if gender_raw and gender_raw not in ["none", "null"]:
+                if gender_raw not in ['male', 'female', 'other', 'm', 'f', 'o']:
+                    raise APIError("Gender must be one of male, female, other", 400)
+                    
+        # State optional: only validate if present and not null/none
+        state_val = profile.get('state')
+        if state_val is not None:
+            state_str = str(state_val).strip()
+            if state_str.lower() in ["none", "null"]:
+                pass
+            # If they provided some non-empty value, we don't strict-fail unless it's entirely empty spaces
+            elif 'state' in profile and not state_str:
                 raise APIError("State cannot be empty", 400)
-        # Additional fields can be added later
+                
         return True
 
     @staticmethod

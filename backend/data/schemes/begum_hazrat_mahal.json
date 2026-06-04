@@ -1,166 +1,174 @@
 {
-  "id": "begum-hazrat-mahal",
-  "slug": "begum-hazrat-mahal",
-  "scheme_name": "Begum Hazrat Mahal National Scholarship Program",
-  "abbreviation": "BHM Scholarship",
-  "aliases": [
-    "Begum Hazrat Mahal Scholarship",
-    "Begum Hazrat Mahal Scheme",
-    "Minority Girls Scholarship",
-    "BHM Scholarship",
-    "Begum Hazrat Mahal National Scholarship"
-  ],
-  "description": "Scholarship support for minority girl students studying in Classes 9 to 12.",
-  "overview": "The Begum Hazrat Mahal National Scholarship Program is a central government scholarship initiative aimed at supporting meritorious minority girl students studying in Classes 9 to 12. The scheme provides financial assistance to help students continue their education and reduce dropout rates among minority communities.",
-  "ministry": "Ministry of Minority Affairs",
-  "scheme_type": "Central Government",
-  "status": "Active",
-  "launch_date": "",
-  "last_updated": "2026-05-21",
-  "category": [
-    "Student",
-    "Scholarship",
-    "Education"
-  ],
-  "tags": [
-    "Minority",
-    "Financial Assistance",
-    "Girls Scholarship",
-    "Education"
-  ],
-  "keywords": [
-    "scholarship",
-    "minority",
-    "girls",
-    "student",
-    "financial assistance",
-    "education",
-    "NSP"
-  ],
-  "target_beneficiaries": [
-    "Minority Girls",
-    "School Students"
-  ],
-  "gender": [
-    "Female"
-  ],
-  "state": [
-    "All"
-  ],
-  "social_categories": [
-    "Minority"
-  ],
-  "minority_communities": [
-    "Muslim",
-    "Christian",
-    "Sikh",
-    "Buddhist",
-    "Jain",
-    "Parsi"
-  ],
-  "education_levels": [
-    "Class 9",
-    "Class 10",
-    "Class 11",
-    "Class 12"
-  ],
-  "income_limit": 200000,
-  "minimum_marks_required": 50,
-  "occupation_categories": [
-    "Student"
-  ],
-  "benefits": [
-    {
-      "title": "Class 9 and 10 Scholarship",
-      "amount": 5000,
-      "description": "Financial support for eligible students studying in Class 9 and 10."
-    },
-    {
-      "title": "Class 11 and 12 Scholarship",
-      "amount": 6000,
-      "description": "Financial support for eligible students studying in Class 11 and 12."
-    }
-  ],
-  "eligibility": [
-    "Only girl students are eligible.",
-    "Applicant must belong to a notified minority community.",
-    "Student must study in Class 9 to 12.",
-    "Minimum 50% marks in previous examination.",
-    "Annual family income should not exceed ₹2,00,000.",
-    "Student should not be receiving another central scholarship."
-  ],
-  "exclusions": [
-    "Male students are not eligible.",
-    "Students outside notified minority communities are not eligible.",
-    "Students receiving another central scholarship are not eligible."
-  ],
-  "documents_required": [
-    "Aadhaar Card",
-    "Income Certificate",
-    "School Verification Form",
-    "Passport Size Photograph",
-    "Previous Year Marksheet",
-    "Minority Community Declaration",
-    "Bank Account Details",
-    "Domicile Certificate"
-  ],
-  "application_mode": "Online",
-  "application_process": {
-    "online": [
-      {
-        "step": 1,
-        "title": "Visit NSP Portal",
-        "description": "Open the National Scholarship Portal and begin registration."
-      },
-      {
-        "step": 2,
-        "title": "Mobile Verification",
-        "description": "Verify mobile number using OTP and complete e-KYC."
-      },
-      {
-        "step": 3,
-        "title": "Generate OTR ID",
-        "description": "Generate One Time Registration ID using Aadhaar authentication."
-      },
-      {
-        "step": 4,
-        "title": "Login to Dashboard",
-        "description": "Login using OTR number and password."
-      },
-      {
-        "step": 5,
-        "title": "Fill Application Form",
-        "description": "Enter educational, personal, and bank details carefully."
-      },
-      {
-        "step": 6,
-        "title": "Upload Documents",
-        "description": "Upload required certificates and supporting documents."
-      },
-      {
-        "step": 7,
-        "title": "Final Submission",
-        "description": "Review application and submit successfully."
-      }
+    "id": "begum-hazrat-mahal",
+    "slug": "begum-hazrat-mahal",
+    "scheme_name": "Begum Hazrat Mahal National Scholarship Program",
+    "abbreviation": "BHM Scholarship",
+    "aliases": [
+        "Begum Hazrat Mahal Scholarship",
+        "Begum Hazrat Mahal Scheme",
+        "Minority Girls Scholarship",
+        "BHM Scholarship",
+        "Begum Hazrat Mahal National Scholarship",
+        "Begum Hazrat",
+        "Begum Hazrat Scholarship",
+        "Hazrat Mahal Scholarship",
+        "Minority Scholarship for Girls",
+        "BHMNS",
+        "Maulana Azad National Scholarship",
+        "Maulana Azad Scholarship for Girls"
     ],
-    "offline": []
-  },
-  "faq": [
-    {
-      "question": "Who can apply for this scholarship?",
-      "answer": "Minority girl students studying in Classes 9 to 12 with at least 50% marks."
+    "description": "Scholarship support for minority girl students studying in Classes 9 to 12.",
+    "overview": "The Begum Hazrat Mahal National Scholarship Program is a central government scholarship initiative aimed at supporting meritorious minority girl students studying in Classes 9 to 12. The scheme provides financial assistance to help students continue their education and reduce dropout rates among minority communities.",
+    "ministry": "Ministry of Minority Affairs",
+    "scheme_type": "Central Government",
+    "status": "Active",
+    "launch_date": "2003-05-03",
+    "last_updated": "2026-05-21",
+    "category": [
+        "Student",
+        "Scholarship",
+        "Education"
+    ],
+    "tags": [
+        "Minority",
+        "Financial Assistance",
+        "Girls Scholarship",
+        "Education"
+    ],
+    "keywords": [
+        "scholarship",
+        "minority",
+        "girls",
+        "student",
+        "financial assistance",
+        "education",
+        "NSP"
+    ],
+    "target_beneficiaries": [
+        "Minority Girls",
+        "School Students"
+    ],
+    "gender": [
+        "Female"
+    ],
+    "state": [
+        "All"
+    ],
+    "social_categories": [
+        "Minority"
+    ],
+    "minority_communities": [
+        "Muslim",
+        "Christian",
+        "Sikh",
+        "Buddhist",
+        "Jain",
+        "Parsi"
+    ],
+    "education_levels": [
+        "Class 9",
+        "Class 10",
+        "Class 11",
+        "Class 12"
+    ],
+    "income_limit": 200000,
+    "minimum_marks_required": 50,
+    "occupation_categories": [
+        "Student"
+    ],
+    "benefits": [
+        {
+            "title": "Class 9 and 10 Scholarship",
+            "amount": 5000,
+            "description": "Financial support for eligible students studying in Class 9 and 10."
+        },
+        {
+            "title": "Class 11 and 12 Scholarship",
+            "amount": 6000,
+            "description": "Financial support for eligible students studying in Class 11 and 12."
+        }
+    ],
+    "eligibility": [
+        "Only girl students are eligible.",
+        "Applicant must belong to a notified minority community.",
+        "Student must study in Class 9 to 12.",
+        "Minimum 50% marks in previous examination.",
+        "Annual family income should not exceed ₹2,00,000.",
+        "Student should not be receiving another central scholarship."
+    ],
+    "exclusions": [
+        "Male students are not eligible.",
+        "Students outside notified minority communities are not eligible.",
+        "Students receiving another central scholarship are not eligible."
+    ],
+    "documents_required": [
+        "Aadhaar Card",
+        "Income Certificate",
+        "School Verification Form",
+        "Passport Size Photograph",
+        "Previous Year Marksheet",
+        "Minority Community Declaration",
+        "Bank Account Details",
+        "Domicile Certificate"
+    ],
+    "application_mode": "Online",
+    "application_process": {
+        "online": [
+            {
+                "step": 1,
+                "title": "Visit NSP Portal",
+                "description": "Open the National Scholarship Portal and begin registration."
+            },
+            {
+                "step": 2,
+                "title": "Mobile Verification",
+                "description": "Verify mobile number using OTP and complete e-KYC."
+            },
+            {
+                "step": 3,
+                "title": "Generate OTR ID",
+                "description": "Generate One Time Registration ID using Aadhaar authentication."
+            },
+            {
+                "step": 4,
+                "title": "Login to Dashboard",
+                "description": "Login using OTR number and password."
+            },
+            {
+                "step": 5,
+                "title": "Fill Application Form",
+                "description": "Enter educational, personal, and bank details carefully."
+            },
+            {
+                "step": 6,
+                "title": "Upload Documents",
+                "description": "Upload required certificates and supporting documents."
+            },
+            {
+                "step": 7,
+                "title": "Final Submission",
+                "description": "Review application and submit successfully."
+            }
+        ],
+        "offline": []
     },
-    {
-      "question": "Is the application process online?",
-      "answer": "Yes, applications are submitted through the National Scholarship Portal."
-    },
-    {
-      "question": "What is the income limit?",
-      "answer": "Annual family income must not exceed ₹2,00,000."
-    }
-  ],
-  "official_url": "https://scholarships.gov.in/",
-  "application_url": "https://scholarships.gov.in/",
-  "portal_name": "National Scholarship Portal",
-  "priority_score": 8
+    "faq": [
+        {
+            "question": "Who can apply for this scholarship?",
+            "answer": "Minority girl students studying in Classes 9 to 12 with at least 50% marks."
+        },
+        {
+            "question": "Is the application process online?",
+            "answer": "Yes, applications are submitted through the National Scholarship Portal."
+        },
+        {
+            "question": "What is the income limit?",
+            "answer": "Annual family income must not exceed ₹2,00,000."
+        }
+    ],
+    "official_url": "https://scholarships.gov.in/",
+    "application_url": "https://scholarships.gov.in/",
+    "portal_name": "National Scholarship Portal",
+    "priority_score": 8,
+    "title": "Begum Hazrat Mahal National Scholarship Program"
 }

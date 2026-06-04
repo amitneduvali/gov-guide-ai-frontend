@@ -109,9 +109,38 @@ export function ChatMessage({ role, content, timestamp, isTyping }: ChatMessageP
                        <h4 className="font-semibold text-sm pr-20 leading-tight mb-2 text-foreground">{scheme.name}</h4>
                        
                        <div className="text-xs text-muted-foreground space-y-1.5">
-                         <p><span className="font-medium text-foreground">Benefits:</span> {scheme.benefits}</p>
-                         {scheme.state && <p><span className="font-medium text-foreground">Region:</span> {scheme.state}</p>}
-                       </div>
+                          <p>
+                            <span className="font-medium text-foreground">Benefits:</span>{" "}
+                            {(() => {
+                              if (typeof scheme.benefits === 'string') return scheme.benefits;
+                              if (Array.isArray(scheme.benefits)) {
+                                return scheme.benefits.map((b: any) => {
+                                  if (typeof b === 'string') return b;
+                                  if (b && typeof b === 'object') {
+                                    const title = b.title || b.course_type || b.category || b.name || '';
+                                    const desc = b.description || b.desc || (b.total_amount ? `Total: ₹${b.total_amount}` : '') || '';
+                                    if (title && desc) return `${title} (${desc})`;
+                                    if (title) return title;
+                                    if (desc) return desc;
+                                    return JSON.stringify(b);
+                                  }
+                                  return '';
+                                }).filter(Boolean).join(', ');
+                              }
+                              if (scheme.benefits && typeof scheme.benefits === 'object') {
+                                return Object.entries(scheme.benefits).map(([k, v]: [string, any]) => {
+                                  if (typeof v === 'string') return `${k}: ${v}`;
+                                  if (v && typeof v === 'object') {
+                                    return `${k}: ${v.amount_per_annum || v.amount || JSON.stringify(v)}`;
+                                  }
+                                  return k;
+                                }).join(', ');
+                              }
+                              return "Available as per scheme rules.";
+                            })()}
+                          </p>
+                          {scheme.state && <p><span className="font-medium text-foreground">Region:</span> {scheme.state}</p>}
+                        </div>
                      </div>
                      
                      {scheme.link && (

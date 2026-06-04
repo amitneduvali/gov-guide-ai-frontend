@@ -1,0 +1,146 @@
+{
+    "scheme_name": "Pradhan Mantri Ujjwala Yojana 2.0",
+    "slug": "pradhan-mantri-ujjwala-yojana-2-0",
+    "ministry": "Ministry Of Petroleum and Natural Gas",
+    "category": [
+        "Cooking Fuel",
+        "Household",
+        "LPG",
+        "Women"
+    ],
+    "description": "Pradhan Mantri Ujjwala Yojana 2.0 (PMUY) was launched by the Ministry of Petroleum and Natural Gas to provide free LPG connections to women from poor households. The scheme promotes clean cooking fuel and reduces health risks caused by traditional cooking methods using firewood, coal, and cow-dung cakes.",
+    "benefits": [
+        "₹1600 financial assistance for 14.2 kg cylinder connection",
+        "₹1150 financial assistance for 5 kg cylinder connection",
+        "Free first LPG refill",
+        "Free stove/hotplate",
+        "Security deposit covered",
+        "Pressure regulator included",
+        "LPG hose included",
+        "Installation and demonstration charges covered"
+    ],
+    "eligibility": {
+        "minimum_age": 18,
+        "gender": "Female",
+        "conditions": [
+            "Applicant household should not already have an LPG connection",
+            "Applicant must belong to eligible poor household category"
+        ],
+        "eligible_categories": [
+            "SC Households",
+            "ST Households",
+            "Pradhan Mantri Awas Yojana Gramin",
+            "Most Backward Classes",
+            "Antyodaya Anna Yojana",
+            "Tea and Ex-Tea Garden tribes",
+            "Forest Dwellers",
+            "People residing on Islands and River Islands",
+            "SECC Households",
+            "Poor households under 14-point declaration"
+        ]
+    },
+    "application_process": {
+        "mode": [
+            "Online",
+            "Offline"
+        ],
+        "online": [
+            {
+                "step": 1,
+                "title": "Visit Official Website",
+                "description": "Apply online through the official PMUY portal."
+            },
+            {
+                "step": 2,
+                "title": "Select New Connection",
+                "description": "Choose Apply for New Ujjwala 2.0 Connection."
+            },
+            {
+                "step": 3,
+                "title": "Choose LPG Company",
+                "description": "Select Indane, Bharatgas, or HP Gas."
+            },
+            {
+                "step": 4,
+                "title": "Register",
+                "description": "Click Register Now and create account using mobile OTP."
+            },
+            {
+                "step": 5,
+                "title": "Choose Connection Type",
+                "description": "Select Ujjwala 2.0 New Connection."
+            },
+            {
+                "step": 6,
+                "title": "Fill Distributor Details",
+                "description": "Choose state, district, pincode, distributor and verify mobile number."
+            },
+            {
+                "step": 7,
+                "title": "Select KYC Type",
+                "description": "Choose New KYC and Normal KYC."
+            },
+            {
+                "step": 8,
+                "title": "Provide Family Details",
+                "description": "Fill migrant status, ration card or Annexure-I details."
+            },
+            {
+                "step": 9,
+                "title": "Submit Application",
+                "description": "Fill personal, address, bank details and submit application."
+            },
+            {
+                "step": 10,
+                "title": "Visit Gas Agency",
+                "description": "Print application form and submit documents at selected LPG agency."
+            }
+        ],
+        "offline": [
+            {
+                "step": 1,
+                "title": "Get Application Form",
+                "description": "Download forms from official website or collect from nearest LPG distributor."
+            },
+            {
+                "step": 2,
+                "title": "Fill Application",
+                "description": "Enter personal details, bank details and distributor preference."
+            },
+            {
+                "step": 3,
+                "title": "Attach Documents",
+                "description": "Attach identity proof, address proof and eligibility documents."
+            },
+            {
+                "step": 4,
+                "title": "Submit Form",
+                "description": "Submit completed application at nearest LPG distributor office."
+            }
+        ]
+    },
+    "documents_required": [
+        "KYC Form",
+        "Ration Card or family composition certificate",
+        "Aadhaar Card of beneficiary",
+        "Aadhaar of adult family members",
+        "Proof of Address",
+        "Bank Account Number and IFSC",
+        "Annexure-I for migrant applicants"
+    ],
+    "faq": [
+        "Who is eligible for PMUY 2.0?",
+        "What documents are required?",
+        "Can Aadhaar be used as both identity and address proof?",
+        "How can I apply online?",
+        "What is the criterion for poor households?",
+        "Can single women apply?",
+        "Is Aadhaar authentication mandatory?"
+    ],
+    "title": "Pradhan Mantri Ujjwala Yojana 2.0",
+    "id": "pradhan-mantri-ujjwala-yojana-2-0",
+    "aliases": [],
+    "tags": [],
+    "keywords": [],
+    "target_beneficiaries": []
+}

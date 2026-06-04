@@ -1,0 +1,151 @@
+{
+    "id": "saksham-scholarship-degree",
+    "slug": "saksham-scholarship-degree",
+    "scheme_name": "AICTE – Saksham Scholarship Scheme For Specially-Abled Student (Degree)",
+    "abbreviation": "Saksham Scholarship",
+    "aliases": [
+        "AICTE Saksham Degree Scholarship",
+        "Saksham Degree Scholarship"
+    ],
+    "description": "Scholarship scheme for specially-abled students pursuing degree-level technical education in AICTE approved institutions.",
+    "overview": "The Saksham Scholarship Scheme by AICTE supports specially-abled students pursuing technical degree education by providing financial assistance for educational expenses and skill development.",
+    "ministry": "Ministry of Education",
+    "department": "All India Council for Technical Education (AICTE)",
+    "scheme_type": "Scholarship",
+    "status": "Active",
+    "launch_date": "",
+    "last_updated": "2026-05-29",
+    "category": [
+        "Education",
+        "Scholarship",
+        "Technical Education"
+    ],
+    "tags": [
+        "PwD",
+        "Scholarship",
+        "Degree",
+        "Technical Education",
+        "AICTE"
+    ],
+    "keywords": [
+        "Saksham Scholarship",
+        "PwD Scholarship",
+        "Degree Scholarship",
+        "AICTE Scholarship",
+        "Specially Abled Student"
+    ],
+    "target_beneficiaries": [
+        "Specially-Abled Students",
+        "Degree Students"
+    ],
+    "gender": [
+        "All"
+    ],
+    "state": [
+        "All"
+    ],
+    "social_categories": [
+        "All"
+    ],
+    "education_levels": [
+        "Degree",
+        "Undergraduate"
+    ],
+    "income_limit": 800000,
+    "age_min": null,
+    "age_max": null,
+    "occupation_categories": [
+        "Student"
+    ],
+    "benefits": [
+        "₹50,000 per annum scholarship",
+        "Support for college fees",
+        "Support for books, stationery, software, and equipment",
+        "Scholarship through Direct Benefit Transfer (DBT)",
+        "Renewable every year based on academic performance"
+    ],
+    "eligibility": [
+        "Applicant must be a specially-abled student with at least 40% disability",
+        "Applicant must be admitted in first year degree course or second year through lateral entry",
+        "Institution must be AICTE approved",
+        "Annual family income should not exceed ₹8,00,000"
+    ],
+    "exclusions": [
+        "Students failing to get promoted to next class",
+        "Students receiving another scholarship or stipend",
+        "Students with admission gap period more than two years",
+        "Students who drop out or fail during the course"
+    ],
+    "documents_required": [
+        "Aadhaar Card",
+        "10th Certificate and Marksheet",
+        "12th Certificate and Marksheet",
+        "ITI Certificate and Marksheet",
+        "Diploma Certificate and Marksheet",
+        "Category Certificate",
+        "Study or Bonafide Certificate",
+        "Family Income Certificate",
+        "Promotion Certificate for renewal"
+    ],
+    "application_mode": "Online",
+    "application_process": {
+        "online": [
+            {
+                "step": 1,
+                "title": "Visit National Scholarship Portal"
+            },
+            {
+                "step": 2,
+                "title": "Complete new registration"
+            },
+            {
+                "step": 3,
+                "title": "Generate OTR ID using Aadhaar authentication"
+            },
+            {
+                "step": 4,
+                "title": "Login using OTR ID and password"
+            },
+            {
+                "step": 5,
+                "title": "Fill application form"
+            },
+            {
+                "step": 6,
+                "title": "Upload required documents"
+            },
+            {
+                "step": 7,
+                "title": "Submit application"
+            }
+        ],
+        "offline": []
+    },
+    "faq": [
+        {
+            "question": "What is the scholarship amount?",
+            "answer": "The scholarship amount is ₹50,000 per annum."
+        },
+        {
+            "question": "Who can apply for the scholarship?",
+            "answer": "Specially-abled students pursuing degree-level technical education can apply."
+        },
+        {
+            "question": "What is the minimum disability requirement?",
+            "answer": "Students must have at least 40% disability."
+        },
+        {
+            "question": "How is the scholarship amount paid?",
+            "answer": "The scholarship is paid through DBT directly to the student's bank account."
+        },
+        {
+            "question": "Can students receiving another scholarship apply?",
+            "answer": "No, students receiving another scholarship or stipend are not eligible."
+        }
+    ],
+    "official_url": "https://www.aicte-india.org",
+    "application_url": "https://scholarships.gov.in",
+    "portal_name": "National Scholarship Portal",
+    "priority_score": 8,
+    "title": "AICTE – Saksham Scholarship Scheme For Specially-Abled Student (Degree)"
+}

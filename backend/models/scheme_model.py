@@ -90,13 +90,23 @@ class SchemeModel:
                 schemes.append(s)
             
             if not schemes:
-                print("No schemes found in Firestore, using fallbacks.")
-                return SchemeModel.FALLBACK_SCHEMES
+                print("No schemes found in Firestore, using local JSON loader fallback.")
+                try:
+                    from services.scheme_loader import load_all_schemes
+                    return load_all_schemes()
+                except Exception as loader_err:
+                    print(f"Local loader error: {loader_err}")
+                    return SchemeModel.FALLBACK_SCHEMES
                 
             return schemes
         except Exception as e:
-            print(f"Firestore error, using fallback schemes: {e}")
-            return SchemeModel.FALLBACK_SCHEMES
+            print(f"Firestore error, using local JSON loader fallback: {e}")
+            try:
+                from services.scheme_loader import load_all_schemes
+                return load_all_schemes()
+            except Exception as loader_err:
+                print(f"Local loader error: {loader_err}")
+                return SchemeModel.FALLBACK_SCHEMES
 
     @staticmethod
     def get_scheme_by_id(scheme_id):
@@ -106,8 +116,25 @@ class SchemeModel:
                 scheme = doc.to_dict()
                 scheme["_id"] = doc.id
                 return scheme
+            # Fallback to local files if document not found in Firestore
+            try:
+                from services.scheme_loader import load_all_schemes
+                for s in load_all_schemes():
+                    if s.get("id") == scheme_id or s.get("slug") == scheme_id:
+                        s["_id"] = s.get("id")
+                        return s
+            except:
+                pass
             return None
         except:
+            try:
+                from services.scheme_loader import load_all_schemes
+                for s in load_all_schemes():
+                    if s.get("id") == scheme_id or s.get("slug") == scheme_id:
+                        s["_id"] = s.get("id")
+                        return s
+            except:
+                pass
             return None
 
     @staticmethod

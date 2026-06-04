@@ -1,0 +1,147 @@
+{
+    "id": "pragati-scholarship-degree",
+    "slug": "pragati-scholarship-degree",
+    "scheme_name": "Pragati Scholarship Scheme For Girl Students (Technical Degree)",
+    "abbreviation": "Pragati Scholarship",
+    "aliases": [
+        "AICTE Pragati Scholarship",
+        "Pragati Degree Scholarship"
+    ],
+    "description": "Scholarship scheme for girl students pursuing technical degree courses in AICTE approved institutions.",
+    "overview": "The Pragati Scholarship Scheme by AICTE aims to support girl students pursuing technical degree education by providing financial assistance for tuition fees, books, equipment, computers, and other educational expenses.",
+    "ministry": "Ministry of Education",
+    "department": "All India Council for Technical Education (AICTE)",
+    "scheme_type": "Scholarship",
+    "status": "Active",
+    "launch_date": "",
+    "last_updated": "2026-05-29",
+    "category": [
+        "Education",
+        "Scholarship",
+        "Technical Education"
+    ],
+    "tags": [
+        "Girl Students",
+        "Degree",
+        "Scholarship",
+        "Technical Education",
+        "AICTE"
+    ],
+    "keywords": [
+        "Pragati Scholarship",
+        "AICTE Scholarship",
+        "Girl Student Scholarship",
+        "Technical Degree Scholarship"
+    ],
+    "target_beneficiaries": [
+        "Girl Students",
+        "Technical Degree Students"
+    ],
+    "gender": [
+        "Female"
+    ],
+    "state": [
+        "All"
+    ],
+    "social_categories": [
+        "All"
+    ],
+    "education_levels": [
+        "Degree",
+        "Undergraduate"
+    ],
+    "income_limit": 800000,
+    "age_min": null,
+    "age_max": null,
+    "occupation_categories": [
+        "Student"
+    ],
+    "benefits": [
+        "₹50,000 per annum scholarship",
+        "Support for tuition fees",
+        "Support for books, stationery, software, and equipment",
+        "Financial assistance for up to 4 years"
+    ],
+    "eligibility": [
+        "Applicant must be a girl student",
+        "Applicant must be admitted to the first or second year through lateral entry in a technical degree course",
+        "Institution must be AICTE approved",
+        "Annual family income should not exceed ₹8,00,000",
+        "Only two girl children per family are eligible"
+    ],
+    "exclusions": [
+        "Students receiving another scholarship or stipend",
+        "Students with a gap period of more than two years",
+        "Students who fail or drop out during the course",
+        "More than two girl children from the same family are not eligible"
+    ],
+    "documents_required": [
+        "10th Certificate",
+        "12th Certificate",
+        "Diploma Certificate (for lateral entry)",
+        "Bank Passbook",
+        "Category Certificate",
+        "Aadhaar Card",
+        "Study Certificate",
+        "Family Income Certificate",
+        "Parent Declaration",
+        "Bank Mandate Form"
+    ],
+    "application_mode": "Online",
+    "application_process": {
+        "online": [
+            {
+                "step": 1,
+                "title": "Visit National Scholarship Portal"
+            },
+            {
+                "step": 2,
+                "title": "Complete registration"
+            },
+            {
+                "step": 3,
+                "title": "Login using Application ID and password"
+            },
+            {
+                "step": 4,
+                "title": "Fill application form"
+            },
+            {
+                "step": 5,
+                "title": "Upload required documents"
+            },
+            {
+                "step": 6,
+                "title": "Submit application"
+            }
+        ],
+        "offline": []
+    },
+    "faq": [
+        {
+            "question": "What is the scholarship amount?",
+            "answer": "The scholarship amount is ₹50,000 per annum."
+        },
+        {
+            "question": "Who can apply for the scheme?",
+            "answer": "Girl students pursuing technical degree courses in AICTE approved institutions can apply."
+        },
+        {
+            "question": "What is the income limit?",
+            "answer": "Annual family income should not exceed ₹8,00,000."
+        },
+        {
+            "question": "Can students apply offline?",
+            "answer": "No, applications are accepted only online."
+        },
+        {
+            "question": "How can students track payment status?",
+            "answer": "Students can track payment status through the PFMS portal."
+        }
+    ],
+    "official_url": "https://www.aicte-india.org",
+    "application_url": "https://scholarships.gov.in",
+    "portal_name": "National Scholarship Portal",
+    "priority_score": 8,
+    "title": "Pragati Scholarship Scheme For Girl Students (Technical Degree)"
+}

@@ -1,0 +1,184 @@
+{
+    "id": "national-means-cum-merit-scholarship-scheme",
+    "slug": "national-means-cum-merit-scholarship-scheme",
+    "scheme_name": "National Means-cum-Merit Scholarship Scheme",
+    "abbreviation": "NMMSS",
+    "aliases": [
+        "NMMSS",
+        "National Means cum Merit Scholarship",
+        "National Means-cum-Merit Scholarship Scheme",
+        "Means Cum Merit Scholarship",
+        "Merit Scholarship for Economically Weaker Students"
+    ],
+    "scheme_under": "Department of School Education and Literacy",
+    "description": "A Central Sector scholarship scheme that supports meritorious students from economically weaker families to continue secondary and higher secondary education.",
+    "overview": "The National Means-cum-Merit Scholarship Scheme (NMMSS) was launched in 2008 by the Ministry of Education to reduce dropout rates after Class VIII and encourage meritorious students from economically weaker sections to continue their studies from Class IX to Class XII. The scheme awards 1,00,000 fresh scholarships annually through a State Level selection examination.",
+    "ministry": "Ministry of Education",
+    "scheme_type": "Central Government",
+    "status": "Active",
+    "launch_date": "2008",
+    "last_updated": "2026-05-31",
+    "category": [
+        "Education",
+        "Scholarship",
+        "School Education",
+        "Students"
+    ],
+    "tags": [
+        "Means-cum-Merit",
+        "Financial Assistance",
+        "Secondary Education",
+        "Meritorious Students",
+        "Economically Weaker Section",
+        "NMMSS"
+    ],
+    "keywords": [
+        "nmmss",
+        "national means cum merit scholarship",
+        "school scholarship",
+        "class 9 scholarship",
+        "student scholarship",
+        "merit scholarship",
+        "education scholarship"
+    ],
+    "target_beneficiaries": [
+        "School Students",
+        "Economically Weaker Students",
+        "Meritorious Students"
+    ],
+    "gender": [
+        "All"
+    ],
+    "state": [
+        "All"
+    ],
+    "social_categories": [
+        "All"
+    ],
+    "education_levels": [
+        "Class 9",
+        "Class 10",
+        "Class 11",
+        "Class 12"
+    ],
+    "income_limit": 350000,
+    "minimum_marks_required": 55,
+    "occupation_categories": [
+        "Student"
+    ],
+    "benefits": [
+        {
+            "title": "Annual Scholarship",
+            "amount": 12000,
+            "description": "₹12,000 per annum (₹1,000 per month) from Class IX to Class XII."
+        },
+        {
+            "title": "Fresh Scholarships",
+            "amount": 100000,
+            "description": "One lakh fresh scholarships are awarded every year."
+        },
+        {
+            "title": "Direct Benefit Transfer",
+            "description": "Scholarship amount is transferred directly to the student's bank account through DBT."
+        }
+    ],
+    "eligibility": [
+        "Applicant must be a student studying in Class VIII.",
+        "Parental annual income from all sources must not exceed ₹3,50,000.",
+        "Applicant must secure at least 55% marks in Class VII examination (50% for SC/ST students).",
+        "Applicant must be studying as a regular student in a Government, Government-aided, or local body school.",
+        "Applicant must qualify the State Level NMMSS examination consisting of Mental Ability Test (MAT) and Scholastic Aptitude Test (SAT).",
+        "Applicant can avail only one Central Government scholarship scheme."
+    ],
+    "renewal_conditions": [
+        "Student must obtain clear promotion from Class IX to Class X and Class XI to Class XII in the first attempt.",
+        "Student must secure at least 60% marks in Class X examination for continuation at higher secondary stage.",
+        "A relaxation of 5% marks is available for SC/ST students.",
+        "Student must maintain regular attendance and good conduct.",
+        "Student must continue studies on a full-time basis.",
+        "Scholarship is payable only for studies in India.",
+        "Student must join the next class within 3 months of result declaration.",
+        "Gap of one academic session leads to discontinuation of scholarship."
+    ],
+    "exclusions": [
+        "Students studying in Kendriya Vidyalayas are not eligible.",
+        "Students studying in Jawahar Navodaya Vidyalayas are not eligible.",
+        "Students studying in residential schools where boarding, lodging and education are provided free are not eligible.",
+        "Students studying in private schools are not eligible.",
+        "Students pursuing diploma or certificate courses are not eligible.",
+        "Scholarship is not available for studies abroad."
+    ],
+    "documents_required": [
+        "Aadhaar Card",
+        "Educational Certificates and Mark Sheets",
+        "Income Certificate",
+        "Caste Certificate",
+        "Disability Certificate (if applicable)",
+        "Domicile Certificate",
+        "Bank Account Details",
+        "Any Other Supporting Documents Required by NSP"
+    ],
+    "application_mode": "Online",
+    "application_process": {
+        "online": [
+            {
+                "step": 1,
+                "title": "Register on NSP",
+                "description": "Register on the National Scholarship Portal."
+            },
+            {
+                "step": 2,
+                "title": "Login to NSP",
+                "description": "Login using Application ID and password."
+            },
+            {
+                "step": 3,
+                "title": "Complete Application Form",
+                "description": "Fill personal, academic and income details."
+            },
+            {
+                "step": 4,
+                "title": "Upload Documents",
+                "description": "Upload all required supporting documents."
+            },
+            {
+                "step": 5,
+                "title": "Submit Application",
+                "description": "Review and submit the application online."
+            },
+            {
+                "step": 6,
+                "title": "Track Payment Status",
+                "description": "Track scholarship payment through PFMS using Aadhaar, Bank Account Number or NSP Application ID."
+            }
+        ],
+        "offline": []
+    },
+    "faq": [
+        {
+            "question": "How many scholarships are awarded every year?",
+            "answer": "One lakh fresh scholarships are awarded annually under NMMSS."
+        },
+        {
+            "question": "What is the scholarship amount under NMMSS?",
+            "answer": "₹12,000 per year (₹1,000 per month) is provided from Class IX to Class XII."
+        },
+        {
+            "question": "What is the parental income limit?",
+            "answer": "The annual parental income must not exceed ₹3,50,000."
+        },
+        {
+            "question": "Are students of Kendriya Vidyalayas eligible?",
+            "answer": "No, students studying in Kendriya Vidyalayas and Jawahar Navodaya Vidyalayas are not eligible."
+        },
+        {
+            "question": "What examination is conducted for selection?",
+            "answer": "Students must qualify the State Level NMMSS examination consisting of MAT and SAT."
+        }
+    ],
+    "official_url": "https://scholarships.gov.in/",
+    "application_url": "https://scholarships.gov.in/",
+    "portal_name": "National Scholarship Portal",
+    "priority_score": 9,
+    "title": "National Means-cum-Merit Scholarship Scheme"
+}

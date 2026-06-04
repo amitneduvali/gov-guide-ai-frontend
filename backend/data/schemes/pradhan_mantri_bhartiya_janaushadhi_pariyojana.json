@@ -1,0 +1,226 @@
+{
+    "id": "pradhan-mantri-bhartiya-janaushadhi-pariyojana",
+    "slug": "pradhan-mantri-bhartiya-janaushadhi-pariyojana",
+    "scheme_name": "Pradhan Mantri Bhartiya Janaushadhi Pariyojana",
+    "abbreviation": "PMBJP",
+    "aliases": [
+        "PMBJP",
+        "Pradhan Mantri Bhartiya Janaushadhi Pariyojana",
+        "Jan Aushadhi Scheme",
+        "Jan Aushadhi Kendra Scheme",
+        "Generic Medicine Scheme",
+        "PM Janaushadhi Yojana",
+        "Janaushadhi Kendra"
+    ],
+    "scheme_under": "Ministry of Chemicals and Fertilizers",
+    "description": "A government initiative to provide quality generic medicines at affordable prices through dedicated Jan Aushadhi Kendras across India while promoting entrepreneurship and employment generation.",
+    "overview": "Pradhan Mantri Bhartiya Janaushadhi Pariyojana (PMBJP) was launched by the Department of Pharmaceuticals in 2008 to make quality generic medicines available to citizens at affordable prices. The scheme operates through Jan Aushadhi Kendras established by entrepreneurs, NGOs, institutions, and government agencies. Medicines are sourced from WHO-GMP certified manufacturers and tested by NABL-accredited laboratories.",
+    "ministry": "Ministry of Chemicals and Fertilizers",
+    "scheme_type": "Central Government",
+    "status": "Active",
+    "launch_date": "2008",
+    "last_updated": "2026-05-30",
+    "category": [
+        "Healthcare",
+        "Medicine",
+        "Entrepreneurship",
+        "Financial Assistance"
+    ],
+    "tags": [
+        "Generic Medicines",
+        "Healthcare",
+        "Janaushadhi Kendra",
+        "Entrepreneur",
+        "Pharmaceutical",
+        "Affordable Medicines",
+        "Employment Generation"
+    ],
+    "keywords": [
+        "pmbjp",
+        "janaushadhi",
+        "jan aushadhi",
+        "generic medicines",
+        "medicine store",
+        "pharmaceutical scheme",
+        "healthcare",
+        "affordable medicines"
+    ],
+    "target_beneficiaries": [
+        "Entrepreneurs",
+        "Pharmacists",
+        "NGOs",
+        "Charitable Institutions",
+        "Healthcare Organizations",
+        "General Public"
+    ],
+    "gender": [
+        "All"
+    ],
+    "state": [
+        "All"
+    ],
+    "social_categories": [
+        "General",
+        "SC",
+        "ST",
+        "OBC",
+        "Women",
+        "PwD",
+        "Ex-Servicemen"
+    ],
+    "education_levels": [
+        "D.Pharma",
+        "B.Pharma",
+        "Graduate"
+    ],
+    "income_limit": null,
+    "minimum_marks_required": null,
+    "occupation_categories": [
+        "Entrepreneur",
+        "Pharmacist",
+        "NGO",
+        "Healthcare Professional",
+        "Business Owner"
+    ],
+    "benefits": [
+        {
+            "title": "Affordable Generic Medicines",
+            "description": "Medicines are sold at prices 50% to 80% lower than branded medicines available in the market."
+        },
+        {
+            "title": "Operating Margin",
+            "description": "Operating agencies receive a margin of 20% on the MRP excluding taxes for each medicine sold."
+        },
+        {
+            "title": "Monthly Incentive",
+            "amount": 20000,
+            "description": "Incentive up to ₹20,000 per month at 20% of monthly purchases subject to stocking requirements."
+        },
+        {
+            "title": "Special One-Time Incentive",
+            "amount": 200000,
+            "description": "One-time incentive of ₹2,00,000 for women entrepreneurs, SC, ST, PwD, ex-servicemen, aspirational districts, North-Eastern states, island territories, and Himalayan regions."
+        },
+        {
+            "title": "Janaushadhi Suvidha Sanitary Napkins",
+            "description": "Sanitary napkins available at ₹1 per pad through Jan Aushadhi Kendras."
+        }
+    ],
+    "eligibility": [
+        "Individual applicants must possess a D.Pharma or B.Pharma degree, or employ a qualified D.Pharma/B.Pharma professional.",
+        "Organizations and NGOs must employ a D.Pharma or B.Pharma qualified pharmacist.",
+        "Government hospital premises may allot Kendras to NGOs, charitable organizations, or eligible individuals.",
+        "Applicant must have adequate financial capacity to operate the Kendra.",
+        "Applicant must arrange premises of at least 120 square feet."
+    ],
+    "renewal_conditions": [
+        "Maintain valid drug license and pharmacist registration.",
+        "Comply with PMBI operational guidelines.",
+        "Maintain required stock levels to continue receiving incentives."
+    ],
+    "exclusions": [
+        "Applicants without access to a qualified pharmacist are not eligible.",
+        "Applicants unable to obtain a valid retail drug license are not eligible.",
+        "Applicants failing to meet PMBI operational requirements may be disqualified."
+    ],
+    "documents_required": [
+        "Aadhaar Card",
+        "PAN Card",
+        "Pharmacist Registration Certificate",
+        "Drug License",
+        "Proof of Premises Ownership or Lease Agreement",
+        "Bank Statement for Last 6 Months",
+        "Income Tax Returns for Last 2 Years",
+        "GST Declaration",
+        "Caste Certificate (if applicable)",
+        "PwD Certificate (if applicable)",
+        "NGO Registration Certificate (for NGOs)",
+        "Darpan ID (for NGOs)",
+        "Undertaking as per PMBI Guidelines"
+    ],
+    "application_mode": "Online, Offline",
+    "application_process": {
+        "online": [
+            {
+                "step": 1,
+                "title": "Visit Official Portal",
+                "description": "Visit the PMBI Janaushadhi portal."
+            },
+            {
+                "step": 2,
+                "title": "Apply for Kendra",
+                "description": "Click on 'Apply for Kendra' and select 'Click Here to Apply'."
+            },
+            {
+                "step": 3,
+                "title": "Register",
+                "description": "Register using a unique mobile number and email address."
+            },
+            {
+                "step": 4,
+                "title": "Login",
+                "description": "Login using the credentials received through email."
+            },
+            {
+                "step": 5,
+                "title": "Fill Application",
+                "description": "Complete the application form with applicant and proposed Kendra details."
+            },
+            {
+                "step": 6,
+                "title": "Upload Documents",
+                "description": "Upload required documents in PDF, JPEG, PNG, or JPG format."
+            },
+            {
+                "step": 7,
+                "title": "Submit Application",
+                "description": "Review the application and submit it online."
+            }
+        ],
+        "offline": [
+            {
+                "step": 1,
+                "title": "Download Application Form",
+                "description": "Download the PMBJP application form from the official website."
+            },
+            {
+                "step": 2,
+                "title": "Fill Application Form",
+                "description": "Complete the application form and self-declaration with all required details."
+            },
+            {
+                "step": 3,
+                "title": "Submit Application",
+                "description": "Submit the completed application form and documents to the Chief Executive Officer, Pharmaceuticals & Medical Devices Bureau of India (PMBI), New Delhi."
+            },
+            {
+                "step": 4,
+                "title": "Pay Application Fee",
+                "description": "Pay the non-refundable application fee of ₹5,000 unless exempted under eligible categories."
+            }
+        ]
+    },
+    "faq": [
+        {
+            "question": "What is PMBJP?",
+            "answer": "PMBJP is a government scheme that provides affordable generic medicines through Jan Aushadhi Kendras."
+        },
+        {
+            "question": "Who can open a Jan Aushadhi Kendra?",
+            "answer": "Individuals, pharmacists, NGOs, charitable institutions, and government-nominated agencies meeting eligibility conditions can open a Kendra."
+        },
+        {
+            "question": "How much incentive is provided?",
+            "answer": "Eligible Kendras can receive incentives up to ₹20,000 per month and special one-time incentives up to ₹2,00,000."
+        },
+        {
+            "question": "Are generic medicines effective?",
+            "answer": "Yes, generic medicines have the same therapeutic value as branded medicines and are quality tested."
+        }
+    ],
+    "official_url": "https://janaushadhi.gov.in/",
+    "application_url": "https://janaushadhi.gov.in/",
+    "portal_name": "PMBI Janaushadhi Portal",
+    "priority_score": 8,
+    "title": "Pradhan Mantri Bhartiya Janaushadhi Pariyojana"
+}

@@ -1,0 +1,157 @@
+{
+    "id": "mahila-e-haat",
+    "slug": "mahila-e-haat",
+    "scheme_name": "Mahila E-Haat",
+    "abbreviation": "MEH",
+    "aliases": [
+        "Mahila E Haat",
+        "Women E Marketplace",
+        "Mahila e-Haat Portal",
+        "Women Entrepreneurship Platform"
+    ],
+    "description": "An online marketing platform launched by the Ministry of Women and Child Development to support women entrepreneurs, Self Help Groups (SHGs), NGOs, and women artisans by providing direct market access.",
+    "overview": "Mahila E-Haat is a women-focused online marketing platform launched by the Ministry of Women and Child Development in 2016. The platform enables women entrepreneurs, SHGs, NGOs and women artisans to showcase and market their products and services directly to buyers, helping improve financial inclusion and economic empowerment.",
+    "ministry": "Ministry of Women and Child Development",
+    "department": "Ministry of Women and Child Development",
+    "scheme_type": "Women Empowerment",
+    "status": "Active",
+    "launch_date": "2016-03-07",
+    "last_updated": "2026-05-31",
+    "category": [
+        "Women Empowerment",
+        "Entrepreneurship",
+        "Marketing",
+        "Digital Platform"
+    ],
+    "tags": [
+        "Women Entrepreneurs",
+        "SHG",
+        "Women Empowerment",
+        "Digital Marketplace",
+        "Online Marketing",
+        "Artisans"
+    ],
+    "keywords": [
+        "mahila e haat",
+        "women entrepreneurship",
+        "women marketplace",
+        "online marketing platform",
+        "women artisans",
+        "shg products",
+        "women business"
+    ],
+    "target_beneficiaries": [
+        "Women Entrepreneurs",
+        "Women Self Help Groups",
+        "Women Artisans",
+        "Women NGOs",
+        "Women-led Enterprises"
+    ],
+    "gender": [
+        "Female"
+    ],
+    "state": [
+        "All"
+    ],
+    "social_categories": [
+        "All"
+    ],
+    "education_levels": [
+        "All"
+    ],
+    "income_limit": null,
+    "occupation_categories": [
+        "Entrepreneur",
+        "Self Employed",
+        "Artisan"
+    ],
+    "benefits": [
+        {
+            "title": "Online Marketing Platform",
+            "description": "Provides an online platform to showcase and market products and services."
+        },
+        {
+            "title": "Direct Market Access",
+            "description": "Enables women entrepreneurs to connect directly with buyers without intermediaries."
+        },
+        {
+            "title": "Economic Empowerment",
+            "description": "Promotes entrepreneurship and income generation opportunities for women."
+        },
+        {
+            "title": "National Visibility",
+            "description": "Offers nationwide visibility for products and services offered by women."
+        }
+    ],
+    "eligibility": [
+        "Applicant should be a woman entrepreneur, artisan, Self Help Group (SHG), NGO, or women-led enterprise.",
+        "Applicant should be an Indian citizen.",
+        "Products or services offered should be lawful and suitable for public marketing."
+    ],
+    "exclusions": [
+        "Male-only enterprises are not eligible.",
+        "Products or services prohibited under Indian law are not permitted."
+    ],
+    "documents_required": [
+        "Identity Proof",
+        "Address Proof",
+        "Bank Account Details",
+        "Product Details",
+        "Product Photographs",
+        "Organization Details (if applicable)"
+    ],
+    "application_mode": "Online",
+    "application_process": {
+        "online": [
+            {
+                "step": 1,
+                "title": "Visit Mahila E-Haat Portal",
+                "description": "Access the Mahila E-Haat online platform."
+            },
+            {
+                "step": 2,
+                "title": "Register",
+                "description": "Create a seller profile using the required personal or organizational details."
+            },
+            {
+                "step": 3,
+                "title": "Provide Product Information",
+                "description": "Upload product details, descriptions and photographs."
+            },
+            {
+                "step": 4,
+                "title": "Submit Details",
+                "description": "Submit the application for approval."
+            },
+            {
+                "step": 5,
+                "title": "Publish Products",
+                "description": "Upon approval, products become visible on the platform."
+            }
+        ],
+        "offline": []
+    },
+    "faq": [
+        {
+            "question": "What is Mahila E-Haat?",
+            "answer": "Mahila E-Haat is an online marketing platform for women entrepreneurs and SHGs."
+        },
+        {
+            "question": "Who can use Mahila E-Haat?",
+            "answer": "Women entrepreneurs, women SHGs, NGOs and women artisans can use the platform."
+        },
+        {
+            "question": "Is there any registration fee?",
+            "answer": "Refer to the latest portal guidelines for current registration requirements."
+        },
+        {
+            "question": "What is the purpose of Mahila E-Haat?",
+            "answer": "The platform promotes women entrepreneurship and provides direct market access."
+        }
+    ],
+    "official_url": "https://wcd.gov.in/",
+    "application_url": "",
+    "portal_name": "Mahila E-Haat",
+    "priority_score": 7,
+    "title": "Mahila E-Haat"
+}

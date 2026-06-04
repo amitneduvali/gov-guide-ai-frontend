@@ -17,6 +17,8 @@ import { schemeService } from "@/services/schemeService"
 import { Search, Filter, Sparkles } from "lucide-react"
 import { EligibilityAnalyzer } from "@/components/eligibility/EligibilityAnalyzer"
 
+import { saveUserProfile } from "@/lib/utils"
+
 export default function EligibilityPage() {
   const router = useRouter()
   const [formData, setFormData] = useState({
@@ -46,6 +48,8 @@ export default function EligibilityPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     try {
+      // Save profile to localStorage for use in explains/recommends
+      saveUserProfile(formData)
       const filtered = await schemeService.checkEligibility(formData)
       setFilteredSchemes(filtered)
       setShowResults(true)
@@ -55,7 +59,7 @@ export default function EligibilityPage() {
   }
 
   const handleReset = () => {
-    setFormData({
+    const cleared = {
       age: "",
       gender: "",
       state: "",
@@ -63,7 +67,9 @@ export default function EligibilityPage() {
       income: "",
       category: "",
       education: "",
-    })
+    }
+    setFormData(cleared)
+    saveUserProfile(null)
     setShowResults(false)
     setFilteredSchemes(allSchemes)
   }

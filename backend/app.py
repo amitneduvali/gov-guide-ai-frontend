@@ -20,6 +20,14 @@ def create_app():
     # Initialize Database
     init_db(app)
 
+    # Startup Validation Log: Load schemes and print successfully loaded count
+    try:
+        from services.scheme_loader import load_all_schemes
+        schemes = load_all_schemes()
+        print(f"Loaded {len(schemes)} schemes successfully")
+    except Exception as e:
+        print(f"Error loading schemes validation log: {e}")
+
     # Register Error Handlers
     register_error_handlers(app)
 

@@ -85,15 +85,21 @@ class EligibilityService:
         # Education Level canonicalization
         edu_raw = str(profile.get("education", "") or profile.get("education_level", "")).strip().lower()
         if "post" in edu_raw or "pg" in edu_raw or "master" in edu_raw:
-            p["education"] = "post graduation"
+            p["education"] = "post graduate"
+        elif "doctor" in edu_raw or "phd" in edu_raw:
+            p["education"] = "doctorate"
         elif "grad" in edu_raw or "btech" in edu_raw or "degree" in edu_raw or "ug" in edu_raw or "bachelor" in edu_raw:
-            p["education"] = "graduation"
-        elif "inter" in edu_raw or "12" in edu_raw or "twelfth" in edu_raw or "high school" in edu_raw:
-            p["education"] = "intermediate"
-        elif "sec" in edu_raw or "10" in edu_raw or "tenth" in edu_raw:
-            p["education"] = "secondary"
-        elif "8" in edu_raw or "eight" in edu_raw:
-            p["education"] = "class 8"
+            p["education"] = "graduate"
+        elif "higher secondary" in edu_raw or "12" in edu_raw or "twelfth" in edu_raw or "intermediate" in edu_raw or "inter" in edu_raw:
+            p["education"] = "higher secondary"
+        elif "high school" in edu_raw or "secondary" in edu_raw or "10" in edu_raw or "tenth" in edu_raw:
+            p["education"] = "high school"
+        elif "middle" in edu_raw or "class 8" in edu_raw or "8th" in edu_raw or "eight" in edu_raw:
+            p["education"] = "middle school"
+        elif "primary" in edu_raw or "class 5" in edu_raw or "5th" in edu_raw:
+            p["education"] = "primary school"
+        elif "no formal" in edu_raw or "illiterate" in edu_raw:
+            p["education"] = "no formal education"
         else:
             p["education"] = None
 
@@ -196,7 +202,8 @@ class EligibilityService:
             # ----------------------------------------------------
             # 3. Income Validation (Weight: 20)
             # ----------------------------------------------------
-            income_limit = int(scheme.get("income_limit", 99999999))
+            income_val = scheme.get("income_limit")
+            income_limit = int(income_val) if income_val is not None and str(income_val).strip() not in ("", "None", "null") else 99999999
             is_no_income_limit = income_limit >= 99999999
             
             user_income = normalized_user.get("income")
@@ -284,15 +291,53 @@ class EligibilityService:
             # ----------------------------------------------------
             # 6. Education Level Validation (Weight: 15)
             # ----------------------------------------------------
-            scheme_edus = [e.lower() for e in scheme.get("education_levels", ["All"])]
-            is_all_edu = "all" in scheme_edus or "any" in scheme_edus
+            scheme_edus = scheme.get("education_levels", ["All"])
+            scheme_edus_lower = [e.lower() for e in scheme_edus] if isinstance(scheme_edus, list) else [str(scheme_edus).lower()]
+            is_all_edu = "all" in scheme_edus_lower or "any" in scheme_edus_lower or "not applicable" in scheme_edus_lower
             
             user_edu = normalized_user.get("education")
             if is_all_edu:
                 score += EligibilityService.SCORING_WEIGHTS["education"]
                 matched_on.append("Education Level")
             elif user_edu:
-                if user_edu in scheme_edus:
+                matched = False
+                user_edu_lower = user_edu.lower()
+                
+                for se in scheme_edus_lower:
+                    if user_edu_lower == se:
+                        matched = True
+                        break
+                    
+                    if user_edu_lower == "primary school":
+                        if re.search(r'\b(class|standard|std)\s+[1-5]\b', se):
+                            matched = True
+                            break
+                    elif user_edu_lower == "middle school":
+                        if re.search(r'\b(class|standard|std)\s+[6-8]\b', se) or "8th" in se:
+                            matched = True
+                            break
+                    elif user_edu_lower == "high school":
+                        if re.search(r'\b(class|standard|std)\s+(9|10)\b', se) or "9th" in se or "10th" in se or "secondary" in se:
+                            matched = True
+                            break
+                    elif user_edu_lower == "higher secondary":
+                        if re.search(r'\b(class|standard|std)\s+(11|12)\b', se) or "11th" in se or "12th" in se or any(w in se for w in ["intermediate", "diploma", "iti", "polytechnic"]):
+                            matched = True
+                            break
+                    elif user_edu_lower == "graduate":
+                        if any(w in se for w in ["undergraduate", "degree", "graduate", "bachelor", "b.pharma", "engineering", "diploma", "polytechnic", "iti", "technical", "professional"]):
+                            matched = True
+                            break
+                    elif user_edu_lower == "post graduate":
+                        if any(w in se for w in ["postgraduate", "master", "integrated", "professional", "post graduate"]):
+                            matched = True
+                            break
+                    elif user_edu_lower == "doctorate":
+                        if any(w in se for w in ["phd", "doctorate", "doctor"]):
+                            matched = True
+                            break
+
+                if matched:
                     score += EligibilityService.SCORING_WEIGHTS["education"]
                     matched_on.append("Education Level")
                 else:

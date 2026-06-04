@@ -1,0 +1,231 @@
+{
+    "id": "pm-yasasvi-post-matric-scholarship",
+    "slug": "pm-yasasvi-post-matric-scholarship",
+    "scheme_name": "PM-YASASVI: Post-Matric Scholarship for OBC, EBC and DNT Students",
+    "abbreviation": "PM-YASASVI",
+    "aliases": [
+        "PM YASASVI",
+        "PM YASASVI Post-Matric Scholarship",
+        "Post-Matric Scholarship for OBC EBC DNT",
+        "YASASVI Scholarship"
+    ],
+    "description": "A centrally sponsored scholarship scheme providing financial assistance to OBC, EBC and DNT students pursuing post-matric and post-secondary education.",
+    "overview": "PM-YASASVI Post-Matric Scholarship is a centrally sponsored scheme under the PM Young Achievers Scholarship Award Scheme for Vibrant India (PM-YASASVI). It provides financial assistance to OBC, EBC and DNT students studying in recognized institutions across India to help them complete post-matriculation and higher education courses.",
+    "ministry": "Ministry of Social Justice and Empowerment",
+    "department": "Department of Social Justice and Empowerment",
+    "scheme_type": "Scholarship",
+    "status": "Active",
+    "launch_date": "",
+    "last_updated": "2026-05-31",
+    "category": [
+        "Education",
+        "Scholarship",
+        "Student Welfare"
+    ],
+    "tags": [
+        "PM-YASASVI",
+        "OBC Scholarship",
+        "EBC Scholarship",
+        "DNT Scholarship",
+        "Post-Matric Scholarship",
+        "Higher Education"
+    ],
+    "keywords": [
+        "pm yasasvi",
+        "yasasvi scholarship",
+        "obc scholarship",
+        "ebc scholarship",
+        "dnt scholarship",
+        "post matric scholarship",
+        "higher education scholarship"
+    ],
+    "target_beneficiaries": [
+        "OBC Students",
+        "EBC Students",
+        "DNT Students"
+    ],
+    "gender": [
+        "All"
+    ],
+    "state": [
+        "All"
+    ],
+    "social_categories": [
+        "OBC",
+        "EBC",
+        "DNT"
+    ],
+    "education_levels": [
+        "Class 11",
+        "Class 12",
+        "Diploma",
+        "Undergraduate",
+        "Postgraduate",
+        "Professional Courses",
+        "PhD"
+    ],
+    "income_limit": 250000,
+    "occupation_categories": [
+        "Student"
+    ],
+    "benefits": [
+        {
+            "category": "Group 1",
+            "course_type": "Degree and Post Graduate Professional Courses",
+            "academic_allowance": 10000,
+            "tuition_fee": 10000,
+            "total_amount": 20000
+        },
+        {
+            "category": "Group 2",
+            "course_type": "Professional Courses leading to Degree, Diploma or Certificate",
+            "academic_allowance": 8000,
+            "tuition_fee": 5000,
+            "total_amount": 13000
+        },
+        {
+            "category": "Group 3",
+            "course_type": "Graduate and Post Graduate Courses",
+            "academic_allowance": 6000,
+            "tuition_fee": 2000,
+            "total_amount": 8000
+        },
+        {
+            "category": "Group 4",
+            "course_type": "Post-Matric Non-Degree Courses",
+            "academic_allowance": 5000,
+            "tuition_fee": 0,
+            "total_amount": 5000
+        }
+    ],
+    "eligibility": [
+        "Applicant must be an Indian citizen.",
+        "Applicant must belong to OBC, EBC or DNT category.",
+        "Applicant must be permanently settled in the concerned State or Union Territory.",
+        "Applicant must have passed matriculation, higher secondary or equivalent examination.",
+        "Applicant must be studying in a recognized institution.",
+        "Annual family income should not exceed ₹2,50,000.",
+        "Students pursuing correspondence or online courses are also eligible.",
+        "Applicant must not receive another scholarship or stipend simultaneously."
+    ],
+    "exclusions": [
+        "Students pursuing the same stage of education in a different subject.",
+        "Students who completed one professional course and pursue another professional course.",
+        "Students violating scholarship conditions.",
+        "Students providing false information."
+    ],
+    "scholarship_conditions": [
+        "Minimum 75% attendance required for renewal.",
+        "Scholarship may be cancelled for misconduct.",
+        "Scholarship may be cancelled for false declarations.",
+        "Aadhaar authentication is mandatory for renewal.",
+        "Scholarship holder cannot receive another scholarship simultaneously."
+    ],
+    "institution_types": [
+        "Institutions of National Importance",
+        "Central Universities",
+        "State Universities",
+        "UGC Recognized Colleges",
+        "Deemed Universities",
+        "Private Universities recognized by State or Central Government",
+        "AICTE Approved Institutions",
+        "NMC Approved Institutions",
+        "Recognized Schools for Classes XI and XII",
+        "NCVT Affiliated Vocational Institutes"
+    ],
+    "freeship_card": {
+        "available": true,
+        "description": "Eligible students may receive a Freeship Card allowing admission without pre-payment of tuition and hostel fees."
+    },
+    "documents_required": [
+        "Aadhaar Card",
+        "Passport-size Photograph",
+        "Educational Qualification Marksheets or Certificates",
+        "Income Certificate",
+        "Domicile Certificate",
+        "Caste or Community Certificate",
+        "Disability Certificate (if applicable)",
+        "Bank Account Details"
+    ],
+    "application_mode": "Online",
+    "application_process": {
+        "online": [
+            {
+                "step": 1,
+                "title": "Visit National Scholarship Portal",
+                "description": "Open the National Scholarship Portal."
+            },
+            {
+                "step": 2,
+                "title": "New Registration",
+                "description": "Register as a new applicant."
+            },
+            {
+                "step": 3,
+                "title": "Login",
+                "description": "Login using Application ID and Password."
+            },
+            {
+                "step": 4,
+                "title": "Select Scholarship",
+                "description": "Choose PM-YASASVI Post-Matric Scholarship."
+            },
+            {
+                "step": 5,
+                "title": "Fill Application Form",
+                "description": "Enter personal, educational and income details."
+            },
+            {
+                "step": 6,
+                "title": "Upload Documents",
+                "description": "Upload required supporting documents."
+            },
+            {
+                "step": 7,
+                "title": "Submit Application",
+                "description": "Review and submit the application."
+            }
+        ],
+        "offline": []
+    },
+    "application_timeline": {
+        "registration_opens": "1 April",
+        "registration_closes": "30 June",
+        "institution_verification": "31 July",
+        "state_verification": "15 August",
+        "central_assistance_release": "31 August",
+        "scholarship_disbursement": "30 September"
+    },
+    "fund_disbursement": {
+        "method": "Direct Benefit Transfer",
+        "recipient": "Student Bank Account",
+        "aadhaar_based_payment": true
+    },
+    "faq": [
+        {
+            "question": "Who can apply?",
+            "answer": "OBC, EBC and DNT students pursuing recognized post-matric or higher education courses."
+        },
+        {
+            "question": "What is the income limit?",
+            "answer": "Annual family income should not exceed ₹2,50,000."
+        },
+        {
+            "question": "Can correspondence students apply?",
+            "answer": "Yes, eligible correspondence and online students can apply."
+        },
+        {
+            "question": "How is the scholarship paid?",
+            "answer": "Scholarship is paid directly through DBT into the student's bank account."
+        },
+        {
+            "question": "Can a student hold another scholarship simultaneously?",
+            "answer": "No, students cannot receive another scholarship or stipend simultaneously."
+        }
+    ],
+    "official_url": "https://socialjustice.gov.in",
+    "application_url": "https://scholarships.gov.in",
+    "portal_name": "National Scholarship Portal",
+    "priority_score": 8,
+    "title": "PM-YASASVI: Post-Matric Scholarship for OBC, EBC and DNT Students"
+}

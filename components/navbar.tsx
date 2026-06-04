@@ -14,14 +14,20 @@ import {
   CheckSquare, 
   LayoutDashboard,
   Settings,
-  LogIn
+  LogIn,
+  Bookmark,
+  GitCompare,
+  BookOpen
 } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 const navItems = [
   { href: "/", label: "Home", icon: Home },
-  { href: "/chat", label: "Chat", icon: MessageSquare },
+  { href: "/schemes", label: "Popular Schemes", icon: BookOpen },
   { href: "/eligibility", label: "Eligibility", icon: CheckSquare },
+  { href: "/compare", label: "Compare", icon: GitCompare },
+  { href: "/chat", label: "Chat", icon: MessageSquare },
+  { href: "/saved", label: "Saved", icon: Bookmark },
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
   { href: "/settings", label: "Settings", icon: Settings },
 ]

@@ -1,0 +1,196 @@
+{
+    "id": "top-class-education-for-scheduled-caste-students",
+    "slug": "top-class-education-for-scheduled-caste-students",
+    "scheme_name": "Top Class Education For Scheduled Caste Students",
+    "abbreviation": "TCE-SC",
+    "aliases": [
+        "Top Class Education Scheme",
+        "SC Top Class Scholarship",
+        "Top Class Education For SC Students",
+        "Scheduled Caste Higher Education Scholarship"
+    ],
+    "scheme_under": "Ministry of Social Justice and Empowerment",
+    "description": "A scholarship scheme for Scheduled Caste students pursuing full-time studies beyond Class 12 in notified institutions.",
+    "overview": "The Top Class Education for Scheduled Caste Students Scheme supports meritorious SC students pursuing higher education in notified institutions by providing full tuition fee support, living expenses, books and stationery allowance, and one-time computer assistance. The annual family income of the applicant must not exceed ₹8 lakh.",
+    "ministry": "Ministry of Social Justice and Empowerment",
+    "scheme_type": "Central Government",
+    "status": "Active",
+    "launch_date": "",
+    "last_updated": "2026-05-30",
+    "category": [
+        "Education",
+        "Scholarship",
+        "Higher Education"
+    ],
+    "tags": [
+        "Scheduled Caste",
+        "Scholarship",
+        "Higher Education",
+        "Tuition Fee",
+        "Student Support",
+        "NSP"
+    ],
+    "keywords": [
+        "top class education",
+        "scheduled caste scholarship",
+        "sc scholarship",
+        "higher education assistance",
+        "tuition fee support",
+        "nsp scholarship"
+    ],
+    "target_beneficiaries": [
+        "Scheduled Caste Students"
+    ],
+    "gender": [
+        "All"
+    ],
+    "state": [
+        "All"
+    ],
+    "social_categories": [
+        "SC"
+    ],
+    "education_levels": [
+        "Undergraduate",
+        "Postgraduate",
+        "Professional Course"
+    ],
+    "course_levels": [
+        "Undergraduate",
+        "Postgraduate",
+        "Professional Course"
+    ],
+    "income_limit": 800000,
+    "family_income_limit": 800000,
+    "minimum_marks_required": null,
+    "age_criteria": {
+        "minimum_age": null,
+        "maximum_age": null
+    },
+    "occupation_categories": [
+        "Student"
+    ],
+    "eligibility_tags": [
+        "SC",
+        "Student",
+        "Higher Education",
+        "Income Below 8 Lakh"
+    ],
+    "minority_eligible": false,
+    "disability_eligible": true,
+    "quick_summary": "Scholarship for Scheduled Caste students pursuing higher education with annual family income up to ₹8 lakh.",
+    "max_benefit_amount": 245000,
+    "application_deadline": "",
+    "benefits": [
+        {
+            "title": "Tuition Fee Support",
+            "description": "Full tuition fee and non-refundable charges. Ceiling of ₹2,00,000 per annum per student for private sector institutions."
+        },
+        {
+            "title": "Commercial Pilot Training Support",
+            "description": "Full tuition fee and non-refundable charges up to ₹3,72,000 per annum for Commercial Pilot Training and Type Rating Courses."
+        },
+        {
+            "title": "Living Expenses",
+            "amount": 36000,
+            "description": "₹3,000 per month per student."
+        },
+        {
+            "title": "Books and Stationery",
+            "amount": 5000,
+            "description": "₹5,000 per annum per student."
+        },
+        {
+            "title": "Computer/Laptop Assistance",
+            "amount": 45000,
+            "description": "One-time assistance for computer/laptop with accessories including UPS and printer."
+        }
+    ],
+    "eligibility": [
+        "Applicant must be a Scheduled Caste (SC) student.",
+        "Applicant must be pursuing studies beyond Class 12.",
+        "Applicant must be admitted to a full-time course in a notified institution.",
+        "Annual family income from all sources must not exceed ₹8,00,000."
+    ],
+    "renewal_conditions": [
+        "Scholarship will continue till completion of the course subject to satisfactory academic performance."
+    ],
+    "exclusions": [
+        "Benefits will not be provided to more than two siblings from the same family."
+    ],
+    "documents_required": [
+        "Income Certificate",
+        "Domicile Certificate",
+        "Self-attested Degree/Mark Sheet of Last Qualifying Examination",
+        "Current Year Fee Receipt",
+        "Bank Account Details",
+        "Aadhaar Card",
+        "Bonafide Student Certificate",
+        "Recent Passport Size Photograph",
+        "Scheduled Caste Certificate",
+        "Declaration Certificate issued by HoD or Competent Authority"
+    ],
+    "application_mode": "Online",
+    "application_process": {
+        "online": [
+            {
+                "step": 1,
+                "title": "Register on National Scholarship Portal",
+                "description": "Visit the National Scholarship Portal and complete new registration."
+            },
+            {
+                "step": 2,
+                "title": "Generate Application ID",
+                "description": "Fill registration details and obtain Application ID and password."
+            },
+            {
+                "step": 3,
+                "title": "Login to NSP",
+                "description": "Login using Application ID and password and complete OTP verification."
+            },
+            {
+                "step": 4,
+                "title": "Fill Application Form",
+                "description": "Enter personal, academic, income and bank details."
+            },
+            {
+                "step": 5,
+                "title": "Upload Documents",
+                "description": "Upload all required certificates and supporting documents."
+            },
+            {
+                "step": 6,
+                "title": "Submit Application",
+                "description": "Review the application carefully and click Final Submit."
+            }
+        ],
+        "offline": []
+    },
+    "faq": [
+        {
+            "question": "Who can apply for this scholarship?",
+            "answer": "Scheduled Caste students pursuing full-time studies beyond Class 12 in notified institutions."
+        },
+        {
+            "question": "What is the maximum annual family income allowed?",
+            "answer": "The annual family income must not exceed ₹8,00,000."
+        },
+        {
+            "question": "Can more than two siblings from a family receive benefits?",
+            "answer": "No. Benefits are restricted to a maximum of two siblings from the same family."
+        },
+        {
+            "question": "Is the scholarship renewable?",
+            "answer": "Yes. The scholarship continues until completion of the course subject to satisfactory academic performance."
+        },
+        {
+            "question": "How is the scholarship amount disbursed?",
+            "answer": "The scholarship amount is transferred directly to the beneficiary through the prescribed payment mechanism."
+        }
+    ],
+    "official_url": "https://scholarships.gov.in/",
+    "application_url": "https://scholarships.gov.in/",
+    "portal_name": "National Scholarship Portal",
+    "priority_score": 9,
+    "title": "Top Class Education For Scheduled Caste Students"
+}
