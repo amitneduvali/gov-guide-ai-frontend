@@ -1,11 +1,28 @@
 import os
 import json
 
-SCHEMES_FOLDER = "data/schemes"
+# Get backend directory path
+BASE_DIR = os.path.dirname(
+    os.path.dirname(
+        os.path.abspath(__file__)
+    )
+)
+
+# Absolute path to backend/data/schemes
+SCHEMES_FOLDER = os.path.join(
+    BASE_DIR,
+    "data",
+    "schemes"
+)
 
 
 def load_all_schemes():
     schemes = []
+
+    if not os.path.exists(SCHEMES_FOLDER):
+        raise FileNotFoundError(
+            f"Schemes folder not found: {SCHEMES_FOLDER}"
+        )
 
     for file_name in os.listdir(SCHEMES_FOLDER):
 
@@ -16,7 +33,11 @@ def load_all_schemes():
                 file_name
             )
 
-            with open(file_path, "r", encoding="utf-8") as file:
+            with open(
+                file_path,
+                "r",
+                encoding="utf-8"
+            ) as file:
 
                 scheme_data = json.load(file)
 
