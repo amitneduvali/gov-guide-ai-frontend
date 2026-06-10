@@ -25,20 +25,30 @@ class ProfileExtractor:
         profile["is_other_person"] = is_other_person
 
         # 2. Education keywords processing (implies occupation = Student)
-        education_keywords = {
-            "intermediate": "Intermediate",
-            "graduation": "Graduation",
-            "degree": "Graduation",
-            "btech": "Graduation",
-            "post graduation": "Post Graduation",
-            "post-graduation": "Post Graduation",
-            "matric": "Secondary",
-            "school": "Secondary"
-        }
+        education_mapping = [
+            ("post-graduation", "Postgraduate"),
+            ("post graduation", "Postgraduate"),
+            ("postgraduate", "Postgraduate"),
+            ("post graduate", "Postgraduate"),
+            ("undergraduate", "Graduate"),
+            ("graduation", "Graduate"),
+            ("graduate", "Graduate"),
+            ("bachelor", "Graduate"),
+            ("master", "Postgraduate"),
+            ("diploma", "Diploma"),
+            ("intermediate", "12th"),
+            ("twelfth", "12th"),
+            ("12th", "12th"),
+            ("tenth", "10th"),
+            ("matric", "10th"),
+            ("10th", "10th"),
+            ("degree", "Graduate"),
+            ("btech", "Graduate")
+        ]
 
         has_education = False
-        for key, value in education_keywords.items():
-            if key in text:
+        for key, value in education_mapping:
+            if re.search(r'\b' + re.escape(key) + r'\b', text):
                 profile["education_level"] = value
                 profile["occupation"] = "Student"
                 has_education = True

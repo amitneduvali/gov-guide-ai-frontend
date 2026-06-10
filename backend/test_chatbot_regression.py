@@ -135,5 +135,98 @@ class TestChatbotRegression(unittest.TestCase):
                 success = any(sub.lower() in matched_name.lower() for sub in expected_substrings)
                 self.assertTrue(success, f"Fuzzy query '{query}' matched '{matched_name}', but expected one of {expected_substrings}")
 
+    def test_batch_a_logic_fixes(self):
+        """
+        Verify the fixes for Batch A:
+        1. Intent Routing (Documents, Eligibility, Benefits, Amount)
+        2. Greeting Detection
+        3. Profile Hallucination Fix
+        4. Category Search
+        5. Recommendation Engine Fix
+        6. Education Memory Extraction and Normalization
+        """
+        # 1. Intent Routing
+        # A. Documents Query
+        res_docs = json.loads(self.gemini_service.generate_response("Documents required for PM Kisan", None))
+        self.assertIn("schemes", res_docs)
+        self.assertEqual(len(res_docs["schemes"]), 1)
+        self.assertIn("required documents for", res_docs["message"].lower())
+        self.assertNotIn("eligibility criteria", res_docs["message"].lower())
+        self.assertNotIn("key benefits", res_docs["message"].lower())
+        
+        # B. Eligibility Query
+        res_elig = json.loads(self.gemini_service.generate_response("Eligibility for Stand Up India", None))
+        self.assertIn("schemes", res_elig)
+        self.assertEqual(len(res_elig["schemes"]), 1)
+        self.assertIn("eligibility criteria for", res_elig["message"].lower())
+        self.assertNotIn("key benefits", res_elig["message"].lower())
+        self.assertNotIn("required documents", res_elig["message"].lower())
+        
+        # C. Benefits Query
+        res_ben = json.loads(self.gemini_service.generate_response("Benefits of PM Kisan", None))
+        self.assertIn("schemes", res_ben)
+        self.assertEqual(len(res_ben["schemes"]), 1)
+        self.assertIn("benefits of", res_ben["message"].lower())
+        self.assertNotIn("eligibility criteria", res_ben["message"].lower())
+        self.assertNotIn("required documents", res_ben["message"].lower())
+        
+        # D. Amount Query
+        res_amt = json.loads(self.gemini_service.generate_response("Scholarship amount under Pragati", None))
+        self.assertIn("schemes", res_amt)
+        self.assertEqual(len(res_amt["schemes"]), 1)
+        self.assertIn("amount-related information for", res_amt["message"].lower())
+        self.assertIn("50,000", res_amt["message"])
+        
+        # 2. Greeting Detection
+        res_greet = json.loads(self.gemini_service.generate_response("hi", None))
+        self.assertIn("Hello! I am GovGuide AI", res_greet["message"])
+        self.assertNotIn("schemes", res_greet)
+        
+        # 3. Profile Hallucination Fix
+        res_empty_profile = json.loads(self.gemini_service.generate_response("Am I eligible for PM Kisan", None))
+        self.assertIn("i don't have enough information yet", res_empty_profile["message"].lower())
+        self.assertNotIn("based on your profile", res_empty_profile["message"].lower())
+        
+        # 4. Category Search Fix
+        res_farmers = json.loads(self.gemini_service.generate_response("Farmer schemes", None))
+        self.assertIn("schemes", res_farmers)
+        self.assertEqual(len(res_farmers["schemes"]), 3)
+        self.assertNotIn("scheme not found", res_farmers["message"].lower())
+        
+        res_students = json.loads(self.gemini_service.generate_response("Student schemes", None))
+        self.assertIn("schemes", res_students)
+        self.assertEqual(len(res_students["schemes"]), 4) # Pragati-diploma, Pragati-degree, central sector, nsp
+        
+        res_women = json.loads(self.gemini_service.generate_response("Women schemes", None))
+        self.assertIn("schemes", res_women)
+        self.assertEqual(len(res_women["schemes"]), 3) # Stand Up India, Pragati-diploma, Pragati-degree
+        
+        # 5. Recommendation Engine Fix
+        # Incomplete profile (no occupation/state/income) -> no recommendation in message
+        res_incomp = json.loads(self.gemini_service.generate_response("Am I eligible for PM Kisan", {"age": 25}))
+        self.assertNotIn("you may qualify for", res_incomp["message"].lower())
+        
+        # Complete profile -> recommendations present
+        full_profile = {"occupation": "Farmer", "state": "Telangana", "income": 50000, "age": 30, "gender": "Male", "land_required": "Yes"}
+        res_comp = json.loads(self.gemini_service.generate_response("Am I eligible for PM Kisan", full_profile))
+        self.assertIn("schemes", res_comp)
+        
+        # 6. Education Memory Fix
+        from services.profile_extractor import ProfileExtractor
+        from services.eligibility_service import EligibilityService
+        
+        ext_diploma = ProfileExtractor.extract_profile("I am a diploma student")
+        self.assertEqual(ext_diploma.get("education_level"), "Diploma")
+        self.assertEqual(ext_diploma.get("occupation"), "Student")
+        
+        norm_diploma = EligibilityService._normalize_profile(ext_diploma)
+        self.assertEqual(norm_diploma.get("education"), "diploma")
+        
+        ext_10 = ProfileExtractor.extract_profile("I passed 10th class")
+        self.assertEqual(ext_10.get("education_level"), "10th")
+        
+        norm_10 = EligibilityService._normalize_profile(ext_10)
+        self.assertEqual(norm_10.get("education"), "high school")
+
 if __name__ == "__main__":
     unittest.main()

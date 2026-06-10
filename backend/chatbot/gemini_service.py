@@ -176,21 +176,96 @@ class GeminiService:
         try:
             # 1. Fetch all available schemes
             all_schemes = SchemeModel.get_all_schemes()
+
+            # Greeting Detection
+            clean_query = re.sub(r'[^\w\s]', '', user_query.lower()).strip()
+            greetings = {"hi", "hello", "hey", "hi there", "hello there", "hey there"}
+            if clean_query in greetings:
+                greeting_text = (
+                    "Hello! I am GovGuide AI.\n\n"
+                    "I can help with:\n"
+                    "• Find government schemes\n"
+                    "• Check eligibility\n"
+                    "• Required documents\n"
+                    "• Benefits\n"
+                    "• Scheme comparison\n\n"
+                    "Try asking:\n\n"
+                    "* PM Kisan\n"
+                    "* Scholarships for diploma students\n"
+                    "* Farmer schemes"
+                )
+                return json.dumps({"message": greeting_text})
+
+            # Category Search detection
+            q_clean = clean_query.strip()
+            farmer_phrases = {
+                "farmer schemes", "farmers schemes", "schemes for farmers", "farmer scheme", "farmers scheme",
+                "farmer yojana", "farmers yojana", "schemes for farmer", "agriculture schemes", "agricultural schemes"
+            }
+            student_phrases = {
+                "student schemes", "students schemes", "schemes for students", "student scheme", "students scheme",
+                "student yojana", "students yojana", "schemes for student", "scholarship schemes", "scholarships for students",
+                "student scholarships", "scholarship scheme", "student schemes yojana", "student scheme yojana"
+            }
+            women_phrases = {
+                "women schemes", "womens schemes", "schemes for women", "women scheme", "womens scheme",
+                "women yojana", "womens yojana", "girl schemes", "girl scheme", "female schemes", "female scheme",
+                "schemes for girls", "schemes for women", "schemes for female", "girl student schemes"
+            }
+
+            is_farmer_cat = q_clean in farmer_phrases
+            is_student_cat = q_clean in student_phrases
+            is_women_cat = q_clean in women_phrases
+
+            if is_farmer_cat:
+                cat_schemes = []
+                for s_id in ["pm-kisan", "pradhan-mantri-fasal-bima-yojana", "kisan-credit-card"]:
+                    for s in all_schemes:
+                        if s.get("id") == s_id or s.get("slug") == s_id:
+                            cat_schemes.append(s)
+                            break
+                return ResponseBuilder.build_category_response("Farmers", cat_schemes)
+
+            if is_student_cat:
+                cat_schemes = []
+                for s_id in ["pragati-scholarship-diploma", "pragati-scholarship-degree", "csss-cus", "national-scholarship-portal"]:
+                    for s in all_schemes:
+                        if s.get("id") == s_id or s.get("slug") == s_id:
+                            cat_schemes.append(s)
+                            break
+                return ResponseBuilder.build_category_response("Students", cat_schemes)
+
+            if is_women_cat:
+                cat_schemes = []
+                for s_id in ["stand-up-india", "pragati-scholarship-diploma", "pragati-scholarship-degree"]:
+                    for s in all_schemes:
+                        if s.get("id") == s_id or s.get("slug") == s_id:
+                            cat_schemes.append(s)
+                            break
+                return ResponseBuilder.build_category_response("Women", cat_schemes)
             
-            # 2. Document and general eligibility queries
-            doc_triggers = ["documents", "required documents", "what documents", "papers needed", "papers"]
+            # 2. Document, eligibility, benefits, and amount queries
+            doc_triggers = ["documents", "required documents", "what documents", "papers needed", "papers", "documents required"]
+            eligibility_triggers = ["eligibility criteria", "eligibility", "eligible", "criteria", "requirements", "who can apply", "who is eligible", "qualify", "who can"]
+            benefits_triggers = ["benefits of", "benefits", "what will i get", "benefit", "advantages", "what does it offer", "what are the benefits"]
+            amount_triggers = ["amount", "scholarship amount", "sum", "grant", "financial assistance", "how much", "money"]
+
             is_doc_query = any(re.search(r'\b' + re.escape(t) + r'\b', user_query.lower()) for t in doc_triggers)
+            is_eligibility_query = any(re.search(r'\b' + re.escape(t) + r'\b', user_query.lower()) for t in eligibility_triggers)
+            is_benefits_query = any(re.search(r'\b' + re.escape(t) + r'\b', user_query.lower()) for t in benefits_triggers)
+            is_amount_query = any(re.search(r'\b' + re.escape(t) + r'\b', user_query.lower()) for t in amount_triggers)
             
             # Detect personal eligibility vs general info
             personal_triggers = ["am i", "can i", "my", "check my", "check if i", "eligible for me", "qualify for me"]
             is_personal_check = any(re.search(r'\b' + re.escape(t) + r'\b', user_query.lower()) for t in personal_triggers)
             
-            # Clean query for scheme matching: strip document, eligibility, and general info triggers
-            info_words = [
-                "required documents", "what documents", "papers needed", "documents required", "documents", "papers",
-                "eligibility criteria", "eligibility", "eligible", "criteria", "requirements", "who can apply", "who is eligible", "qualify",
-                "who can"
+            # Clean query for scheme matching: strip info triggers and noise/preposition/prefix words
+            noise_prepositions = [
+                "tell me about", "tell me", "show me", "tell", "show", "me",
+                "under", "of", "for", "in", "on", "at", "to", "about", 
+                "the", "a", "an", "what", "is", "explain", "details", "info"
             ]
+            info_words = doc_triggers + eligibility_triggers + benefits_triggers + amount_triggers + noise_prepositions
             clean_query = user_query.lower()
             for w in sorted(info_words, key=len, reverse=True):
                 clean_query = re.sub(r'\b' + re.escape(w) + r'\b', ' ', clean_query)
@@ -199,12 +274,17 @@ class GeminiService:
             matched_scheme = find_matching_scheme(clean_query, all_schemes)
             
             # Decide routing:
-            # If we matched a scheme:
-            # - If it's a doc query: show details (never trigger eligibility flow)
-            # - If it's NOT a personal check: show details (e.g. "Who can apply...", "PM Kisan eligibility")
-            # - Otherwise: run eligibility flow (personal check)
             if matched_scheme:
-                if is_doc_query or not is_personal_check:
+                if is_doc_query:
+                    python_response_str = ResponseBuilder.build_scheme_intent_response(matched_scheme, "documents")
+                elif is_benefits_query:
+                    python_response_str = ResponseBuilder.build_scheme_intent_response(matched_scheme, "benefits")
+                elif is_amount_query:
+                    python_response_str = ResponseBuilder.build_scheme_intent_response(matched_scheme, "amount")
+                elif is_eligibility_query and not is_personal_check:
+                    python_response_str = ResponseBuilder.build_scheme_intent_response(matched_scheme, "eligibility")
+                elif not is_personal_check:
+                    # Default: return full scheme details
                     python_response_str = ResponseBuilder.build_scheme_details_response(matched_scheme)
                 else:
                     # Personal eligibility flow for matched scheme
@@ -239,6 +319,16 @@ Your task is to take the following factual message prepared by our system and po
 2. DO NOT add any extra schemes or details that are NOT listed in the raw response.
 3. Keep the tone extremely polite, conversational, and helpful.
 """
+                    if is_doc_query or is_eligibility_query or is_benefits_query or is_amount_query:
+                        prompt += "\n4. You MUST keep ONLY the requested section details (Documents, Eligibility, Benefits, or Amount details) as listed in the system message. DO NOT add other sections if they are not in the system message."
+                    
+                    has_profile_data = user_profile and any(
+                        user_profile.get(f) and str(user_profile.get(f)).strip() != "" and str(user_profile.get(f)).strip().upper() != "N/A"
+                        for f in ["gender", "state", "occupation", "income", "category", "education_level", "land_required", "age"]
+                    )
+                    if not has_profile_data:
+                        prompt += "\n5. Since we have no profile details, DO NOT use phrases like 'Based on your profile' or 'Based on your verified profile'. If the system message says 'I don't have enough information yet', keep that phrasing."
+
                     response = self.model.generate_content(prompt)
                     if response and response.text:
                         python_response_json["message"] = response.text

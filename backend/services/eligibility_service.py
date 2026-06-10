@@ -88,11 +88,13 @@ class EligibilityService:
             p["education"] = "post graduate"
         elif "doctor" in edu_raw or "phd" in edu_raw:
             p["education"] = "doctorate"
+        elif "diploma" in edu_raw:
+            p["education"] = "diploma"
         elif "grad" in edu_raw or "btech" in edu_raw or "degree" in edu_raw or "ug" in edu_raw or "bachelor" in edu_raw:
             p["education"] = "graduate"
         elif "higher secondary" in edu_raw or "12" in edu_raw or "twelfth" in edu_raw or "intermediate" in edu_raw or "inter" in edu_raw:
             p["education"] = "higher secondary"
-        elif "high school" in edu_raw or "secondary" in edu_raw or "10" in edu_raw or "tenth" in edu_raw:
+        elif "high school" in edu_raw or "secondary" in edu_raw or "10" in edu_raw or "tenth" in edu_raw or "matric" in edu_raw:
             p["education"] = "high school"
         elif "middle" in edu_raw or "class 8" in edu_raw or "8th" in edu_raw or "eight" in edu_raw:
             p["education"] = "middle school"
@@ -322,6 +324,10 @@ class EligibilityService:
                             break
                     elif user_edu_lower == "higher secondary":
                         if re.search(r'\b(class|standard|std)\s+(11|12)\b', se) or "11th" in se or "12th" in se or any(w in se for w in ["intermediate", "diploma", "iti", "polytechnic"]):
+                            matched = True
+                            break
+                    elif user_edu_lower == "diploma":
+                        if any(w in se for w in ["diploma", "polytechnic", "iti", "technical", "higher secondary", "12th", "graduate"]):
                             matched = True
                             break
                     elif user_edu_lower == "graduate":
