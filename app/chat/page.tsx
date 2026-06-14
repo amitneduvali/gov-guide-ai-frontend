@@ -56,6 +56,65 @@ function getSimilarityRatio(a: string, b: string): number {
   return 1.0 - getLevenshteinDistance(a, b) / maxLength;
 }
 
+function reconstructSessionsFromHistory(history: any[]): ChatSession[] {
+  if (!history || history.length === 0) return []
+
+  const sessionsList: ChatSession[] = []
+  let currentSession: ChatSession | null = null
+
+  // Sort history by timestamp ascending
+  const sortedHistory = [...history].sort((a, b) => 
+    new Date(a.timestamp).getTime() - new Date(b.timestamp).getTime()
+  )
+
+  for (const item of sortedHistory) {
+    const itemTime = new Date(item.timestamp)
+    
+    // Start a new session if no current session or gap > 30 minutes
+    const startNewSession = !currentSession || 
+      (itemTime.getTime() - currentSession.updatedAt.getTime() > 30 * 60 * 1000)
+
+    if (startNewSession) {
+      const sessionId = item._id || itemTime.getTime().toString()
+      currentSession = {
+        id: sessionId,
+        title: item.user_message.slice(0, 30) + (item.user_message.length > 30 ? '...' : ''),
+        messages: [
+          {
+            id: "welcome_" + sessionId,
+            role: "assistant",
+            content: "Hello! I am GovGuide AI. Ask me about government schemes, eligibility, loans, subsidies, scholarships, or benefits.",
+            timestamp: new Date(itemTime.getTime() - 1000)
+          }
+        ],
+        createdAt: new Date(itemTime.getTime() - 1000),
+        updatedAt: itemTime
+      }
+      sessionsList.push(currentSession)
+    }
+
+    if (currentSession) {
+      currentSession.messages.push({
+        id: (item._id || Date.now().toString()) + "_user",
+        role: "user",
+        content: item.user_message,
+        timestamp: itemTime
+      })
+
+      currentSession.messages.push({
+        id: (item._id || Date.now().toString()) + "_assistant",
+        role: "assistant",
+        content: item.ai_response,
+        timestamp: itemTime
+      })
+
+      currentSession.updatedAt = itemTime
+    }
+  }
+
+  return sessionsList.reverse()
+}
+
 export default function ChatPage() {
   const router = useRouter()
   const [sessions, setSessions] = useState<ChatSession[]>([])
@@ -73,33 +132,58 @@ export default function ChatPage() {
     const token = localStorage.getItem("token")
     if (!token) {
       router.push("/login")
+      return
     }
 
-    // Load sessions from localStorage
-    const saved = localStorage.getItem("chat_sessions")
-    if (saved) {
+    const fetchHistory = async () => {
       try {
-        const parsed = JSON.parse(saved)
-        const parsedSessions = parsed.map((s: any) => ({
-          ...s,
-          createdAt: new Date(s.createdAt),
-          updatedAt: new Date(s.updatedAt),
-          messages: s.messages.map((m: any) => ({ ...m, timestamp: new Date(m.timestamp) }))
-        }))
-        setSessions(parsedSessions)
-        
-        // Dynamic opening of sessions via URL search param
-        const params = new URLSearchParams(window.location.search)
-        const sessionParam = params.get("session")
-        if (sessionParam && parsedSessions.some((s: any) => s.id === sessionParam)) {
-          setActiveSessionId(sessionParam)
-        } else {
-          setActiveSessionId(null)
+        const historyData = await apiService.getChatHistory()
+        if (historyData && historyData.length > 0) {
+          const loadedSessions = reconstructSessionsFromHistory(historyData)
+          setSessions(loadedSessions)
+          
+          // Dynamic opening of sessions via URL search param
+          const params = new URLSearchParams(window.location.search)
+          const sessionParam = params.get("session")
+          if (sessionParam && loadedSessions.some((s: any) => s.id === sessionParam)) {
+            setActiveSessionId(sessionParam)
+          } else if (loadedSessions.length > 0) {
+            setActiveSessionId(loadedSessions[0].id)
+          }
+          return
         }
-      } catch (e) {
-        console.error("Failed to parse sessions", e)
+      } catch (err) {
+        console.error("Failed to fetch history from backend, falling back to localStorage:", err)
+      }
+
+      // Load sessions from localStorage fallback
+      const saved = localStorage.getItem("chat_sessions")
+      if (saved) {
+        try {
+          const parsed = JSON.parse(saved)
+          const parsedSessions = parsed.map((s: any) => ({
+            ...s,
+            createdAt: new Date(s.createdAt),
+            updatedAt: new Date(s.updatedAt),
+            messages: s.messages.map((m: any) => ({ ...m, timestamp: new Date(m.timestamp) }))
+          }))
+          setSessions(parsedSessions)
+          
+          // Dynamic opening of sessions via URL search param
+          const params = new URLSearchParams(window.location.search)
+          const sessionParam = params.get("session")
+          if (sessionParam && parsedSessions.some((s: any) => s.id === sessionParam)) {
+            setActiveSessionId(sessionParam)
+          } else {
+            setActiveSessionId(null)
+          }
+        } catch (e) {
+          console.error("Failed to parse sessions", e)
+        }
       }
     }
+
+    fetchHistory()
   }, [router])
 
   // Save sessions to localStorage whenever they change
@@ -110,6 +194,63 @@ export default function ChatPage() {
       localStorage.removeItem("chat_sessions")
     }
   }, [sessions])
+
+  const handleResetProfile = async () => {
+    // 1. Clear saved profile locally
+    localStorage.removeItem("user_profile")
+    window.dispatchEvent(new Event("profileUpdated"))
+
+    // 2. Clear eligibility memory by sending reset to backend
+    setIsLoading(true)
+    try {
+      const responseText = await apiService.sendMessage("reset")
+      
+      const systemMsg: Message = {
+        id: Date.now().toString(),
+        role: "assistant",
+        content: `🔄 Reset Profile & Eligibility Memory Successful:\n\n${responseText}`,
+        timestamp: new Date()
+      }
+
+      let currentSessionId = activeSessionId
+      if (!currentSessionId) {
+        currentSessionId = Date.now().toString()
+        const newSession: ChatSession = {
+          id: currentSessionId,
+          title: "Profile Reset",
+          messages: [
+            {
+              id: "welcome",
+              role: "assistant",
+              content: "Hello! I am GovGuide AI. Ask me about government schemes, eligibility, loans, subsidies, scholarships, or benefits.",
+              timestamp: new Date()
+            },
+            systemMsg
+          ],
+          createdAt: new Date(),
+          updatedAt: new Date()
+        }
+        setSessions(prev => [newSession, ...prev])
+        setActiveSessionId(currentSessionId)
+      } else {
+        setSessions(prev => prev.map(s => {
+          if (s.id === currentSessionId) {
+            return {
+              ...s,
+              messages: [...s.messages, systemMsg],
+              updatedAt: new Date()
+            }
+          }
+          return s
+        }))
+      }
+    } catch (err) {
+      console.error("Failed to reset eligibility memory on backend:", err)
+      alert("Profile cleared locally, but failed to reset eligibility memory on the server.")
+    } finally {
+      setIsLoading(false)
+    }
+  }
 
   useEffect(() => {
     // Smooth scroll to the bottom of the message viewport
@@ -565,6 +706,15 @@ ${eligibilityText}
           </div>
 
           <div className="flex items-center gap-2">
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={handleResetProfile}
+              className="gap-2 text-muted-foreground hover:text-foreground"
+            >
+              <span className="h-4 w-4 flex items-center justify-center">🔄</span>
+              <span className="hidden sm:inline">Reset Profile</span>
+            </Button>
             {activeMessages.length > 0 && (
               <Button
                 variant="ghost"
@@ -579,7 +729,7 @@ ${eligibilityText}
             <ThemeToggle />
           </div>
         </header>
-
+ 
         {/* Messages Area */}
         <div className="flex-1 overflow-y-auto px-4 py-6 scroll-smooth scrollbar-thin scrollbar-thumb-muted-foreground/30 scrollbar-track-transparent">
           {activeMessages.length === 0 ? (
@@ -605,9 +755,20 @@ ${eligibilityText}
             </div>
           )}
         </div>
-
+ 
         {/* Input Area */}
         <ChatInput onSend={handleSend} isLoading={isLoading} />
+      </div>
+
+      {/* Floating Hamburger for Mobile */}
+      <div className="fixed bottom-28 left-4 z-40 lg:hidden">
+        <Button
+          onClick={() => setSidebarOpen(true)}
+          size="icon"
+          className="h-12 w-12 rounded-full shadow-xl bg-primary text-primary-foreground hover:bg-primary/95 transition-transform duration-200 active:scale-95 border border-primary/20"
+        >
+          <Menu className="h-6 w-6" />
+        </Button>
       </div>
     </div>
   )

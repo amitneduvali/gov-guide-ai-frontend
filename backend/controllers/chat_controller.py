@@ -1,4 +1,6 @@
 from flask import request, jsonify
+import re
+import json
 from models.chat_model import ChatModel
 from chatbot.gemini_service import GeminiService
 from middleware.error_handler import APIError
@@ -51,6 +53,38 @@ class ChatController:
                 "status": "success",
                 "data": {
                     "response": "✅ Your session memory has been cleared successfully. You can now start a fresh eligibility check."
+                }
+            }), 200
+
+        # Check greeting intent first (highest priority)
+        # Do NOT update profile memory, profile scopes, eligibility state, recommendation state, or conversation state when greeting.
+        # Only save the chat message itself.
+        clean_query = re.sub(r'[^\w\s]', '', user_query.lower()).strip()
+        greetings = {"hi", "hello", "hey", "hi there", "hello there", "hey there", "good morning", "good afternoon", "good evening"}
+        if clean_query in greetings:
+            greeting_text = (
+                "Hello! I'm GovGuide AI.\n\n"
+                "I can help with:\n"
+                "• Find government schemes\n"
+                "• Check eligibility\n"
+                "• Required documents\n"
+                "• Benefits\n"
+                "• Scheme comparison\n\n"
+                "Try asking:\n\n"
+                "* PM Kisan\n"
+                "* Farmer schemes\n"
+                "* Scholarships for diploma students\n"
+                "* Documents required for Stand Up India"
+            )
+            ai_response = json.dumps({"message": greeting_text})
+            
+            user_id = str(current_user["_id"]) if current_user else None
+            ChatModel.save_message(user_id, user_query, ai_response)
+            
+            return jsonify({
+                "status": "success",
+                "data": {
+                    "response": ai_response
                 }
             }), 200
 

@@ -67,35 +67,43 @@ export default function HomePage() {
       
       <main className="flex-1">
         {/* Hero Section */}
-        <section className="relative overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-background to-accent/10" />
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-primary/20 via-transparent to-transparent" />
+        <section className="relative overflow-hidden lg:bg-transparent">
+          {/* Mobile Background Image & Overlay */}
+          <div 
+            className="absolute inset-0 bg-cover bg-center lg:hidden"
+            style={{ backgroundImage: "url('/national_welfare_banner.png')" }}
+          />
+          <div className="absolute inset-0 bg-black/60 lg:hidden" />
+          
+          {/* Desktop background gradients */}
+          <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-background to-accent/10 hidden lg:block" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-primary/20 via-transparent to-transparent hidden lg:block" />
           
           <div className="container relative mx-auto px-4 py-16 md:py-24 lg:py-28">
             <div className="grid lg:grid-cols-12 gap-12 items-center">
               {/* Left Column: Text & Stats */}
               <div className="lg:col-span-7 flex flex-col text-left">
                 <div className="flex items-center gap-3 mb-6">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-full bg-background p-1.5 shadow border border-border/80 glow">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-full bg-white lg:bg-background p-1.5 shadow border border-white/20 lg:border-border/80 glow">
                     <img
                       src="https://upload.wikimedia.org/wikipedia/commons/5/55/Emblem_of_India.svg"
                       alt="National Emblem of India"
                       className="h-full w-auto object-contain dark:invert"
                     />
                   </div>
-                  <Badge variant="secondary" className="px-3 py-1">
+                  <Badge variant="secondary" className="px-3 py-1 bg-white/10 text-white border-white/20 lg:bg-secondary lg:text-secondary-foreground lg:border-transparent">
                     <Sparkles className="mr-2 h-3.5 w-3.5 text-amber-500 animate-pulse" />
                     Official AI Government Services
                   </Badge>
                 </div>
                 
-                <h1 className="mb-6 text-4xl font-bold tracking-tight md:text-5xl lg:text-6xl text-left leading-[1.15]">
+                <h1 className="mb-6 text-4xl font-bold tracking-tight md:text-5xl lg:text-6xl text-left leading-[1.15] text-white lg:text-foreground">
                   National Portal for
                   <br />
                   <span className="gradient-text">AI Government Schemes</span>
                 </h1>
                 
-                <div className="mb-8 text-left text-base text-muted-foreground md:text-lg max-w-xl leading-relaxed h-[60px] sm:h-[84px] md:h-[60px]">
+                <div className="mb-8 text-left text-base text-slate-200 lg:text-muted-foreground md:text-lg max-w-xl leading-relaxed h-[60px] sm:h-[84px] md:h-[60px]">
                   One-stop AI eligibility checker and welfare advisor. Find{" "}
                   <TypeAnimation
                     sequence={[
@@ -107,7 +115,7 @@ export default function HomePage() {
                     ]}
                     wrapper="span"
                     speed={50}
-                    className="font-semibold text-foreground underline decoration-primary/30 underline-offset-4"
+                    className="font-semibold text-white lg:text-foreground underline decoration-primary/30 underline-offset-4"
                     repeat={Infinity}
                   />
                   {" "}tailored directly to your profile.
@@ -121,7 +129,7 @@ export default function HomePage() {
                     </Button>
                   </Link>
                   <Link href="/eligibility">
-                    <Button size="lg" variant="outline" className="w-full sm:w-auto gap-2 px-8 py-6 text-base transition-all duration-300 hover:scale-[1.05] hover:shadow-md active:scale-[0.97] bg-background">
+                    <Button size="lg" variant="outline" className="w-full sm:w-auto gap-2 px-8 py-6 text-base transition-all duration-300 hover:scale-[1.05] hover:shadow-md active:scale-[0.97] bg-white/10 text-white border-white/20 lg:bg-background lg:text-foreground lg:border-border">
                       Check Eligibility
                       <ArrowRight className="h-4 w-4" />
                     </Button>
@@ -132,39 +140,39 @@ export default function HomePage() {
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.5, duration: 0.8 }}
-                  className="mb-10 flex flex-col gap-1 text-sm text-muted-foreground border-l-2 border-primary/50 pl-4"
+                  className="mb-10 flex flex-col gap-1 text-sm text-slate-300 lg:text-muted-foreground border-l-2 border-primary/50 pl-4"
                 >
-                  <p className="font-medium text-foreground">Trusted AI for Indian Welfare Discovery</p>
-                  <p>Powered by AI + Government Data</p>
+                  <p className="font-medium text-white lg:text-foreground">Trusted AI for Indian Welfare Discovery</p>
+                  <p className="text-slate-300 lg:text-muted-foreground">Powered by AI + Government Data</p>
                 </motion.div>
 
                 {/* Left side stats - matching reference image */}
-                <div className="flex flex-wrap items-center gap-8 border-t border-border/60 pt-8 text-sm">
+                <div className="flex flex-wrap items-center gap-8 border-t border-white/20 lg:border-border/60 pt-8 text-sm">
                   <div className="flex flex-col">
-                    <span className="text-2xl font-bold text-foreground">
+                    <span className="text-2xl font-bold text-white lg:text-foreground">
                       <CountUp end={500} duration={2.5} />+
                     </span>
-                    <span className="text-[10px] text-muted-foreground uppercase tracking-wider font-semibold">Schemes Enrolled</span>
+                    <span className="text-[10px] text-slate-300 lg:text-muted-foreground uppercase tracking-wider font-semibold">Schemes Enrolled</span>
                   </div>
-                  <div className="h-8 w-px bg-border/60 hidden sm:block" />
+                  <div className="h-8 w-px bg-white/20 lg:bg-border/60 hidden sm:block" />
                   <div className="flex flex-col">
-                    <span className="text-2xl font-bold text-foreground">
+                    <span className="text-2xl font-bold text-white lg:text-foreground">
                       <CountUp end={28} duration={2.5} /> States
                     </span>
-                    <span className="text-[10px] text-muted-foreground uppercase tracking-wider font-semibold">Regional Coverage</span>
+                    <span className="text-[10px] text-slate-300 lg:text-muted-foreground uppercase tracking-wider font-semibold">Regional Coverage</span>
                   </div>
-                  <div className="h-8 w-px bg-border/60 hidden sm:block" />
+                  <div className="h-8 w-px bg-white/20 lg:bg-border/60 hidden sm:block" />
                   <div className="flex flex-col">
-                    <span className="text-2xl font-bold text-foreground">
+                    <span className="text-2xl font-bold text-white lg:text-foreground">
                       <CountUp end={24} duration={2.5} />/7 Live
                     </span>
-                    <span className="text-[10px] text-muted-foreground uppercase tracking-wider font-semibold">Instant AI Analysis</span>
+                    <span className="text-[10px] text-slate-300 lg:text-muted-foreground uppercase tracking-wider font-semibold">Instant AI Analysis</span>
                   </div>
                 </div>
               </div>
 
               {/* Right Column: Premium Banner Card */}
-              <div className="lg:col-span-5 relative group w-full max-w-md mx-auto lg:max-w-none">
+              <div className="lg:col-span-5 relative group w-full max-w-md mx-auto lg:max-w-none hidden lg:block">
                 <div className="absolute inset-0 bg-gradient-to-tr from-primary/20 via-accent/15 to-emerald-500/10 rounded-[2rem] blur-2xl group-hover:scale-105 transition-all duration-500 opacity-80" />
                 <Card className="relative overflow-hidden border-border/80 bg-background/50 backdrop-blur-xl rounded-[1.75rem] shadow-2xl transition-all duration-500 hover:scale-[1.02] hover:-translate-y-1 hover:border-primary/30">
                   <CardContent className="p-2">

@@ -179,10 +179,10 @@ class GeminiService:
 
             # Greeting Detection
             clean_query = re.sub(r'[^\w\s]', '', user_query.lower()).strip()
-            greetings = {"hi", "hello", "hey", "hi there", "hello there", "hey there"}
+            greetings = {"hi", "hello", "hey", "hi there", "hello there", "hey there", "good morning", "good afternoon", "good evening"}
             if clean_query in greetings:
                 greeting_text = (
-                    "Hello! I am GovGuide AI.\n\n"
+                    "Hello! I'm GovGuide AI.\n\n"
                     "I can help with:\n"
                     "• Find government schemes\n"
                     "• Check eligibility\n"
@@ -191,8 +191,9 @@ class GeminiService:
                     "• Scheme comparison\n\n"
                     "Try asking:\n\n"
                     "* PM Kisan\n"
+                    "* Farmer schemes\n"
                     "* Scholarships for diploma students\n"
-                    "* Farmer schemes"
+                    "* Documents required for Stand Up India"
                 )
                 return json.dumps({"message": greeting_text})
 
@@ -263,7 +264,9 @@ class GeminiService:
             noise_prepositions = [
                 "tell me about", "tell me", "show me", "tell", "show", "me",
                 "under", "of", "for", "in", "on", "at", "to", "about", 
-                "the", "a", "an", "what", "is", "explain", "details", "info"
+                "the", "a", "an", "what", "is", "are", "was", "were", "am",
+                "do", "does", "did", "can", "could", "should", "would",
+                "explain", "details", "info", "needed", "required"
             ]
             info_words = doc_triggers + eligibility_triggers + benefits_triggers + amount_triggers + noise_prepositions
             clean_query = user_query.lower()
@@ -293,10 +296,67 @@ class GeminiService:
                     missing_fields = MissingFieldService.get_missing_fields(user_profile)
                     python_response_str = ResponseBuilder.build_response(user_profile or {}, matched_schemes, missing_fields)
             else:
-                # No scheme matched: run general eligibility matching over all schemes
-                matched_schemes = EligibilityService.filter_schemes(all_schemes, user_profile or {})
-                missing_fields = MissingFieldService.get_missing_fields(user_profile)
-                python_response_str = ResponseBuilder.build_response(user_profile or {}, matched_schemes, missing_fields)
+                # No scheme matched: run general eligibility matching only if they explicitly/semantically ask for recommendations
+                # Otherwise, generate a direct conversational response or direct fallback message.
+                q_normalized = re.sub(r'[^\w\s]', '', user_query.lower()).strip()
+                direct_recommendation_phrases = {
+                    "recommend schemes",
+                    "what schemes can i apply for",
+                    "eligible schemes for me",
+                    "schemes for me",
+                    "suggest schemes",
+                    "recommend scholarships",
+                    "what can i apply for",
+                    "government schemes for me",
+                    "find schemes for me",
+                    "what schemes do i qualify for",
+                    "which schemes can i get",
+                    "recommend some schemes",
+                    "suggest some schemes",
+                    "find some schemes",
+                    "scholarship for me",
+                    "scholarships for me"
+                }
+                
+                # Check semantic recommendation request:
+                verbs = {"recommend", "suggest", "find", "show", "check", "list", "get", "whats", "what", "which", "any", "suggesting"}
+                targets = {"schemes", "scholarship", "scholarships", "yojana", "yojanas", "programs", "benefits"}
+                pronouns = {"me", "myself", "i", "my"}
+                
+                query_words = set(q_normalized.split())
+                has_verb = any(v in query_words for v in verbs) or "apply for" in q_normalized or "qualify for" in q_normalized
+                has_target = any(t in query_words for t in targets) or "eligible" in query_words or "eligibility" in query_words
+                has_pronoun = any(p in query_words for p in pronouns) or "for me" in q_normalized or "can i" in q_normalized
+                
+                is_rec_query = (
+                    q_normalized in direct_recommendation_phrases
+                    or any(phrase in q_normalized for phrase in direct_recommendation_phrases)
+                    or ((has_verb or has_pronoun) and has_target)
+                )
+
+                if is_rec_query:
+                    matched_schemes = EligibilityService.filter_schemes(all_schemes, user_profile or {})
+                    missing_fields = MissingFieldService.get_missing_fields(user_profile)
+                    python_response_str = ResponseBuilder.build_response(user_profile or {}, matched_schemes, missing_fields)
+                else:
+                    # Generic query fallback: we do NOT run eligibility, do NOT return schemes, do NOT return tracker_section!
+                    if self.model:
+                        try:
+                            prompt = f"""
+You are GovGuide AI, a professional government scheme eligibility assistant.
+Please answer the user's query conversationally and professionally.
+
+=== USER QUERY ===
+{user_query}
+"""
+                            response = self.model.generate_content(prompt)
+                            if response and response.text:
+                                return json.dumps({"message": response.text})
+                        except Exception as api_err:
+                            print(f"[Warning] Gemini API unavailable or quota reached: {api_err}.")
+                    
+                    fallback_msg = "I'm sorry, I couldn't find any specific government schemes matching your request. Try asking about a specific scheme (like 'PM Kisan') or ask 'Recommend schemes' to check your eligibility."
+                    python_response_str = json.dumps({"message": fallback_msg})
             
             try:
                 python_response_json = json.loads(python_response_str)

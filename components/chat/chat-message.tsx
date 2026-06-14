@@ -47,8 +47,10 @@ export function ChatMessage({ role, content, timestamp, isTyping }: ChatMessageP
 
   return (
     <div className={cn(
-      "group flex gap-4 px-4 py-6",
-      role === "user" ? "bg-transparent" : "bg-muted/30"
+      "group flex gap-4 transition-all duration-300",
+      role === "user" 
+        ? "bg-transparent px-4 py-6" 
+        : "glass bg-muted/20 dark:bg-muted/5 border border-border/40 dark:border-white/5 rounded-2xl p-5 my-3 shadow-md"
     )}>
       <div className={cn(
         "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg",
@@ -90,7 +92,7 @@ export function ChatMessage({ role, content, timestamp, isTyping }: ChatMessageP
           <div className="space-y-4">
             {textContent && (
               <div className="prose prose-sm dark:prose-invert max-w-none">
-                <p className="whitespace-pre-wrap text-foreground/90 leading-relaxed">
+                <p className="whitespace-pre-wrap text-foreground dark:text-slate-100 leading-relaxed text-sm">
                   {textContent}
                 </p>
               </div>

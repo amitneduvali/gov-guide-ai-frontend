@@ -13,6 +13,10 @@ from config import Config
 class TestChatbotRegression(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
+        # Force MockDB to avoid connecting to Firestore during unit tests
+        import database.db
+        database.db.db = database.db.MockDB()
+
         # Force offline mode for Gemini API so tests are deterministic and run instantly
         Config.GEMINI_API_KEY = None
         cls.all_schemes = SchemeModel.get_all_schemes()
@@ -179,7 +183,7 @@ class TestChatbotRegression(unittest.TestCase):
         
         # 2. Greeting Detection
         res_greet = json.loads(self.gemini_service.generate_response("hi", None))
-        self.assertIn("Hello! I am GovGuide AI", res_greet["message"])
+        self.assertIn("Hello! I'm GovGuide AI", res_greet["message"])
         self.assertNotIn("schemes", res_greet)
         
         # 3. Profile Hallucination Fix
@@ -227,6 +231,21 @@ class TestChatbotRegression(unittest.TestCase):
         
         norm_10 = EligibilityService._normalize_profile(ext_10)
         self.assertEqual(norm_10.get("education"), "high school")
+
+        # 7. Greeting contamination test
+        # First send: "hi" -> Expected: greeting response
+        res1 = json.loads(self.gemini_service.generate_response("hi", None))
+        self.assertIn("Hello! I'm GovGuide AI", res1["message"])
+        self.assertNotIn("schemes", res1)
+        self.assertNotIn("Profile Memory Scopes", res1["message"])
+        
+        # Then send: "What documents are required for PM Kisan?" -> Expected: documents only, no greeting, no recommendations, no profile memory scopes
+        res2 = json.loads(self.gemini_service.generate_response("What documents are required for PM Kisan?", None))
+        self.assertIn("required documents for", res2["message"].lower())
+        self.assertNotIn("Hello! I'm GovGuide AI", res2["message"])
+        self.assertNotIn("Profile Memory Scopes", res2["message"])
+        self.assertIn("schemes", res2)
+        self.assertEqual(len(res2["schemes"]), 1)
 
 if __name__ == "__main__":
     unittest.main()

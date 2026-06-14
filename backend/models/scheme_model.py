@@ -79,34 +79,43 @@ class SchemeModel:
     def get_collection():
         return get_db().collection("schemes")
 
+    _cached_schemes = None
+
     @staticmethod
     def get_all_schemes():
+        if SchemeModel._cached_schemes is not None:
+            return SchemeModel._cached_schemes
+        
+        schemes = None
         try:
             docs = SchemeModel.get_collection().stream()
-            schemes = []
+            schemes_list = []
             for doc in docs:
                 s = doc.to_dict()
                 s["_id"] = doc.id
-                schemes.append(s)
+                schemes_list.append(s)
             
-            if not schemes:
+            if not schemes_list:
                 print("No schemes found in Firestore, using local JSON loader fallback.")
                 try:
                     from services.scheme_loader import load_all_schemes
-                    return load_all_schemes()
+                    schemes = load_all_schemes()
                 except Exception as loader_err:
                     print(f"Local loader error: {loader_err}")
-                    return SchemeModel.FALLBACK_SCHEMES
-                
-            return schemes
+                    schemes = SchemeModel.FALLBACK_SCHEMES
+            else:
+                schemes = schemes_list
         except Exception as e:
             print(f"Firestore error, using local JSON loader fallback: {e}")
             try:
                 from services.scheme_loader import load_all_schemes
-                return load_all_schemes()
+                schemes = load_all_schemes()
             except Exception as loader_err:
                 print(f"Local loader error: {loader_err}")
-                return SchemeModel.FALLBACK_SCHEMES
+                schemes = SchemeModel.FALLBACK_SCHEMES
+        
+        SchemeModel._cached_schemes = schemes
+        return schemes
 
     @staticmethod
     def get_scheme_by_id(scheme_id):
@@ -118,8 +127,7 @@ class SchemeModel:
                 return scheme
             # Fallback to local files if document not found in Firestore
             try:
-                from services.scheme_loader import load_all_schemes
-                for s in load_all_schemes():
+                for s in SchemeModel.get_all_schemes():
                     if s.get("id") == scheme_id or s.get("slug") == scheme_id:
                         s["_id"] = s.get("id")
                         return s
@@ -128,8 +136,7 @@ class SchemeModel:
             return None
         except:
             try:
-                from services.scheme_loader import load_all_schemes
-                for s in load_all_schemes():
+                for s in SchemeModel.get_all_schemes():
                     if s.get("id") == scheme_id or s.get("slug") == scheme_id:
                         s["_id"] = s.get("id")
                         return s

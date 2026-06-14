@@ -2,6 +2,7 @@
 
 import { useState } from "react"
 import { useTheme } from "next-themes"
+import { useRouter } from "next/navigation"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { Button } from "@/components/ui/button"
@@ -28,6 +29,7 @@ import {
 
 export default function SettingsPage() {
   const { theme, setTheme } = useTheme()
+  const router = useRouter()
   const [settings, setSettings] = useState({
     language: "en",
     voiceAssistant: true,
@@ -40,6 +42,13 @@ export default function SettingsPage() {
   const handleSave = () => {
     // Save settings logic would go here
     console.log("Settings saved:", settings)
+  }
+
+  const handleSignOut = () => {
+    localStorage.removeItem("token")
+    localStorage.removeItem("user")
+    localStorage.removeItem("chat_sessions")
+    router.push("/login")
   }
 
   return (
@@ -350,7 +359,7 @@ export default function SettingsPage() {
 
             {/* Save Button */}
             <div className="flex justify-end gap-3">
-              <Button variant="outline" className="gap-2">
+              <Button variant="outline" onClick={handleSignOut} className="gap-2">
                 <LogOut className="h-4 w-4" />
                 Sign Out
               </Button>

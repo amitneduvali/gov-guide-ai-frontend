@@ -1,5 +1,6 @@
 "use client"
 
+import { useState, useEffect } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { Button } from "@/components/ui/button"
@@ -37,6 +38,20 @@ interface ChatSidebarProps {
 
 export function ChatSidebar({ onNewChat, onSelectChat, activeChatId, sessions = [], onDeleteChat }: ChatSidebarProps) {
   const pathname = usePathname()
+  const [user, setUser] = useState<{ name?: string; email?: string } | null>(null)
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const stored = localStorage.getItem("user")
+      if (stored) {
+        try {
+          setUser(JSON.parse(stored))
+        } catch (e) {
+          console.error("Failed to parse user details from local storage", e)
+        }
+      }
+    }
+  }, [])
 
   return (
     <div className="flex h-full w-64 flex-col border-r border-border bg-sidebar">
@@ -135,11 +150,17 @@ export function ChatSidebar({ onNewChat, onSelectChat, activeChatId, sessions = 
       <div className="border-t border-sidebar-border p-3">
         <div className="flex items-center gap-2 rounded-lg bg-sidebar-accent/50 px-3 py-2">
           <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary/10">
-            <span className="text-sm font-medium text-primary">G</span>
+            <span className="text-sm font-medium text-primary">
+              {user?.name ? user.name.charAt(0).toUpperCase() : "G"}
+            </span>
           </div>
           <div className="flex-1 truncate">
-            <p className="truncate text-sm font-medium text-sidebar-foreground">Guest User</p>
-            <p className="truncate text-xs text-sidebar-foreground/50">Free Plan</p>
+            <p className="truncate text-sm font-medium text-sidebar-foreground">
+              {user?.name || "Guest User"}
+            </p>
+            {user ? (
+              <p className="truncate text-xs text-sidebar-foreground/50">Free Plan</p>
+            ) : null}
           </div>
         </div>
       </div>

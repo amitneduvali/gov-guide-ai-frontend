@@ -94,6 +94,43 @@ export const apiService = {
   },
 
   /**
+   * Retrieves the stored chat history for the logged-in user
+   */
+  async getChatHistory() {
+    try {
+      const headers: Record<string, string> = {
+        'Content-Type': 'application/json',
+      };
+      
+      const token = this.getToken();
+      if (token) {
+        headers['Authorization'] = `Bearer ${token}`;
+      } else {
+        throw new Error('No auth token found');
+      }
+
+      const response = await fetch(`${API_BASE_URL}/chat/history`, {
+        method: 'GET',
+        headers: headers,
+      });
+
+      if (!response.ok) {
+        throw new Error(`Server error: ${response.status}`);
+      }
+
+      const result = await response.json();
+      if (result.status === 'success' && Array.isArray(result.data)) {
+        return result.data;
+      } else {
+        throw new Error('Invalid history format from server');
+      }
+    } catch (error) {
+      console.error('Error fetching chat history:', error);
+      throw error;
+    }
+  },
+
+  /**
    * Retrieves the stored JWT token
    */
   getToken() {
