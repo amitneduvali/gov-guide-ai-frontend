@@ -1,0 +1,184 @@
+{
+    "id": "indira-gandhi-national-old-age-pension-scheme",
+    "slug": "indira-gandhi-national-old-age-pension-scheme",
+    "scheme_name": "Indira Gandhi National Old Age Pension Scheme",
+    "abbreviation": "IGNOAPS",
+    "aliases": [
+        "IGNOAPS",
+        "Indira Gandhi Old Age Pension",
+        "NSAP Old Age Pension",
+        "Old Age Pension Scheme",
+        "National Old Age Pension"
+    ],
+    "description": "A pension scheme under the National Social Assistance Programme providing monthly financial assistance to elderly persons belonging to Below Poverty Line households.",
+    "overview": "IGNOAPS is a sub-scheme of NSAP implemented by the Ministry of Rural Development to provide social security to senior citizens aged 60 years and above belonging to BPL households.",
+    "ministry": "Ministry of Rural Development",
+    "department": "Department of Rural Development",
+    "scheme_type": "Central Government",
+    "status": "Active",
+    "launch_date": "2007-11-19",
+    "last_updated": "2026-06-20",
+    "category": [
+        "Social Welfare",
+        "Pension",
+        "Senior Citizen",
+        "Financial Assistance"
+    ],
+    "tags": [
+        "NSAP",
+        "Old Age Pension",
+        "Senior Citizen",
+        "BPL",
+        "Social Security"
+    ],
+    "keywords": [
+        "ignoaps",
+        "old age pension",
+        "nsap",
+        "bpl pension",
+        "senior citizen pension",
+        "government pension"
+    ],
+    "target_beneficiaries": [
+        "Senior Citizens",
+        "Below Poverty Line Households"
+    ],
+    "gender": [
+        "All"
+    ],
+    "state": [
+        "All"
+    ],
+    "social_categories": [
+        "All"
+    ],
+    "education_levels": [
+        "All"
+    ],
+    "income_limit": null,
+    "age_min": 60,
+    "age_max": null,
+    "occupation_categories": [],
+    "benefits": [
+        {
+            "title": "Monthly Pension (60-79 Years)",
+            "amount": 200,
+            "description": "Central assistance of \u20b9200 per month."
+        },
+        {
+            "title": "Monthly Pension (80+ Years)",
+            "amount": 500,
+            "description": "Central assistance of \u20b9500 per month."
+        },
+        {
+            "title": "State Top-up",
+            "amount": null,
+            "description": "States/UTs may provide additional pension amount."
+        }
+    ],
+    "eligibility": [
+        "Indian citizen.",
+        "Belongs to a BPL household.",
+        "Age 60 years or above."
+    ],
+    "exclusions": [
+        "Persons not belonging to BPL households.",
+        "Applicants below 60 years of age."
+    ],
+    "documents_required": [
+        "Passport-size Photograph",
+        "Domicile Certificate",
+        "Residence Proof",
+        "Age Proof",
+        "Aadhaar Card",
+        "Bank Passbook",
+        "Ration Card",
+        "Affidavit of not receiving any other pension"
+    ],
+    "application_mode": "Online",
+    "application_process": {
+        "online": [
+            {
+                "step": 1,
+                "title": "Open UMANG",
+                "description": "Visit UMANG website or app."
+            },
+            {
+                "step": 2,
+                "title": "Login",
+                "description": "Login using mobile number and OTP."
+            },
+            {
+                "step": 3,
+                "title": "Search NSAP",
+                "description": "Search for NSAP service."
+            },
+            {
+                "step": 4,
+                "title": "Apply",
+                "description": "Click Apply Online and fill the application."
+            },
+            {
+                "step": 5,
+                "title": "Upload Documents",
+                "description": "Upload required documents."
+            },
+            {
+                "step": 6,
+                "title": "Submit",
+                "description": "Review and submit the application."
+            }
+        ],
+        "offline": []
+    },
+    "faq": [
+        {
+            "question": "What does NSAP stand for and when was it launched?",
+            "answer": "NSAP stands for National Social Assistance Programme and was launched on 15 August 1995."
+        },
+        {
+            "question": "What is the objective of NSAP?",
+            "answer": "To provide social assistance to poor households in cases of old age, death of the breadwinner and maternity while ensuring minimum national standards."
+        },
+        {
+            "question": "What are the components of NSAP?",
+            "answer": "IGNOAPS, IGNWPS, IGNDPS, NFBS and Annapurna Scheme."
+        },
+        {
+            "question": "Who implements NSAP?",
+            "answer": "The Rural Development Department of States/UTs implements NSAP under Ministry of Rural Development guidelines."
+        },
+        {
+            "question": "What is the basic eligibility criterion under NSAP?",
+            "answer": "The applicant must belong to a Below Poverty Line household."
+        },
+        {
+            "question": "How are rural beneficiaries identified?",
+            "answer": "Using the approved BPL list."
+        },
+        {
+            "question": "How are urban beneficiaries identified?",
+            "answer": "Using the approved BPL list and state guidelines."
+        },
+        {
+            "question": "What is the funding pattern?",
+            "answer": "Central Government provides assistance and States may provide additional contribution."
+        },
+        {
+            "question": "What is IGNOAPS eligibility?",
+            "answer": "Indian citizen, BPL household, age 60 years or above."
+        },
+        {
+            "question": "When did IGNOAPS come into effect?",
+            "answer": "November 2007."
+        },
+        {
+            "question": "What is the pension amount?",
+            "answer": "\u20b9200/month for ages 60\u201379 and \u20b9500/month for ages 80 and above from Central Government, with possible State top-up."
+        }
+    ],
+    "official_url": "https://nsap.nic.in/",
+    "application_url": "https://web.umang.gov.in/",
+    "portal_name": "UMANG",
+    "priority_score": 9
+}

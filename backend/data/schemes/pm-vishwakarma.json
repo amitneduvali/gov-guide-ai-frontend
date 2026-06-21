@@ -1,0 +1,173 @@
+{
+    "id": "pm-vishwakarma",
+    "slug": "pm-vishwakarma",
+    "scheme_name": "PM Vishwakarma",
+    "abbreviation": "PM Vishwakarma",
+    "aliases": [
+        "Pradhan Mantri Vishwakarma",
+        "Vishwakarma Scheme",
+        "PM Vishwakarma Yojana"
+    ],
+    "description": "Central Sector Scheme providing end-to-end support to traditional artisans and craftspeople.",
+    "overview": "Supports artisans through recognition, skilling, toolkit incentive, collateral-free credit, digital transaction incentives and marketing support.",
+    "ministry": "Ministry of Micro, Small and Medium Enterprises",
+    "department": "Ministry of Micro, Small and Medium Enterprises",
+    "scheme_type": "Central Sector Scheme",
+    "status": "Active",
+    "launch_date": "2023-09-17",
+    "last_updated": "2026-06-20",
+    "category": [
+        "MSME",
+        "Skill Development",
+        "Self Employment",
+        "Traditional Artisans"
+    ],
+    "tags": [
+        "Artisan",
+        "Craftsperson",
+        "Toolkit",
+        "Loan",
+        "Training",
+        "Digital Incentive"
+    ],
+    "keywords": [
+        "pm vishwakarma",
+        "pradhan mantri vishwakarma",
+        "artisan scheme",
+        "craftsperson loan",
+        "traditional trades"
+    ],
+    "target_beneficiaries": [
+        "Traditional Artisans",
+        "Craftspersons",
+        "Self-employed Workers"
+    ],
+    "gender": [
+        "All"
+    ],
+    "state": [
+        "All"
+    ],
+    "social_categories": [
+        "All"
+    ],
+    "education_levels": [
+        "All"
+    ],
+    "income_limit": null,
+    "age_min": 18,
+    "age_max": null,
+    "occupation_categories": [
+        "Artisan",
+        "Craftsperson",
+        "Self-employed"
+    ],
+    "benefits": [
+        {
+            "title": "Recognition",
+            "description": "PM Vishwakarma Certificate and ID Card"
+        },
+        {
+            "title": "Training",
+            "amount": 500,
+            "description": "\u20b9500 per day stipend during training"
+        },
+        {
+            "title": "Toolkit Incentive",
+            "amount": 15000,
+            "description": "Grant for modern toolkit"
+        },
+        {
+            "title": "Credit Support",
+            "description": "Collateral-free loans of \u20b91 lakh then \u20b92 lakh at concessional interest"
+        },
+        {
+            "title": "Digital Transactions",
+            "description": "\u20b91 per eligible transaction up to 100 per month"
+        },
+        {
+            "title": "Marketing Support",
+            "description": "Branding, quality certification, e-commerce and trade fair support"
+        }
+    ],
+    "eligibility": [
+        "Artisan/craftsperson working with hands and tools.",
+        "Engaged in one of the notified traditional trades.",
+        "Self-employed in the unorganized sector.",
+        "Minimum age 18 years.",
+        "Should not have availed similar self-employment loans in past 5 years.",
+        "Only one member per family eligible.",
+        "Government employees and their family members are not eligible."
+    ],
+    "exclusions": [
+        "Government employees and their family members.",
+        "Applicants who availed similar credit-based schemes within past 5 years."
+    ],
+    "documents_required": [
+        "Aadhaar Card",
+        "Mobile Number",
+        "Bank Account Details",
+        "Ration Card"
+    ],
+    "application_mode": "Online via CSC",
+    "application_process": {
+        "online": [
+            {
+                "step": 1,
+                "title": "Visit CSC",
+                "description": "Visit nearest Common Service Centre."
+            },
+            {
+                "step": 2,
+                "title": "Registration",
+                "description": "Complete Aadhaar authentication and registration."
+            },
+            {
+                "step": 3,
+                "title": "Application",
+                "description": "Fill application and submit."
+            },
+            {
+                "step": 4,
+                "title": "Verification",
+                "description": "Applications are verified by local, district and screening committees."
+            },
+            {
+                "step": 5,
+                "title": "Benefit Disbursal",
+                "description": "Receive certificate, ID card and scheme benefits after approval."
+            }
+        ],
+        "offline": []
+    },
+    "faq": [
+        {
+            "question": "What is PM Vishwakarma Scheme?",
+            "answer": "It is a Central Sector Scheme supporting traditional artisans through recognition, training, toolkit assistance, affordable credit, digital incentives and marketing support."
+        },
+        {
+            "question": "Which trades are covered?",
+            "answer": "18 traditional family-based trades including carpenter, blacksmith, goldsmith, potter, tailor, barber, washerman, mason, cobbler, basket maker, fishing net maker and others."
+        },
+        {
+            "question": "What are the key components?",
+            "answer": "Recognition, Skill Upgradation, Toolkit Incentive, Credit Support, Digital Transaction Incentives and Marketing Support."
+        },
+        {
+            "question": "What are the eligibility criteria?",
+            "answer": "Applicant must be a self-employed artisan in an eligible traditional trade, at least 18 years old, and satisfy the scheme conditions."
+        },
+        {
+            "question": "Which documents are required?",
+            "answer": "Aadhaar, mobile number, bank account details and ration card."
+        },
+        {
+            "question": "Which institutions provide loans?",
+            "answer": "Scheduled Commercial Banks, RRBs, Small Finance Banks, Cooperative Banks, NBFCs and MFIs."
+        }
+    ],
+    "official_url": "https://pmvishwakarma.gov.in/",
+    "application_url": "https://pmvishwakarma.gov.in/",
+    "portal_name": "PM Vishwakarma Portal",
+    "priority_score": 9
+}

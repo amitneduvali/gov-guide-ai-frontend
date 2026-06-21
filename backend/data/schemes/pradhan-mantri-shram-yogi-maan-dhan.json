@@ -1,0 +1,173 @@
+{
+    "id": "pradhan-mantri-shram-yogi-maan-dhan",
+    "slug": "pradhan-mantri-shram-yogi-maan-dhan",
+    "scheme_name": "Pradhan Mantri Shram Yogi Maan-dhan",
+    "abbreviation": "PM-SYM",
+    "aliases": [
+        "PM Shram Yogi Maandhan",
+        "PMSYM",
+        "Shram Yogi Maan Dhan",
+        "Shram Yogi Pension Scheme",
+        "PM-SYM Pension"
+    ],
+    "description": "A voluntary and contributory pension scheme providing old-age protection to unorganised workers through guaranteed monthly pension after attaining 60 years of age.",
+    "overview": "Pradhan Mantri Shram Yogi Maan-dhan is a Central Government pension scheme for unorganised workers with monthly income up to ₹15,000. Eligible subscribers contribute monthly based on age, receive an equal matching contribution from the Government of India, and are entitled to a minimum assured pension of ₹3,000 per month after attaining 60 years of age.",
+    "ministry": "Ministry of Labour and Employment",
+    "department": "Ministry of Labour and Employment",
+    "scheme_type": "Central Government",
+    "status": "Active",
+    "launch_date": "2019-02-15",
+    "last_updated": "2026-06-20",
+    "category": [
+        "Pension",
+        "Social Security",
+        "Labour Welfare",
+        "Unorganised Workers"
+    ],
+    "tags": [
+        "Pension",
+        "Worker",
+        "Labour",
+        "CSC",
+        "Social Security",
+        "Retirement"
+    ],
+    "keywords": [
+        "pm sym",
+        "pradhan mantri shram yogi maandhan",
+        "shram yogi pension",
+        "worker pension",
+        "unorganised worker scheme",
+        "labour pension",
+        "maandhan scheme",
+        "government pension"
+    ],
+    "target_beneficiaries": [
+        "Unorganised Workers",
+        "Street Vendors",
+        "Construction Workers",
+        "Domestic Workers",
+        "Agricultural Labourers",
+        "Artisans",
+        "Home-based Workers"
+    ],
+    "gender": [
+        "All"
+    ],
+    "state": [
+        "All"
+    ],
+    "social_categories": [
+        "All"
+    ],
+    "education_levels": [
+        "All"
+    ],
+    "income_limit": 15000,
+    "age_min": 18,
+    "age_max": 40,
+    "occupation_categories": [
+        "Worker",
+        "Labourer",
+        "Vendor",
+        "Artisan",
+        "Self-employed"
+    ],
+    "benefits": [
+        {
+            "title": "Monthly Pension",
+            "amount": 3000,
+            "description": "Minimum assured pension of ₹3,000 per month after attaining 60 years."
+        },
+        {
+            "title": "Matching Government Contribution",
+            "description": "Government contributes an amount equal to the subscriber's monthly contribution."
+        },
+        {
+            "title": "Family Pension",
+            "description": "After the subscriber's death, the spouse receives 50% of the pension as family pension."
+        },
+        {
+            "title": "Exit Benefits",
+            "description": "Exit benefits are available as per scheme rules depending on years of contribution and reason for exit."
+        }
+    ],
+    "eligibility": [
+        "Applicant must be an unorganised worker.",
+        "Applicant must be between 18 and 40 years of age.",
+        "Monthly income should not exceed ₹15,000.",
+        "Must possess a Savings Bank or Jan Dhan Account with IFSC.",
+        "Must possess an Aadhaar number.",
+        "Must have a mobile number."
+    ],
+    "exclusions": [
+        "Income tax payers.",
+        "Workers engaged in the organised sector.",
+        "EPFO members.",
+        "NPS subscribers.",
+        "ESIC members."
+    ],
+    "documents_required": [
+        "Aadhaar Card",
+        "Savings Bank Passbook or Jan Dhan Passbook",
+        "Mobile Number",
+        "Self-Certification",
+        "Any other documents as required"
+    ],
+    "application_mode": "Online via CSC",
+    "application_process": {
+        "online": [
+            {
+                "step": 1,
+                "title": "Visit CSC",
+                "description": "Visit the nearest Common Service Centre (CSC)."
+            },
+            {
+                "step": 2,
+                "title": "Verification",
+                "description": "Verify Aadhaar and provide bank, nominee and mobile details."
+            },
+            {
+                "step": 3,
+                "title": "Contribution",
+                "description": "Pay the first contribution and complete the auto-debit mandate."
+            },
+            {
+                "step": 4,
+                "title": "Enrollment",
+                "description": "Receive Shram Yogi Pension Account Number and Shram Yogi Card."
+            }
+        ],
+        "offline": []
+    },
+    "faq": [
+        {
+            "question": "Who can apply for PM-SYM?",
+            "answer": "Any unorganised worker aged 18 to 40 years with monthly income up to ₹15,000 can apply."
+        },
+        {
+            "question": "How much pension is provided?",
+            "answer": "Subscribers receive a minimum assured pension of ₹3,000 per month after attaining 60 years."
+        },
+        {
+            "question": "Does the Government contribute?",
+            "answer": "Yes. The Government contributes an amount equal to the subscriber's contribution."
+        },
+        {
+            "question": "Can income tax payers apply?",
+            "answer": "No. Income tax payers are not eligible."
+        },
+        {
+            "question": "Can EPFO, ESIC or NPS members apply?",
+            "answer": "No. Existing members of EPFO, ESIC or NPS are not eligible."
+        },
+        {
+            "question": "What documents are required?",
+            "answer": "Aadhaar Card, Savings Bank or Jan Dhan Passbook, Mobile Number and Self-Certification."
+        }
+    ],
+    "official_url": "https://maandhan.in/",
+    "application_url": "https://maandhan.in/",
+    "portal_name": "Maandhan Portal",
+    "priority_score": 9
+}

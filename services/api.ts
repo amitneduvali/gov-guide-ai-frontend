@@ -4,6 +4,7 @@ export interface ChatResponse {
   status: string;
   data: {
     response: string;
+    profile?: any;
   };
 }
 
@@ -83,7 +84,7 @@ export const apiService = {
       const result: ChatResponse = await response.json();
       
       if (result.status === 'success' && result.data && result.data.response) {
-        return result.data.response;
+        return result.data;
       } else {
         throw new Error('Invalid response format from server');
       }
@@ -98,21 +99,25 @@ export const apiService = {
    */
   async getChatHistory() {
     try {
+      const token = this.getToken();
+      if (!token) {
+        return [];
+      }
+
       const headers: Record<string, string> = {
         'Content-Type': 'application/json',
+        'Authorization': `Bearer ${token}`,
       };
-      
-      const token = this.getToken();
-      if (token) {
-        headers['Authorization'] = `Bearer ${token}`;
-      } else {
-        throw new Error('No auth token found');
-      }
 
       const response = await fetch(`${API_BASE_URL}/chat/history`, {
         method: 'GET',
         headers: headers,
       });
+
+      if (response.status === 401) {
+        console.warn('Unauthorized request to getChatHistory - user might not be logged in or token expired');
+        return [];
+      }
 
       if (!response.ok) {
         throw new Error(`Server error: ${response.status}`);
@@ -126,7 +131,7 @@ export const apiService = {
       }
     } catch (error) {
       console.error('Error fetching chat history:', error);
-      throw error;
+      return [];
     }
   },
 

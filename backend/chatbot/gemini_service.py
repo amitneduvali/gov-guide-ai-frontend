@@ -168,7 +168,7 @@ class GeminiService:
             print(f"Error initializing Gemini: {e}")
             self.model = None
 
-    def generate_response(self, user_query, user_profile=None):
+    def generate_response(self, user_query, user_profile=None, profile_updated=False):
         """
         Processes query, detects if a scheme is target of query, and either returns details
         or runs eligibility assessment.
@@ -183,17 +183,7 @@ class GeminiService:
             if clean_query in greetings:
                 greeting_text = (
                     "Hello! I'm GovGuide AI.\n\n"
-                    "I can help with:\n"
-                    "• Find government schemes\n"
-                    "• Check eligibility\n"
-                    "• Required documents\n"
-                    "• Benefits\n"
-                    "• Scheme comparison\n\n"
-                    "Try asking:\n\n"
-                    "* PM Kisan\n"
-                    "* Farmer schemes\n"
-                    "* Scholarships for diploma students\n"
-                    "* Documents required for Stand Up India"
+                    "Ask me about government schemes, scholarships, loans, subsidies or eligibility."
                 )
                 return json.dumps({"message": greeting_text})
 
@@ -214,9 +204,25 @@ class GeminiService:
                 "schemes for girls", "schemes for women", "schemes for female", "girl student schemes"
             }
 
+            skill_phrases = {
+                "skill development programs", "skill training", "skills training",
+                "schemes for skill development", "skills training programs", "skill training schemes"
+            }
+            health_phrases = {
+                "health schemes", "healthcare schemes", "schemes for healthcare", "health insurance schemes",
+                "medical schemes", "medical insurance schemes", "health insurance", "health insurance schemes"
+            }
+            pension_phrases = {
+                "pension schemes", "schemes for pension", "old age pension", "retirement schemes",
+                "senior citizen schemes", "pension scheme"
+            }
+
             is_farmer_cat = q_clean in farmer_phrases
             is_student_cat = q_clean in student_phrases
             is_women_cat = q_clean in women_phrases
+            is_skill_cat = q_clean in skill_phrases
+            is_health_cat = q_clean in health_phrases
+            is_pension_cat = q_clean in pension_phrases
 
             if is_farmer_cat:
                 cat_schemes = []
@@ -244,6 +250,33 @@ class GeminiService:
                             cat_schemes.append(s)
                             break
                 return ResponseBuilder.build_category_response("Women", cat_schemes)
+
+            if is_skill_cat:
+                cat_schemes = []
+                for s_id in ["pm-vishwakarma", "mahila-shakti-kendra"]:
+                    for s in all_schemes:
+                        if s.get("id") == s_id or s.get("slug") == s_id:
+                            cat_schemes.append(s)
+                            break
+                return ResponseBuilder.build_category_response("Skill Training", cat_schemes)
+
+            if is_health_cat:
+                cat_schemes = []
+                for s_id in ["ayushman-bharat-pmjay"]:
+                    for s in all_schemes:
+                        if s.get("id") == s_id or s.get("slug") == s_id:
+                            cat_schemes.append(s)
+                            break
+                return ResponseBuilder.build_category_response("Healthcare", cat_schemes)
+
+            if is_pension_cat:
+                cat_schemes = []
+                for s_id in ["atal-pension-yojana", "indira-gandhi-national-old-age-pension-scheme"]:
+                    for s in all_schemes:
+                        if s.get("id") == s_id or s.get("slug") == s_id:
+                            cat_schemes.append(s)
+                            break
+                return ResponseBuilder.build_category_response("Pensioners", cat_schemes)
             
             # 2. Document, eligibility, benefits, and amount queries
             doc_triggers = ["documents", "required documents", "what documents", "papers needed", "papers", "documents required"]
@@ -334,7 +367,7 @@ class GeminiService:
                     or ((has_verb or has_pronoun) and has_target)
                 )
 
-                if is_rec_query:
+                if is_rec_query or profile_updated:
                     matched_schemes = EligibilityService.filter_schemes(all_schemes, user_profile or {})
                     missing_fields = MissingFieldService.get_missing_fields(user_profile)
                     python_response_str = ResponseBuilder.build_response(user_profile or {}, matched_schemes, missing_fields)

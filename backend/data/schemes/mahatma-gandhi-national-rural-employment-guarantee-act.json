@@ -1,0 +1,198 @@
+{
+    "id": "mahatma-gandhi-national-rural-employment-guarantee-act",
+    "slug": "mahatma-gandhi-national-rural-employment-guarantee-act",
+    "scheme_name": "Mahatma Gandhi National Rural Employment Guarantee Act",
+    "abbreviation": "MGNREGA",
+    "aliases": [
+        "MGNREGA",
+        "NREGA",
+        "Mahatma Gandhi Employment Guarantee Scheme",
+        "National Rural Employment Guarantee Act",
+        "Job Card Scheme"
+    ],
+    "description": "MGNREGA guarantees at least 100 days of wage employment in a financial year to every rural household whose adult members volunteer to do unskilled manual work.",
+    "overview": "Implemented by the Ministry of Rural Development, MGNREGA provides guaranteed wage employment, promotes livelihood security, creates durable rural assets, and strengthens rural infrastructure. Employment must be provided within 15 days of application, failing which unemployment allowance becomes payable as per the Act.",
+    "ministry": "Ministry of Rural Development",
+    "department": "Department of Rural Development",
+    "scheme_type": "Central Government",
+    "status": "Active",
+    "launch_date": "2006-02-02",
+    "last_updated": "2026-06-21",
+    "category": [
+        "Employment",
+        "Rural Development",
+        "Labour",
+        "Social Security"
+    ],
+    "tags": [
+        "Employment",
+        "Job Card",
+        "Rural Employment",
+        "Unskilled Labour",
+        "Gram Panchayat",
+        "Wages"
+    ],
+    "keywords": [
+        "MGNREGA",
+        "NREGA",
+        "Job Card",
+        "100 days employment",
+        "Rural employment",
+        "Gram Panchayat",
+        "Employment guarantee"
+    ],
+    "target_beneficiaries": [
+        "Rural Households",
+        "Unskilled Workers",
+        "Women",
+        "Senior Citizens",
+        "Persons with Disabilities"
+    ],
+    "gender": [
+        "All"
+    ],
+    "state": [
+        "All"
+    ],
+    "social_categories": [
+        "All"
+    ],
+    "education_levels": [
+        "All"
+    ],
+    "income_limit": null,
+    "age_min": 18,
+    "age_max": null,
+    "occupation_categories": [
+        "Labourer",
+        "Unemployed",
+        "Rural Worker"
+    ],
+    "benefits": [
+        {
+            "title": "Guaranteed Employment",
+            "description": "Up to 100 days of guaranteed wage employment per financial year."
+        },
+        {
+            "title": "Timely Wage Payment",
+            "description": "Wages are paid within 15 days directly into the bank or post office account."
+        },
+        {
+            "title": "Work Near Residence",
+            "description": "Work is provided within 5 km of residence wherever possible. Travel allowance is payable if work is farther."
+        },
+        {
+            "title": "Worksite Facilities",
+            "description": "Shade, drinking water and first-aid facilities are provided at worksites."
+        },
+        {
+            "title": "Equal Wages",
+            "description": "Men and women receive equal wages."
+        }
+    ],
+    "eligibility": [
+        "Applicant must be an Indian citizen.",
+        "Applicant must be at least 18 years old.",
+        "Applicant must reside in a rural area.",
+        "Applicant must be willing to perform unskilled manual work."
+    ],
+    "exclusions": [
+        "Residents of fully urban districts are not covered under the scheme."
+    ],
+    "documents_required": [
+        "Passport-size Photograph",
+        "Proof of Identity (Aadhaar Card, Voter ID, PAN or Ration Card)",
+        "Name, Age and Gender details of all adult household members",
+        "Village, Gram Panchayat and Block details",
+        "SC/ST/IAY/Land Reform details (if applicable)",
+        "Signature or Thumb Impression"
+    ],
+    "application_mode": "Online & Offline",
+    "application_process": {
+        "online": [
+            {
+                "step": 1,
+                "title": "Apply through UMANG or CSC",
+                "description": "Login to UMANG or visit a Common Service Centre and select MGNREGA Job Card application."
+            },
+            {
+                "step": 2,
+                "title": "Fill Application",
+                "description": "Provide household details, Aadhaar, photograph and other required information."
+            },
+            {
+                "step": 3,
+                "title": "Verification",
+                "description": "Gram Panchayat verifies applicant eligibility."
+            },
+            {
+                "step": 4,
+                "title": "Issue Job Card",
+                "description": "Eligible households receive a Job Card within 15 days."
+            }
+        ],
+        "offline": [
+            {
+                "step": 1,
+                "title": "Visit Gram Panchayat",
+                "description": "Submit a written or oral application for registration."
+            },
+            {
+                "step": 2,
+                "title": "Verification",
+                "description": "Gram Panchayat verifies household details."
+            },
+            {
+                "step": 3,
+                "title": "Receive Job Card",
+                "description": "Job Card is issued after successful verification."
+            }
+        ]
+    },
+    "faq": [
+        {
+            "question": "How many days of employment are guaranteed?",
+            "answer": "Every eligible rural household is entitled to up to 100 days of wage employment in a financial year."
+        },
+        {
+            "question": "When should employment be provided?",
+            "answer": "Employment should be provided within 15 days of submitting the application."
+        },
+        {
+            "question": "What is a Job Card?",
+            "answer": "A Job Card is the official document issued to eligible households that allows members to demand work under MGNREGA."
+        },
+        {
+            "question": "Are men and women paid equally?",
+            "answer": "Yes. Equal wages are paid to both men and women."
+        },
+        {
+            "question": "How are wages paid?",
+            "answer": "Wages are directly credited to the beneficiary's bank or post office account."
+        },
+        {
+            "question": "Is there compensation for delayed wage payment?",
+            "answer": "Yes. Compensation is payable for delays as per MGNREGA provisions."
+        },
+        {
+            "question": "Can all adult members of a household register?",
+            "answer": "Yes. Every adult member willing to perform unskilled manual work can be included in the Job Card."
+        },
+        {
+            "question": "Is there any fee for obtaining a Job Card?",
+            "answer": "No. Job Cards are issued free of cost."
+        },
+        {
+            "question": "What happens if work is more than 5 km away?",
+            "answer": "The worker becomes eligible for travel and subsistence allowance."
+        },
+        {
+            "question": "Can persons with disabilities work under MGNREGA?",
+            "answer": "Yes. Special provisions, suitable work and accessible facilities are provided for persons with disabilities."
+        }
+    ],
+    "official_url": "https://nrega.nic.in/",
+    "application_url": "https://web.umang.gov.in/",
+    "portal_name": "UMANG / NREGA Portal",
+    "priority_score": 10
+}

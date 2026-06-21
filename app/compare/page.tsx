@@ -34,11 +34,9 @@ function ComparePageContent() {
   // Slugs from query params
   const s1Param = searchParams.get("s1")
   const s2Param = searchParams.get("s2")
-  const s3Param = searchParams.get("s3")
 
   const [scheme1Id, setScheme1Id] = useState<string>("")
   const [scheme2Id, setScheme2Id] = useState<string>("")
-  const [scheme3Id, setScheme3Id] = useState<string>("")
 
   // Sync state with URL params
   useEffect(() => {
@@ -55,14 +53,7 @@ function ComparePageContent() {
     } else if (allSchemes.length > 1) {
       setScheme2Id(allSchemes[1].id)
     }
-
-    if (s3Param) {
-      const match = allSchemes.find(s => s.slug === s3Param || s.id === s3Param)
-      if (match) setScheme3Id(match.id)
-    } else {
-      setScheme3Id("")
-    }
-  }, [s1Param, s2Param, s3Param, allSchemes])
+  }, [s1Param, s2Param, allSchemes])
 
   // Get selected schemes
   const scheme1 = useMemo(() => {
@@ -72,10 +63,6 @@ function ComparePageContent() {
   const scheme2 = useMemo(() => {
     return allSchemes.find(s => s.id === scheme2Id)
   }, [scheme2Id, allSchemes])
-
-  const scheme3 = useMemo(() => {
-    return allSchemes.find(s => s.id === scheme3Id)
-  }, [scheme3Id, allSchemes])
 
   // Update query params when selection changes
   const handleSelectScheme1 = (id: string) => {
@@ -98,26 +85,10 @@ function ComparePageContent() {
     }
   }
 
-  const handleSelectScheme3 = (id: string) => {
-    setScheme3Id(id)
-    const params = new URLSearchParams(searchParams.toString())
-    if (id) {
-      const match = allSchemes.find(s => s.id === id)
-      if (match) {
-        params.set("s3", match.slug)
-      } else {
-        params.delete("s3")
-      }
-    } else {
-      params.delete("s3")
-    }
-    router.push(`/compare?${params.toString()}`)
-  }
-
   return (
     <div className="space-y-10">
       {/* Dynamic Dropdown Selectors */}
-      <div className="grid gap-6 md:grid-cols-3 p-6 rounded-2xl border border-border/45 bg-card/60 backdrop-blur-md shadow-sm">
+      <div className="grid gap-6 md:grid-cols-2 p-6 rounded-2xl border border-border/45 bg-card/60 backdrop-blur-md shadow-sm">
         <div className="space-y-2">
           <label className="text-xs font-bold text-muted-foreground uppercase tracking-wider flex items-center gap-1.5">
             <span className="h-2 w-2 rounded-full bg-primary" />
@@ -129,7 +100,7 @@ function ComparePageContent() {
             className="w-full h-11 px-4 rounded-xl border border-border/50 bg-background/50 text-sm font-semibold outline-none cursor-pointer focus:ring-2 focus:ring-primary/20"
           >
             {allSchemes.map(s => (
-              <option key={s.id} value={s.id} disabled={s.id === scheme2Id || s.id === scheme3Id}>{s.name}</option>
+              <option key={s.id} value={s.id} disabled={s.id === scheme2Id}>{s.name}</option>
             ))}
           </select>
         </div>
@@ -145,24 +116,7 @@ function ComparePageContent() {
             className="w-full h-11 px-4 rounded-xl border border-border/50 bg-background/50 text-sm font-semibold outline-none cursor-pointer focus:ring-2 focus:ring-primary/20"
           >
             {allSchemes.map(s => (
-              <option key={s.id} value={s.id} disabled={s.id === scheme1Id || s.id === scheme3Id}>{s.name}</option>
-            ))}
-          </select>
-        </div>
-
-        <div className="space-y-2">
-          <label className="text-xs font-bold text-muted-foreground uppercase tracking-wider flex items-center gap-1.5">
-            <span className="h-2 w-2 rounded-full bg-emerald-500" />
-            Tertiary Scheme (Optional)
-          </label>
-          <select
-            value={scheme3Id}
-            onChange={(e) => handleSelectScheme3(e.target.value)}
-            className="w-full h-11 px-4 rounded-xl border border-border/50 bg-background/50 text-sm font-semibold outline-none cursor-pointer focus:ring-2 focus:ring-primary/20"
-          >
-            <option value="">None</option>
-            {allSchemes.map(s => (
-              <option key={s.id} value={s.id} disabled={s.id === scheme1Id || s.id === scheme2Id}>{s.name}</option>
+              <option key={s.id} value={s.id} disabled={s.id === scheme1Id}>{s.name}</option>
             ))}
           </select>
         </div>
@@ -177,9 +131,6 @@ function ComparePageContent() {
                 <th className="p-4 text-sm font-bold text-muted-foreground min-w-[200px]">Comparison Criteria</th>
                 <th className="p-4 text-sm font-extrabold text-primary min-w-[300px] border-l border-border/30">{scheme1.name}</th>
                 <th className="p-4 text-sm font-extrabold text-accent min-w-[300px] border-l border-border/30">{scheme2.name}</th>
-                {scheme3 && (
-                  <th className="p-4 text-sm font-extrabold text-emerald-600 dark:text-emerald-400 min-w-[300px] border-l border-border/30">{scheme3.name}</th>
-                )}
               </tr>
             </thead>
             <tbody className="divide-y divide-border/25">
@@ -192,11 +143,6 @@ function ComparePageContent() {
                 <td className="p-4 border-l border-border/30">
                   <Badge variant="secondary">{scheme2.category}</Badge>
                 </td>
-                {scheme3 && (
-                  <td className="p-4 border-l border-border/30">
-                    <Badge variant="secondary">{scheme3.category}</Badge>
-                  </td>
-                )}
               </tr>
 
               {/* Ministry */}
@@ -210,12 +156,6 @@ function ComparePageContent() {
                   <Building2 className="h-4 w-4 text-accent shrink-0" />
                   {scheme2.ministry}
                 </td>
-                {scheme3 && (
-                  <td className="p-4 text-sm font-medium border-l border-border/30 flex items-center gap-2">
-                    <Building2 className="h-4 w-4 text-emerald-500 shrink-0" />
-                    {scheme3.ministry}
-                  </td>
-                )}
               </tr>
 
               {/* Benefits */}
@@ -241,18 +181,6 @@ function ComparePageContent() {
                     ))}
                   </ul>
                 </td>
-                {scheme3 && (
-                  <td className="p-4 border-l border-border/30 text-sm">
-                    <ul className="space-y-1.5">
-                      {scheme3.benefits.map((b, i) => (
-                        <li key={i} className="flex items-start gap-2">
-                          <span className="text-emerald-500 font-bold shrink-0 mt-0.5">✓</span>
-                          <span className="text-xs font-semibold leading-relaxed">{b}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </td>
-                )}
               </tr>
 
               {/* Eligibility */}
@@ -290,24 +218,6 @@ function ComparePageContent() {
                     )}
                   </ul>
                 </td>
-                {scheme3 && (
-                  <td className="p-4 border-l border-border/30 text-sm">
-                    <ul className="space-y-1.5">
-                      {scheme3.eligibility.map((e, i) => (
-                        <li key={i} className="flex items-start gap-2 text-xs font-semibold text-muted-foreground leading-relaxed">
-                          <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 mt-2 shrink-0" />
-                          {e}
-                        </li>
-                      ))}
-                      {scheme3.maxIncome && (
-                        <li className="flex items-start gap-2 text-xs font-semibold text-muted-foreground leading-relaxed">
-                          <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 mt-2 shrink-0" />
-                          Income Limit: ₹{scheme3.maxIncome.toLocaleString('en-IN')}
-                        </li>
-                      )}
-                    </ul>
-                  </td>
-                )}
               </tr>
 
               {/* Documents */}
@@ -327,15 +237,6 @@ function ComparePageContent() {
                     ))}
                   </div>
                 </td>
-                {scheme3 && (
-                  <td className="p-4 border-l border-border/30 text-sm">
-                    <div className="flex flex-wrap gap-1.5">
-                      {scheme3.documents.map((d, i) => (
-                        <Badge key={i} variant="outline" className="text-[10px] font-semibold">{d}</Badge>
-                      ))}
-                    </div>
-                  </td>
-                )}
               </tr>
 
               {/* Additional details */}
@@ -369,22 +270,6 @@ function ComparePageContent() {
                     Scope: {scheme2.states?.join(', ') || 'All India'}
                   </div>
                 </td>
-                {scheme3 && (
-                  <td className="p-4 border-l border-border/30 text-xs text-muted-foreground font-semibold space-y-2">
-                    <div className="flex items-center gap-1.5">
-                      <Clock className="h-3.5 w-3.5 text-emerald-500" />
-                      Launch: {scheme3.launchYear || 'N/A'}
-                    </div>
-                    <div className="flex items-center gap-1.5">
-                      <Briefcase className="h-3.5 w-3.5 text-emerald-500" />
-                      Mode: {scheme3.applicationMode || 'Online'}
-                    </div>
-                    <div className="flex items-center gap-1.5">
-                      <MapPin className="h-3.5 w-3.5 text-emerald-500" />
-                      Scope: {scheme3.states?.join(', ') || 'All India'}
-                    </div>
-                  </td>
-                )}
               </tr>
 
               {/* Official Link */}
@@ -412,19 +297,6 @@ function ComparePageContent() {
                     <span className="text-xs font-semibold text-muted-foreground">Not Available</span>
                   )}
                 </td>
-                {scheme3 && (
-                  <td className="p-4 border-l border-border/30">
-                    {scheme3.officialUrl && scheme3.officialUrl !== "#" ? (
-                      <Button variant="outline" size="sm" className="gap-2" asChild>
-                        <a href={scheme3.officialUrl} target="_blank" rel="noopener noreferrer">
-                          Official Portal <ExternalLink className="h-3.5 w-3.5" />
-                        </a>
-                      </Button>
-                    ) : (
-                      <span className="text-xs font-semibold text-muted-foreground">Not Available</span>
-                    )}
-                  </td>
-                )}
               </tr>
             </tbody>
           </table>
@@ -454,8 +326,7 @@ export default function ComparePage() {
                 Compare Welfare Schemes
               </h1>
               <p className="text-muted-foreground text-sm md:text-base max-w-lg mx-auto">
-                Select any two schemes to evaluate their benefits, eligibility parameters, 
-                and documentation requirements side-by-side.
+                You can compare up to two schemes.
               </p>
             </div>
           </div>

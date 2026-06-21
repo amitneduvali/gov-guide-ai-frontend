@@ -9,6 +9,15 @@ class SessionService:
         """
         Fetches the user's multi-scope session memory context from Firestore (or Mock DB).
         """
+        if not session_id or session_id.startswith("anonymous"):
+            if session_id in SessionService._in_memory_sessions:
+                return SessionService._in_memory_sessions[session_id]
+            return {
+                "main_profile": {},
+                "temporary_profile": {},
+                "active_scope": "main"
+            }
+
         try:
             db = get_db()
             doc_ref = db.collection("sessions").document(session_id)
@@ -35,6 +44,9 @@ class SessionService:
         """
         # Keep local copy in memory as cache/fallback
         SessionService._in_memory_sessions[session_id] = session_data
+
+        if not session_id or session_id.startswith("anonymous"):
+            return
 
         try:
             db = get_db()

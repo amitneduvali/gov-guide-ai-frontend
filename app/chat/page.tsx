@@ -56,6 +56,12 @@ function getSimilarityRatio(a: string, b: string): number {
   return 1.0 - getLevenshteinDistance(a, b) / maxLength;
 }
 
+function isGreetingMessage(message: string): boolean {
+  const clean = message.toLowerCase().replace(/[^\w\s]/g, '').trim();
+  const greetings = ["hi", "hello", "hey", "hi there", "hello there", "hey there", "good morning", "good afternoon", "good evening", "good day", "yo"];
+  return greetings.includes(clean);
+}
+
 function reconstructSessionsFromHistory(history: any[]): ChatSession[] {
   if (!history || history.length === 0) return []
 
@@ -76,9 +82,12 @@ function reconstructSessionsFromHistory(history: any[]): ChatSession[] {
 
     if (startNewSession) {
       const sessionId = item._id || itemTime.getTime().toString()
+      const title = isGreetingMessage(item.user_message)
+        ? "New Chat"
+        : item.user_message.slice(0, 30) + (item.user_message.length > 30 ? '...' : '');
       currentSession = {
         id: sessionId,
-        title: item.user_message.slice(0, 30) + (item.user_message.length > 30 ? '...' : ''),
+        title: title,
         messages: [
           {
             id: "welcome_" + sessionId,
@@ -108,6 +117,11 @@ function reconstructSessionsFromHistory(history: any[]): ChatSession[] {
         timestamp: itemTime
       })
 
+      // If the current title is "New Chat", check if the current user message is not a greeting
+      if (currentSession.title === "New Chat" && !isGreetingMessage(item.user_message)) {
+        currentSession.title = item.user_message.slice(0, 30) + (item.user_message.length > 30 ? '...' : '');
+      }
+
       currentSession.updatedAt = itemTime
     }
   }
@@ -120,6 +134,7 @@ export default function ChatPage() {
   const [sessions, setSessions] = useState<ChatSession[]>([])
   const [activeSessionId, setActiveSessionId] = useState<string | null>(null)
   const [isLoading, setIsLoading] = useState(false)
+  const [loadingText, setLoadingText] = useState("Thinking...")
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const messagesEndRef = useRef<HTMLDivElement>(null)
 
@@ -128,35 +143,9 @@ export default function ChatPage() {
     : []
 
   useEffect(() => {
-    // Check authentication
-    const token = localStorage.getItem("token")
-    if (!token) {
-      router.push("/login")
-      return
-    }
+    const token = typeof window !== 'undefined' ? localStorage.getItem("token") : null
 
-    const fetchHistory = async () => {
-      try {
-        const historyData = await apiService.getChatHistory()
-        if (historyData && historyData.length > 0) {
-          const loadedSessions = reconstructSessionsFromHistory(historyData)
-          setSessions(loadedSessions)
-          
-          // Dynamic opening of sessions via URL search param
-          const params = new URLSearchParams(window.location.search)
-          const sessionParam = params.get("session")
-          if (sessionParam && loadedSessions.some((s: any) => s.id === sessionParam)) {
-            setActiveSessionId(sessionParam)
-          } else if (loadedSessions.length > 0) {
-            setActiveSessionId(loadedSessions[0].id)
-          }
-          return
-        }
-      } catch (err) {
-        console.error("Failed to fetch history from backend, falling back to localStorage:", err)
-      }
-
-      // Load sessions from localStorage fallback
+    const loadLocalStorageSessions = () => {
       const saved = localStorage.getItem("chat_sessions")
       if (saved) {
         try {
@@ -166,7 +155,7 @@ export default function ChatPage() {
             createdAt: new Date(s.createdAt),
             updatedAt: new Date(s.updatedAt),
             messages: s.messages.map((m: any) => ({ ...m, timestamp: new Date(m.timestamp) }))
-          }))
+          })).filter((s: any) => s.messages.filter((m: any) => m.role === "user").length > 0)
           setSessions(parsedSessions)
           
           // Dynamic opening of sessions via URL search param
@@ -183,6 +172,35 @@ export default function ChatPage() {
       }
     }
 
+    const fetchHistory = async () => {
+      if (!token) {
+        loadLocalStorageSessions()
+        return
+      }
+
+      try {
+        const historyData = await apiService.getChatHistory()
+        if (historyData && historyData.length > 0) {
+          const loadedSessions = reconstructSessionsFromHistory(historyData).filter(s => s.messages.filter(m => m.role === "user").length > 0)
+          setSessions(loadedSessions)
+          
+          // Dynamic opening of sessions via URL search param
+          const params = new URLSearchParams(window.location.search)
+          const sessionParam = params.get("session")
+          if (sessionParam && loadedSessions.some((s: any) => s.id === sessionParam)) {
+            setActiveSessionId(sessionParam)
+          } else if (loadedSessions.length > 0) {
+            setActiveSessionId(loadedSessions[0].id)
+          }
+          return
+        }
+      } catch (err) {
+        console.error("Failed to fetch history from backend, falling back to localStorage:", err)
+      }
+
+      loadLocalStorageSessions()
+    }
+
     fetchHistory()
   }, [router])
 
@@ -196,19 +214,24 @@ export default function ChatPage() {
   }, [sessions])
 
   const handleResetProfile = async () => {
-    // 1. Clear saved profile locally
+    // 1. Clear saved profile locally and all related caches
     localStorage.removeItem("user_profile")
+    localStorage.removeItem("eligibility_cache")
+    localStorage.removeItem("extracted_profile")
+    localStorage.removeItem("recommendation_cache")
+    localStorage.removeItem("active_scopes")
+    localStorage.removeItem("active_scope")
     window.dispatchEvent(new Event("profileUpdated"))
 
     // 2. Clear eligibility memory by sending reset to backend
     setIsLoading(true)
     try {
-      const responseText = await apiService.sendMessage("reset")
+      await apiService.sendMessage("reset")
       
       const systemMsg: Message = {
         id: Date.now().toString(),
         role: "assistant",
-        content: `🔄 Reset Profile & Eligibility Memory Successful:\n\n${responseText}`,
+        content: "Profile has been reset successfully.",
         timestamp: new Date()
       }
 
@@ -258,11 +281,13 @@ export default function ChatPage() {
   }, [activeMessages, isLoading])
 
   const handleNewChat = () => {
+    setSessions(prev => prev.filter(s => s.messages.filter(m => m.role === "user").length > 0))
     setActiveSessionId(null)
     setSidebarOpen(false)
   }
 
   const handleSelectChat = (id: string) => {
+    setSessions(prev => prev.filter(s => s.messages.filter(m => m.role === "user").length > 0 || s.id === id))
     setActiveSessionId(id)
     setSidebarOpen(false)
   }
@@ -292,7 +317,7 @@ export default function ChatPage() {
       currentSessionId = Date.now().toString()
       const newSession: ChatSession = {
         id: currentSessionId,
-        title: content.slice(0, 30) + (content.length > 30 ? '...' : ''),
+        title: isGreetingMessage(content) ? "New Chat" : content.slice(0, 30) + (content.length > 30 ? '...' : ''),
         messages: [
           {
             id: "welcome",
@@ -305,22 +330,52 @@ export default function ChatPage() {
         createdAt: new Date(),
         updatedAt: new Date()
       }
-      setSessions(prev => [newSession, ...prev])
+      setSessions(prev => [newSession, ...prev.filter(s => s.messages.filter(m => m.role === "user").length > 0)])
       setActiveSessionId(currentSessionId)
     } else {
       // Add user message to existing session
       setSessions(prev => prev.map(s => {
         if (s.id === currentSessionId) {
-          return { ...s, messages: [...s.messages, userMessage], updatedAt: new Date() }
+          let updatedTitle = s.title;
+          if (s.title === "New Chat" && !isGreetingMessage(content)) {
+            updatedTitle = content.slice(0, 30) + (content.length > 30 ? '...' : '');
+          }
+          return { ...s, title: updatedTitle, messages: [...s.messages, userMessage], updatedAt: new Date() }
         }
         return s
       }))
     }
 
-    setIsLoading(true)
-
-    // Step 6 & 8: Connect Chatbot to schemes.json (Local retrieval check)
     const userMessageLower = content.toLowerCase().trim();
+
+    // Detect intent to set loader text
+    const isGreeting = isGreetingMessage(userMessageLower);
+    const loaderIsDocQuery = ["documents", "required documents", "what documents", "papers needed", "papers", "documents required"].some(t => userMessageLower.includes(t));
+    const loaderIsBenefitsQuery = ["benefits of", "benefits", "what will i get", "benefit", "advantages", "what does it offer", "what are the benefits", "amount", "scholarship amount", "sum", "grant", "financial assistance", "how much", "money"].some(t => userMessageLower.includes(t));
+    const loaderIsSearchQuery = (
+      userMessageLower.includes("scheme") || 
+      userMessageLower.includes("yojana") || 
+      userMessageLower.includes("scholarship") || 
+      userMessageLower.includes("search") || 
+      userMessageLower.includes("find")
+    ) && !userMessageLower.includes("eligible") && !userMessageLower.includes("eligibility") && !userMessageLower.includes("qualify");
+    const loaderIsEligibilityQuery = ["eligibility criteria", "eligibility", "eligible", "criteria", "requirements", "who can apply", "who is eligible", "qualify", "who can", "am i", "can i", "my", "check my", "check if i", "eligible for me", "qualify for me"].some(t => userMessageLower.includes(t));
+
+    let loadingMsg = "Thinking...";
+    if (isGreeting) {
+      loadingMsg = "Thinking...";
+    } else if (loaderIsEligibilityQuery) {
+      loadingMsg = "Analyzing eligibility...";
+    } else if (loaderIsDocQuery) {
+      loadingMsg = "Fetching scheme details...";
+    } else if (loaderIsBenefitsQuery) {
+      loadingMsg = "Fetching benefits...";
+    } else if (loaderIsSearchQuery) {
+      loadingMsg = "Searching schemes...";
+    }
+
+    setLoadingText(loadingMsg)
+    setIsLoading(true)
 
     // Detect personal eligibility check vs general info check
     const personalTriggers = ["am i", "can i", "my", "check my", "check if i", "eligible for me", "qualify for me"];
@@ -617,7 +672,40 @@ ${eligibilityText}
     }
 
     try {
-      const responseText = await apiService.sendMessage(content)
+      const responseData = await apiService.sendMessage(content)
+      const responseText = responseData.response
+
+      if (responseData.profile) {
+        try {
+          const storedProfile = localStorage.getItem("user_profile")
+          const localProfile = storedProfile ? JSON.parse(storedProfile) : {}
+          
+          const keyMap: Record<string, string> = {
+            "age": "age",
+            "gender": "gender",
+            "state": "state",
+            "occupation": "occupation",
+            "income": "income",
+            "category": "category",
+            "education_level": "education",
+            "land_required": "land_required"
+          }
+
+          const mergedProfile = { ...localProfile }
+          for (const [bk, bv] of Object.entries(responseData.profile)) {
+            const fk = keyMap[bk] || bk
+            if (bv !== undefined && bv !== null && String(bv).trim() !== "" && String(bv).trim().toUpperCase() !== "N/A") {
+              mergedProfile[fk] = bv
+            }
+          }
+
+          localStorage.setItem("user_profile", JSON.stringify(mergedProfile))
+          window.dispatchEvent(new Event("profileUpdated"))
+        } catch (e) {
+          console.error("Error updating user profile in chat page:", e)
+        }
+      }
+
       const aiMessage: Message = {
         id: (Date.now() + 1).toString(),
         role: "assistant",
@@ -749,6 +837,7 @@ ${eligibilityText}
                   role="assistant"
                   content=""
                   isTyping
+                  loadingText={loadingText}
                 />
               )}
               <div ref={messagesEndRef} className="h-4" />

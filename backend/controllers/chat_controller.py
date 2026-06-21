@@ -9,6 +9,26 @@ from services.session_service import SessionService
 
 gemini_service = GeminiService()
 
+def is_valid_profile_value(val):
+    if val is None:
+        return False
+    val_str = str(val).strip()
+    if val_str == "" or val_str.upper() in ["N/A", "NONE", "NULL", "UNDEFINED"]:
+        return False
+    return True
+
+def merge_profiles(existing, incoming):
+    if not existing:
+        existing = {}
+    if not incoming:
+        incoming = {}
+    
+    result = existing.copy()
+    for k, v in incoming.items():
+        if is_valid_profile_value(v):
+            result[k] = v
+    return result
+
 class ChatController:
     @staticmethod
     def handle_chat(current_user):
@@ -23,11 +43,16 @@ class ChatController:
             raise APIError("Message is required", 400)
 
         # STEP 1 — FIX SESSION KEY CONSISTENCY
-        session_key = (
-            data.get("session_id")
-            or data.get("user_id")
-            or "anonymous_default"
-        )
+        if current_user:
+            session_key = (
+                data.get("session_id")
+                or data.get("user_id")
+                or str(current_user.get("_id"))
+            )
+        else:
+            session_key = data.get("session_id") or "anonymous_default"
+            if not session_key.startswith("anonymous"):
+                session_key = f"anonymous_{session_key}"
 
         # STEP 2 & 3 — FIX RESET EXECUTION ORDER & DEBUG LOGS
         reset_keywords = [
@@ -64,17 +89,7 @@ class ChatController:
         if clean_query in greetings:
             greeting_text = (
                 "Hello! I'm GovGuide AI.\n\n"
-                "I can help with:\n"
-                "• Find government schemes\n"
-                "• Check eligibility\n"
-                "• Required documents\n"
-                "• Benefits\n"
-                "• Scheme comparison\n\n"
-                "Try asking:\n\n"
-                "* PM Kisan\n"
-                "* Farmer schemes\n"
-                "* Scholarships for diploma students\n"
-                "* Documents required for Stand Up India"
+                "Ask me about government schemes, scholarships, loans, subsidies or eligibility."
             )
             ai_response = json.dumps({"message": greeting_text})
             
@@ -103,7 +118,7 @@ class ChatController:
         session_state = SessionService.get_session(session_key)
 
         # Merge database/initial profile into main_profile (explicit frontend updates take precedence)
-        session_state["main_profile"] = {**session_state.get("main_profile", {}), **db_profile}
+        session_state["main_profile"] = merge_profiles(session_state.get("main_profile", {}), db_profile)
 
         # Extract current profile details from message
         current_profile = ProfileExtractor.extract_profile(user_query)
@@ -129,19 +144,18 @@ class ChatController:
         clean_extracted = {k: v for k, v in current_profile.items() if k != "is_other_person"}
 
         if active_scope == "temporary":
-            session_state["temporary_profile"] = session_state.get("temporary_profile", {})
-            session_state["temporary_profile"].update(clean_extracted)
+            session_state["temporary_profile"] = merge_profiles(session_state.get("temporary_profile", {}), clean_extracted)
             merged_profile = session_state["temporary_profile"]
         else:
-            session_state["main_profile"] = session_state.get("main_profile", {})
-            session_state["main_profile"].update(clean_extracted)
+            session_state["main_profile"] = merge_profiles(session_state.get("main_profile", {}), clean_extracted)
             merged_profile = session_state["main_profile"]
 
         # Save updated session to Firestore
         SessionService.save_session(session_key, session_state)
 
         # Generate response from AI using active profile context
-        ai_response = gemini_service.generate_response(user_query, merged_profile)
+        profile_updated = any(is_valid_profile_value(v) for v in clean_extracted.values())
+        ai_response = gemini_service.generate_response(user_query, merged_profile, profile_updated=profile_updated)
 
         # Save to Chat History
         ChatModel.save_message(user_id, user_query, ai_response)
@@ -149,7 +163,8 @@ class ChatController:
         return jsonify({
             "status": "success",
             "data": {
-                "response": ai_response
+                "response": ai_response,
+                "profile": session_state.get("main_profile", {})
             }
         }), 200
 

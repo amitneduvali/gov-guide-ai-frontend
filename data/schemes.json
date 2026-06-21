@@ -189,6 +189,182 @@
     "title": "AICTE-Swanath Scholarship Scheme For Students"
   },
   {
+    "id": "atal-pension-yojana",
+    "slug": "atal-pension-yojana",
+    "scheme_name": "Atal Pension Yojana",
+    "abbreviation": "APY",
+    "aliases": [
+      "APY",
+      "Atal Pension Scheme",
+      "Atal Pension",
+      "APY Pension",
+      "Government Pension Scheme",
+      "Unorganized Sector Pension"
+    ],
+    "description": "A Government of India pension scheme providing guaranteed monthly pension to eligible subscribers after the age of 60.",
+    "overview": "Atal Pension Yojana is a retirement savings scheme for bank account holders aged 18\u201340 years who are not income tax payers. Subscribers contribute periodically until age 60 and receive a guaranteed monthly pension.",
+    "ministry": "Ministry of Finance",
+    "department": "Department of Financial Services",
+    "scheme_type": "Central Government",
+    "status": "Active",
+    "launch_date": "2015-06-01",
+    "last_updated": "2026-06-20",
+    "category": [
+      "Pension",
+      "Social Security",
+      "Financial Inclusion",
+      "Unorganized Sector"
+    ],
+    "tags": [
+      "APY",
+      "Retirement",
+      "Pension",
+      "Bank Account",
+      "Unorganized Workers"
+    ],
+    "keywords": [
+      "atal pension yojana",
+      "apy",
+      "government pension",
+      "retirement scheme",
+      "unorganized workers",
+      "guaranteed pension"
+    ],
+    "target_beneficiaries": [
+      "Unorganized Sector Workers",
+      "Bank Account Holders"
+    ],
+    "gender": [
+      "All"
+    ],
+    "state": [
+      "All"
+    ],
+    "social_categories": [
+      "All"
+    ],
+    "education_levels": [
+      "All"
+    ],
+    "income_limit": null,
+    "age_min": 18,
+    "age_max": 40,
+    "occupation_categories": [
+      "Unorganized Worker",
+      "Self-employed",
+      "Worker"
+    ],
+    "benefits": [
+      {
+        "title": "Guaranteed Pension",
+        "description": "Guaranteed monthly pension of \u20b91,000, \u20b92,000, \u20b93,000, \u20b94,000 or \u20b95,000 after age 60."
+      },
+      {
+        "title": "Spouse Pension",
+        "description": "Spouse receives the same pension after subscriber's death."
+      },
+      {
+        "title": "Nominee Benefit",
+        "description": "Accumulated pension corpus returned to nominee after death of subscriber and spouse."
+      },
+      {
+        "title": "Tax Benefit",
+        "description": "Eligible for tax benefits under Section 80CCD(1)."
+      }
+    ],
+    "eligibility": [
+      "Indian savings bank/post office account holder.",
+      "Age 18\u201340 years.",
+      "Must contribute until age 60.",
+      "Must not be an income tax payer (for enrolments from 1 Oct 2022 onwards)."
+    ],
+    "exclusions": [
+      "Income tax payers are not eligible to enroll from 1 October 2022."
+    ],
+    "documents_required": [
+      "Active Savings Bank/Post Office Account",
+      "KYC details",
+      "Aadhaar (recommended for eKYC)",
+      "Nominee details"
+    ],
+    "application_mode": "Online & Offline",
+    "application_process": {
+      "online": [
+        {
+          "step": 1,
+          "title": "Login",
+          "description": "Login through internet banking or eNPS APY portal."
+        },
+        {
+          "step": 2,
+          "title": "Complete KYC",
+          "description": "Verify using Aadhaar/XML/Virtual ID."
+        },
+        {
+          "step": 3,
+          "title": "Fill Form",
+          "description": "Enter personal, pension and nominee details."
+        },
+        {
+          "step": 4,
+          "title": "eSign",
+          "description": "Complete Aadhaar OTP eSign and submit."
+        }
+      ],
+      "offline": [
+        {
+          "step": 1,
+          "title": "Visit Bank/Post Office",
+          "description": "Visit your bank or post office where you hold a savings account."
+        },
+        {
+          "step": 2,
+          "title": "Submit Form",
+          "description": "Fill and submit the APY registration form."
+        }
+      ]
+    },
+    "faq": [
+      {
+        "question": "When will I receive my pension?",
+        "answer": "Pension starts after attaining 60 years of age."
+      },
+      {
+        "question": "Can Swavalamban subscribers join APY?",
+        "answer": "Yes, eligible Swavalamban subscribers can migrate to APY."
+      },
+      {
+        "question": "Is nomination required?",
+        "answer": "Yes, nominee details should be provided while joining."
+      },
+      {
+        "question": "What happens if contribution is delayed?",
+        "answer": "Overdue interest and applicable charges are levied as prescribed by PFRDA."
+      },
+      {
+        "question": "Is Aadhaar compulsory?",
+        "answer": "Aadhaar is used for KYC and is recommended for online registration."
+      },
+      {
+        "question": "Can government employees join APY?",
+        "answer": "Yes, provided they satisfy the scheme eligibility conditions."
+      },
+      {
+        "question": "Can I open APY without a savings account?",
+        "answer": "No. An active savings bank or post office account is mandatory."
+      },
+      {
+        "question": "Can I join after 40 years?",
+        "answer": "No. Entry age is restricted to 18\u201340 years."
+      }
+    ],
+    "official_url": "https://www.npscra.nsdl.co.in/",
+    "application_url": "https://enps.nsdl.com/eNPS/NationalPensionSystem.html",
+    "portal_name": "eNPS",
+    "priority_score": 9,
+    "title": "Atal Pension Yojana"
+  },
+  {
     "id": "ayushman-bharat-pmjay",
     "slug": "ayushman-bharat-pmjay",
     "scheme_name": "Ayushman Bharat - Pradhan Mantri Jan Arogya Yojana",
@@ -785,6 +961,191 @@
     "portal_name": "National Scholarship Portal",
     "priority_score": 10,
     "title": "Pradhan Mantri Uchchatar Shiksha Protsahan (PM-USP) Central Sector Scheme of Scholarship for College and University Students"
+  },
+  {
+    "id": "indira-gandhi-national-old-age-pension-scheme",
+    "slug": "indira-gandhi-national-old-age-pension-scheme",
+    "scheme_name": "Indira Gandhi National Old Age Pension Scheme",
+    "abbreviation": "IGNOAPS",
+    "aliases": [
+      "IGNOAPS",
+      "Indira Gandhi Old Age Pension",
+      "NSAP Old Age Pension",
+      "Old Age Pension Scheme",
+      "National Old Age Pension"
+    ],
+    "description": "A pension scheme under the National Social Assistance Programme providing monthly financial assistance to elderly persons belonging to Below Poverty Line households.",
+    "overview": "IGNOAPS is a sub-scheme of NSAP implemented by the Ministry of Rural Development to provide social security to senior citizens aged 60 years and above belonging to BPL households.",
+    "ministry": "Ministry of Rural Development",
+    "department": "Department of Rural Development",
+    "scheme_type": "Central Government",
+    "status": "Active",
+    "launch_date": "2007-11-19",
+    "last_updated": "2026-06-20",
+    "category": [
+      "Social Welfare",
+      "Pension",
+      "Senior Citizen",
+      "Financial Assistance"
+    ],
+    "tags": [
+      "NSAP",
+      "Old Age Pension",
+      "Senior Citizen",
+      "BPL",
+      "Social Security"
+    ],
+    "keywords": [
+      "ignoaps",
+      "old age pension",
+      "nsap",
+      "bpl pension",
+      "senior citizen pension",
+      "government pension"
+    ],
+    "target_beneficiaries": [
+      "Senior Citizens",
+      "Below Poverty Line Households"
+    ],
+    "gender": [
+      "All"
+    ],
+    "state": [
+      "All"
+    ],
+    "social_categories": [
+      "All"
+    ],
+    "education_levels": [
+      "All"
+    ],
+    "income_limit": null,
+    "age_min": 60,
+    "age_max": null,
+    "occupation_categories": [],
+    "benefits": [
+      {
+        "title": "Monthly Pension (60-79 Years)",
+        "amount": 200,
+        "description": "Central assistance of \u20b9200 per month."
+      },
+      {
+        "title": "Monthly Pension (80+ Years)",
+        "amount": 500,
+        "description": "Central assistance of \u20b9500 per month."
+      },
+      {
+        "title": "State Top-up",
+        "amount": null,
+        "description": "States/UTs may provide additional pension amount."
+      }
+    ],
+    "eligibility": [
+      "Indian citizen.",
+      "Belongs to a BPL household.",
+      "Age 60 years or above."
+    ],
+    "exclusions": [
+      "Persons not belonging to BPL households.",
+      "Applicants below 60 years of age."
+    ],
+    "documents_required": [
+      "Passport-size Photograph",
+      "Domicile Certificate",
+      "Residence Proof",
+      "Age Proof",
+      "Aadhaar Card",
+      "Bank Passbook",
+      "Ration Card",
+      "Affidavit of not receiving any other pension"
+    ],
+    "application_mode": "Online",
+    "application_process": {
+      "online": [
+        {
+          "step": 1,
+          "title": "Open UMANG",
+          "description": "Visit UMANG website or app."
+        },
+        {
+          "step": 2,
+          "title": "Login",
+          "description": "Login using mobile number and OTP."
+        },
+        {
+          "step": 3,
+          "title": "Search NSAP",
+          "description": "Search for NSAP service."
+        },
+        {
+          "step": 4,
+          "title": "Apply",
+          "description": "Click Apply Online and fill the application."
+        },
+        {
+          "step": 5,
+          "title": "Upload Documents",
+          "description": "Upload required documents."
+        },
+        {
+          "step": 6,
+          "title": "Submit",
+          "description": "Review and submit the application."
+        }
+      ],
+      "offline": []
+    },
+    "faq": [
+      {
+        "question": "What does NSAP stand for and when was it launched?",
+        "answer": "NSAP stands for National Social Assistance Programme and was launched on 15 August 1995."
+      },
+      {
+        "question": "What is the objective of NSAP?",
+        "answer": "To provide social assistance to poor households in cases of old age, death of the breadwinner and maternity while ensuring minimum national standards."
+      },
+      {
+        "question": "What are the components of NSAP?",
+        "answer": "IGNOAPS, IGNWPS, IGNDPS, NFBS and Annapurna Scheme."
+      },
+      {
+        "question": "Who implements NSAP?",
+        "answer": "The Rural Development Department of States/UTs implements NSAP under Ministry of Rural Development guidelines."
+      },
+      {
+        "question": "What is the basic eligibility criterion under NSAP?",
+        "answer": "The applicant must belong to a Below Poverty Line household."
+      },
+      {
+        "question": "How are rural beneficiaries identified?",
+        "answer": "Using the approved BPL list."
+      },
+      {
+        "question": "How are urban beneficiaries identified?",
+        "answer": "Using the approved BPL list and state guidelines."
+      },
+      {
+        "question": "What is the funding pattern?",
+        "answer": "Central Government provides assistance and States may provide additional contribution."
+      },
+      {
+        "question": "What is IGNOAPS eligibility?",
+        "answer": "Indian citizen, BPL household, age 60 years or above."
+      },
+      {
+        "question": "When did IGNOAPS come into effect?",
+        "answer": "November 2007."
+      },
+      {
+        "question": "What is the pension amount?",
+        "answer": "\u20b9200/month for ages 60\u201379 and \u20b9500/month for ages 80 and above from Central Government, with possible State top-up."
+      }
+    ],
+    "official_url": "https://nsap.nic.in/",
+    "application_url": "https://web.umang.gov.in/",
+    "portal_name": "UMANG",
+    "priority_score": 9,
+    "title": "Indira Gandhi National Old Age Pension Scheme"
   },
   {
     "id": "inspire-scholarship-she",
@@ -1562,6 +1923,205 @@
     "portal_name": "Participating Banks",
     "priority_score": 9,
     "title": "Kisan Credit Card"
+  },
+  {
+    "id": "mahatma-gandhi-national-rural-employment-guarantee-act",
+    "slug": "mahatma-gandhi-national-rural-employment-guarantee-act",
+    "scheme_name": "Mahatma Gandhi National Rural Employment Guarantee Act",
+    "abbreviation": "MGNREGA",
+    "aliases": [
+      "MGNREGA",
+      "NREGA",
+      "Mahatma Gandhi Employment Guarantee Scheme",
+      "National Rural Employment Guarantee Act",
+      "Job Card Scheme"
+    ],
+    "description": "MGNREGA guarantees at least 100 days of wage employment in a financial year to every rural household whose adult members volunteer to do unskilled manual work.",
+    "overview": "Implemented by the Ministry of Rural Development, MGNREGA provides guaranteed wage employment, promotes livelihood security, creates durable rural assets, and strengthens rural infrastructure. Employment must be provided within 15 days of application, failing which unemployment allowance becomes payable as per the Act.",
+    "ministry": "Ministry of Rural Development",
+    "department": "Department of Rural Development",
+    "scheme_type": "Central Government",
+    "status": "Active",
+    "launch_date": "2006-02-02",
+    "last_updated": "2026-06-21",
+    "category": [
+      "Employment",
+      "Rural Development",
+      "Labour",
+      "Social Security"
+    ],
+    "tags": [
+      "Employment",
+      "Job Card",
+      "Rural Employment",
+      "Unskilled Labour",
+      "Gram Panchayat",
+      "Wages"
+    ],
+    "keywords": [
+      "MGNREGA",
+      "NREGA",
+      "Job Card",
+      "100 days employment",
+      "Rural employment",
+      "Gram Panchayat",
+      "Employment guarantee"
+    ],
+    "target_beneficiaries": [
+      "Rural Households",
+      "Unskilled Workers",
+      "Women",
+      "Senior Citizens",
+      "Persons with Disabilities"
+    ],
+    "gender": [
+      "All"
+    ],
+    "state": [
+      "All"
+    ],
+    "social_categories": [
+      "All"
+    ],
+    "education_levels": [
+      "All"
+    ],
+    "income_limit": null,
+    "age_min": 18,
+    "age_max": null,
+    "occupation_categories": [
+      "Labourer",
+      "Unemployed",
+      "Rural Worker"
+    ],
+    "benefits": [
+      {
+        "title": "Guaranteed Employment",
+        "description": "Up to 100 days of guaranteed wage employment per financial year."
+      },
+      {
+        "title": "Timely Wage Payment",
+        "description": "Wages are paid within 15 days directly into the bank or post office account."
+      },
+      {
+        "title": "Work Near Residence",
+        "description": "Work is provided within 5 km of residence wherever possible. Travel allowance is payable if work is farther."
+      },
+      {
+        "title": "Worksite Facilities",
+        "description": "Shade, drinking water and first-aid facilities are provided at worksites."
+      },
+      {
+        "title": "Equal Wages",
+        "description": "Men and women receive equal wages."
+      }
+    ],
+    "eligibility": [
+      "Applicant must be an Indian citizen.",
+      "Applicant must be at least 18 years old.",
+      "Applicant must reside in a rural area.",
+      "Applicant must be willing to perform unskilled manual work."
+    ],
+    "exclusions": [
+      "Residents of fully urban districts are not covered under the scheme."
+    ],
+    "documents_required": [
+      "Passport-size Photograph",
+      "Proof of Identity (Aadhaar Card, Voter ID, PAN or Ration Card)",
+      "Name, Age and Gender details of all adult household members",
+      "Village, Gram Panchayat and Block details",
+      "SC/ST/IAY/Land Reform details (if applicable)",
+      "Signature or Thumb Impression"
+    ],
+    "application_mode": "Online & Offline",
+    "application_process": {
+      "online": [
+        {
+          "step": 1,
+          "title": "Apply through UMANG or CSC",
+          "description": "Login to UMANG or visit a Common Service Centre and select MGNREGA Job Card application."
+        },
+        {
+          "step": 2,
+          "title": "Fill Application",
+          "description": "Provide household details, Aadhaar, photograph and other required information."
+        },
+        {
+          "step": 3,
+          "title": "Verification",
+          "description": "Gram Panchayat verifies applicant eligibility."
+        },
+        {
+          "step": 4,
+          "title": "Issue Job Card",
+          "description": "Eligible households receive a Job Card within 15 days."
+        }
+      ],
+      "offline": [
+        {
+          "step": 1,
+          "title": "Visit Gram Panchayat",
+          "description": "Submit a written or oral application for registration."
+        },
+        {
+          "step": 2,
+          "title": "Verification",
+          "description": "Gram Panchayat verifies household details."
+        },
+        {
+          "step": 3,
+          "title": "Receive Job Card",
+          "description": "Job Card is issued after successful verification."
+        }
+      ]
+    },
+    "faq": [
+      {
+        "question": "How many days of employment are guaranteed?",
+        "answer": "Every eligible rural household is entitled to up to 100 days of wage employment in a financial year."
+      },
+      {
+        "question": "When should employment be provided?",
+        "answer": "Employment should be provided within 15 days of submitting the application."
+      },
+      {
+        "question": "What is a Job Card?",
+        "answer": "A Job Card is the official document issued to eligible households that allows members to demand work under MGNREGA."
+      },
+      {
+        "question": "Are men and women paid equally?",
+        "answer": "Yes. Equal wages are paid to both men and women."
+      },
+      {
+        "question": "How are wages paid?",
+        "answer": "Wages are directly credited to the beneficiary's bank or post office account."
+      },
+      {
+        "question": "Is there compensation for delayed wage payment?",
+        "answer": "Yes. Compensation is payable for delays as per MGNREGA provisions."
+      },
+      {
+        "question": "Can all adult members of a household register?",
+        "answer": "Yes. Every adult member willing to perform unskilled manual work can be included in the Job Card."
+      },
+      {
+        "question": "Is there any fee for obtaining a Job Card?",
+        "answer": "No. Job Cards are issued free of cost."
+      },
+      {
+        "question": "What happens if work is more than 5 km away?",
+        "answer": "The worker becomes eligible for travel and subsistence allowance."
+      },
+      {
+        "question": "Can persons with disabilities work under MGNREGA?",
+        "answer": "Yes. Special provisions, suitable work and accessible facilities are provided for persons with disabilities."
+      }
+    ],
+    "official_url": "https://nrega.nic.in/",
+    "application_url": "https://web.umang.gov.in/",
+    "portal_name": "UMANG / NREGA Portal",
+    "priority_score": 10,
+    "title": "Mahatma Gandhi National Rural Employment Guarantee Act"
   },
   {
     "id": "mahila-e-haat",
@@ -2545,6 +3105,180 @@
     "portal_name": "National Scholarship Portal",
     "priority_score": 10,
     "title": "National Scholarship Portal"
+  },
+  {
+    "id": "pm-vishwakarma",
+    "slug": "pm-vishwakarma",
+    "scheme_name": "PM Vishwakarma",
+    "abbreviation": "PM Vishwakarma",
+    "aliases": [
+      "Pradhan Mantri Vishwakarma",
+      "Vishwakarma Scheme",
+      "PM Vishwakarma Yojana"
+    ],
+    "description": "Central Sector Scheme providing end-to-end support to traditional artisans and craftspeople.",
+    "overview": "Supports artisans through recognition, skilling, toolkit incentive, collateral-free credit, digital transaction incentives and marketing support.",
+    "ministry": "Ministry of Micro, Small and Medium Enterprises",
+    "department": "Ministry of Micro, Small and Medium Enterprises",
+    "scheme_type": "Central Sector Scheme",
+    "status": "Active",
+    "launch_date": "2023-09-17",
+    "last_updated": "2026-06-20",
+    "category": [
+      "MSME",
+      "Skill Development",
+      "Self Employment",
+      "Traditional Artisans"
+    ],
+    "tags": [
+      "Artisan",
+      "Craftsperson",
+      "Toolkit",
+      "Loan",
+      "Training",
+      "Digital Incentive"
+    ],
+    "keywords": [
+      "pm vishwakarma",
+      "pradhan mantri vishwakarma",
+      "artisan scheme",
+      "craftsperson loan",
+      "traditional trades"
+    ],
+    "target_beneficiaries": [
+      "Traditional Artisans",
+      "Craftspersons",
+      "Self-employed Workers"
+    ],
+    "gender": [
+      "All"
+    ],
+    "state": [
+      "All"
+    ],
+    "social_categories": [
+      "All"
+    ],
+    "education_levels": [
+      "All"
+    ],
+    "income_limit": null,
+    "age_min": 18,
+    "age_max": null,
+    "occupation_categories": [
+      "Artisan",
+      "Craftsperson",
+      "Self-employed"
+    ],
+    "benefits": [
+      {
+        "title": "Recognition",
+        "description": "PM Vishwakarma Certificate and ID Card"
+      },
+      {
+        "title": "Training",
+        "amount": 500,
+        "description": "\u20b9500 per day stipend during training"
+      },
+      {
+        "title": "Toolkit Incentive",
+        "amount": 15000,
+        "description": "Grant for modern toolkit"
+      },
+      {
+        "title": "Credit Support",
+        "description": "Collateral-free loans of \u20b91 lakh then \u20b92 lakh at concessional interest"
+      },
+      {
+        "title": "Digital Transactions",
+        "description": "\u20b91 per eligible transaction up to 100 per month"
+      },
+      {
+        "title": "Marketing Support",
+        "description": "Branding, quality certification, e-commerce and trade fair support"
+      }
+    ],
+    "eligibility": [
+      "Artisan/craftsperson working with hands and tools.",
+      "Engaged in one of the notified traditional trades.",
+      "Self-employed in the unorganized sector.",
+      "Minimum age 18 years.",
+      "Should not have availed similar self-employment loans in past 5 years.",
+      "Only one member per family eligible.",
+      "Government employees and their family members are not eligible."
+    ],
+    "exclusions": [
+      "Government employees and their family members.",
+      "Applicants who availed similar credit-based schemes within past 5 years."
+    ],
+    "documents_required": [
+      "Aadhaar Card",
+      "Mobile Number",
+      "Bank Account Details",
+      "Ration Card"
+    ],
+    "application_mode": "Online via CSC",
+    "application_process": {
+      "online": [
+        {
+          "step": 1,
+          "title": "Visit CSC",
+          "description": "Visit nearest Common Service Centre."
+        },
+        {
+          "step": 2,
+          "title": "Registration",
+          "description": "Complete Aadhaar authentication and registration."
+        },
+        {
+          "step": 3,
+          "title": "Application",
+          "description": "Fill application and submit."
+        },
+        {
+          "step": 4,
+          "title": "Verification",
+          "description": "Applications are verified by local, district and screening committees."
+        },
+        {
+          "step": 5,
+          "title": "Benefit Disbursal",
+          "description": "Receive certificate, ID card and scheme benefits after approval."
+        }
+      ],
+      "offline": []
+    },
+    "faq": [
+      {
+        "question": "What is PM Vishwakarma Scheme?",
+        "answer": "It is a Central Sector Scheme supporting traditional artisans through recognition, training, toolkit assistance, affordable credit, digital incentives and marketing support."
+      },
+      {
+        "question": "Which trades are covered?",
+        "answer": "18 traditional family-based trades including carpenter, blacksmith, goldsmith, potter, tailor, barber, washerman, mason, cobbler, basket maker, fishing net maker and others."
+      },
+      {
+        "question": "What are the key components?",
+        "answer": "Recognition, Skill Upgradation, Toolkit Incentive, Credit Support, Digital Transaction Incentives and Marketing Support."
+      },
+      {
+        "question": "What are the eligibility criteria?",
+        "answer": "Applicant must be a self-employed artisan in an eligible traditional trade, at least 18 years old, and satisfy the scheme conditions."
+      },
+      {
+        "question": "Which documents are required?",
+        "answer": "Aadhaar, mobile number, bank account details and ration card."
+      },
+      {
+        "question": "Which institutions provide loans?",
+        "answer": "Scheduled Commercial Banks, RRBs, Small Finance Banks, Cooperative Banks, NBFCs and MFIs."
+      }
+    ],
+    "official_url": "https://pmvishwakarma.gov.in/",
+    "application_url": "https://pmvishwakarma.gov.in/",
+    "portal_name": "PM Vishwakarma Portal",
+    "priority_score": 9,
+    "title": "PM Vishwakarma"
   },
   {
     "id": "prime-ministers-employment-generation-programme",
@@ -3819,6 +4553,1021 @@
     "portal_name": "Tamil Nadu BCM Welfare Department",
     "priority_score": 7,
     "title": "Postmatric Scholarship"
+  },
+  {
+    "id": "pradhan-mantri-awaas-yojana-gramin",
+    "slug": "pradhan-mantri-awaas-yojana-gramin",
+    "scheme_name": "Pradhan Mantri Awaas Yojana - Gramin",
+    "abbreviation": "PMAY-G",
+    "aliases": [
+      "PMAY Gramin",
+      "PMAY G",
+      "Pradhan Mantri Gramin Awas Yojana",
+      "Housing for All Rural",
+      "Rural Housing Scheme"
+    ],
+    "description": "Pradhan Mantri Awaas Yojana - Gramin (PMAY-G) is the flagship rural housing scheme of the Government of India that aims to provide pucca houses with basic amenities to all eligible rural households living in kutcha or dilapidated houses.",
+    "overview": "Launched on 1 April 2016, PMAY-G provides financial assistance for construction of pucca houses to eligible rural beneficiaries identified through SECC data and verified by Gram Sabhas. Assistance is directly transferred into Aadhaar-linked bank accounts and converges with schemes like SBM-G, MGNREGA and PM Ujjwala Yojana.",
+    "ministry": "Ministry of Rural Development",
+    "department": "Department of Rural Development",
+    "scheme_type": "Central Government",
+    "status": "Active",
+    "launch_date": "2016-04-01",
+    "last_updated": "2026-06-20",
+    "category": [
+      "Housing",
+      "Rural Development",
+      "Financial Assistance"
+    ],
+    "tags": [
+      "Housing",
+      "PMAY-G",
+      "Rural Housing",
+      "Financial Assistance",
+      "Loan",
+      "Toilet",
+      "MGNREGA",
+      "Ujjwala"
+    ],
+    "keywords": [
+      "pmay g",
+      "pm awaas gramin",
+      "rural housing",
+      "housing scheme",
+      "pucca house",
+      "housing assistance",
+      "housing loan",
+      "gramin housing"
+    ],
+    "target_beneficiaries": [
+      "Rural Households",
+      "Houseless Families",
+      "Families Living In Kutcha Houses",
+      "SC",
+      "ST",
+      "Minorities",
+      "Persons With Disabilities"
+    ],
+    "gender": [
+      "All"
+    ],
+    "state": [
+      "All"
+    ],
+    "social_categories": [
+      "General",
+      "SC",
+      "ST",
+      "OBC",
+      "Minority"
+    ],
+    "education_levels": [
+      "All"
+    ],
+    "income_limit": null,
+    "age_min": null,
+    "age_max": null,
+    "occupation_categories": [],
+    "benefits": [
+      {
+        "title": "Housing Assistance",
+        "amount": 120000,
+        "description": "\u20b91.20 lakh per house in plain areas."
+      },
+      {
+        "title": "Housing Assistance (Hilly Areas)",
+        "amount": 130000,
+        "description": "\u20b91.30 lakh per house in hilly states, difficult areas and IAP districts."
+      },
+      {
+        "title": "Housing Loan",
+        "amount": 70000,
+        "description": "Institutional loan up to \u20b970,000 at subsidized interest."
+      },
+      {
+        "title": "Toilet Assistance",
+        "amount": 12000,
+        "description": "Financial assistance under Swachh Bharat Mission-Gramin."
+      },
+      {
+        "title": "MGNREGA Support",
+        "description": "Up to 95 days of wage employment for unskilled labour."
+      },
+      {
+        "title": "Free LPG Connection",
+        "description": "Eligible beneficiaries receive LPG connection through PM Ujjwala Yojana."
+      },
+      {
+        "title": "Direct Benefit Transfer",
+        "description": "Financial assistance is directly transferred into Aadhaar-linked bank or post office accounts."
+      }
+    ],
+    "eligibility": [
+      "Applicant must belong to a rural houseless household or a household living in a kutcha or dilapidated house.",
+      "Beneficiaries are identified using SECC 2011 housing deprivation data and verified by the Gram Sabha.",
+      "Households without shelter are automatically included.",
+      "Destitute persons living on alms are automatically included.",
+      "Manual scavenger households are automatically included.",
+      "Primitive Tribal Groups are automatically included.",
+      "Legally released bonded labourers are automatically included.",
+      "Priority is given to households with zero, one or two-room kutcha houses.",
+      "Additional priority is given to households with no adult member aged 16\u201359 years.",
+      "Additional priority is given to female-headed households with no adult male aged 16\u201359 years.",
+      "Additional priority is given to households with no literate adult above 25 years.",
+      "Additional priority is given to households with disabled members and no able-bodied adult.",
+      "Additional priority is given to landless households dependent on manual labour."
+    ],
+    "exclusions": [
+      "Households living in pucca houses.",
+      "Households having more than two rooms.",
+      "Households owning a motorized two, three or four-wheeler or fishing boat.",
+      "Households owning mechanized agricultural equipment.",
+      "Households holding Kisan Credit Card with credit limit of \u20b950,000 or above.",
+      "Households with any Government employee.",
+      "Households operating Government registered non-agricultural enterprises.",
+      "Households with any member earning more than \u20b910,000 per month.",
+      "Income tax payers.",
+      "Professional tax payers.",
+      "Households owning a refrigerator.",
+      "Households owning a landline telephone.",
+      "Households owning 2.5 acres or more irrigated land with irrigation equipment.",
+      "Households owning 5 acres or more irrigated land for two or more crop seasons.",
+      "Households owning 7.5 acres or more land with irrigation equipment."
+    ],
+    "documents_required": [
+      "Aadhaar Card",
+      "Self-attested copy of Aadhaar",
+      "Consent Form for Aadhaar Authentication",
+      "MGNREGA Job Card",
+      "Bank Account Details",
+      "Passbook",
+      "Swachh Bharat Mission Number",
+      "Affidavit stating that the applicant or family does not own a pucca house"
+    ],
+    "application_mode": "Online",
+    "application_process": {
+      "online": [
+        {
+          "step": 1,
+          "title": "Login",
+          "description": "Visit the PMAY-G official portal and login."
+        },
+        {
+          "step": 2,
+          "title": "Enter Personal Details",
+          "description": "Fill beneficiary details including Aadhaar, mobile number and consent."
+        },
+        {
+          "step": 3,
+          "title": "Search Beneficiary",
+          "description": "Search beneficiary using Aadhaar or PMAY ID and select for registration."
+        },
+        {
+          "step": 4,
+          "title": "Complete Registration",
+          "description": "Fill ownership, family and beneficiary details."
+        },
+        {
+          "step": 5,
+          "title": "Enter Bank Details",
+          "description": "Provide Aadhaar-linked bank account details."
+        },
+        {
+          "step": 6,
+          "title": "Loan Option",
+          "description": "Choose whether to avail institutional loan and enter loan amount if required."
+        },
+        {
+          "step": 7,
+          "title": "Convergence Details",
+          "description": "Enter MGNREGA Job Card number and SBM number."
+        },
+        {
+          "step": 8,
+          "title": "Verification",
+          "description": "Concerned authorities verify and approve the application."
+        }
+      ],
+      "offline": []
+    },
+    "faq": [
+      {
+        "question": "How are beneficiaries selected?",
+        "answer": "Beneficiaries are identified using SECC 2011 housing deprivation data and verified by the Gram Sabha."
+      },
+      {
+        "question": "How much financial assistance is provided?",
+        "answer": "\u20b91.20 lakh is provided in plain areas and \u20b91.30 lakh in hilly, difficult and IAP areas."
+      },
+      {
+        "question": "Can beneficiaries get a loan?",
+        "answer": "Yes. Eligible beneficiaries can avail institutional finance up to \u20b970,000 at concessional interest."
+      },
+      {
+        "question": "Is toilet construction covered?",
+        "answer": "Yes. Up to \u20b912,000 assistance is available through convergence with Swachh Bharat Mission-Gramin."
+      },
+      {
+        "question": "Are LPG connections provided?",
+        "answer": "Yes. Eligible households receive LPG connection through convergence with Pradhan Mantri Ujjwala Yojana."
+      },
+      {
+        "question": "What is the minimum house size?",
+        "answer": "The minimum house size is 25 square metres including a hygienic cooking area."
+      },
+      {
+        "question": "Who implements PMAY-G?",
+        "answer": "The scheme is implemented by the Ministry of Rural Development through State Governments, District authorities and Gram Panchayats."
+      },
+      {
+        "question": "How are payments made?",
+        "answer": "Financial assistance is transferred directly into the Aadhaar-linked bank or post office account of the beneficiary."
+      },
+      {
+        "question": "Are persons with disabilities given priority?",
+        "answer": "Yes. Households with disabled members receive additional priority during beneficiary selection."
+      },
+      {
+        "question": "Can applicants who already own a pucca house apply?",
+        "answer": "No. Families owning a pucca house are not eligible under PMAY-G."
+      }
+    ],
+    "official_url": "https://pmayg.nic.in/",
+    "application_url": "https://pmayg.nic.in/",
+    "portal_name": "PMAY-G Portal",
+    "priority_score": 10,
+    "title": "Pradhan Mantri Awaas Yojana - Gramin"
+  },
+  {
+    "id": "pradhan-mantri-awas-yojana-urban",
+    "slug": "pradhan-mantri-awas-yojana-urban",
+    "scheme_name": "Pradhan Mantri Awas Yojana - Urban",
+    "abbreviation": "PMAY-U",
+    "aliases": [
+      "PMAY Urban",
+      "PMAY U",
+      "PMAY-U 2.0",
+      "Housing for All Urban",
+      "Urban Housing Scheme",
+      "Affordable Housing Scheme",
+      "Pradhan Mantri Awas Yojana Urban",
+      "PMAY 2.0"
+    ],
+    "description": "A flagship housing scheme that aims to provide affordable pucca houses to eligible urban households through financial assistance and housing loan interest subsidy.",
+    "overview": "Pradhan Mantri Awas Yojana - Urban (PMAY-U) was launched on 25 June 2015 under the vision of Housing for All. The scheme provides financial assistance for construction, purchase and enhancement of houses for eligible urban families belonging to EWS, LIG and MIG categories through multiple implementation verticals.",
+    "ministry": "Ministry of Housing & Urban Affairs",
+    "department": "Ministry of Housing & Urban Affairs",
+    "scheme_type": "Central Government",
+    "status": "Active",
+    "launch_date": "2015-06-25",
+    "last_updated": "2026-06-20",
+    "category": [
+      "Housing",
+      "Urban Development",
+      "Affordable Housing",
+      "Financial Assistance"
+    ],
+    "tags": [
+      "Housing",
+      "PMAY",
+      "Urban",
+      "Home Loan",
+      "CLSS",
+      "Affordable Housing",
+      "Housing for All"
+    ],
+    "keywords": [
+      "pmay urban",
+      "pmay u",
+      "housing scheme",
+      "housing subsidy",
+      "urban housing",
+      "affordable housing",
+      "clss",
+      "home loan subsidy",
+      "pucca house",
+      "housing for all"
+    ],
+    "target_beneficiaries": [
+      "Urban Households",
+      "Slum Dwellers",
+      "EWS Families",
+      "LIG Families",
+      "MIG Families"
+    ],
+    "gender": [
+      "All"
+    ],
+    "state": [
+      "All"
+    ],
+    "social_categories": [
+      "All"
+    ],
+    "education_levels": [
+      "All"
+    ],
+    "income_limit": 1800000,
+    "age_min": null,
+    "age_max": null,
+    "occupation_categories": [],
+    "benefits": [
+      {
+        "title": "Financial Assistance",
+        "description": "Central assistance for construction or purchase of pucca houses under different PMAY-U verticals."
+      },
+      {
+        "title": "Interest Subsidy",
+        "amount": 180000,
+        "description": "Interest subsidy of up to \u20b91.80 lakh on eligible housing loans under the Interest Subsidy Scheme."
+      },
+      {
+        "title": "Beneficiary-Led Construction",
+        "description": "Financial assistance for construction or enhancement of existing houses."
+      },
+      {
+        "title": "Affordable Housing",
+        "description": "Support for affordable housing projects and rehabilitation of eligible beneficiaries."
+      }
+    ],
+    "eligibility": [
+      "Applicant must belong to EWS, LIG, MIG-I or MIG-II income category.",
+      "Applicant or family members must not own a pucca house anywhere in India.",
+      "Family consists of husband, wife and unmarried children.",
+      "Residence must be in a statutory town or notified urban area covered under PMAY-U.",
+      "Applicant must not have availed benefits under any other Central Government housing scheme.",
+      "Aadhaar is mandatory."
+    ],
+    "exclusions": [
+      "Families owning a pucca house anywhere in India.",
+      "Applicants who have already received benefits under any Government housing scheme.",
+      "Areas not covered under PMAY-U."
+    ],
+    "documents_required": [
+      "Aadhaar Card",
+      "Income Certificate or Self Declaration",
+      "Identity Proof",
+      "Address Proof",
+      "PAN Card",
+      "Bank Account Details",
+      "Salary Slips (if applicable)",
+      "Income Tax Returns (if applicable)",
+      "Property Valuation Certificate",
+      "Affidavit stating no ownership of pucca house",
+      "Construction Affidavit",
+      "Minority Certificate (if applicable)"
+    ],
+    "application_mode": "Online & Offline",
+    "application_process": {
+      "online": [
+        {
+          "step": 1,
+          "title": "Visit Portal",
+          "description": "Visit the PMAY-U 2.0 official portal."
+        },
+        {
+          "step": 2,
+          "title": "Apply",
+          "description": "Click 'Apply for PMAY-U 2.0'."
+        },
+        {
+          "step": 3,
+          "title": "Check Eligibility",
+          "description": "Read guidelines and complete the eligibility check."
+        },
+        {
+          "step": 4,
+          "title": "Aadhaar Authentication",
+          "description": "Authenticate using Aadhaar."
+        },
+        {
+          "step": 5,
+          "title": "Fill Survey Form",
+          "description": "Complete the beneficiary survey form and submit the application."
+        }
+      ],
+      "offline": [
+        {
+          "step": 1,
+          "title": "Visit CSC",
+          "description": "Visit the nearest Common Service Centre."
+        },
+        {
+          "step": 2,
+          "title": "Purchase Form",
+          "description": "Purchase the application form by paying \u20b925 plus GST."
+        },
+        {
+          "step": 3,
+          "title": "Fill Application",
+          "description": "Fill all required details and attach supporting documents."
+        },
+        {
+          "step": 4,
+          "title": "Submit",
+          "description": "Submit the completed application at the CSC."
+        }
+      ]
+    },
+    "faq": [
+      {
+        "question": "What is PMAY-U?",
+        "answer": "PMAY-U is a Central Government scheme that aims to provide affordable pucca houses to eligible urban households under the vision of Housing for All."
+      },
+      {
+        "question": "Who is eligible?",
+        "answer": "Eligible families belonging to EWS, LIG, MIG-I and MIG-II categories who do not own a pucca house can apply."
+      },
+      {
+        "question": "Is Aadhaar mandatory?",
+        "answer": "Yes. Aadhaar authentication is mandatory for eligible beneficiaries."
+      },
+      {
+        "question": "Can applicants who already own a pucca house apply?",
+        "answer": "No. Applicants or their family members must not own a pucca house anywhere in India."
+      },
+      {
+        "question": "How can I apply?",
+        "answer": "Applications can be submitted online through the PMAY-U portal or offline through Common Service Centres."
+      },
+      {
+        "question": "Is there any application fee?",
+        "answer": "For offline applications through CSCs, the application form costs \u20b925 plus applicable GST."
+      },
+      {
+        "question": "What is the maximum subsidy available?",
+        "answer": "Eligible beneficiaries can receive an interest subsidy of up to \u20b91.80 lakh under the Interest Subsidy Scheme."
+      },
+      {
+        "question": "Which income groups are covered?",
+        "answer": "EWS (up to \u20b93 lakh), LIG (\u20b93\u20136 lakh), MIG-I (\u20b96\u201312 lakh) and MIG-II (\u20b912\u201318 lakh)."
+      }
+    ],
+    "official_url": "https://pmay-urban.gov.in/",
+    "application_url": "https://pmay-urban.gov.in/",
+    "portal_name": "PMAY-U 2.0 Portal",
+    "priority_score": 10,
+    "title": "Pradhan Mantri Awas Yojana - Urban"
+  },
+  {
+    "id": "pradhan-mantri-jan-dhan-yojana",
+    "slug": "pradhan-mantri-jan-dhan-yojana",
+    "scheme_name": "Pradhan Mantri Jan Dhan Yojana",
+    "abbreviation": "PMJDY",
+    "aliases": [
+      "Jan Dhan Yojana",
+      "PM Jan Dhan",
+      "Jan Dhan Account",
+      "PMJDY Scheme",
+      "Pradhan Mantri Jan Dhan Scheme",
+      "Financial Inclusion Scheme"
+    ],
+    "description": "A National Mission for Financial Inclusion that provides universal access to banking services, savings accounts, insurance, pension, overdraft facilities and financial services for every unbanked adult.",
+    "overview": "Pradhan Mantri Jan Dhan Yojana (PMJDY) was launched in August 2014 to provide universal banking access to every unbanked household and later every unbanked adult. The scheme offers Basic Savings Bank Deposit Accounts, RuPay Debit Cards with accident insurance, overdraft facilities and access to various financial services.",
+    "ministry": "Ministry of Finance",
+    "department": "Department of Financial Services",
+    "scheme_type": "Central Government",
+    "status": "Active",
+    "launch_date": "2014-08-28",
+    "last_updated": "2026-06-20",
+    "category": [
+      "Banking",
+      "Financial Inclusion",
+      "Insurance",
+      "Savings"
+    ],
+    "tags": [
+      "Bank Account",
+      "Jan Dhan",
+      "Financial Inclusion",
+      "RuPay",
+      "Insurance",
+      "Overdraft",
+      "BSBDA",
+      "Chota Khata"
+    ],
+    "keywords": [
+      "jan dhan",
+      "pmjdy",
+      "bank account",
+      "zero balance account",
+      "financial inclusion",
+      "rupay card",
+      "chota khata",
+      "basic savings account",
+      "overdraft",
+      "bank mitra"
+    ],
+    "target_beneficiaries": [
+      "Unbanked Adults",
+      "Indian Citizens",
+      "Low Income Households",
+      "Rural Population",
+      "Urban Poor"
+    ],
+    "gender": [
+      "All"
+    ],
+    "state": [
+      "All"
+    ],
+    "social_categories": [
+      "All"
+    ],
+    "education_levels": [
+      "All"
+    ],
+    "income_limit": null,
+    "age_min": 10,
+    "age_max": null,
+    "occupation_categories": [],
+    "benefits": [
+      {
+        "title": "Basic Savings Bank Deposit Account",
+        "description": "Zero balance savings account with basic banking facilities."
+      },
+      {
+        "title": "Small Account (Chota Khata)",
+        "description": "Small account can be opened with simplified KYC requirements and limited validity."
+      },
+      {
+        "title": "RuPay Debit Card",
+        "amount": 200000,
+        "description": "Free RuPay Debit Card with accidental insurance cover up to \u20b92 lakh."
+      },
+      {
+        "title": "Overdraft Facility",
+        "amount": 10000,
+        "description": "Eligible account holders can avail overdraft facility up to \u20b910,000."
+      },
+      {
+        "title": "Access to Financial Services",
+        "description": "Access to remittance, insurance, pension and government benefit transfers."
+      }
+    ],
+    "eligibility": [
+      "Applicant must be an Indian citizen.",
+      "Any unbanked adult can open a PMJDY account.",
+      "Minors above 10 years can open an account with support from their legal guardian.",
+      "Applicant should satisfy KYC requirements prescribed by the bank."
+    ],
+    "exclusions": [
+      "Non-Indian citizens are not eligible.",
+      "Applicants failing to meet banking KYC requirements may not be eligible for a regular account."
+    ],
+    "documents_required": [
+      "Aadhaar Card",
+      "Government Identity Proof (Voter ID, PAN Card or Ration Card)",
+      "Address Proof",
+      "Passport Size Photograph",
+      "Filled PMJDY Account Opening Form",
+      "Mobile Number or Email ID",
+      "Any other document prescribed by the Government or Bank"
+    ],
+    "application_mode": "Offline",
+    "application_process": {
+      "online": [],
+      "offline": [
+        {
+          "step": 1,
+          "title": "Download Form",
+          "description": "Visit the PMJDY portal and download the account opening form in English or Hindi."
+        },
+        {
+          "step": 2,
+          "title": "Fill Application",
+          "description": "Complete the account opening form with personal, banking and identification details."
+        },
+        {
+          "step": 3,
+          "title": "Attach Documents",
+          "description": "Attach Aadhaar, identity proof, address proof, photograph and other required documents."
+        },
+        {
+          "step": 4,
+          "title": "Visit Bank",
+          "description": "Submit the completed application at the nearest participating bank branch."
+        },
+        {
+          "step": 5,
+          "title": "Account Opening",
+          "description": "After verification, the bank opens the PMJDY account and issues a RuPay Debit Card."
+        }
+      ]
+    },
+    "faq": [
+      {
+        "question": "Can I open a joint account under PMJDY?",
+        "answer": "Yes. Eligible applicants may open a joint account subject to the bank's rules."
+      },
+      {
+        "question": "Where can I open a PMJDY account?",
+        "answer": "You can open an account at any participating bank branch or through an authorized Bank Mitra/Business Correspondent."
+      },
+      {
+        "question": "What is a Chota Khata?",
+        "answer": "A Chota Khata is a small account that can be opened with simplified KYC documents and is initially valid for 12 months, extendable as per guidelines."
+      },
+      {
+        "question": "Does PMJDY provide accident insurance?",
+        "answer": "Yes. Eligible RuPay Debit Card holders receive accidental insurance cover up to \u20b92 lakh."
+      },
+      {
+        "question": "Is overdraft facility available?",
+        "answer": "Yes. Eligible beneficiaries can avail an overdraft facility up to \u20b910,000."
+      },
+      {
+        "question": "Can minors open an account?",
+        "answer": "Yes. Minors above 10 years of age can open a PMJDY account with the support of their legal guardian."
+      },
+      {
+        "question": "Is minimum balance required?",
+        "answer": "No. PMJDY Basic Savings Bank Deposit Accounts do not require any minimum balance."
+      },
+      {
+        "question": "What documents are required?",
+        "answer": "Applicants should submit Aadhaar, identity proof, address proof, passport-size photograph and the completed account opening form."
+      }
+    ],
+    "official_url": "https://pmjdy.gov.in/",
+    "application_url": "https://pmjdy.gov.in/",
+    "portal_name": "Pradhan Mantri Jan Dhan Yojana Portal",
+    "priority_score": 10,
+    "title": "Pradhan Mantri Jan Dhan Yojana"
+  },
+  {
+    "id": "pradhan-mantri-kisan-maandhan-yojana",
+    "slug": "pradhan-mantri-kisan-maandhan-yojana",
+    "scheme_name": "Pradhan Mantri Kisan Maandhan Yojana",
+    "abbreviation": "PM-KMY",
+    "aliases": [
+      "PM Kisan Maandhan",
+      "PMKMY",
+      "Kisan Pension Scheme",
+      "Farmer Pension Scheme",
+      "Pradhan Mantri Kisan Pension Yojana",
+      "Kisan Maandhan Yojana"
+    ],
+    "description": "A voluntary and contributory pension scheme providing old-age protection and social security to Small and Marginal Farmers (SMFs).",
+    "overview": "Pradhan Mantri Kisan Maandhan Yojana is a Central Government pension scheme for Small and Marginal Farmers owning cultivable land up to 2 hectares. Eligible farmers between 18 and 40 years contribute monthly, receive an equal matching contribution from the Government of India, and are entitled to a minimum assured pension of \u20b93,000 per month after attaining 60 years of age.",
+    "ministry": "Ministry of Agriculture and Farmers Welfare",
+    "department": "Department of Agriculture & Farmers Welfare",
+    "scheme_type": "Central Government",
+    "status": "Active",
+    "launch_date": "2019-09-12",
+    "last_updated": "2026-06-20",
+    "category": [
+      "Agriculture",
+      "Pension",
+      "Social Security",
+      "Farmer Welfare"
+    ],
+    "tags": [
+      "Farmer",
+      "Pension",
+      "PM-KMY",
+      "Small Farmer",
+      "Marginal Farmer",
+      "Old Age Pension"
+    ],
+    "keywords": [
+      "pm kisan maandhan",
+      "pmkmy",
+      "farmer pension",
+      "kisan pension",
+      "small farmer pension",
+      "agriculture pension scheme",
+      "government pension for farmers",
+      "old age pension farmers"
+    ],
+    "target_beneficiaries": [
+      "Small Farmers",
+      "Marginal Farmers"
+    ],
+    "gender": [
+      "All"
+    ],
+    "state": [
+      "All"
+    ],
+    "social_categories": [
+      "All"
+    ],
+    "education_levels": [
+      "All"
+    ],
+    "income_limit": null,
+    "age_min": 18,
+    "age_max": 40,
+    "occupation_categories": [
+      "Farmer"
+    ],
+    "benefits": [
+      {
+        "title": "Monthly Pension",
+        "amount": 3000,
+        "description": "Minimum assured pension of \u20b93,000 per month after attaining 60 years."
+      },
+      {
+        "title": "Family Pension",
+        "amount": 1500,
+        "description": "After the subscriber's death, the spouse receives 50% of the pension as family pension."
+      },
+      {
+        "title": "Matching Government Contribution",
+        "description": "Government contributes an equal amount to the subscriber's monthly contribution."
+      },
+      {
+        "title": "Disablement Benefit",
+        "description": "If the subscriber becomes permanently disabled before 60 years, the spouse may continue the scheme or exit with eligible benefits."
+      },
+      {
+        "title": "Exit Benefits",
+        "description": "Refund of contribution and applicable interest according to the scheme exit provisions."
+      }
+    ],
+    "eligibility": [
+      "Applicant must be a Small or Marginal Farmer.",
+      "Cultivable landholding should be up to 2 hectares.",
+      "Applicant should be between 18 and 40 years of age.",
+      "Applicant's name should appear in State/UT land records as on 01.08.2019.",
+      "Applicant must possess an Aadhaar Card.",
+      "Applicant must have a Savings Bank Account or PM-KISAN account."
+    ],
+    "exclusions": [
+      "Beneficiaries covered under NPS, EPFO or ESIC.",
+      "Farmers enrolled in PM Shram Yogi Maandhan or PM Vyapari Maandhan.",
+      "Institutional landholders.",
+      "Former or present constitutional post holders.",
+      "Former or present Ministers, MPs, MLAs, MLCs, Mayors and District Panchayat Chairpersons.",
+      "Serving or retired Central/State Government employees (except eligible Group D/MTS employees).",
+      "Income Tax payers.",
+      "Doctors, Engineers, Lawyers, Chartered Accountants and Architects practicing professionally."
+    ],
+    "documents_required": [
+      "Aadhaar Card",
+      "Savings Bank Passbook or Bank Statement",
+      "IFSC Code",
+      "Mobile Number"
+    ],
+    "application_mode": "Online via CSC",
+    "application_process": {
+      "online": [
+        {
+          "step": 1,
+          "title": "Visit CSC",
+          "description": "Visit the nearest Common Service Centre."
+        },
+        {
+          "step": 2,
+          "title": "Submit Documents",
+          "description": "Provide Aadhaar Card and Bank Account details."
+        },
+        {
+          "step": 3,
+          "title": "Verification",
+          "description": "VLE verifies Aadhaar and enters subscriber details."
+        },
+        {
+          "step": 4,
+          "title": "Complete Registration",
+          "description": "Fill personal, bank, nominee and spouse details."
+        },
+        {
+          "step": 5,
+          "title": "Pay First Contribution",
+          "description": "Deposit the first subscription amount."
+        },
+        {
+          "step": 6,
+          "title": "Auto Debit Mandate",
+          "description": "Sign the enrolment and auto-debit mandate."
+        },
+        {
+          "step": 7,
+          "title": "Receive KPAN",
+          "description": "Unique Kisan Pension Account Number (KPAN) and Kisan Card are generated."
+        }
+      ],
+      "offline": []
+    },
+    "faq": [
+      {
+        "question": "What is Pradhan Mantri Kisan Maandhan Yojana (PM-KMY)?",
+        "answer": "PM-KMY is a voluntary and contributory pension scheme providing a minimum assured pension of \u20b93,000 per month to eligible Small and Marginal Farmers after attaining 60 years of age."
+      },
+      {
+        "question": "Who is eligible to join PM-KMY?",
+        "answer": "Small and Marginal Farmers aged 18 to 40 years with cultivable land up to 2 hectares whose names appear in State/UT land records are eligible."
+      },
+      {
+        "question": "What pension benefit is provided?",
+        "answer": "Eligible subscribers receive a minimum assured pension of \u20b93,000 per month after attaining 60 years."
+      },
+      {
+        "question": "How much contribution is required from farmers?",
+        "answer": "Farmers contribute an age-based monthly amount, which is matched equally by the Government of India."
+      },
+      {
+        "question": "Does the Government contribute to the scheme?",
+        "answer": "Yes. The Government contributes an amount equal to the farmer's monthly contribution."
+      },
+      {
+        "question": "What happens if the beneficiary dies?",
+        "answer": "The spouse may continue the scheme or receive benefits as per scheme provisions. After pension begins, the spouse receives 50% of the pension as family pension."
+      },
+      {
+        "question": "Can a beneficiary exit the scheme?",
+        "answer": "Yes. Exit is permitted according to the provisions of the scheme with applicable refund rules."
+      },
+      {
+        "question": "How can farmers enroll?",
+        "answer": "Eligible farmers can enroll through the nearest Common Service Centre (CSC)."
+      },
+      {
+        "question": "Can PM-KISAN beneficiaries join PM-KMY?",
+        "answer": "Yes. Eligible PM-KISAN beneficiaries can enroll, and their contributions may be deducted from PM-KISAN benefits if they opt for it."
+      }
+    ],
+    "official_url": "https://maandhan.in/",
+    "application_url": "https://maandhan.in/",
+    "portal_name": "Maandhan Portal",
+    "priority_score": 9,
+    "title": "Pradhan Mantri Kisan Maandhan Yojana"
+  },
+  {
+    "id": "pradhan-mantri-shram-yogi-maan-dhan",
+    "slug": "pradhan-mantri-shram-yogi-maan-dhan",
+    "scheme_name": "Pradhan Mantri Shram Yogi Maan-dhan",
+    "abbreviation": "PM-SYM",
+    "aliases": [
+      "PM Shram Yogi Maandhan",
+      "PMSYM",
+      "Shram Yogi Maan Dhan",
+      "Shram Yogi Pension Scheme",
+      "PM-SYM Pension"
+    ],
+    "description": "A voluntary and contributory pension scheme providing old-age protection to unorganised workers through guaranteed monthly pension after attaining 60 years of age.",
+    "overview": "Pradhan Mantri Shram Yogi Maan-dhan is a Central Government pension scheme for unorganised workers with monthly income up to \u20b915,000. Eligible subscribers contribute monthly based on age, receive an equal matching contribution from the Government of India, and are entitled to a minimum assured pension of \u20b93,000 per month after attaining 60 years of age.",
+    "ministry": "Ministry of Labour and Employment",
+    "department": "Ministry of Labour and Employment",
+    "scheme_type": "Central Government",
+    "status": "Active",
+    "launch_date": "2019-02-15",
+    "last_updated": "2026-06-20",
+    "category": [
+      "Pension",
+      "Social Security",
+      "Labour Welfare",
+      "Unorganised Workers"
+    ],
+    "tags": [
+      "Pension",
+      "Worker",
+      "Labour",
+      "CSC",
+      "Social Security",
+      "Retirement"
+    ],
+    "keywords": [
+      "pm sym",
+      "pradhan mantri shram yogi maandhan",
+      "shram yogi pension",
+      "worker pension",
+      "unorganised worker scheme",
+      "labour pension",
+      "maandhan scheme",
+      "government pension"
+    ],
+    "target_beneficiaries": [
+      "Unorganised Workers",
+      "Street Vendors",
+      "Construction Workers",
+      "Domestic Workers",
+      "Agricultural Labourers",
+      "Artisans",
+      "Home-based Workers"
+    ],
+    "gender": [
+      "All"
+    ],
+    "state": [
+      "All"
+    ],
+    "social_categories": [
+      "All"
+    ],
+    "education_levels": [
+      "All"
+    ],
+    "income_limit": 15000,
+    "age_min": 18,
+    "age_max": 40,
+    "occupation_categories": [
+      "Worker",
+      "Labourer",
+      "Vendor",
+      "Artisan",
+      "Self-employed"
+    ],
+    "benefits": [
+      {
+        "title": "Monthly Pension",
+        "amount": 3000,
+        "description": "Minimum assured pension of \u20b93,000 per month after attaining 60 years."
+      },
+      {
+        "title": "Matching Government Contribution",
+        "description": "Government contributes an amount equal to the subscriber's monthly contribution."
+      },
+      {
+        "title": "Family Pension",
+        "description": "After the subscriber's death, the spouse receives 50% of the pension as family pension."
+      },
+      {
+        "title": "Exit Benefits",
+        "description": "Exit benefits are available as per scheme rules depending on years of contribution and reason for exit."
+      }
+    ],
+    "eligibility": [
+      "Applicant must be an unorganised worker.",
+      "Applicant must be between 18 and 40 years of age.",
+      "Monthly income should not exceed \u20b915,000.",
+      "Must possess a Savings Bank or Jan Dhan Account with IFSC.",
+      "Must possess an Aadhaar number.",
+      "Must have a mobile number."
+    ],
+    "exclusions": [
+      "Income tax payers.",
+      "Workers engaged in the organised sector.",
+      "EPFO members.",
+      "NPS subscribers.",
+      "ESIC members."
+    ],
+    "documents_required": [
+      "Aadhaar Card",
+      "Savings Bank Passbook or Jan Dhan Passbook",
+      "Mobile Number",
+      "Self-Certification",
+      "Any other documents as required"
+    ],
+    "application_mode": "Online via CSC",
+    "application_process": {
+      "online": [
+        {
+          "step": 1,
+          "title": "Visit CSC",
+          "description": "Visit the nearest Common Service Centre (CSC)."
+        },
+        {
+          "step": 2,
+          "title": "Verification",
+          "description": "Verify Aadhaar and provide bank, nominee and mobile details."
+        },
+        {
+          "step": 3,
+          "title": "Contribution",
+          "description": "Pay the first contribution and complete the auto-debit mandate."
+        },
+        {
+          "step": 4,
+          "title": "Enrollment",
+          "description": "Receive Shram Yogi Pension Account Number and Shram Yogi Card."
+        }
+      ],
+      "offline": []
+    },
+    "faq": [
+      {
+        "question": "Who can apply for PM-SYM?",
+        "answer": "Any unorganised worker aged 18 to 40 years with monthly income up to \u20b915,000 can apply."
+      },
+      {
+        "question": "How much pension is provided?",
+        "answer": "Subscribers receive a minimum assured pension of \u20b93,000 per month after attaining 60 years."
+      },
+      {
+        "question": "Does the Government contribute?",
+        "answer": "Yes. The Government contributes an amount equal to the subscriber's contribution."
+      },
+      {
+        "question": "Can income tax payers apply?",
+        "answer": "No. Income tax payers are not eligible."
+      },
+      {
+        "question": "Can EPFO, ESIC or NPS members apply?",
+        "answer": "No. Existing members of EPFO, ESIC or NPS are not eligible."
+      },
+      {
+        "question": "What documents are required?",
+        "answer": "Aadhaar Card, Savings Bank or Jan Dhan Passbook, Mobile Number and Self-Certification."
+      }
+    ],
+    "official_url": "https://maandhan.in/",
+    "application_url": "https://maandhan.in/",
+    "portal_name": "Maandhan Portal",
+    "priority_score": 9,
+    "title": "Pradhan Mantri Shram Yogi Maan-dhan"
   },
   {
     "id": "pradhan-mantri-bhartiya-janaushadhi-pariyojana",

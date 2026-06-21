@@ -1,0 +1,175 @@
+{
+    "id": "atal-pension-yojana",
+    "slug": "atal-pension-yojana",
+    "scheme_name": "Atal Pension Yojana",
+    "abbreviation": "APY",
+    "aliases": [
+        "APY",
+        "Atal Pension Scheme",
+        "Atal Pension",
+        "APY Pension",
+        "Government Pension Scheme",
+        "Unorganized Sector Pension"
+    ],
+    "description": "A Government of India pension scheme providing guaranteed monthly pension to eligible subscribers after the age of 60.",
+    "overview": "Atal Pension Yojana is a retirement savings scheme for bank account holders aged 18\u201340 years who are not income tax payers. Subscribers contribute periodically until age 60 and receive a guaranteed monthly pension.",
+    "ministry": "Ministry of Finance",
+    "department": "Department of Financial Services",
+    "scheme_type": "Central Government",
+    "status": "Active",
+    "launch_date": "2015-06-01",
+    "last_updated": "2026-06-20",
+    "category": [
+        "Pension",
+        "Social Security",
+        "Financial Inclusion",
+        "Unorganized Sector"
+    ],
+    "tags": [
+        "APY",
+        "Retirement",
+        "Pension",
+        "Bank Account",
+        "Unorganized Workers"
+    ],
+    "keywords": [
+        "atal pension yojana",
+        "apy",
+        "government pension",
+        "retirement scheme",
+        "unorganized workers",
+        "guaranteed pension"
+    ],
+    "target_beneficiaries": [
+        "Unorganized Sector Workers",
+        "Bank Account Holders"
+    ],
+    "gender": [
+        "All"
+    ],
+    "state": [
+        "All"
+    ],
+    "social_categories": [
+        "All"
+    ],
+    "education_levels": [
+        "All"
+    ],
+    "income_limit": null,
+    "age_min": 18,
+    "age_max": 40,
+    "occupation_categories": [
+        "Unorganized Worker",
+        "Self-employed",
+        "Worker"
+    ],
+    "benefits": [
+        {
+            "title": "Guaranteed Pension",
+            "description": "Guaranteed monthly pension of \u20b91,000, \u20b92,000, \u20b93,000, \u20b94,000 or \u20b95,000 after age 60."
+        },
+        {
+            "title": "Spouse Pension",
+            "description": "Spouse receives the same pension after subscriber's death."
+        },
+        {
+            "title": "Nominee Benefit",
+            "description": "Accumulated pension corpus returned to nominee after death of subscriber and spouse."
+        },
+        {
+            "title": "Tax Benefit",
+            "description": "Eligible for tax benefits under Section 80CCD(1)."
+        }
+    ],
+    "eligibility": [
+        "Indian savings bank/post office account holder.",
+        "Age 18\u201340 years.",
+        "Must contribute until age 60.",
+        "Must not be an income tax payer (for enrolments from 1 Oct 2022 onwards)."
+    ],
+    "exclusions": [
+        "Income tax payers are not eligible to enroll from 1 October 2022."
+    ],
+    "documents_required": [
+        "Active Savings Bank/Post Office Account",
+        "KYC details",
+        "Aadhaar (recommended for eKYC)",
+        "Nominee details"
+    ],
+    "application_mode": "Online & Offline",
+    "application_process": {
+        "online": [
+            {
+                "step": 1,
+                "title": "Login",
+                "description": "Login through internet banking or eNPS APY portal."
+            },
+            {
+                "step": 2,
+                "title": "Complete KYC",
+                "description": "Verify using Aadhaar/XML/Virtual ID."
+            },
+            {
+                "step": 3,
+                "title": "Fill Form",
+                "description": "Enter personal, pension and nominee details."
+            },
+            {
+                "step": 4,
+                "title": "eSign",
+                "description": "Complete Aadhaar OTP eSign and submit."
+            }
+        ],
+        "offline": [
+            {
+                "step": 1,
+                "title": "Visit Bank/Post Office",
+                "description": "Visit your bank or post office where you hold a savings account."
+            },
+            {
+                "step": 2,
+                "title": "Submit Form",
+                "description": "Fill and submit the APY registration form."
+            }
+        ]
+    },
+    "faq": [
+        {
+            "question": "When will I receive my pension?",
+            "answer": "Pension starts after attaining 60 years of age."
+        },
+        {
+            "question": "Can Swavalamban subscribers join APY?",
+            "answer": "Yes, eligible Swavalamban subscribers can migrate to APY."
+        },
+        {
+            "question": "Is nomination required?",
+            "answer": "Yes, nominee details should be provided while joining."
+        },
+        {
+            "question": "What happens if contribution is delayed?",
+            "answer": "Overdue interest and applicable charges are levied as prescribed by PFRDA."
+        },
+        {
+            "question": "Is Aadhaar compulsory?",
+            "answer": "Aadhaar is used for KYC and is recommended for online registration."
+        },
+        {
+            "question": "Can government employees join APY?",
+            "answer": "Yes, provided they satisfy the scheme eligibility conditions."
+        },
+        {
+            "question": "Can I open APY without a savings account?",
+            "answer": "No. An active savings bank or post office account is mandatory."
+        },
+        {
+            "question": "Can I join after 40 years?",
+            "answer": "No. Entry age is restricted to 18\u201340 years."
+        }
+    ],
+    "official_url": "https://www.npscra.nsdl.co.in/",
+    "application_url": "https://enps.nsdl.com/eNPS/NationalPensionSystem.html",
+    "portal_name": "eNPS",
+    "priority_score": 9
+}

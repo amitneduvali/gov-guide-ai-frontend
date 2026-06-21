@@ -33,14 +33,23 @@ def load_all_schemes():
                 file_name
             )
 
-            with open(
-                file_path,
-                "r",
-                encoding="utf-8"
-            ) as file:
+            try:
+                with open(
+                    file_path,
+                    "r",
+                    encoding="utf-8"
+                ) as file:
 
-                scheme_data = json.load(file)
+                    scheme_data = json.load(file)
+                    schemes.append(scheme_data)
 
-                schemes.append(scheme_data)
+            except Exception as e:
+                print("\n" + "=" * 60)
+                print(f"ERROR LOADING FILE: {file_name}")
+                print(f"FULL PATH: {file_path}")
+                print(f"ERROR: {e}")
+                print("=" * 60)
+                raise
 
+    print(f"\nSuccessfully loaded {len(schemes)} schemes.")
     return schemes

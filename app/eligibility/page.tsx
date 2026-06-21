@@ -43,6 +43,39 @@ export default function EligibilityPage() {
     
     // Load schemes
     schemeService.getAllSchemes().then(setAllSchemes)
+
+    const loadProfile = () => {
+      const storedProfile = localStorage.getItem("user_profile")
+      if (storedProfile) {
+        try {
+          const parsed = JSON.parse(storedProfile)
+          if (parsed) {
+            setFormData(prev => ({
+              ...prev,
+              age: parsed.age !== undefined && parsed.age !== null ? String(parsed.age) : "",
+              gender: parsed.gender || "",
+              state: parsed.state || "",
+              occupation: parsed.occupation || "",
+              income: parsed.income !== undefined && parsed.income !== null ? String(parsed.income) : "",
+              category: parsed.category || "",
+              education: parsed.education || "",
+            }))
+          }
+        } catch (e) {
+          console.error("Failed to parse user_profile in EligibilityPage mount:", e)
+        }
+      }
+    }
+
+    loadProfile()
+
+    const handleProfileUpdate = () => {
+      loadProfile()
+    }
+    window.addEventListener("profileUpdated", handleProfileUpdate)
+    return () => {
+      window.removeEventListener("profileUpdated", handleProfileUpdate)
+    }
   }, [router])
 
   const handleSubmit = async (e: React.FormEvent) => {

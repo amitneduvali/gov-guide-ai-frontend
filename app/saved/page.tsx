@@ -18,6 +18,7 @@ import {
   Sparkles
 } from "lucide-react"
 import Link from "next/link"
+import { useRouter } from "next/navigation"
 import { 
   getBookmarkedIds, 
   getRecentSearches, 
@@ -29,6 +30,8 @@ import rawSchemes from "@/data/schemes.json"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 
 export default function SavedSchemesPage() {
+  const router = useRouter()
+  const [isCheckingAuth, setIsCheckingAuth] = useState(true)
   const [activeTab, setActiveTab] = useState("bookmarks")
   const [savedSchemes, setSavedSchemes] = useState<Scheme[]>([])
   const [recentSearches, setRecentSearches] = useState<string[]>([])
@@ -59,6 +62,12 @@ export default function SavedSchemesPage() {
   }
 
   useEffect(() => {
+    const token = localStorage.getItem("token")
+    if (!token) {
+      router.push("/login")
+      return
+    }
+    setIsCheckingAuth(false)
     loadData()
 
     // Listen to changes in localStorage
@@ -70,7 +79,7 @@ export default function SavedSchemesPage() {
       window.removeEventListener("bookmarksUpdated", handleUpdate)
       window.removeEventListener("recentSearchesUpdated", handleUpdate)
     }
-  }, [])
+  }, [router])
 
   const handleClearAllBookmarks = () => {
     if (typeof window !== "undefined") {
@@ -84,6 +93,17 @@ export default function SavedSchemesPage() {
       localStorage.removeItem("chat_sessions")
       loadData()
     }
+  }
+
+  if (isCheckingAuth) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-background">
+        <div className="text-center">
+          <div className="h-8 w-8 animate-spin rounded-full border-4 border-primary border-t-transparent mx-auto mb-4"></div>
+          <p className="text-muted-foreground">Loading saved collection...</p>
+        </div>
+      </div>
+    )
   }
 
   return (

@@ -1,0 +1,243 @@
+{
+  "id": "pradhan-mantri-awaas-yojana-gramin",
+  "slug": "pradhan-mantri-awaas-yojana-gramin",
+  "scheme_name": "Pradhan Mantri Awaas Yojana - Gramin",
+  "abbreviation": "PMAY-G",
+  "aliases": [
+    "PMAY Gramin",
+    "PMAY G",
+    "Pradhan Mantri Gramin Awas Yojana",
+    "Housing for All Rural",
+    "Rural Housing Scheme"
+  ],
+  "description": "Pradhan Mantri Awaas Yojana - Gramin (PMAY-G) is the flagship rural housing scheme of the Government of India that aims to provide pucca houses with basic amenities to all eligible rural households living in kutcha or dilapidated houses.",
+  "overview": "Launched on 1 April 2016, PMAY-G provides financial assistance for construction of pucca houses to eligible rural beneficiaries identified through SECC data and verified by Gram Sabhas. Assistance is directly transferred into Aadhaar-linked bank accounts and converges with schemes like SBM-G, MGNREGA and PM Ujjwala Yojana.",
+  "ministry": "Ministry of Rural Development",
+  "department": "Department of Rural Development",
+  "scheme_type": "Central Government",
+  "status": "Active",
+  "launch_date": "2016-04-01",
+  "last_updated": "2026-06-20",
+  "category": [
+    "Housing",
+    "Rural Development",
+    "Financial Assistance"
+  ],
+  "tags": [
+    "Housing",
+    "PMAY-G",
+    "Rural Housing",
+    "Financial Assistance",
+    "Loan",
+    "Toilet",
+    "MGNREGA",
+    "Ujjwala"
+  ],
+  "keywords": [
+    "pmay g",
+    "pm awaas gramin",
+    "rural housing",
+    "housing scheme",
+    "pucca house",
+    "housing assistance",
+    "housing loan",
+    "gramin housing"
+  ],
+  "target_beneficiaries": [
+    "Rural Households",
+    "Houseless Families",
+    "Families Living In Kutcha Houses",
+    "SC",
+    "ST",
+    "Minorities",
+    "Persons With Disabilities"
+  ],
+  "gender": [
+    "All"
+  ],
+  "state": [
+    "All"
+  ],
+  "social_categories": [
+    "General",
+    "SC",
+    "ST",
+    "OBC",
+    "Minority"
+  ],
+  "education_levels": [
+    "All"
+  ],
+  "income_limit": null,
+  "age_min": null,
+  "age_max": null,
+  "occupation_categories": [],
+  "benefits": [
+    {
+      "title": "Housing Assistance",
+      "amount": 120000,
+      "description": "₹1.20 lakh per house in plain areas."
+    },
+    {
+      "title": "Housing Assistance (Hilly Areas)",
+      "amount": 130000,
+      "description": "₹1.30 lakh per house in hilly states, difficult areas and IAP districts."
+    },
+    {
+      "title": "Housing Loan",
+      "amount": 70000,
+      "description": "Institutional loan up to ₹70,000 at subsidized interest."
+    },
+    {
+      "title": "Toilet Assistance",
+      "amount": 12000,
+      "description": "Financial assistance under Swachh Bharat Mission-Gramin."
+    },
+    {
+      "title": "MGNREGA Support",
+      "description": "Up to 95 days of wage employment for unskilled labour."
+    },
+    {
+      "title": "Free LPG Connection",
+      "description": "Eligible beneficiaries receive LPG connection through PM Ujjwala Yojana."
+    },
+    {
+      "title": "Direct Benefit Transfer",
+      "description": "Financial assistance is directly transferred into Aadhaar-linked bank or post office accounts."
+    }
+  ],
+  "eligibility": [
+    "Applicant must belong to a rural houseless household or a household living in a kutcha or dilapidated house.",
+    "Beneficiaries are identified using SECC 2011 housing deprivation data and verified by the Gram Sabha.",
+    "Households without shelter are automatically included.",
+    "Destitute persons living on alms are automatically included.",
+    "Manual scavenger households are automatically included.",
+    "Primitive Tribal Groups are automatically included.",
+    "Legally released bonded labourers are automatically included.",
+    "Priority is given to households with zero, one or two-room kutcha houses.",
+    "Additional priority is given to households with no adult member aged 16–59 years.",
+    "Additional priority is given to female-headed households with no adult male aged 16–59 years.",
+    "Additional priority is given to households with no literate adult above 25 years.",
+    "Additional priority is given to households with disabled members and no able-bodied adult.",
+    "Additional priority is given to landless households dependent on manual labour."
+  ],
+  "exclusions": [
+    "Households living in pucca houses.",
+    "Households having more than two rooms.",
+    "Households owning a motorized two, three or four-wheeler or fishing boat.",
+    "Households owning mechanized agricultural equipment.",
+    "Households holding Kisan Credit Card with credit limit of ₹50,000 or above.",
+    "Households with any Government employee.",
+    "Households operating Government registered non-agricultural enterprises.",
+    "Households with any member earning more than ₹10,000 per month.",
+    "Income tax payers.",
+    "Professional tax payers.",
+    "Households owning a refrigerator.",
+    "Households owning a landline telephone.",
+    "Households owning 2.5 acres or more irrigated land with irrigation equipment.",
+    "Households owning 5 acres or more irrigated land for two or more crop seasons.",
+    "Households owning 7.5 acres or more land with irrigation equipment."
+  ],
+  "documents_required": [
+    "Aadhaar Card",
+    "Self-attested copy of Aadhaar",
+    "Consent Form for Aadhaar Authentication",
+    "MGNREGA Job Card",
+    "Bank Account Details",
+    "Passbook",
+    "Swachh Bharat Mission Number",
+    "Affidavit stating that the applicant or family does not own a pucca house"
+  ],
+  "application_mode": "Online",
+  "application_process": {
+    "online": [
+      {
+        "step": 1,
+        "title": "Login",
+        "description": "Visit the PMAY-G official portal and login."
+      },
+      {
+        "step": 2,
+        "title": "Enter Personal Details",
+        "description": "Fill beneficiary details including Aadhaar, mobile number and consent."
+      },
+      {
+        "step": 3,
+        "title": "Search Beneficiary",
+        "description": "Search beneficiary using Aadhaar or PMAY ID and select for registration."
+      },
+      {
+        "step": 4,
+        "title": "Complete Registration",
+        "description": "Fill ownership, family and beneficiary details."
+      },
+      {
+        "step": 5,
+        "title": "Enter Bank Details",
+        "description": "Provide Aadhaar-linked bank account details."
+      },
+      {
+        "step": 6,
+        "title": "Loan Option",
+        "description": "Choose whether to avail institutional loan and enter loan amount if required."
+      },
+      {
+        "step": 7,
+        "title": "Convergence Details",
+        "description": "Enter MGNREGA Job Card number and SBM number."
+      },
+      {
+        "step": 8,
+        "title": "Verification",
+        "description": "Concerned authorities verify and approve the application."
+      }
+    ],
+    "offline": []
+  },
+  "faq": [
+    {
+      "question": "How are beneficiaries selected?",
+      "answer": "Beneficiaries are identified using SECC 2011 housing deprivation data and verified by the Gram Sabha."
+    },
+    {
+      "question": "How much financial assistance is provided?",
+      "answer": "₹1.20 lakh is provided in plain areas and ₹1.30 lakh in hilly, difficult and IAP areas."
+    },
+    {
+      "question": "Can beneficiaries get a loan?",
+      "answer": "Yes. Eligible beneficiaries can avail institutional finance up to ₹70,000 at concessional interest."
+    },
+    {
+      "question": "Is toilet construction covered?",
+      "answer": "Yes. Up to ₹12,000 assistance is available through convergence with Swachh Bharat Mission-Gramin."
+    },
+    {
+      "question": "Are LPG connections provided?",
+      "answer": "Yes. Eligible households receive LPG connection through convergence with Pradhan Mantri Ujjwala Yojana."
+    },
+    {
+      "question": "What is the minimum house size?",
+      "answer": "The minimum house size is 25 square metres including a hygienic cooking area."
+    },
+    {
+      "question": "Who implements PMAY-G?",
+      "answer": "The scheme is implemented by the Ministry of Rural Development through State Governments, District authorities and Gram Panchayats."
+    },
+    {
+      "question": "How are payments made?",
+      "answer": "Financial assistance is transferred directly into the Aadhaar-linked bank or post office account of the beneficiary."
+    },
+    {
+      "question": "Are persons with disabilities given priority?",
+      "answer": "Yes. Households with disabled members receive additional priority during beneficiary selection."
+    },
+    {
+      "question": "Can applicants who already own a pucca house apply?",
+      "answer": "No. Families owning a pucca house are not eligible under PMAY-G."
+    }
+  ],
+  "official_url": "https://pmayg.nic.in/",
+  "application_url": "https://pmayg.nic.in/",
+  "portal_name": "PMAY-G Portal",
+  "priority_score": 10
+}

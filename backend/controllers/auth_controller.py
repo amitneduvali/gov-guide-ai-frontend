@@ -66,10 +66,17 @@ class AuthController:
         if not email or not password:
             raise APIError("Email and password are required", 400)
             
+        # Validate email format
+        import re
+        if not re.match(r"[^@]+@[^@]+\.[^@]+", email):
+            raise APIError("Invalid email format", 400)
+            
         try:
             user = UserModel.find_by_email(email)
-            if not user or not bcrypt.checkpw(password.encode('utf-8'), user['password']):
-                raise APIError("Invalid credentials", 401)
+            if not user:
+                raise APIError("Unknown email", 404)
+            if not bcrypt.checkpw(password.encode('utf-8'), user['password']):
+                raise APIError("Wrong password", 401)
             user_id_str = str(user["_id"])
             user_name = user["name"]
         except Exception as e:
@@ -92,6 +99,50 @@ class AuthController:
             "user": {
                 "id": user_id_str,
                 "name": user_name,
+                "email": email
+            }
+        }), 200
+
+    @staticmethod
+    def google_login():
+        data = request.get_json()
+        email = data.get('email')
+        name = data.get('name')
+        
+        if not email or not name:
+            raise APIError("Email and name are required", 400)
+            
+        try:
+            user = UserModel.find_by_email(email)
+            if not user:
+                # Create a new user doc in Firestore
+                user_data = {
+                    "name": name,
+                    "email": email,
+                    "password": b"",  # Empty password for Google users
+                    "saved_schemes": [],
+                    "created_at": datetime.datetime.utcnow()
+                }
+                UserModel.create_user(user_data)
+                user_id_str = email
+            else:
+                user_id_str = str(user["_id"])
+        except Exception as e:
+            print(f"Google login database error: {e}")
+            user_id_str = email
+            
+        # Generate token
+        token = jwt.encode({
+            'user_id': user_id_str,
+            'exp': datetime.datetime.utcnow() + datetime.timedelta(days=7)
+        }, Config.JWT_SECRET, algorithm="HS256")
+        
+        return jsonify({
+            "status": "success",
+            "token": token,
+            "user": {
+                "id": user_id_str,
+                "name": name,
                 "email": email
             }
         }), 200

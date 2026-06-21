@@ -1,0 +1,199 @@
+{
+    "id": "pradhan-mantri-kisan-maandhan-yojana",
+    "slug": "pradhan-mantri-kisan-maandhan-yojana",
+    "scheme_name": "Pradhan Mantri Kisan Maandhan Yojana",
+    "abbreviation": "PM-KMY",
+    "aliases": [
+        "PM Kisan Maandhan",
+        "PMKMY",
+        "Kisan Pension Scheme",
+        "Farmer Pension Scheme",
+        "Pradhan Mantri Kisan Pension Yojana",
+        "Kisan Maandhan Yojana"
+    ],
+    "description": "A voluntary and contributory pension scheme providing old-age protection and social security to Small and Marginal Farmers (SMFs).",
+    "overview": "Pradhan Mantri Kisan Maandhan Yojana is a Central Government pension scheme for Small and Marginal Farmers owning cultivable land up to 2 hectares. Eligible farmers between 18 and 40 years contribute monthly, receive an equal matching contribution from the Government of India, and are entitled to a minimum assured pension of ₹3,000 per month after attaining 60 years of age.",
+    "ministry": "Ministry of Agriculture and Farmers Welfare",
+    "department": "Department of Agriculture & Farmers Welfare",
+    "scheme_type": "Central Government",
+    "status": "Active",
+    "launch_date": "2019-09-12",
+    "last_updated": "2026-06-20",
+    "category": [
+        "Agriculture",
+        "Pension",
+        "Social Security",
+        "Farmer Welfare"
+    ],
+    "tags": [
+        "Farmer",
+        "Pension",
+        "PM-KMY",
+        "Small Farmer",
+        "Marginal Farmer",
+        "Old Age Pension"
+    ],
+    "keywords": [
+        "pm kisan maandhan",
+        "pmkmy",
+        "farmer pension",
+        "kisan pension",
+        "small farmer pension",
+        "agriculture pension scheme",
+        "government pension for farmers",
+        "old age pension farmers"
+    ],
+    "target_beneficiaries": [
+        "Small Farmers",
+        "Marginal Farmers"
+    ],
+    "gender": [
+        "All"
+    ],
+    "state": [
+        "All"
+    ],
+    "social_categories": [
+        "All"
+    ],
+    "education_levels": [
+        "All"
+    ],
+    "income_limit": null,
+    "age_min": 18,
+    "age_max": 40,
+    "occupation_categories": [
+        "Farmer"
+    ],
+    "benefits": [
+        {
+            "title": "Monthly Pension",
+            "amount": 3000,
+            "description": "Minimum assured pension of ₹3,000 per month after attaining 60 years."
+        },
+        {
+            "title": "Family Pension",
+            "amount": 1500,
+            "description": "After the subscriber's death, the spouse receives 50% of the pension as family pension."
+        },
+        {
+            "title": "Matching Government Contribution",
+            "description": "Government contributes an equal amount to the subscriber's monthly contribution."
+        },
+        {
+            "title": "Disablement Benefit",
+            "description": "If the subscriber becomes permanently disabled before 60 years, the spouse may continue the scheme or exit with eligible benefits."
+        },
+        {
+            "title": "Exit Benefits",
+            "description": "Refund of contribution and applicable interest according to the scheme exit provisions."
+        }
+    ],
+    "eligibility": [
+        "Applicant must be a Small or Marginal Farmer.",
+        "Cultivable landholding should be up to 2 hectares.",
+        "Applicant should be between 18 and 40 years of age.",
+        "Applicant's name should appear in State/UT land records as on 01.08.2019.",
+        "Applicant must possess an Aadhaar Card.",
+        "Applicant must have a Savings Bank Account or PM-KISAN account."
+    ],
+    "exclusions": [
+        "Beneficiaries covered under NPS, EPFO or ESIC.",
+        "Farmers enrolled in PM Shram Yogi Maandhan or PM Vyapari Maandhan.",
+        "Institutional landholders.",
+        "Former or present constitutional post holders.",
+        "Former or present Ministers, MPs, MLAs, MLCs, Mayors and District Panchayat Chairpersons.",
+        "Serving or retired Central/State Government employees (except eligible Group D/MTS employees).",
+        "Income Tax payers.",
+        "Doctors, Engineers, Lawyers, Chartered Accountants and Architects practicing professionally."
+    ],
+    "documents_required": [
+        "Aadhaar Card",
+        "Savings Bank Passbook or Bank Statement",
+        "IFSC Code",
+        "Mobile Number"
+    ],
+    "application_mode": "Online via CSC",
+    "application_process": {
+        "online": [
+            {
+                "step": 1,
+                "title": "Visit CSC",
+                "description": "Visit the nearest Common Service Centre."
+            },
+            {
+                "step": 2,
+                "title": "Submit Documents",
+                "description": "Provide Aadhaar Card and Bank Account details."
+            },
+            {
+                "step": 3,
+                "title": "Verification",
+                "description": "VLE verifies Aadhaar and enters subscriber details."
+            },
+            {
+                "step": 4,
+                "title": "Complete Registration",
+                "description": "Fill personal, bank, nominee and spouse details."
+            },
+            {
+                "step": 5,
+                "title": "Pay First Contribution",
+                "description": "Deposit the first subscription amount."
+            },
+            {
+                "step": 6,
+                "title": "Auto Debit Mandate",
+                "description": "Sign the enrolment and auto-debit mandate."
+            },
+            {
+                "step": 7,
+                "title": "Receive KPAN",
+                "description": "Unique Kisan Pension Account Number (KPAN) and Kisan Card are generated."
+            }
+        ],
+        "offline": []
+    },
+    "faq": [
+        {
+            "question": "What is Pradhan Mantri Kisan Maandhan Yojana (PM-KMY)?",
+            "answer": "PM-KMY is a voluntary and contributory pension scheme providing a minimum assured pension of ₹3,000 per month to eligible Small and Marginal Farmers after attaining 60 years of age."
+        },
+        {
+            "question": "Who is eligible to join PM-KMY?",
+            "answer": "Small and Marginal Farmers aged 18 to 40 years with cultivable land up to 2 hectares whose names appear in State/UT land records are eligible."
+        },
+        {
+            "question": "What pension benefit is provided?",
+            "answer": "Eligible subscribers receive a minimum assured pension of ₹3,000 per month after attaining 60 years."
+        },
+        {
+            "question": "How much contribution is required from farmers?",
+            "answer": "Farmers contribute an age-based monthly amount, which is matched equally by the Government of India."
+        },
+        {
+            "question": "Does the Government contribute to the scheme?",
+            "answer": "Yes. The Government contributes an amount equal to the farmer's monthly contribution."
+        },
+        {
+            "question": "What happens if the beneficiary dies?",
+            "answer": "The spouse may continue the scheme or receive benefits as per scheme provisions. After pension begins, the spouse receives 50% of the pension as family pension."
+        },
+        {
+            "question": "Can a beneficiary exit the scheme?",
+            "answer": "Yes. Exit is permitted according to the provisions of the scheme with applicable refund rules."
+        },
+        {
+            "question": "How can farmers enroll?",
+            "answer": "Eligible farmers can enroll through the nearest Common Service Centre (CSC)."
+        },
+        {
+            "question": "Can PM-KISAN beneficiaries join PM-KMY?",
+            "answer": "Yes. Eligible PM-KISAN beneficiaries can enroll, and their contributions may be deducted from PM-KISAN benefits if they opt for it."
+        }
+    ],
+    "official_url": "https://maandhan.in/",
+    "application_url": "https://maandhan.in/",
+    "portal_name": "Maandhan Portal",
+    "priority_score": 9
+}

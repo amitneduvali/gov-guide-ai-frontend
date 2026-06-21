@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react"
 import Link from "next/link"
+import { useRouter } from "next/navigation"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { Button } from "@/components/ui/button"
@@ -75,6 +76,7 @@ const notifications = [
 ]
 
 export default function DashboardPage() {
+  const router = useRouter()
   const [stats, setStats] = useState([
     {
       title: "Total Schemes",
@@ -110,10 +112,18 @@ export default function DashboardPage() {
   const [profile, setProfile] = useState<any>(null)
   const [profileExists, setProfileExists] = useState(false)
   const [loading, setLoading] = useState(true)
+  const [isCheckingAuth, setIsCheckingAuth] = useState(true)
 
   useEffect(() => {
     async function loadDashboardData() {
       try {
+        const token = localStorage.getItem("token")
+        if (!token) {
+          router.push("/login")
+          return
+        }
+        setIsCheckingAuth(false)
+
         const allNormalized = await schemeService.getAllSchemes()
         const savedIds = getBookmarkedIds()
         const recentQueries = getRecentSearches()
@@ -185,6 +195,17 @@ export default function DashboardPage() {
     if (profile.education) filledFields++
   }
   const completionPercent = profileExists ? Math.round((filledFields / totalFields) * 100) : 0
+
+  if (isCheckingAuth) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-background">
+        <div className="text-center">
+          <div className="h-8 w-8 animate-spin rounded-full border-4 border-primary border-t-transparent mx-auto mb-4"></div>
+          <p className="text-muted-foreground">Loading dashboard...</p>
+        </div>
+      </div>
+    )
+  }
 
   return (
     <div className="flex min-h-screen flex-col">

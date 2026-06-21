@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { useTheme } from "next-themes"
 import { useRouter } from "next/navigation"
 import { Navbar } from "@/components/navbar"
@@ -12,6 +12,7 @@ import { Switch } from "@/components/ui/switch"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Separator } from "@/components/ui/separator"
 import { Badge } from "@/components/ui/badge"
+import { Alert, AlertDescription } from "@/components/ui/alert"
 import {
   Settings,
   Sun,
@@ -24,31 +25,64 @@ import {
   User,
   LogOut,
   Trash2,
-  Save
+  Save,
+  CheckCircle2
 } from "lucide-react"
 
 export default function SettingsPage() {
   const { theme, setTheme } = useTheme()
   const router = useRouter()
+  
+  const [isCheckingAuth, setIsCheckingAuth] = useState(true)
+  const [successMessage, setSuccessMessage] = useState("")
   const [settings, setSettings] = useState({
     language: "en",
-    voiceAssistant: true,
-    notifications: true,
-    emailNotifications: true,
-    schemeAlerts: true,
+    voiceAssistant: false,
+    notifications: false,
+    emailNotifications: false,
+    schemeAlerts: false,
     twoFactorAuth: false,
   })
 
+  useEffect(() => {
+    const token = localStorage.getItem("token")
+    if (!token) {
+      router.push("/login")
+    } else {
+      setIsCheckingAuth(false)
+      const savedLanguage = localStorage.getItem("preferredLanguage") || "en"
+      setSettings(prev => ({ ...prev, language: savedLanguage }))
+    }
+  }, [router])
+
   const handleSave = () => {
-    // Save settings logic would go here
-    console.log("Settings saved:", settings)
+    localStorage.setItem("preferredLanguage", settings.language)
+    // Dispatch a custom event in case other components need to know about settings changes
+    window.dispatchEvent(new Event("settingsUpdated"))
+    setSuccessMessage("Settings saved successfully!")
+    setTimeout(() => {
+      setSuccessMessage("")
+    }, 3000)
   }
 
   const handleSignOut = () => {
     localStorage.removeItem("token")
     localStorage.removeItem("user")
     localStorage.removeItem("chat_sessions")
+    // Notify navbar
+    window.dispatchEvent(new Event("authUpdated"))
     router.push("/login")
+  }
+
+  if (isCheckingAuth) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-background">
+        <div className="text-center">
+          <div className="h-8 w-8 animate-spin rounded-full border-4 border-primary border-t-transparent mx-auto mb-4"></div>
+          <p className="text-muted-foreground">Loading settings...</p>
+        </div>
+      </div>
+    )
   }
 
   return (
@@ -75,6 +109,13 @@ export default function SettingsPage() {
 
         <div className="container mx-auto px-4 py-8">
           <div className="mx-auto max-w-3xl space-y-6">
+            {successMessage && (
+              <Alert className="border-green-500/30 bg-green-500/10 text-green-600 dark:text-green-400">
+                <CheckCircle2 className="h-4 w-4 text-green-600 dark:text-green-400" />
+                <AlertDescription>{successMessage}</AlertDescription>
+              </Alert>
+            )}
+
             {/* Appearance */}
             <Card>
               <CardHeader>
@@ -172,10 +213,10 @@ export default function SettingsPage() {
                 <Separator />
 
                 <div className="flex items-center justify-between">
-                  <div className="space-y-1">
+                  <div className="space-y-1 opacity-70">
                     <div className="flex items-center gap-2">
-                      <Label htmlFor="voice">Voice Assistant</Label>
-                      <Badge variant="secondary" className="text-xs">Beta</Badge>
+                      <Label htmlFor="voice" className="text-muted-foreground">Voice Assistant</Label>
+                      <Badge variant="outline" className="text-xs bg-muted text-muted-foreground border-muted-foreground/30">Coming Soon</Badge>
                     </div>
                     <p className="text-sm text-muted-foreground">
                       Enable voice input for the chatbot
@@ -183,10 +224,8 @@ export default function SettingsPage() {
                   </div>
                   <Switch
                     id="voice"
-                    checked={settings.voiceAssistant}
-                    onCheckedChange={(checked) =>
-                      setSettings({ ...settings, voiceAssistant: checked })
-                    }
+                    checked={false}
+                    disabled
                   />
                 </div>
               </CardContent>
@@ -205,54 +244,57 @@ export default function SettingsPage() {
               </CardHeader>
               <CardContent className="space-y-6">
                 <div className="flex items-center justify-between">
-                  <div className="space-y-1">
-                    <Label htmlFor="push">Push Notifications</Label>
+                  <div className="space-y-1 opacity-70">
+                    <div className="flex items-center gap-2">
+                      <Label htmlFor="push" className="text-muted-foreground">Push Notifications</Label>
+                      <Badge variant="outline" className="text-xs bg-muted text-muted-foreground border-muted-foreground/30">Coming Soon</Badge>
+                    </div>
                     <p className="text-sm text-muted-foreground">
                       Receive push notifications on this device
                     </p>
                   </div>
                   <Switch
                     id="push"
-                    checked={settings.notifications}
-                    onCheckedChange={(checked) =>
-                      setSettings({ ...settings, notifications: checked })
-                    }
+                    checked={false}
+                    disabled
                   />
                 </div>
 
                 <Separator />
 
                 <div className="flex items-center justify-between">
-                  <div className="space-y-1">
-                    <Label htmlFor="email-notif">Email Notifications</Label>
+                  <div className="space-y-1 opacity-70">
+                    <div className="flex items-center gap-2">
+                      <Label htmlFor="email-notif" className="text-muted-foreground">Email Notifications</Label>
+                      <Badge variant="outline" className="text-xs bg-muted text-muted-foreground border-muted-foreground/30">Coming Soon</Badge>
+                    </div>
                     <p className="text-sm text-muted-foreground">
                       Receive updates via email
                     </p>
                   </div>
                   <Switch
                     id="email-notif"
-                    checked={settings.emailNotifications}
-                    onCheckedChange={(checked) =>
-                      setSettings({ ...settings, emailNotifications: checked })
-                    }
+                    checked={false}
+                    disabled
                   />
                 </div>
 
                 <Separator />
 
                 <div className="flex items-center justify-between">
-                  <div className="space-y-1">
-                    <Label htmlFor="alerts">Scheme Alerts</Label>
+                  <div className="space-y-1 opacity-70">
+                    <div className="flex items-center gap-2">
+                      <Label htmlFor="alerts" className="text-muted-foreground">Scheme Alerts</Label>
+                      <Badge variant="outline" className="text-xs bg-muted text-muted-foreground border-muted-foreground/30">Coming Soon</Badge>
+                    </div>
                     <p className="text-sm text-muted-foreground">
                       Get notified about new matching schemes
                     </p>
                   </div>
                   <Switch
                     id="alerts"
-                    checked={settings.schemeAlerts}
-                    onCheckedChange={(checked) =>
-                      setSettings({ ...settings, schemeAlerts: checked })
-                    }
+                    checked={false}
+                    disabled
                   />
                 </div>
               </CardContent>
@@ -271,31 +313,35 @@ export default function SettingsPage() {
               </CardHeader>
               <CardContent className="space-y-6">
                 <div className="flex items-center justify-between">
-                  <div className="space-y-1">
-                    <Label htmlFor="2fa">Two-Factor Authentication</Label>
+                  <div className="space-y-1 opacity-70">
+                    <div className="flex items-center gap-2">
+                      <Label htmlFor="2fa" className="text-muted-foreground">Two-Factor Authentication</Label>
+                      <Badge variant="outline" className="text-xs bg-muted text-muted-foreground border-muted-foreground/30">Coming Soon</Badge>
+                    </div>
                     <p className="text-sm text-muted-foreground">
                       Add an extra layer of security
                     </p>
                   </div>
                   <Switch
                     id="2fa"
-                    checked={settings.twoFactorAuth}
-                    onCheckedChange={(checked) =>
-                      setSettings({ ...settings, twoFactorAuth: checked })
-                    }
+                    checked={false}
+                    disabled
                   />
                 </div>
 
                 <Separator />
 
                 <div className="flex items-center justify-between">
-                  <div className="space-y-1">
-                    <Label>Change Password</Label>
+                  <div className="space-y-1 opacity-75">
+                    <div className="flex items-center gap-2">
+                      <Label className="text-muted-foreground">Change Password</Label>
+                      <Badge variant="outline" className="text-xs bg-muted text-muted-foreground border-muted-foreground/30">Coming Soon</Badge>
+                    </div>
                     <p className="text-sm text-muted-foreground">
                       Update your account password
                     </p>
                   </div>
-                  <Button variant="outline" size="sm">
+                  <Button variant="outline" size="sm" disabled>
                     Change
                   </Button>
                 </div>
@@ -303,13 +349,16 @@ export default function SettingsPage() {
                 <Separator />
 
                 <div className="flex items-center justify-between">
-                  <div className="space-y-1">
-                    <Label>Active Sessions</Label>
+                  <div className="space-y-1 opacity-75">
+                    <div className="flex items-center gap-2">
+                      <Label className="text-muted-foreground">Active Sessions</Label>
+                      <Badge variant="outline" className="text-xs bg-muted text-muted-foreground border-muted-foreground/30">Coming Soon</Badge>
+                    </div>
                     <p className="text-sm text-muted-foreground">
                       Manage your logged-in devices
                     </p>
                   </div>
-                  <Button variant="outline" size="sm">
+                  <Button variant="outline" size="sm" disabled>
                     View All
                   </Button>
                 </div>
@@ -329,13 +378,16 @@ export default function SettingsPage() {
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="flex items-center justify-between">
-                  <div className="space-y-1">
-                    <Label>Export Data</Label>
+                  <div className="space-y-1 opacity-75">
+                    <div className="flex items-center gap-2">
+                      <Label className="text-muted-foreground">Export Data</Label>
+                      <Badge variant="outline" className="text-xs bg-muted text-muted-foreground border-muted-foreground/30">Coming Soon</Badge>
+                    </div>
                     <p className="text-sm text-muted-foreground">
                       Download a copy of your data
                     </p>
                   </div>
-                  <Button variant="outline" size="sm">
+                  <Button variant="outline" size="sm" disabled>
                     Export
                   </Button>
                 </div>
@@ -343,13 +395,16 @@ export default function SettingsPage() {
                 <Separator />
 
                 <div className="flex items-center justify-between">
-                  <div className="space-y-1">
-                    <Label className="text-destructive">Delete Account</Label>
+                  <div className="space-y-1 opacity-75">
+                    <div className="flex items-center gap-2">
+                      <Label className="text-destructive/70">Delete Account</Label>
+                      <Badge variant="outline" className="text-xs bg-muted text-muted-foreground border-muted-foreground/30">Coming Soon</Badge>
+                    </div>
                     <p className="text-sm text-muted-foreground">
                       Permanently delete your account and data
                     </p>
                   </div>
-                  <Button variant="destructive" size="sm" className="gap-2">
+                  <Button variant="destructive" size="sm" className="gap-2 opacity-50 cursor-not-allowed" disabled>
                     <Trash2 className="h-4 w-4" />
                     Delete
                   </Button>

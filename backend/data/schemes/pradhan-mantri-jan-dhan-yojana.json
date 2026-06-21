@@ -1,0 +1,185 @@
+{
+    "id": "pradhan-mantri-jan-dhan-yojana",
+    "slug": "pradhan-mantri-jan-dhan-yojana",
+    "scheme_name": "Pradhan Mantri Jan Dhan Yojana",
+    "abbreviation": "PMJDY",
+    "aliases": [
+        "Jan Dhan Yojana",
+        "PM Jan Dhan",
+        "Jan Dhan Account",
+        "PMJDY Scheme",
+        "Pradhan Mantri Jan Dhan Scheme",
+        "Financial Inclusion Scheme"
+    ],
+    "description": "A National Mission for Financial Inclusion that provides universal access to banking services, savings accounts, insurance, pension, overdraft facilities and financial services for every unbanked adult.",
+    "overview": "Pradhan Mantri Jan Dhan Yojana (PMJDY) was launched in August 2014 to provide universal banking access to every unbanked household and later every unbanked adult. The scheme offers Basic Savings Bank Deposit Accounts, RuPay Debit Cards with accident insurance, overdraft facilities and access to various financial services.",
+    "ministry": "Ministry of Finance",
+    "department": "Department of Financial Services",
+    "scheme_type": "Central Government",
+    "status": "Active",
+    "launch_date": "2014-08-28",
+    "last_updated": "2026-06-20",
+    "category": [
+        "Banking",
+        "Financial Inclusion",
+        "Insurance",
+        "Savings"
+    ],
+    "tags": [
+        "Bank Account",
+        "Jan Dhan",
+        "Financial Inclusion",
+        "RuPay",
+        "Insurance",
+        "Overdraft",
+        "BSBDA",
+        "Chota Khata"
+    ],
+    "keywords": [
+        "jan dhan",
+        "pmjdy",
+        "bank account",
+        "zero balance account",
+        "financial inclusion",
+        "rupay card",
+        "chota khata",
+        "basic savings account",
+        "overdraft",
+        "bank mitra"
+    ],
+    "target_beneficiaries": [
+        "Unbanked Adults",
+        "Indian Citizens",
+        "Low Income Households",
+        "Rural Population",
+        "Urban Poor"
+    ],
+    "gender": [
+        "All"
+    ],
+    "state": [
+        "All"
+    ],
+    "social_categories": [
+        "All"
+    ],
+    "education_levels": [
+        "All"
+    ],
+    "income_limit": null,
+    "age_min": 10,
+    "age_max": null,
+    "occupation_categories": [],
+    "benefits": [
+        {
+            "title": "Basic Savings Bank Deposit Account",
+            "description": "Zero balance savings account with basic banking facilities."
+        },
+        {
+            "title": "Small Account (Chota Khata)",
+            "description": "Small account can be opened with simplified KYC requirements and limited validity."
+        },
+        {
+            "title": "RuPay Debit Card",
+            "amount": 200000,
+            "description": "Free RuPay Debit Card with accidental insurance cover up to ₹2 lakh."
+        },
+        {
+            "title": "Overdraft Facility",
+            "amount": 10000,
+            "description": "Eligible account holders can avail overdraft facility up to ₹10,000."
+        },
+        {
+            "title": "Access to Financial Services",
+            "description": "Access to remittance, insurance, pension and government benefit transfers."
+        }
+    ],
+    "eligibility": [
+        "Applicant must be an Indian citizen.",
+        "Any unbanked adult can open a PMJDY account.",
+        "Minors above 10 years can open an account with support from their legal guardian.",
+        "Applicant should satisfy KYC requirements prescribed by the bank."
+    ],
+    "exclusions": [
+        "Non-Indian citizens are not eligible.",
+        "Applicants failing to meet banking KYC requirements may not be eligible for a regular account."
+    ],
+    "documents_required": [
+        "Aadhaar Card",
+        "Government Identity Proof (Voter ID, PAN Card or Ration Card)",
+        "Address Proof",
+        "Passport Size Photograph",
+        "Filled PMJDY Account Opening Form",
+        "Mobile Number or Email ID",
+        "Any other document prescribed by the Government or Bank"
+    ],
+    "application_mode": "Offline",
+    "application_process": {
+        "online": [],
+        "offline": [
+            {
+                "step": 1,
+                "title": "Download Form",
+                "description": "Visit the PMJDY portal and download the account opening form in English or Hindi."
+            },
+            {
+                "step": 2,
+                "title": "Fill Application",
+                "description": "Complete the account opening form with personal, banking and identification details."
+            },
+            {
+                "step": 3,
+                "title": "Attach Documents",
+                "description": "Attach Aadhaar, identity proof, address proof, photograph and other required documents."
+            },
+            {
+                "step": 4,
+                "title": "Visit Bank",
+                "description": "Submit the completed application at the nearest participating bank branch."
+            },
+            {
+                "step": 5,
+                "title": "Account Opening",
+                "description": "After verification, the bank opens the PMJDY account and issues a RuPay Debit Card."
+            }
+        ]
+    },
+    "faq": [
+        {
+            "question": "Can I open a joint account under PMJDY?",
+            "answer": "Yes. Eligible applicants may open a joint account subject to the bank's rules."
+        },
+        {
+            "question": "Where can I open a PMJDY account?",
+            "answer": "You can open an account at any participating bank branch or through an authorized Bank Mitra/Business Correspondent."
+        },
+        {
+            "question": "What is a Chota Khata?",
+            "answer": "A Chota Khata is a small account that can be opened with simplified KYC documents and is initially valid for 12 months, extendable as per guidelines."
+        },
+        {
+            "question": "Does PMJDY provide accident insurance?",
+            "answer": "Yes. Eligible RuPay Debit Card holders receive accidental insurance cover up to ₹2 lakh."
+        },
+        {
+            "question": "Is overdraft facility available?",
+            "answer": "Yes. Eligible beneficiaries can avail an overdraft facility up to ₹10,000."
+        },
+        {
+            "question": "Can minors open an account?",
+            "answer": "Yes. Minors above 10 years of age can open a PMJDY account with the support of their legal guardian."
+        },
+        {
+            "question": "Is minimum balance required?",
+            "answer": "No. PMJDY Basic Savings Bank Deposit Accounts do not require any minimum balance."
+        },
+        {
+            "question": "What documents are required?",
+            "answer": "Applicants should submit Aadhaar, identity proof, address proof, passport-size photograph and the completed account opening form."
+        }
+    ],
+    "official_url": "https://pmjdy.gov.in/",
+    "application_url": "https://pmjdy.gov.in/",
+    "portal_name": "Pradhan Mantri Jan Dhan Yojana Portal",
+    "priority_score": 10
+}

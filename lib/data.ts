@@ -2,11 +2,11 @@ import { Scheme } from "@/types/scheme"
 
 export const schemes: Scheme[] = [
   {
-    id: "1",
-    slug: "pm-kisan-samman-nidhi",
-    name: "PM Kisan Samman Nidhi",
-    shortDescription: "Financial assistance to farmers for agricultural needs and to supplement farm income.",
-    overview: "Pradhan Mantri Kisan Samman Nidhi (PM-KISAN) is a Central Sector Scheme to provide income support to all landholding farmers' families in the country to enable them to take care of expenses related to agriculture and allied activities as well as domestic needs. Under the scheme, direct income support of ₹6,000 per annum is transferred directly into the bank accounts of small and marginal farmers.",
+    id: "pm-kisan",
+    slug: "pm-kisan",
+    name: "Pradhan Mantri Kisan Samman Nidhi",
+    shortDescription: "Income support scheme providing direct financial assistance to eligible landholding farmer families across India.",
+    overview: "Pradhan Mantri Kisan Samman Nidhi (PM-KISAN) is a Central Sector Scheme implemented by the Ministry of Agriculture and Farmers Welfare to provide income support to landholding farmer families. Eligible farmers receive ₹6,000 annually through Direct Benefit Transfer (DBT) to support agricultural inputs, crop health, and household needs.",
     eligibility: [
       "Small and marginal farmers",
       "Land ownership required",
@@ -18,15 +18,14 @@ export const schemes: Scheme[] = [
       "No collateral required"
     ],
     category: "Agriculture",
-    ministry: "Ministry of Agriculture",
-    targetGroup: ["Farmers"],
-    maxIncome: 200000,
+    ministry: "Ministry of Agriculture and Farmers Welfare",
+    targetGroup: ["Farmers", "Landholding Farmer Families"],
     states: ["All India"],
     documents: [
       "Aadhaar Card",
-      "Bank Account details linked to Aadhaar",
-      "Land Ownership documents",
-      "Income Certificate"
+      "Landholding Papers",
+      "Bank Passbook",
+      "Mobile Number"
     ],
     faq: [
       {
@@ -51,13 +50,13 @@ export const schemes: Scheme[] = [
     ]
   },
   {
-    id: "2",
-    slug: "ayushman-bharat-yojana",
-    name: "Ayushman Bharat Yojana",
+    id: "ayushman-bharat-pmjay",
+    slug: "ayushman-bharat-pmjay",
+    name: "Ayushman Bharat - Pradhan Mantri Jan Arogya Yojana",
     shortDescription: "Health insurance coverage for economically vulnerable families for hospitalization.",
-    overview: "Ayushman Bharat - Pradhan Mantri Jan Arogya Yojana (PM-JAY) is the largest health assurance scheme in the world which aims to provide a health cover of ₹5 lakhs per family per year for secondary and tertiary care hospitalization to over 12 crore poor and vulnerable families. PM-JAY is fully funded by the Government and cost of treatment is shared between Central and State Governments.",
+    overview: "Ayushman Bharat - Pradhan Mantri Jan Arogya Yojana (PM-JAY) provides cashless health insurance coverage of up to ₹5 lakh per family per year for secondary and tertiary hospitalization through empanelled hospitals across India.",
     eligibility: [
-      "BPL families",
+      "Families identified under SECC database",
       "No existing health insurance",
       "Annual income below Rs. 5 lakhs"
     ],
@@ -67,14 +66,15 @@ export const schemes: Scheme[] = [
       "Pre and post hospitalization expenses covered"
     ],
     category: "Healthcare",
-    ministry: "Ministry of Health",
-    targetGroup: ["BPL Families", "Senior Citizens"],
+    ministry: "Ministry of Health & Family Welfare",
+    targetGroup: ["Poor Families", "Rural Households", "Urban Workers", "Vulnerable Families"],
     maxIncome: 500000,
     states: ["All India"],
     documents: [
       "Aadhaar Card",
       "Ration Card",
-      "SECC 2011 Name slip (if applicable)"
+      "Identity Proof",
+      "Address Proof"
     ],
     faq: [
       {
@@ -86,7 +86,7 @@ export const schemes: Scheme[] = [
         answer: "Yes, you can avail cashless treatment at any public or empaneled private hospital."
       }
     ],
-    officialUrl: "https://pmjay.gov.in/",
+    officialUrl: "https://pmjay.gov.in",
     lastVerified: "May 2026",
     schemeType: "Central Government",
     launchYear: "2018",
@@ -99,52 +99,52 @@ export const schemes: Scheme[] = [
     ]
   },
   {
-    id: "3",
-    slug: "pm-awas-yojana",
-    name: "PM Awas Yojana",
-    shortDescription: "Affordable housing for urban and rural poor with financial assistance for construction.",
-    overview: "Pradhan Mantri Awas Yojana (PMAY) is an initiative by the Government of India in which affordable housing will be provided to the urban and rural poor. The scheme aims to achieve 'Housing for All' by providing financial assistance and interest subsidies on home loans to EWS, LIG, and MIG families.",
+    id: "pradhan-mantri-mudra-yojana",
+    slug: "pradhan-mantri-mudra-yojana",
+    name: "Pradhan Mantri Mudra Yojana",
+    shortDescription: "Micro-credit scheme providing collateral-free business loans to non-corporate and non-farm micro enterprises across India.",
+    overview: "Pradhan Mantri Mudra Yojana (PMMY) is a flagship scheme of the Government of India that facilitates micro-credit up to ₹20 lakh to income-generating micro enterprises engaged in non-farm sectors such as manufacturing, trading, services, and allied agricultural activities including poultry, dairy, beekeeping and similar activities. Financial assistance is provided through eligible Member Lending Institutions (MLIs).",
     eligibility: [
-      "EWS/LIG category",
-      "No pucca house in family",
-      "First-time home buyers"
+      "Non-corporate micro enterprises",
+      "Non-farm small/micro enterprises",
+      "Proprietors, partners, small industries"
     ],
     benefits: [
-      "Subsidy up to Rs. 2.67 lakhs",
-      "Interest subsidy on home loans",
-      "Support for house construction"
+      "Loans up to Rs. 20 lakhs under Tarun Plus",
+      "Collateral-free credit",
+      "Wide lending network of RRBs, MFIs, Banks"
     ],
-    category: "Housing",
-    ministry: "Ministry of Housing",
-    targetGroup: ["EWS", "LIG", "MIG"],
-    maxIncome: 1800000,
+    category: "Business",
+    ministry: "Ministry of Finance",
+    targetGroup: ["Entrepreneurs", "Small Business Owners", "Self Employed"],
     states: ["All India"],
     documents: [
       "Aadhaar Card",
-      "Income Proof",
-      "Property Documents",
-      "Bank Account details"
+      "PAN Card",
+      "Business Registration",
+      "Project Report",
+      "Bank Statement"
     ],
     faq: [
       {
-        question: "What is the maximum subsidy amount?",
-        answer: "The maximum subsidy amount is up to Rs. 2.67 lakhs depending on your income category."
+        question: "Is collateral required for Mudra loans?",
+        answer: "Mudra loans are generally collateral-free, subject to lender guidelines."
       }
     ],
-    officialUrl: "https://pmaymis.gov.in/",
-    lastVerified: "April 2026",
+    officialUrl: "https://www.mudra.org.in/",
+    lastVerified: "May 2026",
     schemeType: "Central Government",
     launchYear: "2015",
-    applicationMode: "Online",
+    applicationMode: "Hybrid",
     applyProcess: [
-      { step: 1, title: "Select Category", description: "Determine if you belong to EWS, LIG, or MIG category based on annual income." },
-      { step: 2, title: "Online Registration", description: "Visit PMAY portal, select the application type, and enter Aadhaar details." },
-      { step: 3, title: "Fill Application Form", description: "Provide detailed info regarding income, family members, address, and bank details." },
-      { step: 4, title: "Submit & Track Status", description: "Submit your application and note the Application ID to track processing online." }
+      { step: 1, title: "Choose Loan Category", description: "Select Shishu, Kishore, Tarun or Tarun Plus based on your funding requirement." },
+      { step: 2, title: "Fill Business Info", description: "Provide business details, activity type, financial requirements and preferred lender." },
+      { step: 3, title: "Upload Documents", description: "Upload identity proof, address proof, photographs and business-related documents." },
+      { step: 4, title: "Verification & Disbursal", description: "Lender verifies eligibility, business viability and creditworthiness before sanctioning the loan." }
     ]
   },
   {
-    id: "4",
+    id: "sukanya-samriddhi-yojana",
     slug: "sukanya-samriddhi-yojana",
     name: "Sukanya Samriddhi Yojana",
     shortDescription: "Savings scheme for girl child education and marriage expenses with high interest rates.",
@@ -189,36 +189,36 @@ export const schemes: Scheme[] = [
     ]
   },
   {
-    id: "5",
-    slug: "pm-ujjwala-yojana",
-    name: "PM Ujjwala Yojana",
-    shortDescription: "Free LPG connections to women from BPL households for clean cooking fuel.",
-    overview: "Pradhan Mantri Ujjwala Yojana (PMUY) was launched by the Ministry of Petroleum and Natural Gas to provide clean cooking fuel like LPG to women from below poverty line (BPL) households, replacing unhealthy conventional cooking methods and ensuring smoke-free kitchens.",
+    id: "pradhan-mantri-ujjwala-yojana-2-0",
+    slug: "pradhan-mantri-ujjwala-yojana-2-0",
+    name: "Pradhan Mantri Ujjwala Yojana 2.0",
+    shortDescription: "Free LPG connections to women from poor households for clean cooking fuel.",
+    overview: "Pradhan Mantri Ujjwala Yojana 2.0 (PMUY) was launched by the Ministry of Petroleum and Natural Gas to provide free LPG connections to women from poor households. The scheme promotes clean cooking fuel and reduces health risks caused by traditional cooking methods using firewood, coal, and cow-dung cakes.",
     eligibility: [
-      "Women from BPL households",
+      "Women from poor households",
       "No existing LPG connection",
       "Above 18 years of age"
     ],
     benefits: [
-      "Free LPG connection",
+      "Free LPG connection & regulator",
       "First refill and stove provided",
       "EMI facility for refills"
     ],
     category: "Energy",
-    ministry: "Ministry of Petroleum",
-    targetGroup: ["BPL Women"],
+    ministry: "Ministry Of Petroleum and Natural Gas",
+    targetGroup: ["Poor Families", "SC/ST Households", "BPL Women"],
     minAge: 18,
     states: ["All India"],
     documents: [
-      "BPL Ration Card",
       "Aadhaar Card",
-      "Recent Passport Size Photograph",
-      "Bank Account details"
+      "Ration Card",
+      "Identity Proof",
+      "Address Proof"
     ],
     faq: [
       {
-        question: "Who can apply?",
-        answer: "Any adult woman belonging to a BPL household who does not have an LPG connection in her household."
+        question: "Who is eligible for PMUY 2.0?",
+        answer: "Adult women belonging to poor households with no existing LPG connection in their household."
       }
     ],
     officialUrl: "https://www.pmuy.gov.in/",
@@ -234,7 +234,7 @@ export const schemes: Scheme[] = [
     ]
   },
   {
-    id: "6",
+    id: "national-scholarship-portal",
     slug: "national-scholarship-portal",
     name: "National Scholarship Portal",
     shortDescription: "Centralized portal for various scholarships for students from different categories.",
@@ -250,7 +250,7 @@ export const schemes: Scheme[] = [
       "Support for tuition and maintenance"
     ],
     category: "Education",
-    ministry: "Ministry of Education",
+    ministry: "Government of India",
     targetGroup: ["Students", "SC/ST/OBC"],
     states: ["All India"],
     documents: [
@@ -278,56 +278,55 @@ export const schemes: Scheme[] = [
     ]
   },
   {
-    id: "7",
-    slug: "atal-pension-yojana",
-    name: "Atal Pension Yojana",
-    shortDescription: "Pension scheme for unorganized sector workers with guaranteed pension after 60.",
-    overview: "Atal Pension Yojana (APY) is a government-backed pension scheme in India targeted at the unorganized sector. It provides a guaranteed minimum pension of Rs. 1,000 to Rs. 5,000 per month after attaining 60 years of age, depending on the contributions, which vary by age at registration.",
+    id: "kisan-credit-card",
+    slug: "kisan-credit-card",
+    name: "Kisan Credit Card",
+    shortDescription: "Timely and affordable credit support to farmers for agriculture and allied activities.",
+    overview: "The Kisan Credit Card (KCC) Scheme was introduced to provide farmers with adequate and timely credit support for crop cultivation, post-harvest expenses, farm maintenance, allied activities, and investment needs through simplified banking procedures.",
     eligibility: [
-      "Age between 18-40 years",
-      "Bank account with Aadhaar",
-      "Not an income tax payer"
+      "Owner Cultivator Farmers",
+      "Tenant Farmers or Share Croppers",
+      "Self Help Groups (SHGs) of farmers"
     ],
     benefits: [
-      "Guaranteed pension Rs. 1000-5000 per month",
-      "Government co-contribution",
-      "Spouse continuation benefit"
+      "Effective interest rate of 4% per annum",
+      "Prompt repayment incentive of 3%",
+      "Interest subvention of 2%"
     ],
-    category: "Pension",
-    ministry: "Ministry of Finance",
-    targetGroup: ["Unorganized Workers"],
-    minAge: 18,
-    maxAge: 40,
+    category: "Agriculture",
+    ministry: "Ministry Of Agriculture and Farmers Welfare",
+    targetGroup: ["Farmers"],
     states: ["All India"],
     documents: [
       "Aadhaar Card",
-      "Savings Bank Account",
-      "Mobile Number"
+      "Proof of Landholding",
+      "Cropping Pattern Details",
+      "Bank Account Details"
     ],
     faq: [
       {
-        question: "What happens if I delay my contribution?",
-        answer: "A nominal penalty is charged for delayed contributions depending on the contribution amount."
+        question: "What is the purpose of KCC?",
+        answer: "To provide farmers with adequate and timely credit support under a single window with flexible and simplified procedures."
       }
     ],
-    officialUrl: "https://npscra.nsdl.co.in/",
-    lastVerified: "April 2026",
+    officialUrl: "https://www.myscheme.gov.in/schemes/kcc",
+    lastVerified: "May 2026",
     schemeType: "Central Government",
-    launchYear: "2015",
+    launchYear: "1998",
     applicationMode: "Hybrid",
     applyProcess: [
-      { step: 1, title: "Visit Branch Bank", description: "Visit the bank where you hold a savings account (or apply via NetBanking)." },
-      { step: 2, title: "Fill APY Form", description: "Complete the APY application form, providing your Aadhaar and mobile number." },
-      { step: 3, title: "Choose Pension Slab", description: "Select the desired monthly pension amount (Rs. 1,000 to Rs. 5,000) and contribution frequency." },
-      { step: 4, title: "Enable Auto-Debit", description: "Ensure sufficient balance in your bank account for automatic monthly pension contribution debit." }
+      { step: 1, title: "Visit Bank", description: "Visit the participating bank branch or apply online through their portal." },
+      { step: 2, title: "Fill Details", description: "Provide personal, landholding, and cropping details on the application form." },
+      { step: 3, title: "Submit KYC & Documents", description: "Attach Aadhaar, landholding proof, and cropping pattern certificates." },
+      { step: 4, title: "Sanction & Disbursal", description: "The bank verifies details and issues the Kisan Credit Card upon approval." }
     ]
   },
   {
-    id: "8",
+    id: "stand-up-india",
     slug: "stand-up-india",
     name: "Stand Up India",
     shortDescription: "Bank loans for SC/ST and women entrepreneurs for greenfield enterprises.",
-    overview: "Stand Up India Scheme facilitates bank loans between Rs. 10 lakh and Rs. 1 crore to at least one Scheduled Caste (SC) or Scheduled Tribe (ST) borrower and at least one woman borrower per bank branch for setting up a greenfield enterprise in manufacturing, services, or trading sectors.",
+    overview: "Stand-Up India Scheme facilitates bank loans between Rs. 10 lakh and Rs. 1 crore to at least one Scheduled Caste (SC) or Scheduled Tribe (ST) borrower and at least one woman borrower per bank branch for setting up a greenfield enterprise in manufacturing, services, or trading sectors.",
     eligibility: [
       "SC/ST or women entrepreneurs",
       "Above 18 years",

@@ -10,9 +10,10 @@ interface ChatMessageProps {
   content: string
   timestamp?: Date
   isTyping?: boolean
+  loadingText?: string
 }
 
-export function ChatMessage({ role, content, timestamp, isTyping }: ChatMessageProps) {
+export function ChatMessage({ role, content, timestamp, isTyping, loadingText }: ChatMessageProps) {
   const [copied, setCopied] = useState(false)
 
   const handleCopy = async () => {
@@ -86,7 +87,7 @@ export function ChatMessage({ role, content, timestamp, isTyping }: ChatMessageP
               <div className="typing-dot h-2 w-2 rounded-full bg-foreground/40" />
               <div className="typing-dot h-2 w-2 rounded-full bg-foreground/40" />
             </div>
-            <span className="text-xs font-medium text-muted-foreground animate-pulse">Analyzing eligibility...</span>
+            <span className="text-xs font-medium text-muted-foreground animate-pulse">{loadingText || "Thinking..."}</span>
           </div>
         ) : (
           <div className="space-y-4">

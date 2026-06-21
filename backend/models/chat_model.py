@@ -24,6 +24,11 @@ class ChatModel:
             ChatModel._in_memory_history[u_id] = []
         ChatModel._in_memory_history[u_id].append(chat_data)
 
+        if u_id.startswith("anonymous"):
+            class MockRef:
+                id = f"mock_msg_{len(ChatModel._in_memory_history[u_id])}"
+            return None, MockRef()
+
         try:
             return ChatModel.get_collection().add(chat_data)
         except Exception as e:
@@ -37,6 +42,16 @@ class ChatModel:
     @staticmethod
     def get_history_by_user(user_id):
         u_id = user_id or "anonymous"
+        if u_id.startswith("anonymous"):
+            history = []
+            if u_id in ChatModel._in_memory_history:
+                for idx, item in enumerate(ChatModel._in_memory_history[u_id]):
+                    h = item.copy()
+                    h["_id"] = f"mock_msg_{idx}"
+                    h["timestamp"] = h["timestamp"].isoformat() if hasattr(h["timestamp"], "isoformat") else str(h["timestamp"])
+                    history.append(h)
+            return history
+
         try:
             # Firestore query
             docs = ChatModel.get_collection().where("user_id", "==", u_id).order_by("timestamp").stream()

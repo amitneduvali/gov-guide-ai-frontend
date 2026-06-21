@@ -1,0 +1,210 @@
+{
+    "id": "pradhan-mantri-awas-yojana-urban",
+    "slug": "pradhan-mantri-awas-yojana-urban",
+    "scheme_name": "Pradhan Mantri Awas Yojana - Urban",
+    "abbreviation": "PMAY-U",
+    "aliases": [
+        "PMAY Urban",
+        "PMAY U",
+        "PMAY-U 2.0",
+        "Housing for All Urban",
+        "Urban Housing Scheme",
+        "Affordable Housing Scheme",
+        "Pradhan Mantri Awas Yojana Urban",
+        "PMAY 2.0"
+    ],
+    "description": "A flagship housing scheme that aims to provide affordable pucca houses to eligible urban households through financial assistance and housing loan interest subsidy.",
+    "overview": "Pradhan Mantri Awas Yojana - Urban (PMAY-U) was launched on 25 June 2015 under the vision of Housing for All. The scheme provides financial assistance for construction, purchase and enhancement of houses for eligible urban families belonging to EWS, LIG and MIG categories through multiple implementation verticals.",
+    "ministry": "Ministry of Housing & Urban Affairs",
+    "department": "Ministry of Housing & Urban Affairs",
+    "scheme_type": "Central Government",
+    "status": "Active",
+    "launch_date": "2015-06-25",
+    "last_updated": "2026-06-20",
+    "category": [
+        "Housing",
+        "Urban Development",
+        "Affordable Housing",
+        "Financial Assistance"
+    ],
+    "tags": [
+        "Housing",
+        "PMAY",
+        "Urban",
+        "Home Loan",
+        "CLSS",
+        "Affordable Housing",
+        "Housing for All"
+    ],
+    "keywords": [
+        "pmay urban",
+        "pmay u",
+        "housing scheme",
+        "housing subsidy",
+        "urban housing",
+        "affordable housing",
+        "clss",
+        "home loan subsidy",
+        "pucca house",
+        "housing for all"
+    ],
+    "target_beneficiaries": [
+        "Urban Households",
+        "Slum Dwellers",
+        "EWS Families",
+        "LIG Families",
+        "MIG Families"
+    ],
+    "gender": [
+        "All"
+    ],
+    "state": [
+        "All"
+    ],
+    "social_categories": [
+        "All"
+    ],
+    "education_levels": [
+        "All"
+    ],
+    "income_limit": 1800000,
+    "age_min": null,
+    "age_max": null,
+    "occupation_categories": [],
+    "benefits": [
+        {
+            "title": "Financial Assistance",
+            "description": "Central assistance for construction or purchase of pucca houses under different PMAY-U verticals."
+        },
+        {
+            "title": "Interest Subsidy",
+            "amount": 180000,
+            "description": "Interest subsidy of up to ₹1.80 lakh on eligible housing loans under the Interest Subsidy Scheme."
+        },
+        {
+            "title": "Beneficiary-Led Construction",
+            "description": "Financial assistance for construction or enhancement of existing houses."
+        },
+        {
+            "title": "Affordable Housing",
+            "description": "Support for affordable housing projects and rehabilitation of eligible beneficiaries."
+        }
+    ],
+    "eligibility": [
+        "Applicant must belong to EWS, LIG, MIG-I or MIG-II income category.",
+        "Applicant or family members must not own a pucca house anywhere in India.",
+        "Family consists of husband, wife and unmarried children.",
+        "Residence must be in a statutory town or notified urban area covered under PMAY-U.",
+        "Applicant must not have availed benefits under any other Central Government housing scheme.",
+        "Aadhaar is mandatory."
+    ],
+    "exclusions": [
+        "Families owning a pucca house anywhere in India.",
+        "Applicants who have already received benefits under any Government housing scheme.",
+        "Areas not covered under PMAY-U."
+    ],
+    "documents_required": [
+        "Aadhaar Card",
+        "Income Certificate or Self Declaration",
+        "Identity Proof",
+        "Address Proof",
+        "PAN Card",
+        "Bank Account Details",
+        "Salary Slips (if applicable)",
+        "Income Tax Returns (if applicable)",
+        "Property Valuation Certificate",
+        "Affidavit stating no ownership of pucca house",
+        "Construction Affidavit",
+        "Minority Certificate (if applicable)"
+    ],
+    "application_mode": "Online & Offline",
+    "application_process": {
+        "online": [
+            {
+                "step": 1,
+                "title": "Visit Portal",
+                "description": "Visit the PMAY-U 2.0 official portal."
+            },
+            {
+                "step": 2,
+                "title": "Apply",
+                "description": "Click 'Apply for PMAY-U 2.0'."
+            },
+            {
+                "step": 3,
+                "title": "Check Eligibility",
+                "description": "Read guidelines and complete the eligibility check."
+            },
+            {
+                "step": 4,
+                "title": "Aadhaar Authentication",
+                "description": "Authenticate using Aadhaar."
+            },
+            {
+                "step": 5,
+                "title": "Fill Survey Form",
+                "description": "Complete the beneficiary survey form and submit the application."
+            }
+        ],
+        "offline": [
+            {
+                "step": 1,
+                "title": "Visit CSC",
+                "description": "Visit the nearest Common Service Centre."
+            },
+            {
+                "step": 2,
+                "title": "Purchase Form",
+                "description": "Purchase the application form by paying ₹25 plus GST."
+            },
+            {
+                "step": 3,
+                "title": "Fill Application",
+                "description": "Fill all required details and attach supporting documents."
+            },
+            {
+                "step": 4,
+                "title": "Submit",
+                "description": "Submit the completed application at the CSC."
+            }
+        ]
+    },
+    "faq": [
+        {
+            "question": "What is PMAY-U?",
+            "answer": "PMAY-U is a Central Government scheme that aims to provide affordable pucca houses to eligible urban households under the vision of Housing for All."
+        },
+        {
+            "question": "Who is eligible?",
+            "answer": "Eligible families belonging to EWS, LIG, MIG-I and MIG-II categories who do not own a pucca house can apply."
+        },
+        {
+            "question": "Is Aadhaar mandatory?",
+            "answer": "Yes. Aadhaar authentication is mandatory for eligible beneficiaries."
+        },
+        {
+            "question": "Can applicants who already own a pucca house apply?",
+            "answer": "No. Applicants or their family members must not own a pucca house anywhere in India."
+        },
+        {
+            "question": "How can I apply?",
+            "answer": "Applications can be submitted online through the PMAY-U portal or offline through Common Service Centres."
+        },
+        {
+            "question": "Is there any application fee?",
+            "answer": "For offline applications through CSCs, the application form costs ₹25 plus applicable GST."
+        },
+        {
+            "question": "What is the maximum subsidy available?",
+            "answer": "Eligible beneficiaries can receive an interest subsidy of up to ₹1.80 lakh under the Interest Subsidy Scheme."
+        },
+        {
+            "question": "Which income groups are covered?",
+            "answer": "EWS (up to ₹3 lakh), LIG (₹3–6 lakh), MIG-I (₹6–12 lakh) and MIG-II (₹12–18 lakh)."
+        }
+    ],
+    "official_url": "https://pmay-urban.gov.in/",
+    "application_url": "https://pmay-urban.gov.in/",
+    "portal_name": "PMAY-U 2.0 Portal",
+    "priority_score": 10
+}
