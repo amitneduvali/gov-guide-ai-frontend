@@ -11,19 +11,23 @@ import { Separator } from "@/components/ui/separator"
 import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Bot, Mail, Lock, Eye, EyeOff, ArrowRight, Smartphone, AlertCircle } from "lucide-react"
 import { ThemeToggle } from "@/components/theme-toggle"
+import { GovGuideLogo } from "@/components/govguide-logo"
 
 function mapAuthError(error: any): string {
   const code = error?.code || error?.message || "";
-  if (code.includes("auth/user-not-found") || code.includes("Unknown email")) {
-    return "No account found with this email.";
-  }
-  if (code.includes("auth/wrong-password") || code.includes("Wrong password")) {
-    return "Incorrect password.";
+  if (
+    code.includes("Unknown email") || 
+    code.includes("auth/user-not-found") || 
+    code.includes("Wrong password") || 
+    code.includes("auth/wrong-password") ||
+    code.includes("Invalid email or password")
+  ) {
+    return "Invalid email or password.";
   }
   if (code.includes("auth/invalid-email") || code.includes("Invalid email format")) {
     return "Please enter a valid email address.";
   }
-  if (code.includes("auth/too-many-requests") || code.includes("Too many attempts")) {
+  if (code.includes("auth/too-many-requests") || code.includes("Too many attempts") || code.includes("Too many login attempts")) {
     return "Too many login attempts. Please try again later.";
   }
   if (code.includes("auth/network-request-failed") || code.includes("Failed to fetch") || code.includes("network-error") || code.includes("Unable to connect")) {
@@ -37,11 +41,20 @@ export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState("")
+  const [failedAttempts, setFailedAttempts] = useState(0)
   const [formData, setFormData] = useState({
     email: "",
     password: "",
     rememberMe: false,
   })
+
+  const getDelay = (attempts: number) => {
+    if (attempts === 0) return 0;
+    if (attempts === 1) return 1000;
+    if (attempts === 2) return 2000;
+    if (attempts >= 3) return 4000;
+    return 0;
+  }
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -50,17 +63,30 @@ export default function LoginPage() {
 
     try {
       const { apiService } = await import("@/services/api");
-      const result = await apiService.login(formData.email, formData.password);
+      const result = await apiService.login(formData.email, formData.password, formData.rememberMe);
+
+      setFailedAttempts(0);
 
       // Store token and user data
       localStorage.setItem("token", result.token);
       localStorage.setItem("user", JSON.stringify(result.user));
+
+      const { onUserAuthChange } = await import("@/lib/userStorage");
+      const userId = result.user._id || result.user.id || result.user.email;
+      onUserAuthChange(String(userId));
 
       // Dispatch custom event to notify Navbar immediately
       window.dispatchEvent(new Event("authUpdated"));
 
       router.push("/chat")
     } catch (err: any) {
+      const currentAttempts = failedAttempts;
+      setFailedAttempts(prev => prev + 1);
+      
+      const delay = getDelay(currentAttempts);
+      if (delay > 0) {
+        await new Promise(r => setTimeout(r, delay));
+      }
       setError(mapAuthError(err));
     } finally {
       setIsLoading(false)
@@ -116,6 +142,10 @@ export default function LoginPage() {
       localStorage.setItem("token", loginResult.token);
       localStorage.setItem("user", JSON.stringify(loginResult.user));
 
+      const { onUserAuthChange } = await import("@/lib/userStorage");
+      const userId = loginResult.user._id || loginResult.user.id || loginResult.user.email;
+      onUserAuthChange(String(userId));
+
       // Dispatch custom event
       window.dispatchEvent(new Event("authUpdated"));
 
@@ -132,9 +162,7 @@ export default function LoginPage() {
       {/* Header */}
       <header className="flex h-16 items-center justify-between border-b border-border px-4">
         <Link href="/" className="flex items-center gap-2">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary">
-            <Bot className="h-5 w-5 text-primary-foreground" />
-          </div>
+          <GovGuideLogo size={36} />
           <span className="font-semibold">GovGuide AI</span>
         </Link>
         <ThemeToggle />

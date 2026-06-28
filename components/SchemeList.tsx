@@ -8,6 +8,7 @@ import { SchemeCard } from "@/components/scheme-card"
 import { Search, SlidersHorizontal, BookOpen, Star, RefreshCw, X } from "lucide-react"
 import { normalizeScheme } from "@/services/schemeService"
 import { motion, AnimatePresence } from "framer-motion"
+import { SchemeRecommendationList } from "@/components/scheme-recommendation-list"
 import { states, categories, occupations } from "@/lib/data"
 import { 
   cn, 
@@ -177,6 +178,10 @@ export default function SchemeList() {
       category: "All",
     })
   };
+
+  const handleCategorySelect = (category: string) => {
+    setSelectedCategory(category)
+  }
 
   const handleSearchBlurOrEnter = () => {
     if (search.trim()) {
@@ -367,7 +372,7 @@ export default function SchemeList() {
             key={category}
             variant={selectedCategory === category ? "default" : "outline"}
             size="sm"
-            onClick={() => setSelectedCategory(category)}
+            onClick={() => handleCategorySelect(category)}
             className="rounded-full px-4 py-1.5 h-auto text-xs font-semibold shadow-sm transition-all"
           >
             {category}
@@ -376,32 +381,13 @@ export default function SchemeList() {
       </div>
 
       {/* Dynamic Count Indicator */}
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between mb-4">
         <p className="text-sm font-medium text-muted-foreground">
-          Showing {filteredSchemes.length} of {normalizedSchemes.length} schemes
+          Showing results ({filteredSchemes.length} schemes found)
         </p>
       </div>
 
-      {/* Scheme Cards Layout with framer-motion animations */}
-      <motion.div 
-        layout
-        className="grid gap-6 md:grid-cols-2 lg:grid-cols-3"
-      >
-        <AnimatePresence mode="popLayout">
-          {filteredSchemes.map((scheme) => (
-            <motion.div
-              layout
-              key={scheme.id}
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95 }}
-              transition={{ duration: 0.25 }}
-            >
-              <SchemeCard scheme={scheme} />
-            </motion.div>
-          ))}
-        </AnimatePresence>
-      </motion.div>
+      <SchemeRecommendationList schemes={filteredSchemes} />
 
       {/* Empty State */}
       {filteredSchemes.length === 0 && (

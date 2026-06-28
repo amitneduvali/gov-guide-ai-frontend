@@ -1,15 +1,21 @@
 import { clsx, type ClassValue } from 'clsx'
 import { twMerge } from 'tailwind-merge'
+import {
+  getScopedItem,
+  setScopedItem,
+  removeScopedItem,
+  STORAGE_KEYS,
+} from './userStorage'
+import { logActivity, addNotification } from './activity'
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs))
 }
 
-// LocalStorage helpers with SSR safety checks
 export function getBookmarkedIds(): string[] {
   if (typeof window === 'undefined') return []
   try {
-    const saved = localStorage.getItem('saved_schemes')
+    const saved = getScopedItem(STORAGE_KEYS.savedSchemes)
     return saved ? JSON.parse(saved) : []
   } catch (e) {
     console.error('Error reading bookmarks', e)
@@ -37,9 +43,15 @@ export function toggleBookmark(schemeId: string): boolean {
       result = true
     }
 
-    localStorage.setItem('saved_schemes', JSON.stringify(next))
-    
-    // Dispatch a custom event to notify other components of bookmark changes
+    setScopedItem(STORAGE_KEYS.savedSchemes, JSON.stringify(next))
+    if (result) {
+      logActivity('saved', schemeId, schemeId)
+      addNotification({
+        type: 'new_scheme_match',
+        title: 'Scheme Saved',
+        description: 'You saved a scheme to your bookmarks.',
+      })
+    }
     window.dispatchEvent(new Event('bookmarksUpdated'))
     return result
   } catch (e) {
@@ -48,18 +60,63 @@ export function toggleBookmark(schemeId: string): boolean {
   }
 }
 
+export function getPinnedIds(): string[] {
+  if (typeof window === 'undefined') return []
+  try {
+    const pinned = getScopedItem(STORAGE_KEYS.pinnedSchemes)
+    return pinned ? JSON.parse(pinned) : []
+  } catch (e) {
+    console.error('Error reading pinned schemes', e)
+    return []
+  }
+}
+
+export function isPinnedScheme(schemeId: string): boolean {
+  return getPinnedIds().includes(schemeId)
+}
+
+export function togglePinScheme(schemeId: string): boolean {
+  if (typeof window === 'undefined') return false
+  try {
+    const current = getPinnedIds()
+    const index = current.indexOf(schemeId)
+    let next: string[]
+    let result = false
+
+    if (index >= 0) {
+      next = current.filter(id => id !== schemeId)
+      result = false
+    } else {
+      next = [...current, schemeId]
+      result = true
+    }
+
+    setScopedItem(STORAGE_KEYS.pinnedSchemes, JSON.stringify(next))
+    if (result) {
+      logActivity('saved', schemeId, schemeId)
+      addNotification({
+        type: 'new_scheme_match',
+        title: 'Scheme Pinned',
+        description: 'You pinned a scheme to your dashboard.',
+      })
+    }
+    window.dispatchEvent(new Event('pinnedUpdated'))
+    return result
+  } catch (e) {
+    console.error('Error toggling pin', e)
+    return false
+  }
+}
+
 export function saveSearchQuery(query: string): void {
   if (typeof window === 'undefined' || !query.trim()) return
   try {
     const trimmed = query.trim()
-    const saved = localStorage.getItem('recent_searches')
+    const saved = getScopedItem(STORAGE_KEYS.recentSearches)
     const current: string[] = saved ? JSON.parse(saved) : []
-    
-    // Remove if exists to push it to front
     const filtered = current.filter(q => q.toLowerCase() !== trimmed.toLowerCase())
-    const next = [trimmed, ...filtered].slice(0, 5) // keep last 5
-    
-    localStorage.setItem('recent_searches', JSON.stringify(next))
+    const next = [trimmed, ...filtered].slice(0, 5)
+    setScopedItem(STORAGE_KEYS.recentSearches, JSON.stringify(next))
     window.dispatchEvent(new Event('recentSearchesUpdated'))
   } catch (e) {
     console.error('Error saving search query', e)
@@ -69,7 +126,7 @@ export function saveSearchQuery(query: string): void {
 export function getRecentSearches(): string[] {
   if (typeof window === 'undefined') return []
   try {
-    const saved = localStorage.getItem('recent_searches')
+    const saved = getScopedItem(STORAGE_KEYS.recentSearches)
     return saved ? JSON.parse(saved) : []
   } catch (e) {
     console.error('Error reading recent searches', e)
@@ -80,27 +137,27 @@ export function getRecentSearches(): string[] {
 export function clearRecentSearches(): void {
   if (typeof window === 'undefined') return
   try {
-    localStorage.removeItem('recent_searches')
+    removeScopedItem(STORAGE_KEYS.recentSearches)
     window.dispatchEvent(new Event('recentSearchesUpdated'))
   } catch (e) {
     console.error('Error clearing recent searches', e)
   }
 }
 
-export function saveUserProfile(profile: any): void {
+export function saveUserProfile(profile: Record<string, unknown>): void {
   if (typeof window === 'undefined') return
   try {
-    localStorage.setItem('user_profile', JSON.stringify(profile))
+    setScopedItem(STORAGE_KEYS.profile, JSON.stringify(profile))
     window.dispatchEvent(new Event('profileUpdated'))
   } catch (e) {
     console.error('Error saving user profile', e)
   }
 }
 
-export function getUserProfile(): any {
+export function getUserProfile(): Record<string, unknown> | null {
   if (typeof window === 'undefined') return null
   try {
-    const saved = localStorage.getItem('user_profile')
+    const saved = getScopedItem(STORAGE_KEYS.profile)
     return saved ? JSON.parse(saved) : null
   } catch (e) {
     console.error('Error reading user profile', e)
@@ -108,3 +165,8 @@ export function getUserProfile(): any {
   }
 }
 
+export function clearUserProfile(): void {
+  if (typeof window === 'undefined') return
+  removeScopedItem(STORAGE_KEYS.profile)
+  window.dispatchEvent(new Event('profileUpdated'))
+}

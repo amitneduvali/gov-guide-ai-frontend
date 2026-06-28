@@ -1,0 +1,218 @@
+{
+    "id": "craftsmen-training-scheme",
+    "slug": "craftsmen-training-scheme",
+    "scheme_name": "Craftsmen Training Scheme",
+    "abbreviation": "CTS",
+    "aliases": [
+        "CTS",
+        "Craftsmen Training Scheme",
+        "ITI Training Scheme",
+        "Industrial Training Institute Scheme",
+        "DGT Craftsmen Training",
+        "Vocational Training Scheme",
+        "ITI Skill Training",
+        "National Trade Certificate Scheme"
+    ],
+    "scheme_under": "Directorate General of Training (DGT)",
+    "description": "A flagship vocational training scheme providing industry-oriented skill training through Industrial Training Institutes (ITIs) and National Skill Training Institutes (NSTIs).",
+    "overview": "The Craftsmen Training Scheme (CTS) is implemented by the Directorate General of Training under the Ministry of Skill Development and Entrepreneurship. It provides vocational education in various engineering and non-engineering trades through a nationwide network of ITIs and NSTIs. Successful trainees receive nationally recognized certification after passing the All India Trade Test.",
+    "ministry": "Ministry of Skill Development and Entrepreneurship",
+    "department": "Directorate General of Training",
+    "scheme_type": "Central Government",
+    "status": "Active",
+    "launch_date": "1950-01-01",
+    "last_updated": "2026-06-26",
+    "category": [
+        "Skill Development",
+        "Vocational Training",
+        "Employment",
+        "Technical Education"
+    ],
+    "tags": [
+        "ITI",
+        "CTS",
+        "Skill India",
+        "Vocational Training",
+        "Industrial Training",
+        "Employment",
+        "Trade Certificate",
+        "Apprenticeship"
+    ],
+    "keywords": [
+        "craftsmen training scheme",
+        "cts",
+        "iti",
+        "industrial training institute",
+        "skill development",
+        "vocational training",
+        "dgt",
+        "trade certificate",
+        "national trade certificate",
+        "employment training"
+    ],
+    "target_beneficiaries": [
+        "Youth",
+        "School Pass-outs",
+        "Job Seekers",
+        "Unemployed Youth",
+        "Skill Aspirants"
+    ],
+    "gender": [
+        "All"
+    ],
+    "state": [
+        "All"
+    ],
+    "social_categories": [
+        "SC",
+        "ST",
+        "OBC",
+        "EWS",
+        "General",
+        "Minority",
+        "PwD"
+    ],
+    "education_levels": [
+        "8th Pass",
+        "10th Pass",
+        "12th Pass"
+    ],
+    "income_limit": null,
+    "age_min": 14,
+    "age_max": 40,
+    "minimum_marks_required": null,
+    "occupation_categories": [
+        "Students",
+        "Unemployed",
+        "Job Seekers",
+        "Youth"
+    ],
+    "benefits": [
+        {
+            "title": "Vocational Skill Training",
+            "description": "Industry-oriented practical training in engineering and non-engineering trades."
+        },
+        {
+            "title": "National Trade Certificate",
+            "description": "Nationally recognized certificate after passing the All India Trade Test."
+        },
+        {
+            "title": "Hands-on Practical Learning",
+            "description": "Training through workshops using modern industrial equipment."
+        },
+        {
+            "title": "Employment Opportunities",
+            "description": "Improves employability in public and private sector industries."
+        },
+        {
+            "title": "Industry Standard Curriculum",
+            "description": "Training aligned with current industrial requirements."
+        },
+        {
+            "title": "Access to ITIs Across India",
+            "description": "Training available through more than 15,000 ITIs and NSTIs."
+        }
+    ],
+    "eligibility": [
+        "Applicant must be an Indian citizen.",
+        "Minimum age is generally 14 years (trade specific).",
+        "Maximum age is generally 40 years (trade specific).",
+        "Applicant must possess the minimum educational qualification prescribed for the selected trade.",
+        "Applicant should be physically and medically fit for the chosen trade.",
+        "Applicant should possess basic aptitude for the selected trade.",
+        "Certain trades may require colour vision or other specific physical standards."
+    ],
+    "renewal_conditions": [
+        "Maintain at least 80% attendance.",
+        "Pass internal assessments.",
+        "Continue training as per institute regulations."
+    ],
+    "exclusions": [
+        "Applicants not meeting educational qualification requirements.",
+        "Applicants below minimum age.",
+        "Applicants medically unfit for the selected trade.",
+        "Applicants failing institute admission criteria."
+    ],
+    "documents_required": [
+        "Educational Certificates",
+        "Age Proof (Birth Certificate or Class 10 Certificate)",
+        "Aadhaar Card",
+        "Passport Size Photographs",
+        "Medical Fitness Certificate",
+        "Caste Certificate (if applicable)",
+        "Income Certificate (if applicable)",
+        "Domicile Certificate (if applicable)",
+        "Character Certificate",
+        "Transfer Certificate",
+        "Migration Certificate (if applicable)"
+    ],
+    "application_mode": "Offline",
+    "application_process": {
+        "online": [],
+        "offline": [
+            {
+                "step": 1,
+                "title": "Visit ITI",
+                "description": "Visit the nearest Industrial Training Institute offering your preferred trade."
+            },
+            {
+                "step": 2,
+                "title": "Collect Application Form",
+                "description": "Obtain the prescribed admission application form."
+            },
+            {
+                "step": 3,
+                "title": "Fill Application",
+                "description": "Complete the application form with personal, educational and trade details."
+            },
+            {
+                "step": 4,
+                "title": "Attach Documents",
+                "description": "Attach all required supporting documents."
+            },
+            {
+                "step": 5,
+                "title": "Submit Application",
+                "description": "Submit the completed application along with applicable fees before the deadline."
+            },
+            {
+                "step": 6,
+                "title": "Merit List",
+                "description": "Selected candidates are shortlisted based on eligibility and merit."
+            },
+            {
+                "step": 7,
+                "title": "Document Verification",
+                "description": "Attend verification and complete admission formalities."
+            },
+            {
+                "step": 8,
+                "title": "Training Begins",
+                "description": "Join vocational training as per the institute schedule."
+            }
+        ]
+    },
+    "faq": [
+        {
+            "question": "What is the duration of training?",
+            "answer": "Training duration varies between 6 months and 2 years depending on the trade."
+        },
+        {
+            "question": "What certificate is awarded after completion?",
+            "answer": "Successful trainees receive the National Trade Certificate after passing the All India Trade Test."
+        },
+        {
+            "question": "Is attendance compulsory?",
+            "answer": "Yes. Minimum 80% attendance is required to appear for the final trade test."
+        },
+        {
+            "question": "Who can apply?",
+            "answer": "Eligible Indian citizens meeting the age, educational and medical requirements for the chosen trade."
+        }
+    ],
+    "official_url": "https://dgt.gov.in",
+    "application_url": "https://dgt.gov.in",
+    "portal_name": "Directorate General of Training (DGT)",
+    "priority_score": 8,
+    "title": "Craftsmen Training Scheme"
+}

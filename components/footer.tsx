@@ -1,5 +1,7 @@
 import Link from "next/link"
-import { Bot, Mail, Phone, MapPin } from "lucide-react"
+import { Bot, Mail, Phone, MapPin, ExternalLink, ArrowRight } from "lucide-react"
+import { Button } from "@/components/ui/button"
+import { GovGuideLogo } from "@/components/govguide-logo"
 
 const footerLinks = {
   product: [
@@ -24,18 +26,22 @@ const footerLinks = {
 
 export function Footer() {
   return (
-    <footer className="border-t border-border bg-card">
+    <footer className="border-t border-border/40 bg-background/50 backdrop-blur-lg mt-auto relative overflow-hidden">
+      <div className="absolute inset-0 bg-gradient-to-b from-transparent to-primary/5 -z-10 pointer-events-none" />
+      
       <div className="container mx-auto px-4 py-12">
-        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+          
+          {/* Brand Col */}
           <div className="space-y-4">
-            <Link href="/" className="flex items-center gap-2">
-              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary">
-                <Bot className="h-5 w-5 text-primary-foreground" />
-              </div>
-              <span className="font-semibold">GovGuide AI</span>
-            </Link>
-            <p className="text-sm text-muted-foreground">
-              AI-powered assistant helping Indian citizens discover and apply for government schemes tailored to their needs.
+            <div className="flex items-center gap-2">
+              <GovGuideLogo size={32} />
+              <span className="font-bold text-xl text-foreground">
+                GovGuide AI
+              </span>
+            </div>
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              Empowering citizens with AI-driven access to government welfare schemes, scholarships, and benefits.
             </p>
             <div className="space-y-2 text-sm text-muted-foreground">
               <div className="flex items-center gap-2">

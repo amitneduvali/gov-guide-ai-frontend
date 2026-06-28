@@ -1,0 +1,215 @@
+{
+    "id": "deen-dayal-disabled-rehabilitation-scheme",
+    "slug": "deen-dayal-disabled-rehabilitation-scheme",
+    "scheme_name": "Deen Dayal Disabled Rehabilitation Scheme",
+    "abbreviation": "DDRS",
+    "aliases": [
+        "DDRS",
+        "Deen Dayal Rehabilitation Scheme",
+        "Disabled Rehabilitation Scheme",
+        "Disability NGO Grant Scheme",
+        "DEPwD DDRS",
+        "Grant in Aid for NGOs",
+        "Rehabilitation Scheme for Persons with Disabilities"
+    ],
+    "scheme_under": "Department of Empowerment of Persons with Disabilities (DEPwD)",
+    "description": "A Central Sector Scheme providing grant-in-aid to voluntary organizations working for education, rehabilitation, skill development and empowerment of persons with disabilities.",
+    "overview": "The Deen Dayal Disabled Rehabilitation Scheme (DDRS) provides financial assistance to eligible NGOs and voluntary organizations implementing projects for education, rehabilitation, vocational training, early intervention and community-based rehabilitation of persons with disabilities.",
+    "ministry": "Ministry of Social Justice and Empowerment",
+    "department": "Department of Empowerment of Persons with Disabilities",
+    "scheme_type": "Central Government",
+    "status": "Active",
+    "launch_date": "1999",
+    "last_updated": "2026-06-26",
+    "category": [
+        "Disability",
+        "Grant",
+        "Rehabilitation",
+        "NGO",
+        "Social Welfare"
+    ],
+    "tags": [
+        "DDRS",
+        "PwD",
+        "Grant-in-Aid",
+        "NGO",
+        "DEPwD",
+        "Special Schools",
+        "Vocational Training",
+        "Community Rehabilitation"
+    ],
+    "keywords": [
+        "ddrs",
+        "deen dayal disabled rehabilitation scheme",
+        "grant for ngo",
+        "disability rehabilitation",
+        "special school grant",
+        "pwd ngo funding",
+        "rehabilitation scheme",
+        "grant in aid"
+    ],
+    "target_beneficiaries": [
+        "NGOs",
+        "Voluntary Organizations",
+        "Trusts",
+        "Charitable Companies",
+        "Persons with Disabilities"
+    ],
+    "gender": [
+        "All"
+    ],
+    "state": [
+        "All"
+    ],
+    "social_categories": [
+        "All"
+    ],
+    "education_levels": [
+        "Not Applicable"
+    ],
+    "income_limit": null,
+    "age_min": null,
+    "age_max": null,
+    "minimum_marks_required": null,
+    "occupation_categories": [
+        "NGO",
+        "Trust",
+        "Charitable Organization"
+    ],
+    "benefits": [
+        {
+            "title": "Grant-in-Aid",
+            "description": "Financial assistance for approved rehabilitation projects."
+        },
+        {
+            "title": "Early Intervention",
+            "description": "Support for early intervention programmes for children with disabilities."
+        },
+        {
+            "title": "Special Education",
+            "description": "Funding for special schools and inclusive education programmes."
+        },
+        {
+            "title": "Skill Development",
+            "description": "Financial support for vocational training and employability programmes."
+        },
+        {
+            "title": "Community Rehabilitation",
+            "description": "Support for community-based rehabilitation and home-based rehabilitation."
+        },
+        {
+            "title": "Infrastructure Development",
+            "description": "Funding for accessible infrastructure and rehabilitation facilities."
+        }
+    ],
+    "eligibility": [
+        "Organization must be registered under the Societies Registration Act or relevant State Act.",
+        "Registered Public Trusts are eligible.",
+        "Charitable companies registered under Section 8 of the Companies Act are eligible.",
+        "Organization should have been functioning for at least two years.",
+        "Organization must have a properly constituted governing body.",
+        "Organization must possess adequate infrastructure and staff.",
+        "Organization must not operate for profit.",
+        "Organization should not discriminate on the basis of religion, caste, gender or creed."
+    ],
+    "renewal_conditions": [
+        "Submission of utilization certificates.",
+        "Submission of annual progress reports.",
+        "Satisfactory implementation of approved projects.",
+        "Compliance with Ministry guidelines."
+    ],
+    "exclusions": [
+        "Unregistered organizations.",
+        "Organizations existing for less than two years.",
+        "Profit-making organizations.",
+        "Organizations violating Government guidelines."
+    ],
+    "documents_required": [
+        "Application Form",
+        "NGO Registration Certificate",
+        "RPwD Registration Certificate",
+        "NGO Darpan Unique ID",
+        "Managing Committee Details",
+        "Rent Agreement or Building Ownership Proof",
+        "Staff Details",
+        "Beneficiary List",
+        "Project Proposal",
+        "Annual Report",
+        "Audited Financial Statements",
+        "Utilization Certificate",
+        "Resolution Copy",
+        "Indemnity Bond",
+        "Authorization Letter",
+        "Budget Estimate"
+    ],
+    "application_mode": "Online",
+    "application_process": {
+        "online": [
+            {
+                "step": 1,
+                "title": "Register on NGO Darpan",
+                "description": "Register the organization on the NGO Darpan Portal and obtain a Unique ID."
+            },
+            {
+                "step": 2,
+                "title": "Visit e-Anudaan Portal",
+                "description": "Login to the Ministry's e-Anudaan Portal."
+            },
+            {
+                "step": 3,
+                "title": "Fill Application",
+                "description": "Complete the online grant application."
+            },
+            {
+                "step": 4,
+                "title": "Upload Documents",
+                "description": "Upload all required supporting documents."
+            },
+            {
+                "step": 5,
+                "title": "Submit",
+                "description": "Submit the application for scrutiny."
+            }
+        ],
+        "offline": []
+    },
+    "faq": [
+        {
+            "question": "Who can apply under the DDRS scheme?",
+            "answer": "Only eligible NGOs, public trusts, charitable companies and voluntary organizations working for persons with disabilities can apply."
+        },
+        {
+            "question": "Can an individual apply directly under this scheme?",
+            "answer": "No. The scheme provides grant-in-aid to organizations, not individual beneficiaries."
+        },
+        {
+            "question": "What types of projects are supported?",
+            "answer": "Projects including early intervention, special schools, vocational training, community-based rehabilitation, home-based rehabilitation, low vision centres, rehabilitation of leprosy cured persons and human resource development are supported."
+        },
+        {
+            "question": "Is NGO Darpan registration mandatory?",
+            "answer": "Yes. Organizations must register on the NGO Darpan portal and obtain a Unique ID before applying."
+        },
+        {
+            "question": "How is financial assistance provided?",
+            "answer": "Grant-in-aid is released electronically after approval, subject to fulfillment of scheme guidelines."
+        },
+        {
+            "question": "What is the minimum age of the organization?",
+            "answer": "The organization should have been functioning for at least two years."
+        },
+        {
+            "question": "Where can organizations submit applications?",
+            "answer": "Applications are submitted online through the Ministry's e-Anudaan Portal."
+        },
+        {
+            "question": "Can private companies apply?",
+            "answer": "Only eligible charitable companies registered under Section 8 of the Companies Act and fulfilling scheme conditions are eligible."
+        }
+    ],
+    "official_url": "https://depwd.gov.in",
+    "application_url": "https://grants-msje.gov.in",
+    "portal_name": "e-Anudaan Portal",
+    "priority_score": 5,
+    "title": "Deen Dayal Disabled Rehabilitation Scheme"
+}

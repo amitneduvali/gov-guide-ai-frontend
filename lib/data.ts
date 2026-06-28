@@ -439,6 +439,9 @@ export interface ChatMessage {
   role: 'user' | 'assistant'
   content: string
   timestamp: Date
+  isTyping?: boolean
+  isStreaming?: boolean
+  loadingText?: string
 }
 
 export interface ChatSession {
@@ -447,6 +450,8 @@ export interface ChatSession {
   messages: ChatMessage[]
   createdAt: Date
   updatedAt: Date
+  isPinned?: boolean
+  category?: string
 }
 
 export const sampleChatHistory: ChatSession[] = [

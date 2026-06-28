@@ -10,11 +10,11 @@ export type { Scheme }
 export function normalizeScheme(raw: any): Scheme {
   const name = raw.scheme_name || raw.title || raw.name || "Unknown Scheme";
   const slug = raw.slug || raw.id || name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
-  
+
   // Extract description and overview
   const shortDescription = raw.description || raw.overview || "";
   const overview = raw.overview || raw.description || "";
-  
+
   // Normalize eligibility to string[]
   let eligibility: string[] = [];
   if (Array.isArray(raw.eligibility)) {
@@ -190,7 +190,7 @@ export const schemeService = {
   async getSchemeBySlug(slug: string): Promise<Scheme | undefined> {
     const schemes = rawSchemes.map(normalizeScheme);
     const targetSlug = slug.toLowerCase().replace(/_/g, '-');
-    return schemes.find((scheme) => 
+    return schemes.find((scheme) =>
       scheme.slug.toLowerCase().replace(/_/g, '-') === targetSlug
     );
   },
@@ -228,11 +228,11 @@ export const schemeService = {
           education: profileData.education
         })
       });
-      
+
       if (!response.ok) {
         throw new Error(`Server error: status ${response.status}`);
       }
-      
+
       const result = await response.json();
       if (result.status === 'success' && result.data) {
         const localSchemes = rawSchemes.map(normalizeScheme);
@@ -288,7 +288,7 @@ export const schemeService = {
     for (const rawSchemeObj of allSchemesRaw) {
       const rawScheme = rawSchemeObj as any;
       const scheme = normalizeScheme(rawScheme);
-      
+
       // Basic checks - status must be active or blank
       const status = rawScheme.status || "Active";
       if (status.toLowerCase() === "discontinued") {
@@ -322,14 +322,28 @@ export const schemeService = {
       if (isRejected) continue;
 
       // 2. State check
-      const schemeStates = (rawScheme.state || ["All"]).map((s: string) => s.toLowerCase());
-      const isAllState = schemeStates.includes("all") || schemeStates.includes("all india") || schemeStates.includes("any");
+      let schemeStates: string[] = [];
+
+      const stateField = rawScheme.states ?? rawScheme.state;
+
+      if (Array.isArray(stateField)) {
+        schemeStates = stateField.map((s: string) => String(s).toLowerCase());
+      } else if (typeof stateField === "string") {
+        schemeStates = [stateField.toLowerCase()];
+      } else {
+        schemeStates = ["all india"];
+      }
+
+      const isAllState =
+        schemeStates.includes("all") ||
+        schemeStates.includes("all india") ||
+        schemeStates.includes("any");
 
       if (isAllState) {
         score += WEIGHTS.state;
         matched_on.push("State");
       } else if (userState) {
-        if (schemeStates.includes(userState)) {
+        if (schemeStates.includes(userState.toLowerCase())) {
           score += WEIGHTS.state;
           matched_on.push("State");
         } else {
@@ -341,7 +355,6 @@ export const schemeService = {
       }
 
       if (isRejected) continue;
-
       // 3. Income check
       const incomeLimit = parseInt(String(rawScheme.income_limit || "")) || 99999999;
       if (incomeLimit >= 99999999) {
@@ -365,7 +378,7 @@ export const schemeService = {
       if (userAge !== null) {
         let ageMin = 0;
         let ageMax = 999;
-        
+
         if (rawScheme.eligibility?.age_limit) {
           ageMin = parseInt(String(rawScheme.eligibility.age_limit.minimum_age || "")) || 0;
           ageMax = parseInt(String(rawScheme.eligibility.age_limit.maximum_age || "")) || 999;
@@ -389,7 +402,7 @@ export const schemeService = {
         const keywords = (rawScheme.keywords || []).map((k: string) => k.toLowerCase());
         const hasKeyword = keywords.includes(userOccupation);
         const hasDirectCat = schemeCats.includes(userOccupation);
-        
+
         // check aliases
         let hasAlias = false;
         const aliases = OCCUPATION_ALIASES[userOccupation] || [];
@@ -466,8 +479,8 @@ export const schemeService = {
               break;
             }
           } else if (userEduLower === "higher secondary") {
-            if (/\b(class|standard|std)\s+(11|12)\b/.test(se) || se.includes("11th") || se.includes("12th") || 
-                ["intermediate", "diploma", "iti", "polytechnic"].some(w => se.includes(w))) {
+            if (/\b(class|standard|std)\s+(11|12)\b/.test(se) || se.includes("11th") || se.includes("12th") ||
+              ["intermediate", "diploma", "iti", "polytechnic"].some(w => se.includes(w))) {
               hasEduMatch = true;
               break;
             }

@@ -1,0 +1,154 @@
+{
+    "id": "pradhan-mantri-national-dialysis-programme",
+    "slug": "pradhan-mantri-national-dialysis-programme",
+    "scheme_name": "Pradhan Mantri National Dialysis Programme",
+    "abbreviation": "PMNDP",
+    "aliases": [
+        "National Dialysis Programme",
+        "Free Dialysis Scheme India",
+        "PM Dialysis Scheme",
+        "Government Dialysis Program",
+        "NHM Dialysis Initiative"
+    ],
+    "scheme_under": "Ministry of Health and Family Welfare, Government of India",
+    "description": "A government health initiative providing free or subsidized dialysis treatment for patients suffering from chronic kidney disease, implemented under the National Health Mission.",
+    "overview": "Pradhan Mantri National Dialysis Programme (PMNDP) is a centrally supported initiative under the National Health Mission aimed at providing dialysis services in public healthcare facilities. The scheme reduces out-of-pocket expenditure for patients with chronic kidney failure by ensuring free dialysis for eligible poor patients and subsidized care for others through government hospitals.",
+    "ministry": "Ministry of Health and Family Welfare",
+    "department": "",
+    "scheme_type": "Central Government",
+    "status": "Active",
+    "launch_date": "2016-04-07",
+    "last_updated": "2026-06-24",
+    "category": [
+        "Health",
+        "Medical Treatment",
+        "Chronic Disease Support",
+        "Public Healthcare"
+    ],
+    "tags": [
+        "Dialysis",
+        "Kidney Disease",
+        "NHM",
+        "Free Treatment",
+        "Hospital Care",
+        "PMNDP"
+    ],
+    "keywords": [
+        "dialysis scheme india",
+        "free dialysis government hospital",
+        "pm dialysis programme",
+        "kidney treatment nhm",
+        "national dialysis program india"
+    ],
+    "target_beneficiaries": [
+        "Patients with Chronic Kidney Disease",
+        "End Stage Renal Disease Patients",
+        "BPL Families",
+        "Low Income Patients"
+    ],
+    "gender": [
+        "All"
+    ],
+    "state": [
+        "All"
+    ],
+    "social_categories": [
+        "All"
+    ],
+    "education_levels": [
+        "All"
+    ],
+    "income_limit": null,
+    "age_min": null,
+    "age_max": null,
+    "minimum_marks_required": null,
+    "occupation_categories": [
+        "Patients",
+        "General Public"
+    ],
+    "benefits": [
+        {
+            "title": "Free Dialysis for BPL Patients",
+            "amount": null,
+            "description": "Provides fully free dialysis treatment for eligible Below Poverty Line patients in government hospitals."
+        },
+        {
+            "title": "Subsidized Dialysis for Non-BPL Patients",
+            "amount": null,
+            "description": "Offers dialysis at reduced cost in public healthcare facilities for non-BPL patients."
+        },
+        {
+            "title": "Hemodialysis Services",
+            "amount": null,
+            "description": "Hospital-based blood filtration treatment for kidney failure patients."
+        },
+        {
+            "title": "Peritoneal Dialysis Support",
+            "amount": null,
+            "description": "Home-based dialysis option available in select cases as per hospital and state guidelines."
+        }
+    ],
+    "eligibility": [
+        "Applicant must be diagnosed with chronic kidney disease requiring dialysis.",
+        "Eligibility for free treatment depends on BPL status and state health policy.",
+        "Patient must be registered at a government hospital or designated dialysis center.",
+        "Medical recommendation from a qualified doctor is required."
+    ],
+    "renewal_conditions": [],
+    "exclusions": [
+        "Patients not diagnosed with kidney failure requiring dialysis are not eligible.",
+        "Eligibility for free treatment may not apply to non-BPL patients depending on state rules."
+    ],
+    "documents_required": [
+        "Aadhaar Card",
+        "Income Certificate (for BPL category)",
+        "Doctor Prescription / ESRD Diagnosis Report",
+        "Hospital Registration Card",
+        "Identity Proof"
+    ],
+    "application_mode": "Offline",
+    "application_process": {
+        "online": [],
+        "offline": [
+            {
+                "step": 1,
+                "title": "Visit Government Hospital",
+                "description": "Go to a government hospital with a dialysis unit or nephrology department."
+            },
+            {
+                "step": 2,
+                "title": "Medical Evaluation",
+                "description": "Get evaluated by a doctor and confirm diagnosis of kidney failure requiring dialysis."
+            },
+            {
+                "step": 3,
+                "title": "Registration",
+                "description": "Register the patient at the dialysis unit with required documents."
+            },
+            {
+                "step": 4,
+                "title": "Treatment Allocation",
+                "description": "Patient is assigned dialysis schedule based on medical priority and availability."
+            }
+        ]
+    },
+    "faq": [
+        {
+            "question": "Is dialysis free under PMNDP?",
+            "answer": "Yes, free dialysis is provided for eligible BPL patients in government hospitals."
+        },
+        {
+            "question": "What treatment is covered?",
+            "answer": "Hemodialysis is the primary treatment, with peritoneal dialysis available in select cases."
+        },
+        {
+            "question": "Where can I get treatment?",
+            "answer": "At designated government hospitals and dialysis centers under the National Health Mission."
+        }
+    ],
+    "official_url": "https://nhm.gov.in/",
+    "application_url": "",
+    "portal_name": "National Health Mission (NHM)",
+    "priority_score": 9,
+    "title": "Pradhan Mantri National Dialysis Programme"
+}

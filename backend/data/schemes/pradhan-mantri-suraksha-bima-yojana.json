@@ -1,0 +1,119 @@
+{
+    "id": "pradhan-mantri-suraksha-bima-yojana",
+    "slug": "pradhan-mantri-suraksha-bima-yojana",
+    "scheme_name": "Pradhan Mantri Suraksha Bima Yojana",
+    "abbreviation": "PMSBY",
+    "aliases": [
+        "PM Suraksha Bima Yojana",
+        "Accident Insurance Scheme",
+        "PMSBY"
+    ],
+    "category": [
+        "Insurance",
+        "Accident Insurance",
+        "Social Security",
+        "Financial Inclusion"
+    ],
+    "tags": [
+        "Accident Insurance",
+        "Bank Account Holders",
+        "Death Insurance",
+        "Disability Insurance",
+        "Social Security"
+    ],
+    "ministry": "Ministry of Finance",
+    "department": "Department of Financial Services",
+    "implementing_agency": "Participating Banks, Post Offices and General Insurance Companies",
+    "description": "Pradhan Mantri Suraksha Bima Yojana (PMSBY) is a Government of India accident insurance scheme providing accidental death and disability cover to eligible bank or post office account holders. The scheme offers one-year renewable coverage at a nominal annual premium through auto-debit from the subscriber's account.",
+    "benefits": [
+        {
+            "type": "Accidental Death",
+            "amount": "₹2,00,000"
+        },
+        {
+            "type": "Total Permanent Disability",
+            "amount": "₹2,00,000"
+        },
+        {
+            "type": "Partial Permanent Disability",
+            "amount": "₹1,00,000"
+        }
+    ],
+    "eligibility": {
+        "citizenship": [
+            "Indian Citizens",
+            "NRIs having eligible bank accounts (subject to scheme conditions)"
+        ],
+        "age": {
+            "min": 18,
+            "max": 70
+        },
+        "gender": "All",
+        "income_limit": null,
+        "occupation": "All",
+        "bank_account_required": true,
+        "other_conditions": [
+            "Must have an individual savings bank or post office account.",
+            "Must provide consent for annual auto-debit of premium.",
+            "Only one insurance cover is allowed even if multiple accounts exist."
+        ]
+    },
+    "exclusions": [
+        "Insurance cover terminates on attaining 70 years of age.",
+        "Cover terminates if the bank/post office account is closed.",
+        "Cover lapses if there is insufficient balance for premium auto-debit.",
+        "If enrolled through multiple bank accounts, insurance benefit is restricted to one cover of ₹2 lakh."
+    ],
+    "application_process": {
+        "mode": [
+            "Online",
+            "Offline"
+        ],
+        "steps": [
+            "Visit the nearest participating bank or post office OR download the enrolment form from the Jan Suraksha website.",
+            "Fill in the enrolment/consent form.",
+            "Submit the signed form to the bank/post office along with required details.",
+            "Alternatively, enroll through your bank's internet banking/mobile banking facility where available.",
+            "Provide consent for annual auto-debit of premium.",
+            "Receive the Acknowledgement Slip-cum-Certificate of Insurance."
+        ]
+    },
+    "documents_required": [
+        "Aadhaar Card",
+        "Bank/Post Office Savings Account",
+        "Completed Consent-cum-Declaration Form",
+        "Mobile Number",
+        "Identity Proof (if required by bank)",
+        "Nominee Details"
+    ],
+    "financial_details": {
+        "annual_premium": "₹20 per year",
+        "payment_mode": "Auto debit from savings bank/post office account",
+        "coverage_period": "1 June to 31 May (renewable annually)"
+    },
+    "features": [
+        "Government-backed accident insurance scheme.",
+        "Renewable every year.",
+        "Low annual premium.",
+        "Accidental death coverage.",
+        "Permanent disability coverage.",
+        "Direct claim settlement through insurance company.",
+        "Available through banks and post offices."
+    ],
+    "faq_keywords": [
+        "Premium payment",
+        "Eligibility",
+        "Claim process",
+        "Death claim",
+        "Disability claim",
+        "Multiple bank accounts",
+        "Coverage period",
+        "Natural calamities",
+        "NRI eligibility",
+        "Rejoining scheme"
+    ],
+    "status": "Active",
+    "dbt": false,
+    "official_portal": "https://jansuraksha.gov.in/",
+    "application_link": "https://jansuraksha.gov.in/Forms-PMSBY.aspx"
+}

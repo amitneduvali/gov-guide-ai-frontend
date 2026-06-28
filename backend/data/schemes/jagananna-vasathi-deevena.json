@@ -1,0 +1,115 @@
+{
+    "id": "jagananna-vasathi-deevena",
+    "slug": "jagananna-vasathi-deevena",
+    "scheme_name": "Jagananna Vasathi Deevena (Post Matric Scholarships - Maintenance Charges)",
+    "abbreviation": "JVD-MTF",
+    "aliases": [
+        "Jagananna Vasathi Deevena",
+        "Post Matric Scholarships MTF",
+        "Maintenance Charges Scholarship",
+        "MTF",
+        "Hostel Fee Assistance"
+    ],
+    "ministry": "Government of Andhra Pradesh",
+    "department": "Higher Education Department",
+    "scheme_type": [
+        "Scholarship",
+        "Education",
+        "Student Welfare",
+        "Maintenance Allowance"
+    ],
+    "tags": [
+        "Student",
+        "Scholarship",
+        "Hostel",
+        "Maintenance",
+        "Higher Education",
+        "Andhra Pradesh",
+        "SC",
+        "ST",
+        "BC",
+        "Minority",
+        "Differently Abled"
+    ],
+    "description": "Jagananna Vasathi Deevena, now administered as the Post Matric Scholarships (Maintenance Charges - MTF) scheme, provides financial assistance for hostel, food, and maintenance expenses of economically weaker students pursuing higher education in Andhra Pradesh. The assistance is transferred directly to the mother's Aadhaar-linked bank account through Direct Benefit Transfer (DBT).",
+    "benefits": [
+        "ITI students receive ₹10,000 per year.",
+        "Polytechnic students receive ₹15,000 per year.",
+        "Degree, B.Tech, PG and higher education students receive ₹20,000 per year.",
+        "Maintenance support for hostel and food expenses.",
+        "Direct Benefit Transfer (DBT) to the mother's Aadhaar-linked bank account.",
+        "Disbursement generally made in two installments every academic year."
+    ],
+    "eligibility": {
+        "residence": [
+            "Applicant must be a permanent resident of Andhra Pradesh."
+        ],
+        "student": [
+            "Must be studying in an eligible higher education institution."
+        ],
+        "category": [
+            "SC",
+            "ST",
+            "BC",
+            "EBC",
+            "Kapu",
+            "Minority",
+            "Differently Abled"
+        ],
+        "income_limit": "Annual family income should not exceed ₹2.5 lakh.",
+        "attendance": "Minimum 75% attendance is required.",
+        "land_limit": [
+            "Less than 10 acres of wet land OR",
+            "Less than 25 acres of dry land OR",
+            "Combined holding within prescribed limits."
+        ],
+        "other_conditions": [
+            "Student must be eligible under the Post Matric Tuition Fee Reimbursement (RTF) scheme.",
+            "Mother should have an Aadhaar-linked active bank account.",
+            "Student should satisfy institutional eligibility norms."
+        ]
+    },
+    "exclusions": [
+        "Income tax paying families.",
+        "Government employees and pensioners (except sanitation workers where applicable).",
+        "Families owning four-wheelers.",
+        "Students with attendance below 75%.",
+        "Applicants failing government database verification."
+    ],
+    "application_process": {
+        "mode": [
+            "Institution Based",
+            "Online Verification"
+        ],
+        "steps": [
+            "Apply for the Post Matric Tuition Fee Reimbursement (RTF) through the educational institution.",
+            "College uploads student details to the scholarship portal.",
+            "Student is automatically considered for the Maintenance Charges (MTF) benefit.",
+            "Government verifies income, land, vehicle ownership and eligibility through integrated databases.",
+            "Local Welfare Education Assistant completes physical verification and biometric e-KYC.",
+            "Eligible beneficiary list is published for social audit.",
+            "Approved amount is credited directly to the mother's Aadhaar-linked bank account through DBT."
+        ]
+    },
+    "documents_required": [
+        "Aadhaar Card of Student",
+        "Aadhaar Card of Mother",
+        "Rice Card / Ration Card",
+        "Income Certificate",
+        "Domicile Certificate",
+        "Caste Certificate",
+        "College Admission Letter",
+        "Student ID Card",
+        "Mother's Bank Passbook",
+        "Attendance Record (if required)"
+    ],
+    "important_points": [
+        "Maintenance assistance is separate from tuition fee reimbursement.",
+        "Funds are credited to the mother's bank account.",
+        "Payments are generally released in two installments annually.",
+        "Student records are verified digitally before approval."
+    ],
+    "website": "https://jnanabhumi.ap.gov.in",
+    "status": "Active",
+    "state": "Andhra Pradesh"
+}

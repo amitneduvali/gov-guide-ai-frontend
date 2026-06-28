@@ -1,6 +1,7 @@
 "use client"
 
 import Link from "next/link"
+import { useRouter } from "next/navigation"
 import { motion } from "framer-motion"
 import CountUp from "react-countup"
 import { TypeAnimation } from "react-type-animation"
@@ -10,7 +11,9 @@ import { Badge } from "@/components/ui/badge"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { SchemeCard } from "@/components/scheme-card"
+import { CategoryCarousel } from "@/components/category-carousel"
 import { schemes } from "@/lib/data"
+import { useTranslation } from "@/lib/i18n/provider"
 import { 
   ArrowRight, 
   Bot, 
@@ -27,8 +30,13 @@ import {
   Sprout,
   GraduationCap,
   Activity,
-  Coins
+  Coins,
+  Heart,
+  Briefcase,
+  Users2
 } from "lucide-react"
+
+import { welfareCategories } from "@/lib/content/categories"
 
 const features = [
   {
@@ -61,6 +69,9 @@ const stats = [
 ]
 
 export default function HomePage() {
+  const router = useRouter()
+  const { t } = useTranslation()
+
   return (
     <div className="flex min-h-screen flex-col">
       <Navbar />
@@ -124,7 +135,7 @@ export default function HomePage() {
                 <div className="flex flex-col sm:flex-row gap-4 mb-10 justify-start">
                   <Link href="/chat">
                     <Button size="lg" className="w-full sm:w-auto gap-2 px-8 py-6 text-base transition-all duration-300 hover:scale-[1.05] hover:shadow-lg active:scale-[0.97] hover:bg-primary/95">
-                      <Bot className="h-5 w-5 animate-bounce" />
+                      <MessageSquare className="h-5 w-5 animate-bounce" />
                       Start Chat Assistant
                     </Button>
                   </Link>
@@ -171,25 +182,56 @@ export default function HomePage() {
                 </div>
               </div>
 
-              {/* Right Column: Premium Banner Card */}
-              <div className="lg:col-span-5 relative group w-full max-w-md mx-auto lg:max-w-none hidden lg:block">
-                <div className="absolute inset-0 bg-gradient-to-tr from-primary/20 via-accent/15 to-emerald-500/10 rounded-[2rem] blur-2xl group-hover:scale-105 transition-all duration-500 opacity-80" />
-                <Card className="relative overflow-hidden border-border/80 bg-background/50 backdrop-blur-xl rounded-[1.75rem] shadow-2xl transition-all duration-500 hover:scale-[1.02] hover:-translate-y-1 hover:border-primary/30">
-                  <CardContent className="p-2">
-                    <div className="relative overflow-hidden rounded-[1.5rem] bg-muted/20 aspect-[16/10] flex items-center justify-center">
-                      <img
-                        src="/national_welfare_banner.png"
-                        alt="National Digital Welfare Portal Banner"
-                        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                      />
-                      <div className="absolute top-3 left-3 bg-background/90 backdrop-blur px-2.5 py-1 rounded-full border border-border/60 shadow flex items-center gap-1.5 text-[9px] font-semibold text-muted-foreground uppercase tracking-wider">
-                        <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-                        Direct Benefits Enabled
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
+              {/* Right Column: Category Carousel */}
+              <div className="lg:col-span-5 relative w-full mx-auto lg:max-w-none mt-8 lg:mt-0 h-[450px]">
+                <CategoryCarousel />
               </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Welfare Category Cards */}
+        <section className="relative py-16 md:py-20 bg-gradient-to-b from-muted/40 via-background to-background">
+          <div className="container mx-auto px-4">
+            <div className="mx-auto mb-10 max-w-2xl text-center">
+              <Badge variant="secondary" className="mb-4">Explore by Category</Badge>
+              <h2 className="mb-3 text-3xl font-bold md:text-4xl">Find Schemes For You</h2>
+              <p className="text-muted-foreground">
+                Tap a category to instantly search welfare programs with our AI assistant.
+              </p>
+            </div>
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {welfareCategories.map((cat) => {
+                const Icon = cat.icon
+                return (
+                  <motion.div
+                    key={cat.id}
+                    whileHover={{ y: -6, scale: 1.02 }}
+                    transition={{ type: "spring", stiffness: 300, damping: 20 }}
+                  >
+                    <Card
+                      className={`group cursor-pointer overflow-hidden border-0 bg-gradient-to-br ${cat.gradient} text-white shadow-lg transition-shadow hover:shadow-2xl`}
+                      onClick={() => router.push(`/chat?q=${encodeURIComponent(cat.query)}`)}
+                    >
+                      <CardContent className="relative p-6">
+                        <div className="absolute -right-4 -top-4 text-7xl opacity-20 select-none">{cat.emoji}</div>
+                        <div className="relative flex items-start gap-4">
+                          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white/20 backdrop-blur-sm">
+                            <Icon className="h-6 w-6" />
+                          </div>
+                          <div>
+                            <h3 className="text-lg font-bold">{t(cat.titleKey)}</h3>
+                            <p className="mt-1 text-sm text-white/85 leading-relaxed">{t(cat.descriptionKey)}</p>
+                            <p className="mt-3 text-xs font-semibold uppercase tracking-wider text-white/70 group-hover:text-white transition-colors">
+                              Search now →
+                            </p>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </motion.div>
+                )
+              })}
             </div>
           </div>
         </section>
@@ -304,35 +346,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Popular Schemes Section */}
-        <section className="border-t border-border bg-muted/30 py-20 md:py-28">
-          <div className="container mx-auto px-4">
-            <div className="mx-auto mb-12 max-w-2xl text-center">
-              <Badge variant="secondary" className="mb-4">Popular Schemes</Badge>
-              <h2 className="mb-4 text-3xl font-bold md:text-4xl">
-                Trending Government Schemes
-              </h2>
-              <p className="text-muted-foreground">
-                Explore the most popular welfare programs and benefits available to Indian citizens.
-              </p>
-            </div>
 
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {schemes.slice(0, 6).map((scheme) => (
-                <SchemeCard key={scheme.id} scheme={scheme} />
-              ))}
-            </div>
-
-            <div className="mt-12 text-center">
-              <Link href="/eligibility">
-                <Button variant="outline" size="lg" className="gap-2 transition-all duration-300 hover:scale-[1.05] hover:shadow-md active:scale-[0.97]">
-                  View All Schemes
-                  <ArrowRight className="h-4 w-4" />
-                </Button>
-              </Link>
-            </div>
-          </div>
-        </section>
 
         {/* CTA Section */}
         <section className="py-20 md:py-28">

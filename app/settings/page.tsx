@@ -28,6 +28,7 @@ import {
   Save,
   CheckCircle2
 } from "lucide-react"
+import { onUserLogout } from "@/lib/userStorage"
 
 export default function SettingsPage() {
   const { theme, setTheme } = useTheme()
@@ -51,12 +52,14 @@ export default function SettingsPage() {
     } else {
       setIsCheckingAuth(false)
       const savedLanguage = localStorage.getItem("preferredLanguage") || "en"
-      setSettings(prev => ({ ...prev, language: savedLanguage }))
+      const savedVoiceAssistant = localStorage.getItem("voiceAssistant") === "true"
+      setSettings(prev => ({ ...prev, language: savedLanguage, voiceAssistant: savedVoiceAssistant }))
     }
   }, [router])
 
   const handleSave = () => {
     localStorage.setItem("preferredLanguage", settings.language)
+    localStorage.setItem("voiceAssistant", String(settings.voiceAssistant))
     // Dispatch a custom event in case other components need to know about settings changes
     window.dispatchEvent(new Event("settingsUpdated"))
     setSuccessMessage("Settings saved successfully!")
@@ -66,10 +69,9 @@ export default function SettingsPage() {
   }
 
   const handleSignOut = () => {
+    onUserLogout()
     localStorage.removeItem("token")
     localStorage.removeItem("user")
-    localStorage.removeItem("chat_sessions")
-    // Notify navbar
     window.dispatchEvent(new Event("authUpdated"))
     router.push("/login")
   }
@@ -213,19 +215,18 @@ export default function SettingsPage() {
                 <Separator />
 
                 <div className="flex items-center justify-between">
-                  <div className="space-y-1 opacity-70">
+                  <div className="space-y-1">
                     <div className="flex items-center gap-2">
-                      <Label htmlFor="voice" className="text-muted-foreground">Voice Assistant</Label>
-                      <Badge variant="outline" className="text-xs bg-muted text-muted-foreground border-muted-foreground/30">Coming Soon</Badge>
+                      <Label htmlFor="voice">Voice Assistant</Label>
                     </div>
                     <p className="text-sm text-muted-foreground">
-                      Enable voice input for the chatbot
+                      Read chatbot responses aloud when supported
                     </p>
                   </div>
                   <Switch
                     id="voice"
-                    checked={false}
-                    disabled
+                    checked={settings.voiceAssistant}
+                    onCheckedChange={(checked) => setSettings({ ...settings, voiceAssistant: checked })}
                   />
                 </div>
               </CardContent>

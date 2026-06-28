@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetTrigger, SheetTitle } from "@/components/ui/sheet"
 import { ThemeToggle } from "@/components/theme-toggle"
+import { useTheme } from "next-themes"
 import { 
   DropdownMenu,
   DropdownMenuContent,
@@ -22,7 +23,6 @@ import {
 } from "@/components/ui/avatar"
 import { 
   Menu, 
-  Bot, 
   Home, 
   MessageSquare, 
   CheckSquare, 
@@ -32,24 +32,28 @@ import {
   LogOut,
   Bookmark,
   GitCompare,
-  BookOpen
+  BookOpen,
+  Moon,
+  Sun
 } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { onUserLogout } from "@/lib/userStorage"
+import { useTranslation } from "@/lib/i18n"
+import { GovGuideLogo } from "@/components/govguide-logo"
 
 const navItems = [
-  { href: "/", label: "Home", icon: Home },
-  { href: "/schemes", label: "Popular Schemes", icon: BookOpen },
-  { href: "/eligibility", label: "Eligibility", icon: CheckSquare },
-  { href: "/compare", label: "Compare", icon: GitCompare },
-  { href: "/chat", label: "Chat", icon: MessageSquare },
-  { href: "/saved", label: "Saved", icon: Bookmark },
-  { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
-  { href: "/settings", label: "Settings", icon: Settings },
+  { href: "/", labelKey: "nav.home", icon: Home },
+  { href: "/schemes", labelKey: "nav.schemes", icon: BookOpen },
+  { href: "/eligibility", labelKey: "nav.eligibility", icon: CheckSquare },
+  { href: "/compare", labelKey: "nav.compare", icon: GitCompare },
+  { href: "/dashboard", labelKey: "nav.dashboard", icon: LayoutDashboard },
 ]
 
 export function Navbar() {
   const pathname = usePathname()
   const router = useRouter()
+  const { t } = useTranslation()
+  const { setTheme, theme } = useTheme()
   const [isOpen, setIsOpen] = useState(false)
   const [user, setUser] = useState<any>(null)
 
@@ -75,9 +79,9 @@ export function Navbar() {
   }, [])
 
   const handleSignOut = () => {
+    onUserLogout()
     localStorage.removeItem("token")
     localStorage.removeItem("user")
-    localStorage.removeItem("chat_sessions")
     
     // Dispatch event to sync state across navbar instances
     window.dispatchEvent(new Event("authUpdated"))
@@ -88,17 +92,9 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/80 backdrop-blur-xl supports-[backdrop-filter]:bg-background/60">
       <div className="container mx-auto flex h-16 items-center justify-between px-4">
-        <Link href="/" className="flex items-center gap-3">
-          <div className="flex h-9 w-9 items-center justify-center rounded-full bg-background p-1 shadow-sm border border-border/60">
-            <img
-              src="https://upload.wikimedia.org/wikipedia/commons/5/55/Emblem_of_India.svg"
-              alt="National Emblem of India"
-              className="h-full w-auto object-contain dark:invert"
-            />
-          </div>
-          <span className="hidden font-semibold sm:inline-block">
-            GovGuide AI
-          </span>
+        <Link href="/" className="flex items-center gap-2 transition-opacity hover:opacity-80">
+          <GovGuideLogo size={28} />
+          <span className="font-bold text-xl tracking-tight text-foreground hidden sm:inline-block">GovGuide AI</span>
         </Link>
 
         <nav className="hidden items-center gap-1 md:flex">
@@ -116,7 +112,7 @@ export function Navbar() {
                   )}
                 >
                   <Icon className="h-4 w-4" />
-                  {item.label}
+                  {t(item.labelKey)}
                 </Button>
               </Link>
             )
@@ -124,8 +120,6 @@ export function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <ThemeToggle />
-          
           {user ? (
             <div className="hidden sm:block">
               <DropdownMenu>
@@ -149,9 +143,17 @@ export function Navbar() {
                     <LayoutDashboard className="mr-2 h-4 w-4" />
                     <span>Dashboard</span>
                   </DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => router.push("/dashboard#saved")} className="cursor-pointer">
+                    <Bookmark className="mr-2 h-4 w-4" />
+                    <span>Saved Schemes</span>
+                  </DropdownMenuItem>
                   <DropdownMenuItem onClick={() => router.push("/settings")} className="cursor-pointer">
                     <Settings className="mr-2 h-4 w-4" />
                     <span>Settings</span>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => setTheme(theme === "light" ? "dark" : "light")} className="cursor-pointer">
+                    {theme === "light" ? <Moon className="mr-2 h-4 w-4" /> : <Sun className="mr-2 h-4 w-4" />}
+                    <span>Toggle Theme</span>
                   </DropdownMenuItem>
                   <DropdownMenuSeparator />
                   <DropdownMenuItem onClick={handleSignOut} className="text-destructive cursor-pointer focus:bg-destructive/10 dark:focus:bg-destructive/20 focus:text-destructive">
@@ -165,7 +167,7 @@ export function Navbar() {
             <Link href="/login" className="hidden sm:block">
               <Button size="sm" className="gap-2 transition-all duration-300 hover:scale-[1.08] active:scale-[0.96] hover:shadow-md">
                 <LogIn className="h-4 w-4" />
-                Sign In
+                {t("nav.signIn")}
               </Button>
             </Link>
           )}
@@ -181,12 +183,8 @@ export function Navbar() {
               <SheetTitle className="sr-only">Navigation Menu</SheetTitle>
               <div className="flex flex-col gap-4 pt-8">
                 <Link href="/" className="flex items-center gap-3 px-2" onClick={() => setIsOpen(false)}>
-                  <div className="flex h-9 w-9 items-center justify-center rounded-full bg-background p-1 shadow-sm border border-border/60">
-                    <img
-                      src="https://upload.wikimedia.org/wikipedia/commons/5/55/Emblem_of_India.svg"
-                      alt="National Emblem of India"
-                      className="h-full w-auto object-contain dark:invert"
-                    />
+                  <div className="flex h-9 w-9 items-center justify-center rounded-full bg-background shadow-sm border border-border/60">
+                    <GovGuideLogo size={32} />
                   </div>
                   <span className="font-semibold">GovGuide AI</span>
                 </Link>
@@ -201,7 +199,7 @@ export function Navbar() {
                           className="w-full justify-start gap-3 transition-all duration-300 hover:scale-[1.05] active:scale-[0.97]"
                         >
                           <Icon className="h-4 w-4" />
-                          {item.label}
+                          {t(item.labelKey)}
                         </Button>
                       </Link>
                     )
@@ -222,6 +220,26 @@ export function Navbar() {
                           <p className="text-xs text-muted-foreground truncate">{user.email}</p>
                         </div>
                       </div>
+                      
+                      <div className="flex flex-col gap-2 pt-2 pb-2">
+                        <Link href="/dashboard#saved" onClick={() => setIsOpen(false)}>
+                          <Button variant="ghost" className="w-full justify-start gap-3">
+                            <Bookmark className="h-4 w-4" />
+                            Saved Schemes
+                          </Button>
+                        </Link>
+                        <Link href="/settings" onClick={() => setIsOpen(false)}>
+                          <Button variant="ghost" className="w-full justify-start gap-3">
+                            <Settings className="h-4 w-4" />
+                            Settings
+                          </Button>
+                        </Link>
+                        <Button variant="ghost" className="w-full justify-start gap-3" onClick={() => setTheme(theme === "light" ? "dark" : "light")}>
+                          {theme === "light" ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
+                          Toggle Theme
+                        </Button>
+                      </div>
+
                       <Button onClick={() => { handleSignOut(); setIsOpen(false); }} variant="destructive" className="w-full gap-2 transition-all duration-300">
                         <LogOut className="h-4 w-4" />
                         Sign Out

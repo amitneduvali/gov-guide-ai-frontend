@@ -1,0 +1,152 @@
+{
+    "id": "startup-india-seed-fund-scheme-sisfs",
+    "slug": "startup-india-seed-fund-scheme-sisfs",
+    "scheme_name": "Startup India Seed Fund Scheme (SISFS)",
+    "abbreviation": "SISFS",
+    "aliases": [
+        "Startup Seed Fund Scheme",
+        "Startup India Seed Fund",
+        "DPIIT Seed Fund Scheme",
+        "Seed Funding for Startups India"
+    ],
+    "description": "The Startup India Seed Fund Scheme (SISFS) is a central government initiative launched by DPIIT to provide financial assistance to early-stage startups for proof of concept, prototype development, product trials, market entry, and commercialization through eligible incubators across India.",
+    "overview": "SISFS provides seed funding to DPIIT-recognized startups via incubators to support early-stage innovation. It helps startups validate ideas, develop prototypes, and scale to a level where they can attract private investment or loans from financial institutions.",
+    "ministry": "Ministry of Commerce and Industry",
+    "department": "Department for Promotion of Industry and Internal Trade (DPIIT)",
+    "scheme_type": "Central Sector Scheme",
+    "status": "Active",
+    "launch_date": "2021-04-19",
+    "last_updated": "2026-06-24",
+    "category": [
+        "Startup",
+        "Entrepreneurship",
+        "Financial Assistance",
+        "Innovation"
+    ],
+    "tags": [
+        "Seed Fund",
+        "Startup Funding",
+        "Incubator",
+        "DPIIT",
+        "Proof of Concept",
+        "Prototype Development"
+    ],
+    "keywords": [
+        "startup india seed fund scheme",
+        "sisfs",
+        "seed funding startup india",
+        "dpiit startup scheme",
+        "startup incubator funding",
+        "early stage startup grant india"
+    ],
+    "target_beneficiaries": [
+        "DPIIT-recognized Startups",
+        "Entrepreneurs",
+        "Early-stage Companies",
+        "Technology Startups"
+    ],
+    "gender": [
+        "All"
+    ],
+    "state": [
+        "All"
+    ],
+    "social_categories": [
+        "All"
+    ],
+    "education_levels": [
+        "All"
+    ],
+    "income_limit": null,
+    "age_min": null,
+    "age_max": null,
+    "occupation_categories": [
+        "Entrepreneur",
+        "Startup Founder"
+    ],
+    "benefits": [
+        {
+            "title": "Grant for Prototype Development",
+            "amount": "Up to ₹20 Lakhs",
+            "description": "Financial assistance for proof of concept, prototype development, product trials, and validation."
+        },
+        {
+            "title": "Market Entry & Scaling Support",
+            "amount": "Up to ₹50 Lakhs",
+            "description": "Funding via convertible debentures or debt instruments for commercialization and scaling."
+        },
+        {
+            "title": "Incubator-Based Support System",
+            "amount": null,
+            "description": "Funds are disbursed through selected incubators with milestone-based monitoring and support."
+        }
+    ],
+    "eligibility": [
+        "The startup must be DPIIT-recognized and not older than 2 years at the time of application.",
+        "The startup must have a scalable business idea using technology.",
+        "The startup should not have received more than ₹10 lakh government funding (excluding prizes and infra support).",
+        "Indian promoters must hold at least 51% equity.",
+        "The startup must apply through eligible incubators on the Startup India portal."
+    ],
+    "exclusions": [
+        "Startups older than 2 years at the time of application.",
+        "Startups without DPIIT recognition.",
+        "Startups already exceeding ₹10 lakh government support (as per scheme rules)."
+    ],
+    "documents_required": [
+        "Certificate of Incorporation",
+        "PAN Card",
+        "Aadhaar Card",
+        "Bank Account Details",
+        "Business Plan / Pitch Deck",
+        "Financial Statements (if available)",
+        "Board Resolution / Authorization Letter",
+        "GST Certificate (if applicable)",
+        "Startup Video Pitch"
+    ],
+    "application_mode": "Online (Startup India Portal via Incubators)",
+    "application_process": {
+        "online": [
+            {
+                "step": 1,
+                "title": "DPIIT Recognition",
+                "description": "Ensure the startup is recognized under DPIIT Startup India program."
+            },
+            {
+                "step": 2,
+                "title": "Apply on Startup India Portal",
+                "description": "Submit application through the official Startup India Seed Fund portal."
+            },
+            {
+                "step": 3,
+                "title": "Select Incubators",
+                "description": "Choose up to 3 preferred incubators for evaluation and funding."
+            },
+            {
+                "step": 4,
+                "title": "Evaluation by ISMC",
+                "description": "Incubator Seed Management Committee evaluates applications."
+            },
+            {
+                "step": 5,
+                "title": "Funding & Agreement",
+                "description": "Selected startups sign agreements with incubators and receive milestone-based funding."
+            }
+        ],
+        "offline": []
+    },
+    "faq": [
+        {
+            "question": "Who can apply for SISFS?",
+            "answer": "DPIIT-recognized startups not older than 2 years with a scalable business idea."
+        },
+        {
+            "question": "How much funding is available?",
+            "answer": "Up to ₹20 lakh for PoC/prototype and up to ₹50 lakh for scaling and commercialization."
+        }
+    ],
+    "official_url": "https://dpiit.gov.in/",
+    "application_url": "https://seedfund.startupindia.gov.in/",
+    "portal_name": "Startup India Seed Fund Portal",
+    "priority_score": 9
+}

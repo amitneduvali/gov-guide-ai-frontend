@@ -1,0 +1,122 @@
+{
+    "id": "thalliki-vandanam-scheme",
+    "slug": "thalliki-vandanam-scheme",
+    "scheme_name": "Thalliki Vandanam Scheme",
+    "abbreviation": "Thalliki Vandanam",
+    "aliases": [
+        "Jagananna Amma Vodi",
+        "Amma Vodi",
+        "Thalliki Vandanam",
+        "AP Education Assistance Scheme"
+    ],
+    "ministry": "Government of Andhra Pradesh",
+    "department": "School Education Department",
+    "description": "The Thalliki Vandanam Scheme is an education assistance scheme of the Government of Andhra Pradesh that replaced the Jagananna Amma Vodi Scheme. It provides annual financial assistance of ₹15,000 per eligible school-going child to encourage school education and reduce dropout rates. The benefit is transferred directly to the mother's Aadhaar-linked bank account through DBT.",
+    "category": [
+        "Education",
+        "Scholarship",
+        "School Education",
+        "Women",
+        "Student"
+    ],
+    "tags": [
+        "School",
+        "DBT",
+        "Education",
+        "Class 1-12",
+        "Andhra Pradesh",
+        "Financial Assistance",
+        "Mother",
+        "Student"
+    ],
+    "benefits": [
+        "₹15,000 per eligible child every year.",
+        "₹13,000 is directly credited to the mother's bank account through DBT.",
+        "₹2,000 is retained by the Government towards school maintenance and development.",
+        "Supports students studying from Class 1 to Class 12.",
+        "Encourages regular school attendance and reduces dropout rates."
+    ],
+    "eligibility": {
+        "citizenship": [
+            "Must be a permanent resident of Andhra Pradesh."
+        ],
+        "education": [
+            "Student must study in Class 1 to Class 12.",
+            "Student must be enrolled in a Government, Government Aided or recognized Private School."
+        ],
+        "income": [
+            "Rural household monthly income should not exceed ₹10,000.",
+            "Urban household monthly income should not exceed ₹12,000."
+        ],
+        "other": [
+            "Minimum 75% attendance is mandatory.",
+            "Family should possess a valid Rice Card or White Ration Card.",
+            "Family should not own more than 3 acres of wet land or 10 acres of dry land.",
+            "No family member should be an Income Tax payer.",
+            "No family member should be a Government or PSU employee.",
+            "Household should not own a four-wheeler (except exempted categories).",
+            "Mother must have an Aadhaar-linked active bank account."
+        ]
+    },
+    "exclusions": [
+        "Families exceeding prescribed income limits.",
+        "Government or PSU employee families.",
+        "Income Tax paying families.",
+        "Households owning disqualifying four-wheelers.",
+        "Students with attendance below 75%.",
+        "Students studying outside eligible institutions."
+    ],
+    "application_process": {
+        "mode": [
+            "Automatic",
+            "Offline Verification"
+        ],
+        "steps": [
+            "Schools upload and update student information through the state education portal (UDISE/Child Info).",
+            "Government systems automatically verify eligibility using Aadhaar, Rice Card, income and household databases.",
+            "Welfare Education Assistants conduct field verification and biometric e-KYC.",
+            "Draft beneficiary lists are displayed at Village/Ward Secretariats for public verification.",
+            "Eligible families can submit corrections or grievances if required.",
+            "District authorities approve the final beneficiary list.",
+            "Financial assistance is transferred directly to the mother's Aadhaar-linked bank account through DBT."
+        ]
+    },
+    "documents_required": [
+        "Mother's Aadhaar Card",
+        "Student's Aadhaar Card",
+        "White Ration Card / Rice Card",
+        "Income Certificate",
+        "Residence Certificate",
+        "Student ID Card",
+        "School Bonafide/Enrollment Certificate",
+        "Mother's Bank Passbook",
+        "Passport Size Photograph of Mother"
+    ],
+    "faq": [
+        {
+            "question": "Who receives the financial assistance?",
+            "answer": "The benefit amount is transferred directly to the mother's Aadhaar-linked bank account."
+        },
+        {
+            "question": "How much assistance is provided?",
+            "answer": "₹15,000 per eligible child every academic year."
+        },
+        {
+            "question": "Is there an online application?",
+            "answer": "No. Beneficiary identification is done automatically through school records and government databases."
+        },
+        {
+            "question": "What is the minimum attendance required?",
+            "answer": "The student must maintain at least 75% attendance."
+        },
+        {
+            "question": "Can multiple children in the same family receive benefits?",
+            "answer": "Yes. The revised Thalliki Vandanam Scheme provides benefits for every eligible school-going child in the family."
+        }
+    ],
+    "sources": [
+        "Government of Andhra Pradesh",
+        "School Education Department",
+        "Thalliki Vandanam Guidelines"
+    ]
+}

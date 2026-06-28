@@ -1,10 +1,22 @@
+import { getScopedItem, getCurrentUserId, STORAGE_KEYS } from '@/lib/userStorage';
+
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:5000/api';
+
+function scopedKey(baseKey: string): string {
+  const uid = typeof window !== 'undefined' ? getCurrentUserId() : 'anonymous';
+  return `${baseKey}__${uid}`;
+}
 
 export interface ChatResponse {
   status: string;
   data: {
     response: string;
     profile?: any;
+    speech?: {
+      text: string;
+      audio_url?: string | null;
+      status?: string;
+    };
   };
 }
 
@@ -18,12 +30,12 @@ export const apiService = {
     try {
       let sessionId = 'anonymous_default';
       if (typeof window !== 'undefined') {
-        let storedSession = localStorage.getItem('govguide_session');
+        let storedSession = localStorage.getItem(scopedKey(STORAGE_KEYS.session));
         if (!storedSession) {
           storedSession = typeof crypto !== 'undefined' && crypto.randomUUID
             ? crypto.randomUUID()
             : Math.random().toString(36).substring(2) + Date.now().toString(36);
-          localStorage.setItem('govguide_session', storedSession);
+          localStorage.setItem(scopedKey(STORAGE_KEYS.session), storedSession);
         }
         sessionId = storedSession;
       }
@@ -41,7 +53,7 @@ export const apiService = {
       // Get user profile from localStorage if available
       let userProfile: any = null;
       if (typeof window !== 'undefined') {
-        const storedProfile = localStorage.getItem('user_profile');
+        const storedProfile = getScopedItem(STORAGE_KEYS.profile);
         if (storedProfile) {
           try {
             const rawProfile = JSON.parse(storedProfile);
@@ -91,6 +103,41 @@ export const apiService = {
     } catch (error) {
       console.error('Error sending message:', error);
       throw error; // Rethrow to let the UI handle the error state
+    }
+  },
+
+  async sendVoiceMessage(transcript: string, synthesizeSpeech = false) {
+    try {
+      const headers: Record<string, string> = {
+        'Content-Type': 'application/json',
+      };
+
+      const token = this.getToken();
+      if (token) {
+        headers['Authorization'] = `Bearer ${token}`;
+      }
+
+      const response = await fetch(`${API_BASE_URL}/chat/voice`, {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({
+          transcript,
+          synthesize_speech: synthesizeSpeech,
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error(`Server error: ${response.status}`);
+      }
+
+      const result: ChatResponse = await response.json();
+      if (result.status === 'success' && result.data && result.data.response) {
+        return result.data;
+      }
+      throw new Error('Invalid response format from server');
+    } catch (error) {
+      console.error('Error sending voice message:', error);
+      throw error;
     }
   },
 
@@ -148,13 +195,13 @@ export const apiService = {
   /**
    * Logs in a user
    */
-  async login(email: string, password: string) {
+  async login(email: string, password: string, remember_me: boolean = false) {
     const response = await fetch(`${API_BASE_URL}/auth/login`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify({ email, password }),
+      body: JSON.stringify({ email, password, remember_me }),
     });
 
     const result = await response.json();

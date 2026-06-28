@@ -17,7 +17,8 @@ import { schemeService } from "@/services/schemeService"
 import { Search, Filter, Sparkles } from "lucide-react"
 import { EligibilityAnalyzer } from "@/components/eligibility/EligibilityAnalyzer"
 
-import { saveUserProfile } from "@/lib/utils"
+import { saveUserProfile, getUserProfile } from "@/lib/utils"
+import { logActivity, addNotification } from "@/lib/activity"
 
 export default function EligibilityPage() {
   const router = useRouter()
@@ -45,11 +46,8 @@ export default function EligibilityPage() {
     schemeService.getAllSchemes().then(setAllSchemes)
 
     const loadProfile = () => {
-      const storedProfile = localStorage.getItem("user_profile")
-      if (storedProfile) {
-        try {
-          const parsed = JSON.parse(storedProfile)
-          if (parsed) {
+      const parsed = getUserProfile()
+      if (parsed) {
             setFormData(prev => ({
               ...prev,
               age: parsed.age !== undefined && parsed.age !== null ? String(parsed.age) : "",
@@ -58,13 +56,9 @@ export default function EligibilityPage() {
               occupation: parsed.occupation || "",
               income: parsed.income !== undefined && parsed.income !== null ? String(parsed.income) : "",
               category: parsed.category || "",
-              education: parsed.education || "",
-            }))
-          }
-        } catch (e) {
-          console.error("Failed to parse user_profile in EligibilityPage mount:", e)
+            education: parsed.education || "",
+          }))
         }
-      }
     }
 
     loadProfile()
@@ -86,6 +80,22 @@ export default function EligibilityPage() {
       const filtered = await schemeService.checkEligibility(formData)
       setFilteredSchemes(filtered)
       setShowResults(true)
+      logActivity("eligibility_checked", "Profile eligibility check")
+      if (filtered.length > 0) {
+        addNotification({
+          type: "eligible_scheme",
+          title: "Eligible Schemes Found",
+          description: `${filtered.length} scheme${filtered.length === 1 ? "" : "s"} match your profile.`,
+        })
+      }
+      const filled = Object.values(formData).filter((v) => v !== "").length
+      if (filled < 7) {
+        addNotification({
+          type: "profile_completion",
+          title: "Profile Completion Reminder",
+          description: `Your profile is ${Math.round((filled / 7) * 100)}% complete. Add more details for better matches.`,
+        })
+      }
     } catch (err) {
       console.error("Failed to query eligibility check API:", err)
     }

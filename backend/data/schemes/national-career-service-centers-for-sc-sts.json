@@ -1,0 +1,168 @@
+{
+    "id": "national-career-service-centers-for-sc-sts",
+    "slug": "national-career-service-centers-for-sc-sts",
+    "scheme_name": "National Career Service Centers for SC/STs",
+    "abbreviation": "NCSC SC/ST",
+    "aliases": [
+        "National Career Service Centers for SC ST",
+        "NCSC for SC/ST",
+        "Coaching-cum-Guidance Centre for SC/STs",
+        "SC ST Coaching Scheme",
+        "SC ST Career Guidance Centers"
+    ],
+    "scheme_under": "Ministry of Labour and Employment, Government of India",
+    "description": "A government scheme aimed at improving employability of educated unemployed Scheduled Caste (SC) and Scheduled Tribe (ST) jobseekers through structured coaching, vocational guidance, computer training, personality development, and competitive exam preparation support.",
+    "overview": "The National Career Service Centers for SC/STs scheme provides free career counselling, coaching, and skill development training to eligible SC/ST jobseekers registered with Employment Exchanges. It also includes typing practice, shorthand training, computer courses, and structured preparation for competitive exams, along with financial assistance in the form of stipend and study materials.",
+    "ministry": "Ministry of Labour and Employment",
+    "department": "Directorate General of Employment (DGE)",
+    "scheme_type": "Central Government",
+    "status": "Active",
+    "launch_date": "",
+    "last_updated": "2026-06-24",
+    "category": [
+        "Employment",
+        "Skill Development",
+        "Training",
+        "Career Guidance"
+    ],
+    "tags": [
+        "SC",
+        "ST",
+        "Employment Scheme",
+        "Career Counselling",
+        "Competitive Exam Coaching",
+        "Computer Training",
+        "Vocational Training",
+        "Stipend"
+    ],
+    "keywords": [
+        "NCSC SC ST",
+        "SC ST coaching scheme",
+        "employment exchange training",
+        "career guidance center",
+        "typing shorthand training",
+        "computer training scheme",
+        "government coaching SC ST"
+    ],
+    "target_beneficiaries": [
+        "Educated Unemployed SC/ST Youth",
+        "Jobseekers registered with Employment Exchange"
+    ],
+    "gender": [
+        "All"
+    ],
+    "state": [
+        "All"
+    ],
+    "social_categories": [
+        "SC",
+        "ST"
+    ],
+    "education_levels": [
+        "10+2"
+    ],
+    "income_limit": 300000,
+    "age_min": null,
+    "age_max": null,
+    "minimum_marks_required": null,
+    "occupation_categories": [
+        "Unemployed",
+        "Job Seeker"
+    ],
+    "benefits": [
+        {
+            "title": "Vocational Guidance and Career Counselling",
+            "amount": null,
+            "description": "Provides career counselling and vocational guidance to help candidates choose suitable career paths."
+        },
+        {
+            "title": "Competitive Exam Coaching",
+            "amount": null,
+            "description": "Coaching for Group C and equivalent competitive examinations including general awareness, English, and computer training."
+        },
+        {
+            "title": "Computer Training Programs",
+            "amount": null,
+            "description": "Includes O Level software/hardware training, office automation, and web development skills."
+        },
+        {
+            "title": "Monthly Stipend",
+            "amount": 1000,
+            "description": "₹1,000 monthly stipend provided via DBT subject to 80% attendance."
+        },
+        {
+            "title": "Books and Stationery Support",
+            "amount": 1000,
+            "description": "Free books and stationery worth ₹1,000 for the entire course duration."
+        }
+    ],
+    "eligibility": [
+        "Applicant must belong to SC or ST category.",
+        "Applicant must be unemployed.",
+        "Applicant must be registered with Employment Exchange.",
+        "Applicant must have passed 10+2 or equivalent qualification.",
+        "Annual family income must not exceed ₹3,00,000."
+    ],
+    "renewal_conditions": [
+        "Continuation of benefits depends on maintaining required attendance (minimum 80%) and continued participation in training programs."
+    ],
+    "exclusions": [
+        "Applicants not belonging to SC/ST category are not eligible.",
+        "Employed candidates are not eligible.",
+        "Applicants not registered with Employment Exchange are not eligible.",
+        "Applicants exceeding income limit of ₹3,00,000 are not eligible."
+    ],
+    "documents_required": [
+        "Caste Certificate (SC/ST)",
+        "10+2 Marksheet and Certificate",
+        "Employment Exchange Registration Card",
+        "Income Certificate",
+        "Aadhaar Card",
+        "Bank Account Details",
+        "Passport Size Photographs"
+    ],
+    "application_mode": "Offline",
+    "application_process": {
+        "online": [],
+        "offline": [
+            {
+                "step": 1,
+                "title": "Locate Nearest Center",
+                "description": "Find the nearest National Career Service Center for SC/STs in your state."
+            },
+            {
+                "step": 2,
+                "title": "Collect Application Form",
+                "description": "Obtain the application form directly from the center or through official contact channels."
+            },
+            {
+                "step": 3,
+                "title": "Submit Application",
+                "description": "Fill and submit the form with required documents to the center or designated officer."
+            }
+        ]
+    },
+    "faq": [
+        {
+            "question": "Who is eligible for this scheme?",
+            "answer": "Educated unemployed SC/ST candidates registered with Employment Exchanges."
+        },
+        {
+            "question": "What is the stipend amount?",
+            "answer": "₹1,000 per month is provided subject to attendance requirements."
+        },
+        {
+            "question": "Is there any income limit?",
+            "answer": "Yes, annual family income must not exceed ₹3,00,000."
+        },
+        {
+            "question": "What training is provided?",
+            "answer": "Career counselling, competitive exam coaching, typing, shorthand, and computer training are provided."
+        }
+    ],
+    "official_url": "https://labour.gov.in/",
+    "application_url": "",
+    "portal_name": "National Career Service Centers",
+    "priority_score": 7,
+    "title": "National Career Service Centers for SC/STs"
+}

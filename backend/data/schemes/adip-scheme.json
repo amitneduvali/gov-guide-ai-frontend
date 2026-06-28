@@ -1,0 +1,256 @@
+{
+    "id": "adip-scheme",
+    "slug": "adip-scheme",
+    "scheme_name": "Assistance to Disabled Persons for Purchase/Fitting of Aids and Appliances (ADIP Scheme)",
+    "abbreviation": "ADIP",
+    "aliases": [
+        "ADIP Scheme",
+        "Aids and Appliances Scheme",
+        "Assistance to Disabled Persons Scheme",
+        "ADIP",
+        "Assistive Devices Scheme",
+        "Disability Aids Scheme",
+        "PwD Assistive Device Scheme"
+    ],
+    "scheme_under": "Department of Empowerment of Persons with Disabilities (DEPwD)",
+    "description": "A Central Sector Scheme that provides durable, sophisticated and scientifically manufactured assistive devices free of cost or at subsidized rates to eligible persons with disabilities to improve mobility, independence and quality of life.",
+    "overview": "The ADIP Scheme is implemented by the Department of Empowerment of Persons with Disabilities under the Ministry of Social Justice and Empowerment. It assists eligible Persons with Disabilities by providing modern aids and assistive devices such as wheelchairs, hearing aids, prosthetic limbs, smart canes, Braille kits, cochlear implants, tricycles, walkers and other rehabilitation equipment through implementing agencies like ALIMCO, National Institutes, Composite Regional Centres and NGOs.",
+    "ministry": "Ministry of Social Justice and Empowerment",
+    "department": "Department of Empowerment of Persons with Disabilities (DEPwD)",
+    "scheme_type": "Central Government",
+    "status": "Active",
+    "launch_date": "1981-04-01",
+    "last_updated": "2026-06-26",
+    "category": [
+        "Disability",
+        "Healthcare",
+        "Assistive Devices",
+        "Social Welfare",
+        "Rehabilitation"
+    ],
+    "tags": [
+        "ADIP",
+        "PwD",
+        "Disability",
+        "Assistive Devices",
+        "Wheelchair",
+        "Hearing Aid",
+        "Artificial Limbs",
+        "Prosthetics",
+        "Orthotics",
+        "ALIMCO",
+        "Rehabilitation"
+    ],
+    "keywords": [
+        "adip",
+        "disabled persons",
+        "assistive devices",
+        "wheelchair",
+        "hearing aid",
+        "prosthetic limb",
+        "artificial limb",
+        "walking stick",
+        "smart cane",
+        "caliper",
+        "crutches",
+        "tricycle",
+        "braille",
+        "disability scheme",
+        "pwd scheme"
+    ],
+    "target_beneficiaries": [
+        "Persons with Disabilities",
+        "Children with Disabilities",
+        "Senior Citizens with Disabilities",
+        "Students with Disabilities",
+        "Adults with Disabilities"
+    ],
+    "gender": [
+        "All"
+    ],
+    "state": [
+        "All"
+    ],
+    "social_categories": [
+        "SC",
+        "ST",
+        "OBC",
+        "EWS",
+        "General",
+        "Minority",
+        "All"
+    ],
+    "education_levels": [
+        "Not Applicable"
+    ],
+    "income_limit": 30000,
+    "age_min": null,
+    "age_max": null,
+    "minimum_marks_required": null,
+    "occupation_categories": [
+        "All"
+    ],
+    "benefits": [
+        {
+            "title": "Free Assistive Devices",
+            "description": "Provides scientifically manufactured aids and appliances free of cost to eligible beneficiaries."
+        },
+        {
+            "title": "Mobility Assistance",
+            "description": "Provides wheelchairs, tricycles, walkers, crutches, smart canes, prosthetic limbs and orthotic devices."
+        },
+        {
+            "title": "Hearing Assistance",
+            "description": "Provides hearing aids, cochlear implants and related assistive devices."
+        },
+        {
+            "title": "Visual Assistance",
+            "description": "Provides Braille kits, smart canes, low vision devices and educational aids."
+        },
+        {
+            "title": "Rehabilitation Support",
+            "description": "Assessment, fitting, customization and follow-up services are provided through implementing agencies."
+        },
+        {
+            "title": "Repair and Replacement",
+            "description": "Eligible beneficiaries may receive repair or replacement of devices as per scheme guidelines."
+        }
+    ],
+    "eligibility": [
+        "Applicant must be an Indian citizen.",
+        "Applicant must possess a valid Disability Certificate issued by the competent authority.",
+        "Disability should generally be 40% or more.",
+        "Applicant should require an assistive device for improving functional ability.",
+        "Monthly income should satisfy the limits prescribed under the scheme.",
+        "Applicant should not have received the same type of aid during the prescribed replacement period except where permitted."
+    ],
+    "renewal_conditions": [
+        "Replacement of devices is allowed after the minimum replacement period specified in the scheme.",
+        "Repair or replacement may be permitted for damaged devices after verification.",
+        "Fresh assessment may be required before replacement."
+    ],
+    "exclusions": [
+        "Applicants not meeting disability certification requirements.",
+        "Applicants exceeding the prescribed income ceiling where applicable.",
+        "Applicants seeking replacement before the prescribed period without valid justification.",
+        "Incomplete applications or false declarations."
+    ],
+    "documents_required": [
+        "Aadhaar Card",
+        "Disability Certificate",
+        "Income Certificate",
+        "Residence Proof",
+        "Passport Size Photograph",
+        "Identity Proof",
+        "Medical Prescription (if applicable)",
+        "UDID Card (where available)"
+    ],
+    "application_mode": "Online and Offline",
+    "application_process": {
+        "online": [
+            {
+                "step": 1,
+                "title": "Register through CSC",
+                "description": "Visit the nearest Common Service Centre (CSC) and register for the ADIP Scheme by submitting the required documents."
+            },
+            {
+                "step": 2,
+                "title": "Upload Documents",
+                "description": "Upload Disability Certificate, Aadhaar Card, Income Certificate, Residence Proof and other required documents."
+            },
+            {
+                "step": 3,
+                "title": "Forwarding to Implementing Agency",
+                "description": "The beneficiary details are forwarded to the nearest implementing agency such as ALIMCO, National Institutes or Composite Regional Centres."
+            },
+            {
+                "step": 4,
+                "title": "Assessment",
+                "description": "Medical assessment is carried out by qualified professionals to determine the most suitable assistive device."
+            },
+            {
+                "step": 5,
+                "title": "Approval",
+                "description": "After verification and assessment, the beneficiary is approved under the scheme."
+            },
+            {
+                "step": 6,
+                "title": "Distribution",
+                "description": "Approved assistive devices are distributed within six months through camps or implementing agencies."
+            },
+            {
+                "step": 7,
+                "title": "Mobile App",
+                "description": "Beneficiaries may also apply or request repairs through the official ADIP Mobile App whenever available."
+            },
+            {
+                "step": 8,
+                "title": "ADIP Web Portal",
+                "description": "Eligible beneficiaries may register through the ADIP MIS Portal for assessment and distribution."
+            }
+        ],
+        "offline": [
+            {
+                "step": 1,
+                "title": "Visit Implementing Agency",
+                "description": "Visit ALIMCO, National Institutes, Composite Regional Centres, District Disability Rehabilitation Centres or authorized NGOs."
+            },
+            {
+                "step": 2,
+                "title": "Submit Application",
+                "description": "Fill the application form and submit the required documents."
+            },
+            {
+                "step": 3,
+                "title": "Medical Assessment",
+                "description": "Medical experts assess the disability and identify suitable aids and appliances."
+            },
+            {
+                "step": 4,
+                "title": "Verification",
+                "description": "Officials verify eligibility, disability certificate and income details."
+            },
+            {
+                "step": 5,
+                "title": "Device Fitting",
+                "description": "Approved beneficiaries receive customized fitting of assistive devices."
+            },
+            {
+                "step": 6,
+                "title": "Distribution Camp",
+                "description": "Devices are distributed through camps organized by implementing agencies."
+            }
+        ]
+    },
+    "faq": [
+        {
+            "question": "Who can apply under the ADIP Scheme?",
+            "answer": "Any eligible Indian person with a disability possessing a valid disability certificate and satisfying the prescribed income criteria can apply."
+        },
+        {
+            "question": "Which ministry implements the ADIP Scheme?",
+            "answer": "The scheme is implemented by the Department of Empowerment of Persons with Disabilities under the Ministry of Social Justice and Empowerment."
+        },
+        {
+            "question": "Are assistive devices provided free of cost?",
+            "answer": "Yes. Eligible beneficiaries receive assistive devices free of cost or at subsidized rates according to scheme norms."
+        },
+        {
+            "question": "Which organization distributes the devices?",
+            "answer": "Devices are mainly distributed through ALIMCO, National Institutes, Composite Regional Centres and other approved implementing agencies."
+        },
+        {
+            "question": "Can beneficiaries apply online?",
+            "answer": "Yes. Applications can be submitted through CSCs, the ADIP Web Portal and the Mobile App where available."
+        },
+        {
+            "question": "How long does it take to receive the devices?",
+            "answer": "Eligible beneficiaries are generally provided assistive devices within six months after registration and assessment."
+        }
+    ],
+    "official_url": "https://depwd.gov.in",
+    "application_url": "https://www.adipscheme.in",
+    "portal_name": "ADIP Portal / CSC",
+    "priority_score": 8,
+    "title": "Assistance to Disabled Persons for Purchase/Fitting of Aids and Appliances (ADIP Scheme)"
+}

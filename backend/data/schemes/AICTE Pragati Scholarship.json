@@ -1,0 +1,199 @@
+{
+    "id": "pragati-scholarship-scheme-for-girl-students-technical-diploma",
+    "slug": "pragati-scholarship-scheme-for-girl-students-technical-diploma",
+    "scheme_name": "Pragati Scholarship Scheme for Girl Students (Technical Diploma)",
+    "abbreviation": "Pragati",
+    "aliases": [
+        "Pragati Scholarship",
+        "AICTE Pragati Scholarship",
+        "Pragati Scholarship for Girls",
+        "Pragati Diploma Scholarship",
+        "Pragati Scheme",
+        "AICTE Girls Scholarship",
+        "Pragati Technical Diploma Scholarship"
+    ],
+    "scheme_under": "All India Council for Technical Education (AICTE)",
+    "description": "The Pragati Scholarship Scheme is a Central Sector Scholarship implemented by AICTE under the Ministry of Education to provide financial assistance to meritorious girl students pursuing AICTE-approved technical diploma courses.",
+    "overview": "The scheme aims to empower girl students by supporting their technical education through an annual scholarship of ₹50,000. The scholarship can be used for payment of tuition fees, purchase of books, computers, software, equipment, stationery and other educational expenses. A maximum of two girl children per family are eligible.",
+    "ministry": "Ministry of Education",
+    "department": "All India Council for Technical Education (AICTE)",
+    "scheme_type": "Central Sector Scheme",
+    "status": "Active",
+    "launch_date": "2014-01-01",
+    "last_updated": "2026-06-26",
+    "category": [
+        "Education",
+        "Scholarship",
+        "Technical Education",
+        "Diploma"
+    ],
+    "tags": [
+        "AICTE",
+        "Pragati",
+        "Girl Students",
+        "Scholarship",
+        "Diploma",
+        "Technical Education",
+        "NSP",
+        "Women Empowerment"
+    ],
+    "keywords": [
+        "pragati scholarship",
+        "aicte scholarship",
+        "girl scholarship",
+        "technical diploma",
+        "diploma scholarship",
+        "education scholarship",
+        "nsp scholarship",
+        "women education"
+    ],
+    "target_beneficiaries": [
+        "Girl Students",
+        "Technical Diploma Students",
+        "Economically Weaker Families"
+    ],
+    "gender": [
+        "Female"
+    ],
+    "state": [
+        "All"
+    ],
+    "social_categories": [
+        "SC",
+        "ST",
+        "OBC",
+        "EWS",
+        "General",
+        "Minority"
+    ],
+    "education_levels": [
+        "Diploma First Year",
+        "Diploma Second Year (Lateral Entry)"
+    ],
+    "income_limit": 800000,
+    "age_min": null,
+    "age_max": null,
+    "minimum_marks_required": null,
+    "occupation_categories": [
+        "Students"
+    ],
+    "benefits": [
+        {
+            "title": "Annual Scholarship",
+            "amount": 50000,
+            "description": "Financial assistance of ₹50,000 per annum."
+        },
+        {
+            "title": "Duration",
+            "description": "Available for up to 3 years for first-year diploma students and up to 2 years for second-year lateral entry students."
+        },
+        {
+            "title": "Educational Expenses",
+            "description": "Can be used for tuition fees, books, computer, stationery, software, equipment and other educational expenses."
+        },
+        {
+            "title": "Direct Benefit Transfer",
+            "description": "Scholarship amount is transferred directly to the student's bank account."
+        }
+    ],
+    "eligibility": [
+        "Applicant must be a girl student.",
+        "Applicant must be admitted in the first year of an AICTE-approved diploma course or second year through lateral entry.",
+        "Annual family income from all sources should not exceed ₹8,00,000.",
+        "Maximum two girl children per family are eligible.",
+        "Students from all States are eligible subject to scheme guidelines. Students from the 13 North Eastern States and Union Territories mentioned in the guidelines receive scholarships without slot restrictions."
+    ],
+    "renewal_conditions": [
+        "Student must be promoted to the next academic year.",
+        "Student must continue studying in the approved institution.",
+        "Scholarship is renewed subject to satisfactory academic performance.",
+        "Scholarship will cease if the student discontinues the course."
+    ],
+    "exclusions": [
+        "Students receiving another scholarship, stipend or financial assistance for the same course.",
+        "Students with a gap of more than two years between qualifying examination and admission.",
+        "Students who discontinue or fail the course.",
+        "More than two girl children from the same family are not eligible."
+    ],
+    "documents_required": [
+        "10th Marksheet",
+        "12th Marksheet (if applicable)",
+        "ITI Certificate (for Diploma Lateral Entry)",
+        "Bank Passbook",
+        "Aadhaar Card",
+        "Passport Size Photograph",
+        "Income Certificate",
+        "Category Certificate (if applicable)",
+        "Study Certificate",
+        "Parent Declaration",
+        "Bank Mandate Form"
+    ],
+    "application_mode": "Online",
+    "application_process": {
+        "online": [
+            {
+                "step": 1,
+                "title": "Register on NSP",
+                "description": "Visit the National Scholarship Portal and complete new registration."
+            },
+            {
+                "step": 2,
+                "title": "Login",
+                "description": "Login using the Application ID and password."
+            },
+            {
+                "step": 3,
+                "title": "Complete Profile",
+                "description": "Verify mobile number using OTP and complete applicant profile."
+            },
+            {
+                "step": 4,
+                "title": "Fill Application",
+                "description": "Complete the scholarship application and upload all required documents."
+            },
+            {
+                "step": 5,
+                "title": "Submit Application",
+                "description": "Review all information and submit the application online."
+            },
+            {
+                "step": 6,
+                "title": "Institute Verification",
+                "description": "The institute verifies the student's details through NSP and DigiLocker integration."
+            },
+            {
+                "step": 7,
+                "title": "Scholarship Disbursement",
+                "description": "Approved scholarship is transferred directly to the student's bank account through DBT."
+            }
+        ],
+        "offline": []
+    },
+    "faq": [
+        {
+            "question": "How much scholarship is provided under Pragati?",
+            "answer": "₹50,000 per annum."
+        },
+        {
+            "question": "Who can apply?",
+            "answer": "Girl students admitted to AICTE-approved diploma courses."
+        },
+        {
+            "question": "What is the maximum family income allowed?",
+            "answer": "₹8,00,000 per annum."
+        },
+        {
+            "question": "Can I receive another scholarship simultaneously?",
+            "answer": "No. Students receiving another scholarship or stipend for the same course are not eligible."
+        },
+        {
+            "question": "How is the scholarship paid?",
+            "answer": "The amount is transferred directly to the student's bank account through DBT."
+        }
+    ],
+    "official_url": "https://www.aicte-india.org",
+    "application_url": "https://scholarships.gov.in",
+    "portal_name": "National Scholarship Portal (NSP)",
+    "priority_score": 8,
+    "title": "Pragati Scholarship Scheme for Girl Students (Technical Diploma)"
+}

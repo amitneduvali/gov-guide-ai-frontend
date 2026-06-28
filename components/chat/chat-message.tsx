@@ -1,9 +1,13 @@
 "use client"
 
 import { cn } from "@/lib/utils"
-import { Bot, User, Copy, Check, ArrowRight, ShieldCheck } from "lucide-react"
+import { GovGuideLogo } from "@/components/govguide-logo"
+import { User, Copy, Check, ArrowRight, ShieldCheck } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { useState } from "react"
+import { useState, useEffect } from "react"
+import { AssistantAvatar } from "@/components/assistant-avatar"
+import { SchemeRecommendationList } from "@/components/scheme-recommendation-list"
+import { getUserProfile } from "@/lib/utils"
 
 interface ChatMessageProps {
   role: "user" | "assistant"
@@ -11,10 +15,24 @@ interface ChatMessageProps {
   timestamp?: Date
   isTyping?: boolean
   loadingText?: string
+  isStreaming?: boolean
+  onAction?: (action: string) => void
 }
 
-export function ChatMessage({ role, content, timestamp, isTyping, loadingText }: ChatMessageProps) {
+export function ChatMessage({ role, content, timestamp, isTyping, loadingText, isStreaming, onAction }: ChatMessageProps) {
   const [copied, setCopied] = useState(false)
+  const [profile, setProfile] = useState<any>(null)
+
+  useEffect(() => {
+    if (role === 'user' && typeof window !== "undefined") {
+      try {
+        const stored = localStorage.getItem("user")
+        if (stored) {
+          setProfile(JSON.parse(stored))
+        }
+      } catch(e) {}
+    }
+  }, [role])
 
   const handleCopy = async () => {
     await navigator.clipboard.writeText(content)
@@ -22,10 +40,13 @@ export function ChatMessage({ role, content, timestamp, isTyping, loadingText }:
     setTimeout(() => setCopied(false), 2000)
   }
 
+  const userName = profile?.name?.trim() || "You"
+  const userInitial = userName !== "You" ? userName.charAt(0).toUpperCase() : null
+
   let parsedData = null
   let textContent = content
 
-  if (role === "assistant" && !isTyping) {
+  if (role === "assistant" && !isTyping && !isStreaming) {
     try {
       let cleanContent = content
       if (cleanContent.startsWith("```json")) {
@@ -48,26 +69,32 @@ export function ChatMessage({ role, content, timestamp, isTyping, loadingText }:
 
   return (
     <div className={cn(
-      "group flex gap-4 transition-all duration-300",
+      "group flex gap-4 transition-all duration-300 animate-chat-message-in",
       role === "user" 
         ? "bg-transparent px-4 py-6" 
-        : "glass bg-muted/20 dark:bg-muted/5 border border-border/40 dark:border-white/5 rounded-2xl p-5 my-3 shadow-md"
+        : "glass bg-muted/20 dark:bg-muted/5 border border-border/40 dark:border-white/5 rounded-2xl p-5 my-3 shadow-sm"
     )}>
       <div className={cn(
-        "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg",
-        role === "user" ? "bg-primary" : "bg-accent"
+        "flex shrink-0 items-center justify-center",
+        role === "user"
+          ? "h-8 w-8 rounded-lg bg-primary"
+          : "h-auto w-auto"
       )}>
         {role === "user" ? (
-          <User className="h-4 w-4 text-primary-foreground" />
+          userInitial ? (
+            <span className="text-sm font-bold text-primary-foreground">{userInitial}</span>
+          ) : (
+            <User className="h-4 w-4 text-primary-foreground" />
+          )
         ) : (
-          <Bot className="h-4 w-4 text-accent-foreground" />
+          <AssistantAvatar size={34} isTyping={isTyping} />
         )}
       </div>
 
       <div className="flex-1 space-y-2">
         <div className="flex items-center gap-2">
           <span className="text-sm font-medium">
-            {role === "user" ? "You" : "GovGuide AI"}
+            {role === "user" ? (userName === "You" ? "You" : userName.split(" ")[0]) : "GovGuide AI"}
           </span>
           {typeof window !== "undefined" && timestamp && (
             <span className="text-xs text-muted-foreground">
@@ -95,64 +122,21 @@ export function ChatMessage({ role, content, timestamp, isTyping, loadingText }:
               <div className="prose prose-sm dark:prose-invert max-w-none">
                 <p className="whitespace-pre-wrap text-foreground dark:text-slate-100 leading-relaxed text-sm">
                   {textContent}
+                  {isStreaming && <span className="typing-cursor ml-0.5">|</span>}
                 </p>
               </div>
             )}
             
             {parsedData && parsedData.schemes && Array.isArray(parsedData.schemes) && (
-              <div className="grid gap-3 sm:grid-cols-2 mt-4">
-                {parsedData.schemes.map((scheme: any, idx: number) => (
-                  <div key={idx} className="flex flex-col justify-between gap-3 rounded-xl border border-border bg-card p-4 shadow-sm relative overflow-hidden group hover:border-primary/30 transition-colors">
-                     {/* Match Label */}
-                     <div className="absolute top-0 right-0 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-[9px] font-bold uppercase tracking-wider px-2 py-1 rounded-bl-lg flex items-center gap-1">
-                       <ShieldCheck className="h-3 w-3" />
-                       {scheme.match_label || "Highly Eligible"}
-                     </div>
-                     <div>
-                       <h4 className="font-semibold text-sm pr-20 leading-tight mb-2 text-foreground">{scheme.name}</h4>
-                       
-                       <div className="text-xs text-muted-foreground space-y-1.5">
-                          <p>
-                            <span className="font-medium text-foreground">Benefits:</span>{" "}
-                            {(() => {
-                              if (typeof scheme.benefits === 'string') return scheme.benefits;
-                              if (Array.isArray(scheme.benefits)) {
-                                return scheme.benefits.map((b: any) => {
-                                  if (typeof b === 'string') return b;
-                                  if (b && typeof b === 'object') {
-                                    const title = b.title || b.course_type || b.category || b.name || '';
-                                    const desc = b.description || b.desc || (b.total_amount ? `Total: ₹${b.total_amount}` : '') || '';
-                                    if (title && desc) return `${title} (${desc})`;
-                                    if (title) return title;
-                                    if (desc) return desc;
-                                    return JSON.stringify(b);
-                                  }
-                                  return '';
-                                }).filter(Boolean).join(', ');
-                              }
-                              if (scheme.benefits && typeof scheme.benefits === 'object') {
-                                return Object.entries(scheme.benefits).map(([k, v]: [string, any]) => {
-                                  if (typeof v === 'string') return `${k}: ${v}`;
-                                  if (v && typeof v === 'object') {
-                                    return `${k}: ${v.amount_per_annum || v.amount || JSON.stringify(v)}`;
-                                  }
-                                  return k;
-                                }).join(', ');
-                              }
-                              return "Available as per scheme rules.";
-                            })()}
-                          </p>
-                          {scheme.state && <p><span className="font-medium text-foreground">Region:</span> {scheme.state}</p>}
-                        </div>
-                     </div>
-                     
-                     {scheme.link && (
-                       <a href={scheme.link} target="_blank" rel="noreferrer" className="mt-1 inline-flex items-center text-xs font-semibold text-primary hover:underline w-fit bg-primary/5 px-2.5 py-1.5 rounded-md transition-colors hover:bg-primary/10">
-                         Verify on Official Portal <ArrowRight className="ml-1.5 h-3 w-3" />
-                       </a>
-                     )}
-                  </div>
-                ))}
+              <div className="mt-4">
+                <SchemeRecommendationList 
+                  schemes={parsedData.schemes.map((s: any, idx: number) => ({
+                    ...s,
+                    // Give it a stable ID if missing so React keys work in SchemeCard without causing re-mount loops
+                    id: s.id || s.name || s.title || `chat-scheme-${idx}`
+                  }))} 
+                  onViewDetails={onAction ? (scheme) => onAction(`Tell me about ${scheme.name}`) : undefined}
+                />
               </div>
             )}
           </div>

@@ -6,6 +6,25 @@ import { Textarea } from "@/components/ui/textarea"
 import { Send, Mic, Square } from "lucide-react"
 import { cn } from "@/lib/utils"
 
+type SpeechRecognitionLike = {
+  lang: string
+  continuous: boolean
+  interimResults: boolean
+  start: () => void
+  stop: () => void
+  abort: () => void
+  onresult: ((event: any) => void) | null
+  onend: (() => void) | null
+  onerror: (() => void) | null
+}
+
+declare global {
+  interface Window {
+    SpeechRecognition?: new () => SpeechRecognitionLike
+    webkitSpeechRecognition?: new () => SpeechRecognitionLike
+  }
+}
+
 interface ChatInputProps {
   onSend: (message: string) => void
   isLoading?: boolean
@@ -16,6 +35,8 @@ export function ChatInput({ onSend, isLoading, disabled }: ChatInputProps) {
   const [message, setMessage] = useState("")
   const [isListening, setIsListening] = useState(false)
   const textareaRef = useRef<HTMLTextAreaElement>(null)
+  const recognitionRef = useRef<SpeechRecognitionLike | null>(null)
+  const finalTranscriptRef = useRef("")
 
   useEffect(() => {
     if (textareaRef.current) {
@@ -24,10 +45,12 @@ export function ChatInput({ onSend, isLoading, disabled }: ChatInputProps) {
     }
   }, [message])
 
-  const handleSubmit = () => {
-    if (message.trim() && !isLoading && !disabled) {
-      onSend(message.trim())
+  const handleSubmit = (overrideMessage?: string) => {
+    const outgoingMessage = (overrideMessage ?? message).trim()
+    if (outgoingMessage && !isLoading && !disabled) {
+      onSend(outgoingMessage)
       setMessage("")
+      finalTranscriptRef.current = ""
       if (textareaRef.current) {
         textareaRef.current.style.height = "auto"
       }
@@ -41,10 +64,88 @@ export function ChatInput({ onSend, isLoading, disabled }: ChatInputProps) {
     }
   }
 
-  const toggleVoice = () => {
-    setIsListening(!isListening)
-    // Voice input would be implemented here with Web Speech API
+  const getSpeechLang = () => {
+    if (typeof window === "undefined") return "en-IN"
+    const preferredLanguage = localStorage.getItem("preferredLanguage") || "en"
+    const languageMap: Record<string, string> = {
+      en: "en-IN",
+      hi: "hi-IN",
+      te: "te-IN",
+      ta: "ta-IN",
+      kn: "kn-IN",
+      ml: "ml-IN",
+      bn: "bn-IN",
+      mr: "mr-IN",
+    }
+    return languageMap[preferredLanguage] || "en-IN"
   }
+
+  const stopVoice = () => {
+    recognitionRef.current?.stop()
+    setIsListening(false)
+  }
+
+  const toggleVoice = () => {
+    if (isListening) {
+      stopVoice()
+      return
+    }
+
+    const Recognition = typeof window !== "undefined"
+      ? window.SpeechRecognition || window.webkitSpeechRecognition
+      : undefined
+
+    if (!Recognition || disabled || isLoading) {
+      return
+    }
+
+    const recognition = new Recognition()
+    recognition.lang = getSpeechLang()
+    recognition.continuous = true
+    recognition.interimResults = true
+    finalTranscriptRef.current = ""
+    recognitionRef.current = recognition
+
+    recognition.onresult = (event: any) => {
+      let interimTranscript = ""
+      let finalTranscript = finalTranscriptRef.current
+
+      for (let i = event.resultIndex; i < event.results.length; i++) {
+        const transcript = event.results[i][0].transcript
+        if (event.results[i].isFinal) {
+          finalTranscript += `${transcript} `
+        } else {
+          interimTranscript += transcript
+        }
+      }
+
+      finalTranscriptRef.current = finalTranscript
+      setMessage(`${finalTranscript}${interimTranscript}`.trim())
+    }
+
+    recognition.onerror = () => {
+      setIsListening(false)
+      recognitionRef.current = null
+    }
+
+    recognition.onend = () => {
+      const finalMessage = finalTranscriptRef.current.trim()
+      setIsListening(false)
+      recognitionRef.current = null
+      if (finalMessage) {
+        handleSubmit(finalMessage)
+      }
+    }
+
+    setIsListening(true)
+    recognition.start()
+  }
+
+  useEffect(() => {
+    return () => {
+      recognitionRef.current?.abort()
+    }
+  }, [])
 
   return (
     <div className="border-t border-border bg-background p-4">
@@ -67,6 +168,7 @@ export function ChatInput({ onSend, isLoading, disabled }: ChatInputProps) {
               variant="ghost"
               size="icon"
               onClick={toggleVoice}
+              disabled={disabled || isLoading}
               className={cn(
                 "h-9 w-9",
                 isListening && "bg-destructive/10 text-destructive"
@@ -85,7 +187,7 @@ export function ChatInput({ onSend, isLoading, disabled }: ChatInputProps) {
             <Button
               type="button"
               size="icon"
-              onClick={handleSubmit}
+              onClick={() => handleSubmit()}
               disabled={!message.trim() || isLoading || disabled}
               className="h-9 w-9"
             >

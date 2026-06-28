@@ -1,0 +1,215 @@
+{
+    "id": "post-matric-scholarship-students-with-disabilities",
+    "slug": "post-matric-scholarship-students-with-disabilities",
+    "scheme_name": "Post Matric Scholarship for Students with Disabilities",
+    "abbreviation": "PMSD",
+    "aliases": [
+        "Post Matric Scholarship for PwD",
+        "Scholarship for Students with Disabilities",
+        "Disability Post Matric Scholarship",
+        "DEPwD Post Matric Scholarship",
+        "PwD Scholarship",
+        "Post Matric Scholarship Disability",
+        "Scholarship for Disabled Students",
+        "Post Matric Scholarship SwD"
+    ],
+    "scheme_under": "Department of Empowerment of Persons with Disabilities (DEPwD)",
+    "description": "A Central Government scholarship scheme providing financial assistance to students with disabilities pursuing post-matric education in recognized institutions across India.",
+    "overview": "The Post Matric Scholarship for Students with Disabilities supports eligible students with benchmark disabilities pursuing Class 11, Class 12, diploma, undergraduate and postgraduate education by providing maintenance allowance, disability allowance and book grants.",
+    "ministry": "Ministry of Social Justice and Empowerment",
+    "department": "Department of Empowerment of Persons with Disabilities",
+    "scheme_type": "Central Government",
+    "status": "Active",
+    "launch_date": "",
+    "last_updated": "2026-06-26",
+    "category": [
+        "Scholarship",
+        "Education",
+        "Disability",
+        "Higher Education"
+    ],
+    "tags": [
+        "PwD",
+        "Scholarship",
+        "DEPwD",
+        "Post Matric",
+        "Class 11",
+        "Class 12",
+        "Graduation",
+        "Post Graduation",
+        "National Scholarship Portal"
+    ],
+    "keywords": [
+        "post matric scholarship disability",
+        "pwd scholarship",
+        "disabled student scholarship",
+        "scholarship for persons with disabilities",
+        "post matric scholarship",
+        "NSP scholarship",
+        "DEPwD scholarship",
+        "scholarship for disabled students"
+    ],
+    "target_beneficiaries": [
+        "Students with Disabilities",
+        "Class 11 Students",
+        "Class 12 Students",
+        "Diploma Students",
+        "Graduate Students",
+        "Postgraduate Students"
+    ],
+    "gender": [
+        "All"
+    ],
+    "state": [
+        "All"
+    ],
+    "social_categories": [
+        "SC",
+        "ST",
+        "OBC",
+        "EWS",
+        "General",
+        "Minority"
+    ],
+    "education_levels": [
+        "Class 11",
+        "Class 12",
+        "Diploma",
+        "Undergraduate",
+        "Postgraduate"
+    ],
+    "income_limit": 250000,
+    "age_min": null,
+    "age_max": null,
+    "minimum_marks_required": null,
+    "occupation_categories": [
+        "Student"
+    ],
+    "benefits": [
+        {
+            "title": "Maintenance Allowance",
+            "description": "Monthly maintenance allowance for hostellers and day scholars based on course group."
+        },
+        {
+            "title": "Book Allowance",
+            "amount": 1500,
+            "description": "Annual book allowance of ₹1,500."
+        },
+        {
+            "title": "Disability Allowance",
+            "description": "Annual disability allowance ranging from ₹2,000 to ₹4,000 depending on disability category."
+        },
+        {
+            "title": "Financial Support",
+            "description": "Financial assistance for students pursuing post-matric education in recognized institutions."
+        }
+    ],
+    "eligibility": [
+        "Applicant must be an Indian student.",
+        "Applicant must have a benchmark disability of 40% or more.",
+        "Applicant must be studying Class 11, Class 12, Polytechnic, Diploma, Bachelor's Degree, Master's Degree or equivalent post-matric course.",
+        "Course must be pursued in a recognized institution in India.",
+        "Annual family income must not exceed ₹2,50,000.",
+        "Applicant must not be receiving any other Government scholarship.",
+        "Not more than two children from the same family can receive the scholarship unless the second child is a twin."
+    ],
+    "renewal_conditions": [
+        "Student must pass the previous academic year.",
+        "Renewal application must be submitted through the National Scholarship Portal.",
+        "Regular attendance and satisfactory academic performance are required."
+    ],
+    "exclusions": [
+        "Students receiving another Government scholarship or stipend.",
+        "Students with disability below 40%.",
+        "Annual family income above ₹2.5 lakh.",
+        "Students repeating the same class are not eligible for scholarship for that year.",
+        "False information or forged documents may lead to recovery of scholarship with interest and blacklisting."
+    ],
+    "documents_required": [
+        "Recent Passport Size Photograph",
+        "Aadhaar Card",
+        "Disability Certificate",
+        "Income Certificate",
+        "Previous Academic Marksheet",
+        "Admission Proof",
+        "Tuition Fee Receipt",
+        "Bank Passbook",
+        "Bonafide Certificate",
+        "Identity Proof"
+    ],
+    "application_mode": "Online",
+    "application_process": {
+        "online": [
+            {
+                "step": 1,
+                "title": "Visit NSP",
+                "description": "Visit the National Scholarship Portal."
+            },
+            {
+                "step": 2,
+                "title": "New Registration",
+                "description": "Complete new registration using Aadhaar/mobile number."
+            },
+            {
+                "step": 3,
+                "title": "Login",
+                "description": "Login using Application ID or OTR credentials."
+            },
+            {
+                "step": 4,
+                "title": "Fill Application",
+                "description": "Complete the scholarship application form."
+            },
+            {
+                "step": 5,
+                "title": "Upload Documents",
+                "description": "Upload all required documents."
+            },
+            {
+                "step": 6,
+                "title": "Submit",
+                "description": "Review and submit the application."
+            }
+        ],
+        "offline": []
+    },
+    "faq": [
+        {
+            "question": "Who can apply for this scholarship?",
+            "answer": "Students with benchmark disabilities of 40% or more pursuing post-matric education in recognized institutions."
+        },
+        {
+            "question": "What is the maximum family income allowed?",
+            "answer": "The annual family income should not exceed ₹2,50,000."
+        },
+        {
+            "question": "Can I receive another government scholarship along with this one?",
+            "answer": "No. Students already receiving another government scholarship or stipend are not eligible."
+        },
+        {
+            "question": "Is the scholarship available for Class 11 and Class 12 students?",
+            "answer": "Yes. Students studying Class 11 and Class 12 are eligible if they satisfy all conditions."
+        },
+        {
+            "question": "Is renewal allowed?",
+            "answer": "Yes. Renewal is subject to passing the previous academic year and fulfilling the eligibility conditions."
+        },
+        {
+            "question": "How is the scholarship amount paid?",
+            "answer": "The scholarship is transferred directly to the student's bank account through Direct Benefit Transfer (DBT)."
+        },
+        {
+            "question": "Can diploma and postgraduate students apply?",
+            "answer": "Yes. Eligible diploma, undergraduate and postgraduate students can apply."
+        },
+        {
+            "question": "Where can I apply?",
+            "answer": "Applications are submitted online through the National Scholarship Portal."
+        }
+    ],
+    "official_url": "https://disabilityaffairs.gov.in",
+    "application_url": "https://scholarships.gov.in",
+    "portal_name": "National Scholarship Portal (NSP)",
+    "priority_score": 8,
+    "title": "Post Matric Scholarship for Students with Disabilities"
+}

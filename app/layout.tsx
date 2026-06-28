@@ -1,6 +1,9 @@
 import type { Metadata, Viewport } from 'next'
 import { Inter, Geist_Mono } from 'next/font/google'
 import { ThemeProvider } from '@/components/theme-provider'
+import { I18nProvider } from '@/lib/i18n'
+import { AuthInit } from '@/components/auth-init'
+import { SessionManager } from '@/components/session-manager'
 import { Toaster } from '@/components/ui/sonner'
 import './globals.css'
 
@@ -43,8 +46,12 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          {children}
-          <Toaster />
+          <I18nProvider>
+            <AuthInit />
+            <SessionManager />
+            {children}
+            <Toaster />
+          </I18nProvider>
         </ThemeProvider>
       </body>
     </html>

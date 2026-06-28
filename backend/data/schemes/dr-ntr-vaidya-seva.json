@@ -1,0 +1,118 @@
+{
+    "id": "dr-ntr-vaidya-seva",
+    "slug": "dr-ntr-vaidya-seva",
+    "scheme_name": "Dr. NTR Vaidya Seva",
+    "abbreviation": "NTRVS",
+    "aliases": [
+        "YSR Aarogyasri",
+        "NTR Vaidya Seva",
+        "Dr NTR Vaidya Seva",
+        "Aarogyasri",
+        "Andhra Pradesh Health Insurance Scheme"
+    ],
+    "ministry": "Government of Andhra Pradesh",
+    "department": "Dr. NTR Vaidya Seva Health Care Trust",
+    "scheme_type": [
+        "Health Insurance",
+        "Healthcare",
+        "Cashless Treatment",
+        "Medical Assistance"
+    ],
+    "tags": [
+        "Health",
+        "Insurance",
+        "Hospital",
+        "Medical",
+        "Ayushman Bharat",
+        "Andhra Pradesh",
+        "Cashless Treatment"
+    ],
+    "description": "Dr. NTR Vaidya Seva is the flagship cashless health insurance scheme of the Government of Andhra Pradesh. Formerly known as YSR Aarogyasri, the scheme provides eligible families with cashless treatment for secondary and tertiary healthcare through empanelled government and private hospitals. It offers annual health coverage of up to ₹25 lakh per family and includes post-treatment support under Aarogya Aasara.",
+    "benefits": [
+        "Cashless healthcare coverage up to ₹25 lakh per family per year.",
+        "Coverage for more than 3,250 medical and surgical procedures.",
+        "Treatment available at empanelled government and private hospitals.",
+        "Covers consultation, diagnostics, surgeries, ICU charges, medicines and hospital stay.",
+        "Free follow-up consultations and medicines for 10–30 days after discharge.",
+        "Aarogya Aasara provides financial assistance during recovery after major surgeries."
+    ],
+    "eligibility": {
+        "residence": [
+            "Must be a permanent resident of Andhra Pradesh."
+        ],
+        "income_limit": "Annual family income should not exceed ₹5 lakh.",
+        "ration_card": [
+            "Must possess a valid Rice Card or White Ration Card."
+        ],
+        "land_limit": [
+            "Up to 12 acres of wet land OR",
+            "Up to 35 acres of dry land OR",
+            "Combined landholding should not exceed prescribed limits."
+        ],
+        "urban_property": [
+            "Urban house size should generally be below 3000 sq. ft."
+        ],
+        "vehicle_limit": [
+            "Family should not own more than one personal four-wheeler."
+        ],
+        "other_conditions": [
+            "Eligible welfare pension beneficiaries are covered.",
+            "Contract employees, sanitation workers and outsourced government workers are also eligible under applicable rules."
+        ]
+    },
+    "application_process": {
+        "mode": [
+            "Offline",
+            "Online",
+            "Village/Ward Secretariat",
+            "Hospital Enrollment"
+        ],
+        "steps": [
+            "Eligible families are generally identified automatically using government databases.",
+            "If not enrolled, apply at the nearest Village or Ward Secretariat.",
+            "Receive or update the health card.",
+            "Visit an empanelled hospital when treatment is required.",
+            "Meet the Aarogya Mithra help desk for eligibility verification.",
+            "Hospital uploads medical reports for online pre-authorization.",
+            "Upon approval, treatment is provided completely cashless.",
+            "Follow-up treatment and medicines are also covered for the prescribed period."
+        ]
+    },
+    "documents_required": [
+        "Aadhaar Card",
+        "Rice Card / White Ration Card",
+        "Income Certificate",
+        "Residence Proof",
+        "Medical Reports",
+        "Doctor's Prescription",
+        "Diagnostic Reports",
+        "Passport Size Photograph (if required)"
+    ],
+    "coverage": {
+        "maximum_cover": "₹25,00,000 per family per year",
+        "hospital_type": [
+            "Government Hospitals",
+            "Empanelled Private Hospitals"
+        ],
+        "medical_categories": [
+            "Cardiology",
+            "Oncology",
+            "Neurosurgery",
+            "Orthopaedics",
+            "Nephrology",
+            "General Surgery",
+            "Critical Care",
+            "And other notified specialties"
+        ]
+    },
+    "important_points": [
+        "Entire treatment is cashless.",
+        "Biometric Aadhaar verification may be required.",
+        "Pre-authorization is mandatory before major procedures.",
+        "Aarogya Mithra assists beneficiaries throughout the treatment process.",
+        "Includes post-hospitalization support through Aarogya Aasara."
+    ],
+    "website": "https://www.drntrvaidyaseva.ap.gov.in",
+    "status": "Active",
+    "state": "Andhra Pradesh"
+}

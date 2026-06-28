@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Bot, Mail, ArrowLeft, ArrowRight, CheckCircle2 } from "lucide-react"
 import { ThemeToggle } from "@/components/theme-toggle"
+import { GovGuideLogo } from "@/components/govguide-logo"
 
 export default function ForgotPasswordPage() {
   const [isLoading, setIsLoading] = useState(false)
@@ -29,9 +30,7 @@ export default function ForgotPasswordPage() {
       {/* Header */}
       <header className="flex h-16 items-center justify-between border-b border-border px-4">
         <Link href="/" className="flex items-center gap-2">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary">
-            <Bot className="h-5 w-5 text-primary-foreground" />
-          </div>
+          <GovGuideLogo size={36} />
           <span className="font-semibold">GovGuide AI</span>
         </Link>
         <ThemeToggle />

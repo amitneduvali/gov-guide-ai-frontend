@@ -253,7 +253,7 @@ function ComparePageContent() {
                   </div>
                   <div className="flex items-center gap-1.5">
                     <MapPin className="h-3.5 w-3.5 text-primary" />
-                    Scope: {scheme1.states?.join(', ') || 'All India'}
+                    Scope: {Array.isArray(scheme1.states) ? scheme1.states.join(', ') : scheme1.states || 'All India'}
                   </div>
                 </td>
                 <td className="p-4 border-l border-border/30 text-xs text-muted-foreground font-semibold space-y-2">
@@ -267,7 +267,7 @@ function ComparePageContent() {
                   </div>
                   <div className="flex items-center gap-1.5">
                     <MapPin className="h-3.5 w-3.5 text-accent" />
-                    Scope: {scheme2.states?.join(', ') || 'All India'}
+                    Scope: {Array.isArray(scheme2.states) ? scheme2.states.join(', ') : scheme2.states || 'All India'}
                   </div>
                 </td>
               </tr>

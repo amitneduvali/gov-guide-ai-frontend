@@ -6,6 +6,7 @@ from chatbot.gemini_service import GeminiService
 from middleware.error_handler import APIError
 from services.profile_extractor import ProfileExtractor
 from services.session_service import SessionService
+from services.voice_service import VoiceService
 
 gemini_service = GeminiService()
 
@@ -36,8 +37,8 @@ class ChatController:
         Takes user input, sends to Gemini, saves history.
         current_user is optional depending on route setup.
         """
-        data = request.get_json()
-        user_query = data.get("message", "").strip()
+        data = request.get_json() or {}
+        user_query = VoiceService.extract_text(data)
         
         if not user_query:
             raise APIError("Message is required", 400)
@@ -117,8 +118,9 @@ class ChatController:
         print("LOAD SESSION KEY:", session_key)
         session_state = SessionService.get_session(session_key)
 
-        # Merge database/initial profile into main_profile (explicit frontend updates take precedence)
-        session_state["main_profile"] = merge_profiles(session_state.get("main_profile", {}), db_profile)
+        # Merge database/initial profile into main_profile only when session is empty
+        if not session_state.get("main_profile") and db_profile:
+            session_state["main_profile"] = merge_profiles({}, db_profile)
 
         # Extract current profile details from message
         current_profile = ProfileExtractor.extract_profile(user_query)
@@ -154,19 +156,26 @@ class ChatController:
         SessionService.save_session(session_key, session_state)
 
         # Generate response from AI using active profile context
-        profile_updated = any(is_valid_profile_value(v) for v in clean_extracted.values())
-        ai_response = gemini_service.generate_response(user_query, merged_profile, profile_updated=profile_updated)
+        profile_updated = any(is_valid_profile_value(v) for k, v in clean_extracted.items() if k != "is_other_person")
+        ai_response = gemini_service.generate_response(
+            user_query,
+            merged_profile,
+            profile_updated=profile_updated,
+            extracted_fields=clean_extracted
+        )
 
         # Save to Chat History
         ChatModel.save_message(user_id, user_query, ai_response)
 
-        return jsonify({
+        response_payload = {
             "status": "success",
             "data": {
                 "response": ai_response,
                 "profile": session_state.get("main_profile", {})
             }
-        }), 200
+        }
+        response_payload["data"].update(VoiceService.build_voice_metadata(data, ai_response))
+        return jsonify(response_payload), 200
 
     @staticmethod
     def get_chat_history(current_user):

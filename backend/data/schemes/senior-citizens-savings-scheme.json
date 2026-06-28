@@ -1,0 +1,237 @@
+{
+    "id": "senior-citizens-savings-scheme",
+    "slug": "senior-citizens-savings-scheme",
+    "scheme_name": "Senior Citizens Savings Scheme",
+    "abbreviation": "SCSS",
+    "aliases": [
+        "SCSS",
+        "Senior Citizen Savings Scheme",
+        "Senior Citizens Savings Scheme",
+        "Post Office SCSS",
+        "SCSS Scheme",
+        "Senior Citizen Deposit Scheme",
+        "Senior Citizen Investment Scheme"
+    ],
+    "scheme_under": "Department of Economic Affairs",
+    "description": "A Government of India-backed retirement savings scheme offering secure investment, quarterly interest payouts, tax benefits, and guaranteed returns for senior citizens.",
+    "overview": "The Senior Citizens Savings Scheme (SCSS) is a Government-backed savings scheme designed for senior citizens to provide regular income after retirement. The scheme offers quarterly interest payments, tax benefits under Section 80C, a five-year tenure extendable by three years, and is available through India Post and authorized banks.",
+    "ministry": "Ministry of Finance",
+    "department": "Department of Economic Affairs",
+    "scheme_type": "Central Government",
+    "status": "Active",
+    "launch_date": "2004-08-02",
+    "last_updated": "2026-06-26",
+    "category": [
+        "Finance",
+        "Savings",
+        "Retirement",
+        "Senior Citizens",
+        "Investment"
+    ],
+    "tags": [
+        "SCSS",
+        "Retirement",
+        "Senior Citizen",
+        "Government Savings",
+        "Quarterly Interest",
+        "Tax Saving",
+        "Post Office",
+        "Bank Deposit"
+    ],
+    "keywords": [
+        "scss",
+        "senior citizen savings scheme",
+        "senior citizens savings scheme",
+        "retirement scheme",
+        "government savings scheme",
+        "post office scss",
+        "retirement investment",
+        "quarterly interest",
+        "tax saving scheme",
+        "senior citizen investment"
+    ],
+    "target_beneficiaries": [
+        "Senior Citizens",
+        "Retired Employees",
+        "Defence Pensioners",
+        "Voluntary Retirement Scheme (VRS) Retirees"
+    ],
+    "gender": [
+        "All"
+    ],
+    "state": [
+        "All"
+    ],
+    "social_categories": [
+        "All"
+    ],
+    "education_levels": [
+        "Not Applicable"
+    ],
+    "income_limit": null,
+    "age_min": 60,
+    "age_max": null,
+    "minimum_marks_required": null,
+    "occupation_categories": [
+        "Senior Citizen",
+        "Retired Employee",
+        "Pensioner",
+        "Defence Personnel"
+    ],
+    "benefits": [
+        {
+            "title": "Government Backed Investment",
+            "description": "Safe and secure investment backed by the Government of India."
+        },
+        {
+            "title": "High Interest Rate",
+            "description": "Interest rate is notified by the Government every quarter."
+        },
+        {
+            "title": "Maximum Investment",
+            "amount": 3000000,
+            "description": "Investment up to ₹30 lakh is permitted under prevailing rules."
+        },
+        {
+            "title": "Quarterly Interest Payment",
+            "description": "Interest is credited quarterly on 1st April, 1st July, 1st October and 1st January."
+        },
+        {
+            "title": "Tax Benefit",
+            "description": "Investment qualifies for deduction under Section 80C of the Income Tax Act, subject to prevailing rules."
+        },
+        {
+            "title": "Extension Facility",
+            "description": "Account can be extended for an additional three years after maturity."
+        },
+        {
+            "title": "Nomination Facility",
+            "description": "Nomination facility is available and can be modified during the tenure."
+        }
+    ],
+    "eligibility": [
+        "Indian citizens aged 60 years or above.",
+        "Individuals aged 55 to 60 years who have retired under VRS or superannuation and invest within one month of receiving retirement benefits.",
+        "Retired defence personnel aged 50 years or above subject to Government rules.",
+        "Joint account can be opened only with spouse."
+    ],
+    "renewal_conditions": [
+        "The account can be extended for three years after the initial five-year maturity by submitting the prescribed application.",
+        "Interest on the extended account will be applicable as per the rate notified on the date of extension."
+    ],
+    "exclusions": [
+        "Non-Resident Indians (NRIs).",
+        "Hindu Undivided Families (HUFs).",
+        "Investments exceeding the prescribed maximum limit.",
+        "Applicants not satisfying retirement conditions for age relaxation."
+    ],
+    "documents_required": [
+        "Aadhaar Card",
+        "PAN Card",
+        "Passport Size Photographs",
+        "Address Proof",
+        "Age Proof",
+        "Retirement Certificate (where applicable)",
+        "VRS/Superannuation Certificate (if applicable)",
+        "Cancelled Cheque",
+        "Bank Passbook"
+    ],
+    "application_mode": "Online and Offline",
+    "application_process": {
+        "online": [
+            {
+                "step": 1,
+                "title": "Check Bank Availability",
+                "description": "Ensure your bank offers online SCSS account opening."
+            },
+            {
+                "step": 2,
+                "title": "Login",
+                "description": "Login to your Internet Banking or Mobile Banking account."
+            },
+            {
+                "step": 3,
+                "title": "Select SCSS",
+                "description": "Choose the Senior Citizens Savings Scheme option."
+            },
+            {
+                "step": 4,
+                "title": "Fill Details",
+                "description": "Enter personal details, nominee information and investment amount."
+            },
+            {
+                "step": 5,
+                "title": "Upload Documents",
+                "description": "Upload or verify KYC and retirement documents if required."
+            },
+            {
+                "step": 6,
+                "title": "Submit",
+                "description": "Submit the application and fund the SCSS account."
+            }
+        ],
+        "offline": [
+            {
+                "step": 1,
+                "title": "Visit Branch",
+                "description": "Visit any Post Office or authorized bank branch."
+            },
+            {
+                "step": 2,
+                "title": "Collect Form",
+                "description": "Obtain the Senior Citizens Savings Scheme application form."
+            },
+            {
+                "step": 3,
+                "title": "Fill Application",
+                "description": "Complete the application form and nomination details."
+            },
+            {
+                "step": 4,
+                "title": "Submit Documents",
+                "description": "Submit KYC documents, retirement proof and photographs."
+            },
+            {
+                "step": 5,
+                "title": "Deposit Amount",
+                "description": "Deposit the investment amount through cash or cheque as applicable."
+            },
+            {
+                "step": 6,
+                "title": "Account Opening",
+                "description": "The SCSS account is opened after successful verification."
+            }
+        ]
+    },
+    "faq": [
+        {
+            "question": "Who can open an SCSS account?",
+            "answer": "Indian citizens aged 60 years or above and eligible retirees under prescribed conditions."
+        },
+        {
+            "question": "What is the maximum investment limit?",
+            "answer": "Up to ₹30 lakh as per the latest Government rules."
+        },
+        {
+            "question": "Can NRIs invest in SCSS?",
+            "answer": "No. NRIs are not eligible to open an SCSS account."
+        },
+        {
+            "question": "Is tax benefit available?",
+            "answer": "Yes. Investment qualifies for deduction under Section 80C subject to prevailing Income Tax rules."
+        },
+        {
+            "question": "Can the account be extended?",
+            "answer": "Yes. The account can be extended for an additional three years after maturity."
+        },
+        {
+            "question": "How is interest paid?",
+            "answer": "Interest is credited every quarter."
+        }
+    ],
+    "official_url": "https://www.indiapost.gov.in",
+    "application_url": "",
+    "portal_name": "India Post / Authorized Banks",
+    "priority_score": 10,
+    "title": "Senior Citizens Savings Scheme"
+}

@@ -1,0 +1,175 @@
+{
+    "id": "national-beekeeping-and-honey-mission",
+    "slug": "national-beekeeping-and-honey-mission",
+    "scheme_name": "National Beekeeping & Honey Mission",
+    "abbreviation": "NBHM",
+    "aliases": [
+        "Honey Mission India",
+        "Sweet Revolution Scheme",
+        "National Bee Mission",
+        "Beekeeping Development Scheme",
+        "Madhukranti Scheme"
+    ],
+    "scheme_under": "Ministry of Agriculture and Farmers Welfare, Government of India",
+    "department": "National Bee Board (NBB)",
+    "scheme_type": "Central Sector Scheme",
+    "status": "Active",
+    "launch_date": "",
+    "last_updated": "2026-06-24",
+    "description": "A government initiative promoting scientific and commercial beekeeping in India to increase farmer income and agricultural productivity through pollination and honey production.",
+    "overview": "The National Beekeeping & Honey Mission (NBHM) aims to promote scientific beekeeping and develop the honey value chain in India under the 'Sweet Revolution'. The scheme supports production, post-harvest management, processing infrastructure, research, and training through a structured three-mini-mission approach. It helps farmers, SHGs, FPOs, and rural entrepreneurs increase income through honey production and allied activities.",
+    "ministry": "Ministry of Agriculture and Farmers Welfare",
+    "category": [
+        "Agriculture",
+        "Beekeeping",
+        "Rural Development",
+        "Animal Husbandry",
+        "Agri Entrepreneurship"
+    ],
+    "tags": [
+        "Honey Production",
+        "Beekeeping",
+        "Sweet Revolution",
+        "Pollination",
+        "FPO",
+        "KVK Training",
+        "Agriculture Income"
+    ],
+    "keywords": [
+        "national beekeeping mission",
+        "honey mission india",
+        "beekeeping subsidy scheme",
+        "madhukranti portal",
+        "bee farming india",
+        "honey production scheme"
+    ],
+    "target_beneficiaries": [
+        "Farmers",
+        "Agricultural Labourers",
+        "Rural Youth",
+        "Self Help Groups",
+        "Farmer Producer Organizations",
+        "Cooperative Societies"
+    ],
+    "gender": [
+        "All"
+    ],
+    "state": [
+        "All"
+    ],
+    "social_categories": [
+        "All"
+    ],
+    "education_levels": [
+        "All"
+    ],
+    "income_limit": null,
+    "age_min": null,
+    "age_max": null,
+    "occupation_categories": [
+        "Farmer",
+        "Beekeeper",
+        "Entrepreneur",
+        "SHG Member",
+        "FPO Member"
+    ],
+    "benefits": [
+        {
+            "title": "Beekeeping Production Support",
+            "amount": null,
+            "description": "Support for bee colonies, equipment, and scientific beekeeping practices to improve productivity."
+        },
+        {
+            "title": "Post-Harvest Infrastructure",
+            "amount": null,
+            "description": "Assistance for honey extraction, processing units, and value addition facilities like beeswax and royal jelly."
+        },
+        {
+            "title": "Marketing & Value Chain Support",
+            "amount": null,
+            "description": "Support for branding, packaging, cold storage, and marketing of honey and bee products."
+        },
+        {
+            "title": "Training & Skill Development",
+            "amount": null,
+            "description": "Mandatory training through KVKs, SAUs, and approved institutes for scientific beekeeping practices."
+        },
+        {
+            "title": "Research & Technology Development",
+            "amount": null,
+            "description": "Support for research in bee diseases, pest control, and improved apiculture technologies."
+        }
+    ],
+    "eligibility": [
+        "Applicant must be a farmer, rural worker, SHG member, FPO member, or cooperative society.",
+        "Applicant must complete basic beekeeping training from an authorized institute such as KVK or SAU.",
+        "Applicant must be registered on the Madhukranti/National Bee Board portal for subsidy benefits."
+    ],
+    "renewal_conditions": [],
+    "exclusions": [
+        "Applicants without mandatory training certification are not eligible for subsidy support.",
+        "Unregistered beekeepers may not access financial assistance schemes."
+    ],
+    "documents_required": [
+        "Aadhaar Card",
+        "Address Proof",
+        "Bank Account Details",
+        "Training Certificate from KVK/SAU/NBB Institute",
+        "Passport Size Photograph",
+        "Caste Certificate (if applicable for subsidy category)"
+    ],
+    "application_mode": "Online",
+    "application_process": {
+        "online": [
+            {
+                "step": 1,
+                "title": "Visit Madhukranti Portal",
+                "description": "Register on the official National Bee Board / Madhukranti portal."
+            },
+            {
+                "step": 2,
+                "title": "Select Category",
+                "description": "Choose applicant type such as beekeeper, SHG, FPO, or entrepreneur."
+            },
+            {
+                "step": 3,
+                "title": "Fill Application",
+                "description": "Enter personal, geographic, and beekeeping details."
+            },
+            {
+                "step": 4,
+                "title": "Upload Documents",
+                "description": "Submit Aadhaar, training certificate, and bank details."
+            },
+            {
+                "step": 5,
+                "title": "Submit Application",
+                "description": "Complete registration and apply for scheme benefits and subsidies."
+            }
+        ],
+        "offline": []
+    },
+    "faq": [
+        {
+            "question": "What is the National Beekeeping & Honey Mission?",
+            "answer": "It is a government scheme promoting scientific beekeeping and honey production under the Sweet Revolution initiative."
+        },
+        {
+            "question": "Who can apply?",
+            "answer": "Farmers, rural workers, SHGs, FPOs, and cooperatives who complete required training can apply."
+        },
+        {
+            "question": "Is training mandatory?",
+            "answer": "Yes, basic beekeeping training from KVK or authorized institutes is required before subsidy approval."
+        },
+        {
+            "question": "What is the main objective?",
+            "answer": "To increase farmer income through pollination services and honey-based entrepreneurship."
+        }
+    ],
+    "official_url": "",
+    "application_url": "",
+    "portal_name": "Madhukranti Portal / National Bee Board",
+    "priority_score": 8,
+    "title": "National Beekeeping & Honey Mission"
+}

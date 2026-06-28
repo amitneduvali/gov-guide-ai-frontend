@@ -1,0 +1,213 @@
+{
+    "id": "national-apprenticeship-promotion-scheme-2",
+    "slug": "national-apprenticeship-promotion-scheme-2",
+    "scheme_name": "National Apprenticeship Promotion Scheme-2",
+    "abbreviation": "NAPS-2",
+    "aliases": [
+        "NAPS",
+        "NAPS 2",
+        "National Apprenticeship Promotion Scheme",
+        "National Apprenticeship Promotion Scheme 2",
+        "Apprenticeship India",
+        "MSDE Apprenticeship Scheme",
+        "Skill India Apprenticeship",
+        "Government Apprenticeship Scheme"
+    ],
+    "scheme_under": "Skill India Programme",
+    "description": "A Central Sector Scheme promoting apprenticeship training by providing stipend support, strengthening the apprenticeship ecosystem and encouraging establishments to engage apprentices.",
+    "overview": "National Apprenticeship Promotion Scheme-2 (NAPS-2) is implemented by the Ministry of Skill Development and Entrepreneurship to promote apprenticeship training across India. The scheme provides partial stipend support through Direct Benefit Transfer (DBT), encourages MSMEs to hire apprentices, supports both Designated and Optional Trades, and enhances employability through on-the-job training.",
+    "ministry": "Ministry of Skill Development and Entrepreneurship",
+    "department": "Directorate General of Training",
+    "scheme_type": "Central Sector Scheme",
+    "status": "Active",
+    "launch_date": "2022-08-01",
+    "last_updated": "2026-06-26",
+    "category": [
+        "Skill Development",
+        "Apprenticeship",
+        "Employment",
+        "Vocational Training"
+    ],
+    "tags": [
+        "Skill India",
+        "NAPS",
+        "Apprenticeship",
+        "MSDE",
+        "On Job Training",
+        "DBT",
+        "ITI",
+        "Employment"
+    ],
+    "keywords": [
+        "naps",
+        "naps2",
+        "national apprenticeship promotion scheme",
+        "apprenticeship india",
+        "skill india",
+        "apprentice",
+        "stipend",
+        "on job training",
+        "optional trade",
+        "designated trade"
+    ],
+    "target_beneficiaries": [
+        "Students",
+        "ITI Pass-outs",
+        "Diploma Holders",
+        "Degree Holders",
+        "Skill Development Trainees",
+        "Job Seekers",
+        "Youth"
+    ],
+    "gender": [
+        "All"
+    ],
+    "state": [
+        "All"
+    ],
+    "social_categories": [
+        "SC",
+        "ST",
+        "OBC",
+        "EWS",
+        "General",
+        "Minority",
+        "PwD"
+    ],
+    "education_levels": [
+        "5th Pass",
+        "8th Pass",
+        "10th Pass",
+        "12th Pass",
+        "ITI",
+        "Diploma",
+        "Graduate",
+        "Vocational Certificate"
+    ],
+    "income_limit": null,
+    "age_min": 14,
+    "age_max": 35,
+    "minimum_marks_required": null,
+    "occupation_categories": [
+        "Students",
+        "ITI Graduates",
+        "Diploma Holders",
+        "Graduates",
+        "Apprentices",
+        "Job Seekers",
+        "Skilled Workers"
+    ],
+    "benefits": [
+        {
+            "title": "Government Stipend Support",
+            "amount": 1500,
+            "description": "Government provides 25% of the stipend up to ₹1,500 per month through Direct Benefit Transfer."
+        },
+        {
+            "title": "On-the-Job Training",
+            "description": "Practical industry training in Designated Trades and Optional Trades."
+        },
+        {
+            "title": "Industry Exposure",
+            "description": "Hands-on workplace learning under experienced employers."
+        },
+        {
+            "title": "Employment Opportunities",
+            "description": "Successful apprentices can register quickly on the National Career Service portal for employment."
+        },
+        {
+            "title": "Skill Development",
+            "description": "Industry-relevant skill development improving long-term employability."
+        },
+        {
+            "title": "National Apprenticeship Certificate",
+            "description": "Certification after successful completion of apprenticeship training."
+        }
+    ],
+    "eligibility": [
+        "Applicant must be at least 14 years old.",
+        "Minimum age is 18 years for hazardous designated trades.",
+        "Upper age limit for Government stipend support is 35 years.",
+        "Applicant must complete Aadhaar e-KYC on the Apprenticeship Portal.",
+        "Applicant must register on the Apprenticeship India Portal.",
+        "Candidates from PMKVY, DDUGKY, NULM and other Government skill programmes are eligible.",
+        "Applicant must satisfy eligibility requirements prescribed for the selected trade."
+    ],
+    "renewal_conditions": [
+        "Continue apprenticeship as per Apprentices Act, 1961.",
+        "Maintain satisfactory performance during apprenticeship.",
+        "Follow employer and training guidelines."
+    ],
+    "exclusions": [
+        "No reimbursement of Basic Training Cost under NAPS-2.",
+        "No Government stipend support for apprentices engaged in Central Government Departments.",
+        "No Government stipend support for State Government Departments.",
+        "No Government stipend support for Central or State PSUs including Public Sector Banks."
+    ],
+    "documents_required": [
+        "Aadhaar Card",
+        "Trade Qualification Certificates",
+        "Educational Certificates",
+        "Bank Account Details",
+        "Documents required for selected trade"
+    ],
+    "application_mode": "Online",
+    "application_process": {
+        "online": [
+            {
+                "step": 1,
+                "title": "Visit Apprenticeship Portal",
+                "description": "Visit the Apprenticeship India Portal."
+            },
+            {
+                "step": 2,
+                "title": "Register",
+                "description": "Register as a Candidate using mobile number and email."
+            },
+            {
+                "step": 3,
+                "title": "Complete Aadhaar e-KYC",
+                "description": "Enter Aadhaar number and complete e-KYC verification."
+            },
+            {
+                "step": 4,
+                "title": "Mobile Verification",
+                "description": "Verify registration using OTP."
+            },
+            {
+                "step": 5,
+                "title": "Complete Candidate Profile",
+                "description": "Fill educational qualifications, skills and trade preferences."
+            },
+            {
+                "step": 6,
+                "title": "Apply for Apprenticeship",
+                "description": "Search available apprenticeship opportunities and apply."
+            }
+        ],
+        "offline": []
+    },
+    "faq": [
+        {
+            "question": "What is the maximum Government stipend support?",
+            "answer": "The Government provides 25% of the stipend up to ₹1,500 per month."
+        },
+        {
+            "question": "What is the minimum age to apply?",
+            "answer": "Minimum age is 14 years and 18 years for hazardous designated trades."
+        },
+        {
+            "question": "Is Aadhaar mandatory?",
+            "answer": "Yes. Aadhaar e-KYC is mandatory for candidate registration."
+        },
+        {
+            "question": "Who implements NAPS-2?",
+            "answer": "The Ministry of Skill Development and Entrepreneurship through the Directorate General of Training."
+        }
+    ],
+    "official_url": "https://www.apprenticeshipindia.gov.in",
+    "application_url": "https://www.apprenticeshipindia.gov.in",
+    "portal_name": "Apprenticeship India Portal",
+    "priority_score": 9,
+    "title": "National Apprenticeship Promotion Scheme-2"
+}

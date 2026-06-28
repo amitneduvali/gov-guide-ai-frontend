@@ -1,4 +1,3 @@
-import google.generativeai as genai
 import re
 import json
 from difflib import SequenceMatcher
@@ -7,10 +6,7 @@ from models.scheme_model import SchemeModel
 from services.eligibility_service import EligibilityService
 from services.missing_field_service import MissingFieldService
 from services.response_builder import ResponseBuilder
-
-# Initialize Gemini API
-if Config.GEMINI_API_KEY:
-    genai.configure(api_key=Config.GEMINI_API_KEY)
+from services.ai_provider import ask_gemini, ask_groq, detect_language, generate_llm_response
 
 def similarity_ratio(a, b):
     return SequenceMatcher(None, a, b).ratio()
@@ -160,20 +156,68 @@ def find_matching_scheme(query, schemes):
     candidates.sort(key=lambda item: (item[1], item[0].get("priority_score", 0)), reverse=True)
     return candidates[0][0]
 
+
+def detect_scheme_intent(query_lower):
+    """Detect user intent with strict priority — return only one intent."""
+    intent_checks = [
+        ("eligibility", [
+            "eligibility criteria", "eligibility of", "eligibility for",
+            "who is eligible", "who can apply", "qualification criteria",
+            "eligibility", "eligible", "qualify"
+        ]),
+        ("documents", [
+            "required documents", "documents required", "what documents",
+            "documents needed", "papers needed", "documents"
+        ]),
+        ("benefits", [
+            "benefits of", "what are the benefits", "what will i get",
+            "financial assistance", "subsidies", "incentives", "benefits", "advantages"
+        ]),
+        ("application", [
+            "how to apply", "how do i apply", "application process",
+            "apply online", "apply offline", "registration process",
+            "official portal", "application steps", "how can i apply"
+        ]),
+        ("faq", [
+            "frequently asked", "common questions", "faq", "faqs"
+        ]),
+        ("amount", [
+            "scholarship amount", "how much", "financial assistance amount",
+            "grant amount", "amount", "how much money"
+        ]),
+    ]
+    for intent, triggers in intent_checks:
+        for trigger in sorted(triggers, key=len, reverse=True):
+            if re.search(r'\b' + re.escape(trigger) + r'\b', query_lower):
+                return intent
+    return None
+
+
 class GeminiService:
     def __init__(self):
-        try:
-            self.model = genai.GenerativeModel('gemini-flash-latest')
-        except Exception as e:
-            print(f"Error initializing Gemini: {e}")
-            self.model = None
+        self.model = bool(Config.GEMINI_API_KEY or Config.GROQ_API_KEY)
 
-    def generate_response(self, user_query, user_profile=None, profile_updated=False):
+    def ask_gemini(self, prompt):
+        try:
+            return ask_gemini(prompt)
+        except Exception as e:
+            print(f"[Gemini Error] {e}")
+            return None
+
+    def ask_groq_fallback(self, prompt):
+        try:
+            return ask_groq(prompt)
+        except Exception as e:
+            print(f"[Groq Error] {e}")
+            return None
+
+    def generate_response(self, user_query, user_profile=None, profile_updated=False, extracted_fields=None):
         """
         Processes query, detects if a scheme is target of query, and either returns details
         or runs eligibility assessment.
         """
         try:
+            language = detect_language(user_query)
             # 1. Fetch all available schemes
             all_schemes = SchemeModel.get_all_schemes()
 
@@ -189,120 +233,119 @@ class GeminiService:
 
             # Category Search detection
             q_clean = clean_query.strip()
-            farmer_phrases = {
-                "farmer schemes", "farmers schemes", "schemes for farmers", "farmer scheme", "farmers scheme",
-                "farmer yojana", "farmers yojana", "schemes for farmer", "agriculture schemes", "agricultural schemes"
-            }
-            student_phrases = {
-                "student schemes", "students schemes", "schemes for students", "student scheme", "students scheme",
-                "student yojana", "students yojana", "schemes for student", "scholarship schemes", "scholarships for students",
-                "student scholarships", "scholarship scheme", "student schemes yojana", "student scheme yojana"
-            }
-            women_phrases = {
-                "women schemes", "womens schemes", "schemes for women", "women scheme", "womens scheme",
-                "women yojana", "womens yojana", "girl schemes", "girl scheme", "female schemes", "female scheme",
-                "schemes for girls", "schemes for women", "schemes for female", "girl student schemes"
-            }
-
-            skill_phrases = {
-                "skill development programs", "skill training", "skills training",
-                "schemes for skill development", "skills training programs", "skill training schemes"
-            }
-            health_phrases = {
-                "health schemes", "healthcare schemes", "schemes for healthcare", "health insurance schemes",
-                "medical schemes", "medical insurance schemes", "health insurance", "health insurance schemes"
-            }
-            pension_phrases = {
-                "pension schemes", "schemes for pension", "old age pension", "retirement schemes",
-                "senior citizen schemes", "pension scheme"
-            }
-
-            is_farmer_cat = q_clean in farmer_phrases
-            is_student_cat = q_clean in student_phrases
-            is_women_cat = q_clean in women_phrases
-            is_skill_cat = q_clean in skill_phrases
-            is_health_cat = q_clean in health_phrases
-            is_pension_cat = q_clean in pension_phrases
-
-            if is_farmer_cat:
-                cat_schemes = []
-                for s_id in ["pm-kisan", "pradhan-mantri-fasal-bima-yojana", "kisan-credit-card"]:
-                    for s in all_schemes:
-                        if s.get("id") == s_id or s.get("slug") == s_id:
-                            cat_schemes.append(s)
-                            break
-                return ResponseBuilder.build_category_response("Farmers", cat_schemes)
-
-            if is_student_cat:
-                cat_schemes = []
-                for s_id in ["pragati-scholarship-diploma", "pragati-scholarship-degree", "csss-cus", "national-scholarship-portal"]:
-                    for s in all_schemes:
-                        if s.get("id") == s_id or s.get("slug") == s_id:
-                            cat_schemes.append(s)
-                            break
-                return ResponseBuilder.build_category_response("Students", cat_schemes)
-
-            if is_women_cat:
-                cat_schemes = []
-                for s_id in ["stand-up-india", "pragati-scholarship-diploma", "pragati-scholarship-degree"]:
-                    for s in all_schemes:
-                        if s.get("id") == s_id or s.get("slug") == s_id:
-                            cat_schemes.append(s)
-                            break
-                return ResponseBuilder.build_category_response("Women", cat_schemes)
-
-            if is_skill_cat:
-                cat_schemes = []
-                for s_id in ["pm-vishwakarma", "mahila-shakti-kendra"]:
-                    for s in all_schemes:
-                        if s.get("id") == s_id or s.get("slug") == s_id:
-                            cat_schemes.append(s)
-                            break
-                return ResponseBuilder.build_category_response("Skill Training", cat_schemes)
-
-            if is_health_cat:
-                cat_schemes = []
-                for s_id in ["ayushman-bharat-pmjay"]:
-                    for s in all_schemes:
-                        if s.get("id") == s_id or s.get("slug") == s_id:
-                            cat_schemes.append(s)
-                            break
-                return ResponseBuilder.build_category_response("Healthcare", cat_schemes)
-
-            if is_pension_cat:
-                cat_schemes = []
-                for s_id in ["atal-pension-yojana", "indira-gandhi-national-old-age-pension-scheme"]:
-                    for s in all_schemes:
-                        if s.get("id") == s_id or s.get("slug") == s_id:
-                            cat_schemes.append(s)
-                            break
-                return ResponseBuilder.build_category_response("Pensioners", cat_schemes)
             
-            # 2. Document, eligibility, benefits, and amount queries
-            doc_triggers = ["documents", "required documents", "what documents", "papers needed", "papers", "documents required"]
-            eligibility_triggers = ["eligibility criteria", "eligibility", "eligible", "criteria", "requirements", "who can apply", "who is eligible", "qualify", "who can"]
-            benefits_triggers = ["benefits of", "benefits", "what will i get", "benefit", "advantages", "what does it offer", "what are the benefits"]
-            amount_triggers = ["amount", "scholarship amount", "sum", "grant", "financial assistance", "how much", "money"]
+            categories = {
+                "Pension": {
+                    "phrases": {"pension schemes", "schemes for pension", "old age pension", "retirement schemes", "senior citizen schemes", "pension scheme", "pension", "pensions"},
+                    "keywords": ["pension", "old age", "retirement", "senior citizen"],
+                    "icon": "🧓"
+                },
+                "Students": {
+                    "phrases": {"student schemes", "students schemes", "schemes for students", "student scheme", "students scheme", "student yojana", "students yojana", "schemes for student", "scholarship schemes", "scholarships for students", "student scholarships", "scholarship scheme", "student schemes yojana", "student scheme yojana", "scholarship", "scholarships"},
+                    "keywords": ["student", "scholarship", "education", "school", "college"],
+                    "icon": "🎓"
+                },
+                "Farmers": {
+                    "phrases": {"farmer schemes", "farmers schemes", "schemes for farmers", "farmer scheme", "farmers scheme", "farmer yojana", "farmers yojana", "schemes for farmer", "agriculture schemes", "agricultural schemes", "farmer", "farmers", "agriculture"},
+                    "keywords": ["farmer", "agriculture", "kisan", "crop", "agricultural"],
+                    "icon": "🌾"
+                },
+                "Women": {
+                    "phrases": {"women schemes", "womens schemes", "schemes for women", "women scheme", "womens scheme", "women yojana", "womens yojana", "girl schemes", "girl scheme", "female schemes", "female scheme", "schemes for girls", "schemes for female", "girl student schemes", "women", "girls"},
+                    "keywords": ["women", "girl", "female", "mahila", "maternity"],
+                    "icon": "👩"
+                },
+                "Skill Training": {
+                    "phrases": {"skill development programs", "skill training", "skills training", "schemes for skill development", "skills training programs", "skill training schemes", "skill", "skills"},
+                    "keywords": ["skill", "training", "vocational", "employment", "entrepreneurship"],
+                    "icon": "🛠️"
+                },
+                "Healthcare": {
+                    "phrases": {"health schemes", "healthcare schemes", "schemes for healthcare", "health insurance schemes", "medical schemes", "medical insurance schemes", "health insurance", "health", "healthcare", "medical"},
+                    "keywords": ["health", "medical", "disease", "treatment", "hospital"],
+                    "icon": "🏥"
+                },
+                "Insurance": {
+                    "phrases": {"insurance schemes", "insurance scheme", "insurance", "bima yojana"},
+                    "keywords": ["insurance", "bima", "life cover", "accidental"],
+                    "icon": "🛡️"
+                },
+                "MSME": {
+                    "phrases": {"msme schemes", "msme scheme", "msme", "business schemes", "startup schemes"},
+                    "keywords": ["msme", "business", "enterprise", "startup", "industry"],
+                    "icon": "🏢"
+                },
+                "Housing": {
+                    "phrases": {"housing schemes", "housing scheme", "housing", "home schemes", "awas yojana"},
+                    "keywords": ["housing", "house", "awas", "home", "shelter"],
+                    "icon": "🏠"
+                },
+                "Loans": {
+                    "phrases": {"loan schemes", "loan scheme", "loans", "loan", "credit schemes"},
+                    "keywords": ["loan", "credit", "finance", "subsidy"],
+                    "icon": "💰"
+                }
+            }
 
-            is_doc_query = any(re.search(r'\b' + re.escape(t) + r'\b', user_query.lower()) for t in doc_triggers)
-            is_eligibility_query = any(re.search(r'\b' + re.escape(t) + r'\b', user_query.lower()) for t in eligibility_triggers)
-            is_benefits_query = any(re.search(r'\b' + re.escape(t) + r'\b', user_query.lower()) for t in benefits_triggers)
-            is_amount_query = any(re.search(r'\b' + re.escape(t) + r'\b', user_query.lower()) for t in amount_triggers)
+            matched_category_name = None
+            matched_category_data = None
+            
+            for cat_name, cat_data in categories.items():
+                if q_clean in cat_data["phrases"]:
+                    matched_category_name = cat_name
+                    matched_category_data = cat_data
+                    break
+
+            if matched_category_name:
+                cat_schemes = []
+                for s in all_schemes:
+                    # check if category matches via tags, keywords, description or name
+                    search_text = (s.get("scheme_name", "") + " " + 
+                                   s.get("description", "") + " " + 
+                                   " ".join(s.get("tags", [])) + " " + 
+                                   " ".join(s.get("keywords", [])) + " " + 
+                                   " ".join(s.get("category", []))).lower()
+                    if any(kw in search_text for kw in matched_category_data["keywords"]):
+                        cat_schemes.append(s)
+                
+                # return standard formatted category response
+                msg = f"{matched_category_data['icon']} {matched_category_name} Schemes\n\nFound {len(cat_schemes)} schemes\n\nClick **View Details** on any scheme below to learn more."
+                return ResponseBuilder.build_category_response(matched_category_name, cat_schemes, custom_message=msg)
+            
+            # 2. Intent detection and scheme matching
+            query_lower = user_query.lower()
+            scheme_intent = detect_scheme_intent(query_lower)
+            is_doc_query = scheme_intent == "documents"
+            is_eligibility_query = scheme_intent == "eligibility"
+            is_benefits_query = scheme_intent == "benefits"
+            is_amount_query = scheme_intent == "amount"
+            is_application_query = scheme_intent == "application"
+            is_faq_query = scheme_intent == "faq"
+            has_specific_intent = scheme_intent is not None
             
             # Detect personal eligibility vs general info
-            personal_triggers = ["am i", "can i", "my", "check my", "check if i", "eligible for me", "qualify for me"]
-            is_personal_check = any(re.search(r'\b' + re.escape(t) + r'\b', user_query.lower()) for t in personal_triggers)
+            personal_triggers = ["am i", "can i", "check my", "check if i", "eligible for me", "qualify for me"]
+            is_personal_check = any(re.search(r'\b' + re.escape(t) + r'\b', query_lower) for t in personal_triggers)
+            is_personal_check = is_personal_check or re.search(r'\bmy\b', query_lower) is not None
             
-            # Clean query for scheme matching: strip info triggers and noise/preposition/prefix words
+            # Clean query for scheme matching
             noise_prepositions = [
                 "tell me about", "tell me", "show me", "tell", "show", "me",
-                "under", "of", "for", "in", "on", "at", "to", "about", 
+                "under", "of", "for", "in", "on", "at", "to", "about",
                 "the", "a", "an", "what", "is", "are", "was", "were", "am",
                 "do", "does", "did", "can", "could", "should", "would",
-                "explain", "details", "info", "needed", "required"
+                "explain", "details", "info", "needed", "required", "how", "apply"
             ]
-            info_words = doc_triggers + eligibility_triggers + benefits_triggers + amount_triggers + noise_prepositions
-            clean_query = user_query.lower()
+            all_triggers = [
+                "documents", "required documents", "what documents", "papers needed", "papers", "documents required",
+                "eligibility criteria", "eligibility", "eligible", "criteria", "requirements", "who can apply",
+                "who is eligible", "qualify", "who can", "benefits of", "benefits", "what will i get", "benefit",
+                "advantages", "what does it offer", "what are the benefits", "amount", "scholarship amount", "sum",
+                "grant", "financial assistance", "how much", "money", "how to apply", "application process",
+                "official portal", "faq", "faqs", "frequently asked"
+            ]
+            info_words = all_triggers + noise_prepositions
+            clean_query = query_lower
             for w in sorted(info_words, key=len, reverse=True):
                 clean_query = re.sub(r'\b' + re.escape(w) + r'\b', ' ', clean_query)
             clean_query = clean_query.strip()
@@ -310,17 +353,11 @@ class GeminiService:
             matched_scheme = find_matching_scheme(clean_query, all_schemes)
             
             # Decide routing:
-            if matched_scheme:
-                if is_doc_query:
-                    python_response_str = ResponseBuilder.build_scheme_intent_response(matched_scheme, "documents")
-                elif is_benefits_query:
-                    python_response_str = ResponseBuilder.build_scheme_intent_response(matched_scheme, "benefits")
-                elif is_amount_query:
-                    python_response_str = ResponseBuilder.build_scheme_intent_response(matched_scheme, "amount")
-                elif is_eligibility_query and not is_personal_check:
-                    python_response_str = ResponseBuilder.build_scheme_intent_response(matched_scheme, "eligibility")
-                elif not is_personal_check:
-                    # Default: return full scheme details
+            if matched_scheme and has_specific_intent and not is_personal_check:
+                python_response_str = ResponseBuilder.build_scheme_intent_response(matched_scheme, scheme_intent)
+            elif matched_scheme:
+                if not is_personal_check:
+                    # Default: return full scheme details only when no specific intent
                     python_response_str = ResponseBuilder.build_scheme_details_response(matched_scheme)
                 else:
                     # Personal eligibility flow for matched scheme
@@ -367,10 +404,13 @@ class GeminiService:
                     or ((has_verb or has_pronoun) and has_target)
                 )
 
-                if is_rec_query or profile_updated:
+                if is_rec_query:
                     matched_schemes = EligibilityService.filter_schemes(all_schemes, user_profile or {})
                     missing_fields = MissingFieldService.get_missing_fields(user_profile)
                     python_response_str = ResponseBuilder.build_response(user_profile or {}, matched_schemes, missing_fields)
+                elif profile_updated and extracted_fields:
+                    missing_fields = MissingFieldService.get_missing_fields(user_profile)
+                    python_response_str = ResponseBuilder.build_profile_update_response(extracted_fields, missing_fields)
                 else:
                     # Generic query fallback: we do NOT run eligibility, do NOT return schemes, do NOT return tracker_section!
                     if self.model:
@@ -378,13 +418,14 @@ class GeminiService:
                             prompt = f"""
 You are GovGuide AI, a professional government scheme eligibility assistant.
 Please answer the user's query conversationally and professionally.
+Respond in the user's language. Preserve official government scheme names exactly.
 
 === USER QUERY ===
 {user_query}
 """
-                            response = self.model.generate_content(prompt)
-                            if response and response.text:
-                                return json.dumps({"message": response.text})
+                            response_text = generate_llm_response(prompt, "generic_conversation", language=language)
+                            if response_text:
+                                return json.dumps({"message": response_text})
                         except Exception as api_err:
                             print(f"[Warning] Gemini API unavailable or quota reached: {api_err}.")
                     
@@ -396,13 +437,14 @@ Please answer the user's query conversationally and professionally.
             except Exception:
                 python_response_json = {"message": python_response_str}
 
-            # 3. Use Gemini purely for natural language polish of conversational message
-            if self.model:
+            # 3. Use Gemini polish only for conversational responses — never for intent-specific answers
+            if self.model and not has_specific_intent and not profile_updated:
                 try:
                     prompt = f"""
 You are GovGuide AI, a professional government scheme eligibility assistant.
 
 Your task is to take the following factual message prepared by our system and polish it into a warm, natural, and friendly conversational response.
+Respond in the user's language. Preserve official government scheme names exactly.
 
 === SYSTEM MESSAGE ===
 {python_response_json.get("message", "")}
@@ -422,9 +464,9 @@ Your task is to take the following factual message prepared by our system and po
                     if not has_profile_data:
                         prompt += "\n5. Since we have no profile details, DO NOT use phrases like 'Based on your profile' or 'Based on your verified profile'. If the system message says 'I don't have enough information yet', keep that phrasing."
 
-                    response = self.model.generate_content(prompt)
-                    if response and response.text:
-                        python_response_json["message"] = response.text
+                    response_text = generate_llm_response(prompt, "response_polishing", language=language)
+                    if response_text:
+                        python_response_json["message"] = response_text
                         return json.dumps(python_response_json)
                 except Exception as api_err:
                     print(f"[Warning] Gemini API unavailable or quota reached: {api_err}. Serving deterministic Python response.")

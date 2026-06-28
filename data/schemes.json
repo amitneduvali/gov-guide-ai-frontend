@@ -1,5 +1,460 @@
 [
   {
+    "id": "adip-scheme",
+    "slug": "adip-scheme",
+    "scheme_name": "Assistance to Disabled Persons for Purchase/Fitting of Aids and Appliances (ADIP Scheme)",
+    "abbreviation": "ADIP",
+    "aliases": [
+      "ADIP Scheme",
+      "Aids and Appliances Scheme",
+      "Assistance to Disabled Persons Scheme",
+      "ADIP",
+      "Assistive Devices Scheme",
+      "Disability Aids Scheme",
+      "PwD Assistive Device Scheme"
+    ],
+    "scheme_under": "Department of Empowerment of Persons with Disabilities (DEPwD)",
+    "description": "A Central Sector Scheme that provides durable, sophisticated and scientifically manufactured assistive devices free of cost or at subsidized rates to eligible persons with disabilities to improve mobility, independence and quality of life.",
+    "overview": "The ADIP Scheme is implemented by the Department of Empowerment of Persons with Disabilities under the Ministry of Social Justice and Empowerment. It assists eligible Persons with Disabilities by providing modern aids and assistive devices such as wheelchairs, hearing aids, prosthetic limbs, smart canes, Braille kits, cochlear implants, tricycles, walkers and other rehabilitation equipment through implementing agencies like ALIMCO, National Institutes, Composite Regional Centres and NGOs.",
+    "ministry": "Ministry of Social Justice and Empowerment",
+    "department": "Department of Empowerment of Persons with Disabilities (DEPwD)",
+    "scheme_type": "Central Government",
+    "status": "Active",
+    "launch_date": "1981-04-01",
+    "last_updated": "2026-06-26",
+    "category": [
+      "Disability",
+      "Healthcare",
+      "Assistive Devices",
+      "Social Welfare",
+      "Rehabilitation"
+    ],
+    "tags": [
+      "ADIP",
+      "PwD",
+      "Disability",
+      "Assistive Devices",
+      "Wheelchair",
+      "Hearing Aid",
+      "Artificial Limbs",
+      "Prosthetics",
+      "Orthotics",
+      "ALIMCO",
+      "Rehabilitation"
+    ],
+    "keywords": [
+      "adip",
+      "disabled persons",
+      "assistive devices",
+      "wheelchair",
+      "hearing aid",
+      "prosthetic limb",
+      "artificial limb",
+      "walking stick",
+      "smart cane",
+      "caliper",
+      "crutches",
+      "tricycle",
+      "braille",
+      "disability scheme",
+      "pwd scheme"
+    ],
+    "target_beneficiaries": [
+      "Persons with Disabilities",
+      "Children with Disabilities",
+      "Senior Citizens with Disabilities",
+      "Students with Disabilities",
+      "Adults with Disabilities"
+    ],
+    "gender": [
+      "All"
+    ],
+    "state": [
+      "All"
+    ],
+    "social_categories": [
+      "SC",
+      "ST",
+      "OBC",
+      "EWS",
+      "General",
+      "Minority",
+      "All"
+    ],
+    "education_levels": [
+      "Not Applicable"
+    ],
+    "income_limit": 30000,
+    "age_min": null,
+    "age_max": null,
+    "minimum_marks_required": null,
+    "occupation_categories": [
+      "All"
+    ],
+    "benefits": [
+      {
+        "title": "Free Assistive Devices",
+        "description": "Provides scientifically manufactured aids and appliances free of cost to eligible beneficiaries."
+      },
+      {
+        "title": "Mobility Assistance",
+        "description": "Provides wheelchairs, tricycles, walkers, crutches, smart canes, prosthetic limbs and orthotic devices."
+      },
+      {
+        "title": "Hearing Assistance",
+        "description": "Provides hearing aids, cochlear implants and related assistive devices."
+      },
+      {
+        "title": "Visual Assistance",
+        "description": "Provides Braille kits, smart canes, low vision devices and educational aids."
+      },
+      {
+        "title": "Rehabilitation Support",
+        "description": "Assessment, fitting, customization and follow-up services are provided through implementing agencies."
+      },
+      {
+        "title": "Repair and Replacement",
+        "description": "Eligible beneficiaries may receive repair or replacement of devices as per scheme guidelines."
+      }
+    ],
+    "eligibility": [
+      "Applicant must be an Indian citizen.",
+      "Applicant must possess a valid Disability Certificate issued by the competent authority.",
+      "Disability should generally be 40% or more.",
+      "Applicant should require an assistive device for improving functional ability.",
+      "Monthly income should satisfy the limits prescribed under the scheme.",
+      "Applicant should not have received the same type of aid during the prescribed replacement period except where permitted."
+    ],
+    "renewal_conditions": [
+      "Replacement of devices is allowed after the minimum replacement period specified in the scheme.",
+      "Repair or replacement may be permitted for damaged devices after verification.",
+      "Fresh assessment may be required before replacement."
+    ],
+    "exclusions": [
+      "Applicants not meeting disability certification requirements.",
+      "Applicants exceeding the prescribed income ceiling where applicable.",
+      "Applicants seeking replacement before the prescribed period without valid justification.",
+      "Incomplete applications or false declarations."
+    ],
+    "documents_required": [
+      "Aadhaar Card",
+      "Disability Certificate",
+      "Income Certificate",
+      "Residence Proof",
+      "Passport Size Photograph",
+      "Identity Proof",
+      "Medical Prescription (if applicable)",
+      "UDID Card (where available)"
+    ],
+    "application_mode": "Online and Offline",
+    "application_process": {
+      "online": [
+        {
+          "step": 1,
+          "title": "Register through CSC",
+          "description": "Visit the nearest Common Service Centre (CSC) and register for the ADIP Scheme by submitting the required documents."
+        },
+        {
+          "step": 2,
+          "title": "Upload Documents",
+          "description": "Upload Disability Certificate, Aadhaar Card, Income Certificate, Residence Proof and other required documents."
+        },
+        {
+          "step": 3,
+          "title": "Forwarding to Implementing Agency",
+          "description": "The beneficiary details are forwarded to the nearest implementing agency such as ALIMCO, National Institutes or Composite Regional Centres."
+        },
+        {
+          "step": 4,
+          "title": "Assessment",
+          "description": "Medical assessment is carried out by qualified professionals to determine the most suitable assistive device."
+        },
+        {
+          "step": 5,
+          "title": "Approval",
+          "description": "After verification and assessment, the beneficiary is approved under the scheme."
+        },
+        {
+          "step": 6,
+          "title": "Distribution",
+          "description": "Approved assistive devices are distributed within six months through camps or implementing agencies."
+        },
+        {
+          "step": 7,
+          "title": "Mobile App",
+          "description": "Beneficiaries may also apply or request repairs through the official ADIP Mobile App whenever available."
+        },
+        {
+          "step": 8,
+          "title": "ADIP Web Portal",
+          "description": "Eligible beneficiaries may register through the ADIP MIS Portal for assessment and distribution."
+        }
+      ],
+      "offline": [
+        {
+          "step": 1,
+          "title": "Visit Implementing Agency",
+          "description": "Visit ALIMCO, National Institutes, Composite Regional Centres, District Disability Rehabilitation Centres or authorized NGOs."
+        },
+        {
+          "step": 2,
+          "title": "Submit Application",
+          "description": "Fill the application form and submit the required documents."
+        },
+        {
+          "step": 3,
+          "title": "Medical Assessment",
+          "description": "Medical experts assess the disability and identify suitable aids and appliances."
+        },
+        {
+          "step": 4,
+          "title": "Verification",
+          "description": "Officials verify eligibility, disability certificate and income details."
+        },
+        {
+          "step": 5,
+          "title": "Device Fitting",
+          "description": "Approved beneficiaries receive customized fitting of assistive devices."
+        },
+        {
+          "step": 6,
+          "title": "Distribution Camp",
+          "description": "Devices are distributed through camps organized by implementing agencies."
+        }
+      ]
+    },
+    "faq": [
+      {
+        "question": "Who can apply under the ADIP Scheme?",
+        "answer": "Any eligible Indian person with a disability possessing a valid disability certificate and satisfying the prescribed income criteria can apply."
+      },
+      {
+        "question": "Which ministry implements the ADIP Scheme?",
+        "answer": "The scheme is implemented by the Department of Empowerment of Persons with Disabilities under the Ministry of Social Justice and Empowerment."
+      },
+      {
+        "question": "Are assistive devices provided free of cost?",
+        "answer": "Yes. Eligible beneficiaries receive assistive devices free of cost or at subsidized rates according to scheme norms."
+      },
+      {
+        "question": "Which organization distributes the devices?",
+        "answer": "Devices are mainly distributed through ALIMCO, National Institutes, Composite Regional Centres and other approved implementing agencies."
+      },
+      {
+        "question": "Can beneficiaries apply online?",
+        "answer": "Yes. Applications can be submitted through CSCs, the ADIP Web Portal and the Mobile App where available."
+      },
+      {
+        "question": "How long does it take to receive the devices?",
+        "answer": "Eligible beneficiaries are generally provided assistive devices within six months after registration and assessment."
+      }
+    ],
+    "official_url": "https://depwd.gov.in",
+    "application_url": "https://www.adipscheme.in",
+    "portal_name": "ADIP Portal / CSC",
+    "priority_score": 8,
+    "title": "Assistance to Disabled Persons for Purchase/Fitting of Aids and Appliances (ADIP Scheme)"
+  },
+  {
+    "id": "pragati-scholarship-scheme-for-girl-students-technical-diploma",
+    "slug": "pragati-scholarship-scheme-for-girl-students-technical-diploma",
+    "scheme_name": "Pragati Scholarship Scheme for Girl Students (Technical Diploma)",
+    "abbreviation": "Pragati",
+    "aliases": [
+      "Pragati Scholarship",
+      "AICTE Pragati Scholarship",
+      "Pragati Scholarship for Girls",
+      "Pragati Diploma Scholarship",
+      "Pragati Scheme",
+      "AICTE Girls Scholarship",
+      "Pragati Technical Diploma Scholarship"
+    ],
+    "scheme_under": "All India Council for Technical Education (AICTE)",
+    "description": "The Pragati Scholarship Scheme is a Central Sector Scholarship implemented by AICTE under the Ministry of Education to provide financial assistance to meritorious girl students pursuing AICTE-approved technical diploma courses.",
+    "overview": "The scheme aims to empower girl students by supporting their technical education through an annual scholarship of \u20b950,000. The scholarship can be used for payment of tuition fees, purchase of books, computers, software, equipment, stationery and other educational expenses. A maximum of two girl children per family are eligible.",
+    "ministry": "Ministry of Education",
+    "department": "All India Council for Technical Education (AICTE)",
+    "scheme_type": "Central Sector Scheme",
+    "status": "Active",
+    "launch_date": "2014-01-01",
+    "last_updated": "2026-06-26",
+    "category": [
+      "Education",
+      "Scholarship",
+      "Technical Education",
+      "Diploma"
+    ],
+    "tags": [
+      "AICTE",
+      "Pragati",
+      "Girl Students",
+      "Scholarship",
+      "Diploma",
+      "Technical Education",
+      "NSP",
+      "Women Empowerment"
+    ],
+    "keywords": [
+      "pragati scholarship",
+      "aicte scholarship",
+      "girl scholarship",
+      "technical diploma",
+      "diploma scholarship",
+      "education scholarship",
+      "nsp scholarship",
+      "women education"
+    ],
+    "target_beneficiaries": [
+      "Girl Students",
+      "Technical Diploma Students",
+      "Economically Weaker Families"
+    ],
+    "gender": [
+      "Female"
+    ],
+    "state": [
+      "All"
+    ],
+    "social_categories": [
+      "SC",
+      "ST",
+      "OBC",
+      "EWS",
+      "General",
+      "Minority"
+    ],
+    "education_levels": [
+      "Diploma First Year",
+      "Diploma Second Year (Lateral Entry)"
+    ],
+    "income_limit": 800000,
+    "age_min": null,
+    "age_max": null,
+    "minimum_marks_required": null,
+    "occupation_categories": [
+      "Students"
+    ],
+    "benefits": [
+      {
+        "title": "Annual Scholarship",
+        "amount": 50000,
+        "description": "Financial assistance of \u20b950,000 per annum."
+      },
+      {
+        "title": "Duration",
+        "description": "Available for up to 3 years for first-year diploma students and up to 2 years for second-year lateral entry students."
+      },
+      {
+        "title": "Educational Expenses",
+        "description": "Can be used for tuition fees, books, computer, stationery, software, equipment and other educational expenses."
+      },
+      {
+        "title": "Direct Benefit Transfer",
+        "description": "Scholarship amount is transferred directly to the student's bank account."
+      }
+    ],
+    "eligibility": [
+      "Applicant must be a girl student.",
+      "Applicant must be admitted in the first year of an AICTE-approved diploma course or second year through lateral entry.",
+      "Annual family income from all sources should not exceed \u20b98,00,000.",
+      "Maximum two girl children per family are eligible.",
+      "Students from all States are eligible subject to scheme guidelines. Students from the 13 North Eastern States and Union Territories mentioned in the guidelines receive scholarships without slot restrictions."
+    ],
+    "renewal_conditions": [
+      "Student must be promoted to the next academic year.",
+      "Student must continue studying in the approved institution.",
+      "Scholarship is renewed subject to satisfactory academic performance.",
+      "Scholarship will cease if the student discontinues the course."
+    ],
+    "exclusions": [
+      "Students receiving another scholarship, stipend or financial assistance for the same course.",
+      "Students with a gap of more than two years between qualifying examination and admission.",
+      "Students who discontinue or fail the course.",
+      "More than two girl children from the same family are not eligible."
+    ],
+    "documents_required": [
+      "10th Marksheet",
+      "12th Marksheet (if applicable)",
+      "ITI Certificate (for Diploma Lateral Entry)",
+      "Bank Passbook",
+      "Aadhaar Card",
+      "Passport Size Photograph",
+      "Income Certificate",
+      "Category Certificate (if applicable)",
+      "Study Certificate",
+      "Parent Declaration",
+      "Bank Mandate Form"
+    ],
+    "application_mode": "Online",
+    "application_process": {
+      "online": [
+        {
+          "step": 1,
+          "title": "Register on NSP",
+          "description": "Visit the National Scholarship Portal and complete new registration."
+        },
+        {
+          "step": 2,
+          "title": "Login",
+          "description": "Login using the Application ID and password."
+        },
+        {
+          "step": 3,
+          "title": "Complete Profile",
+          "description": "Verify mobile number using OTP and complete applicant profile."
+        },
+        {
+          "step": 4,
+          "title": "Fill Application",
+          "description": "Complete the scholarship application and upload all required documents."
+        },
+        {
+          "step": 5,
+          "title": "Submit Application",
+          "description": "Review all information and submit the application online."
+        },
+        {
+          "step": 6,
+          "title": "Institute Verification",
+          "description": "The institute verifies the student's details through NSP and DigiLocker integration."
+        },
+        {
+          "step": 7,
+          "title": "Scholarship Disbursement",
+          "description": "Approved scholarship is transferred directly to the student's bank account through DBT."
+        }
+      ],
+      "offline": []
+    },
+    "faq": [
+      {
+        "question": "How much scholarship is provided under Pragati?",
+        "answer": "\u20b950,000 per annum."
+      },
+      {
+        "question": "Who can apply?",
+        "answer": "Girl students admitted to AICTE-approved diploma courses."
+      },
+      {
+        "question": "What is the maximum family income allowed?",
+        "answer": "\u20b98,00,000 per annum."
+      },
+      {
+        "question": "Can I receive another scholarship simultaneously?",
+        "answer": "No. Students receiving another scholarship or stipend for the same course are not eligible."
+      },
+      {
+        "question": "How is the scholarship paid?",
+        "answer": "The amount is transferred directly to the student's bank account through DBT."
+      }
+    ],
+    "official_url": "https://www.aicte-india.org",
+    "application_url": "https://scholarships.gov.in",
+    "portal_name": "National Scholarship Portal (NSP)",
+    "priority_score": 8,
+    "title": "Pragati Scholarship Scheme for Girl Students (Technical Diploma)"
+  },
+  {
     "id": "aicte-swanath-scholarship-scheme",
     "slug": "aicte-swanath-scholarship-scheme",
     "scheme_name": "AICTE-Swanath Scholarship Scheme For Students",
@@ -187,6 +642,408 @@
     "portal_name": "National Scholarship Portal",
     "priority_score": 8,
     "title": "AICTE-Swanath Scholarship Scheme For Students"
+  },
+  {
+    "id": "aicte-saksham-scholarship-degree",
+    "slug": "aicte-saksham-scholarship-degree",
+    "scheme_name": "AICTE \u2013 Saksham Scholarship Scheme for Specially-Abled Students (Degree)",
+    "abbreviation": "SAKSHAM",
+    "aliases": [
+      "Saksham Scholarship",
+      "AICTE Saksham Scholarship",
+      "Saksham Degree Scholarship",
+      "AICTE Scholarship for PwD Students",
+      "Specially Abled Degree Scholarship",
+      "PwD Degree Scholarship",
+      "AICTE Disability Scholarship"
+    ],
+    "scheme_under": "All India Council for Technical Education (AICTE)",
+    "description": "A scholarship scheme by AICTE under the Ministry of Education to encourage and financially support specially-abled students pursuing degree-level technical education in AICTE-approved institutions.",
+    "overview": "The AICTE Saksham Scholarship Scheme provides financial assistance of \u20b950,000 per annum to specially-abled students pursuing degree-level technical education. The scholarship helps cover tuition fees, computers, books, stationery, software and other educational expenses through Direct Benefit Transfer (DBT).",
+    "ministry": "Ministry of Education",
+    "department": "All India Council for Technical Education (AICTE)",
+    "scheme_type": "Central Government",
+    "status": "Active",
+    "launch_date": "",
+    "last_updated": "2026-06-26",
+    "category": [
+      "Education",
+      "Scholarship",
+      "Higher Education",
+      "Technical Education",
+      "Disability Welfare"
+    ],
+    "tags": [
+      "AICTE",
+      "Saksham",
+      "Scholarship",
+      "PwD",
+      "Degree",
+      "Engineering",
+      "Technical Education",
+      "DBT"
+    ],
+    "keywords": [
+      "saksham scholarship",
+      "aicte saksham",
+      "degree scholarship",
+      "pwd scholarship",
+      "disabled student scholarship",
+      "engineering scholarship",
+      "technical education scholarship",
+      "aicte degree scholarship"
+    ],
+    "target_beneficiaries": [
+      "Students with Disabilities",
+      "Degree Students",
+      "Engineering Students",
+      "Technical Education Students"
+    ],
+    "gender": [
+      "All"
+    ],
+    "state": [
+      "All"
+    ],
+    "social_categories": [
+      "All"
+    ],
+    "education_levels": [
+      "Degree"
+    ],
+    "income_limit": 800000,
+    "age_min": null,
+    "age_max": null,
+    "minimum_marks_required": null,
+    "occupation_categories": [
+      "Student"
+    ],
+    "benefits": [
+      {
+        "title": "Annual Scholarship",
+        "amount": 50000,
+        "description": "\u20b950,000 per annum for every year of study."
+      },
+      {
+        "title": "Maximum Duration",
+        "description": "Maximum 4 years for first-year admitted students and maximum 3 years for second-year lateral entry students."
+      },
+      {
+        "title": "Educational Expenses",
+        "description": "Amount can be used towards tuition fees, purchase of computer, books, stationery, equipment and software."
+      },
+      {
+        "title": "Direct Benefit Transfer",
+        "description": "Scholarship amount is credited directly into the student's bank account through DBT."
+      },
+      {
+        "title": "Annual Renewal",
+        "description": "Scholarship is renewed every year upon successful promotion and submission of renewal application through NSP."
+      }
+    ],
+    "eligibility": [
+      "Applicant must be admitted to the first year of a degree course or second year through lateral entry.",
+      "Institution must be AICTE-approved.",
+      "Applicant must have a disability of at least 40%.",
+      "Annual family income from all sources should not exceed \u20b98,00,000.",
+      "A valid income certificate issued by the competent authority must be submitted."
+    ],
+    "renewal_conditions": [
+      "Student must successfully pass and be promoted to the next academic year.",
+      "Renewal application must be submitted through the National Scholarship Portal.",
+      "Promotion certificate or marksheet must be uploaded.",
+      "Student must continue studying in the same AICTE-approved institution."
+    ],
+    "exclusions": [
+      "Students who fail to get promoted to the next academic year.",
+      "Students who discontinue or drop out of the course.",
+      "Gap between qualifying examination and admission exceeding two years.",
+      "Students receiving any other scholarship, stipend, salary or financial assistance during the course."
+    ],
+    "documents_required": [
+      "Aadhaar Card",
+      "10th Certificate and Marksheet",
+      "12th Certificate and Marksheet",
+      "ITI Certificate and Marksheet (for lateral entry where applicable)",
+      "Diploma Certificate and Marksheet (for lateral entry)",
+      "Category Certificate (if applicable)",
+      "Study/Bonafide Certificate",
+      "Annual Family Income Certificate",
+      "Promotion Certificate (for renewal)"
+    ],
+    "application_mode": "Online",
+    "application_process": {
+      "online": [
+        {
+          "step": 1,
+          "title": "Register on NSP",
+          "description": "Complete new registration on the National Scholarship Portal using Aadhaar and mobile verification."
+        },
+        {
+          "step": 2,
+          "title": "Generate OTR",
+          "description": "Complete e-KYC and generate the One Time Registration (OTR) number."
+        },
+        {
+          "step": 3,
+          "title": "Login",
+          "description": "Login using your OTR number and password."
+        },
+        {
+          "step": 4,
+          "title": "Complete Application",
+          "description": "Fill in all academic, personal and bank details."
+        },
+        {
+          "step": 5,
+          "title": "Upload Documents",
+          "description": "Upload all mandatory certificates and supporting documents."
+        },
+        {
+          "step": 6,
+          "title": "Submit Application",
+          "description": "Review the application and submit it online."
+        },
+        {
+          "step": 7,
+          "title": "Verification",
+          "description": "Application is verified by the institution and State Nodal Agency."
+        },
+        {
+          "step": 8,
+          "title": "Scholarship Disbursement",
+          "description": "Approved scholarship amount is transferred through Direct Benefit Transfer (DBT)."
+        }
+      ],
+      "offline": []
+    },
+    "faq": [
+      {
+        "question": "Who can apply for the Saksham Degree Scholarship?",
+        "answer": "Students with at least 40% disability admitted to AICTE-approved degree institutions."
+      },
+      {
+        "question": "How much scholarship is provided?",
+        "answer": "\u20b950,000 per annum."
+      },
+      {
+        "question": "What is the maximum duration of scholarship?",
+        "answer": "Up to 4 years for first-year admission and up to 3 years for second-year lateral entry."
+      },
+      {
+        "question": "Is there an income limit?",
+        "answer": "Yes. Annual family income should not exceed \u20b98 lakh."
+      },
+      {
+        "question": "Can students receiving another scholarship apply?",
+        "answer": "No. Students receiving another scholarship, stipend or financial assistance are not eligible."
+      }
+    ],
+    "official_url": "https://www.aicte-india.org",
+    "application_url": "https://scholarships.gov.in",
+    "portal_name": "National Scholarship Portal (NSP)",
+    "priority_score": 8,
+    "title": "AICTE \u2013 Saksham Scholarship Scheme for Specially-Abled Students (Degree)"
+  },
+  {
+    "id": "aicte-saksham-scholarship-diploma",
+    "slug": "aicte-saksham-scholarship-diploma",
+    "scheme_name": "AICTE \u2013 Saksham Scholarship Scheme for Specially-Abled Students (Diploma)",
+    "abbreviation": "SAKSHAM",
+    "aliases": [
+      "Saksham Scholarship",
+      "AICTE Saksham Scholarship",
+      "Saksham Diploma Scholarship",
+      "AICTE Scholarship for PwD Students",
+      "Specially Abled Scholarship",
+      "PwD Diploma Scholarship",
+      "AICTE Disability Scholarship"
+    ],
+    "scheme_under": "All India Council for Technical Education (AICTE)",
+    "description": "A scholarship scheme by AICTE under the Ministry of Education to support specially-abled students pursuing diploma-level technical education in AICTE-approved institutions.",
+    "overview": "The Saksham Scholarship Scheme provides financial assistance of \u20b950,000 per annum to specially-abled students pursuing diploma education in AICTE-approved institutions. The scholarship supports tuition fees, purchase of books, computers, stationery, software and other educational expenses through Direct Benefit Transfer (DBT).",
+    "ministry": "Ministry of Education",
+    "department": "All India Council for Technical Education (AICTE)",
+    "scheme_type": "Central Government",
+    "status": "Active",
+    "launch_date": "",
+    "last_updated": "2026-06-26",
+    "category": [
+      "Education",
+      "Scholarship",
+      "Technical Education",
+      "Disability Welfare"
+    ],
+    "tags": [
+      "AICTE",
+      "Saksham",
+      "Scholarship",
+      "PwD",
+      "Disability",
+      "Diploma",
+      "Technical Education",
+      "DBT"
+    ],
+    "keywords": [
+      "saksham scholarship",
+      "aicte saksham",
+      "pwd scholarship",
+      "disabled student scholarship",
+      "technical diploma scholarship",
+      "special abled scholarship",
+      "aicte diploma scholarship",
+      "scholarship for disabled students"
+    ],
+    "target_beneficiaries": [
+      "Students with Disabilities",
+      "Diploma Students",
+      "Technical Education Students"
+    ],
+    "gender": [
+      "All"
+    ],
+    "state": [
+      "All"
+    ],
+    "social_categories": [
+      "All"
+    ],
+    "education_levels": [
+      "Diploma"
+    ],
+    "income_limit": 800000,
+    "age_min": null,
+    "age_max": null,
+    "minimum_marks_required": null,
+    "occupation_categories": [
+      "Student"
+    ],
+    "benefits": [
+      {
+        "title": "Annual Scholarship",
+        "amount": 50000,
+        "description": "\u20b950,000 per annum for every year of study."
+      },
+      {
+        "title": "Maximum Duration",
+        "description": "Up to 3 years for first-year admitted students and up to 2 years for second-year lateral entry students."
+      },
+      {
+        "title": "Educational Expenses",
+        "description": "Scholarship may be used for tuition fees, books, computer, stationery, equipment and software."
+      },
+      {
+        "title": "Direct Benefit Transfer",
+        "description": "Scholarship amount is transferred directly to the student's bank account through DBT."
+      },
+      {
+        "title": "Renewal",
+        "description": "Renewable every academic year upon successful promotion and submission through NSP."
+      }
+    ],
+    "eligibility": [
+      "Applicant must be admitted to the first year of a diploma course or second year through lateral entry.",
+      "Institution must be AICTE-approved.",
+      "Applicant must have a disability of at least 40%.",
+      "Annual family income from all sources should not exceed \u20b98,00,000.",
+      "Valid income certificate issued by the competent authority must be submitted."
+    ],
+    "renewal_conditions": [
+      "Student must be promoted to the next academic year.",
+      "Renewal application must be submitted through the National Scholarship Portal.",
+      "Promotion certificate or marksheet must be uploaded.",
+      "Student must continue studying in the approved institution."
+    ],
+    "exclusions": [
+      "Students who fail to get promoted to the next year.",
+      "Students who discontinue or drop out of the course.",
+      "Gap between qualifying examination and admission exceeding two years.",
+      "Students receiving another scholarship, stipend or financial assistance during the course."
+    ],
+    "documents_required": [
+      "Aadhaar Card",
+      "10th Certificate and Marksheet",
+      "12th Certificate and Marksheet (if applicable)",
+      "ITI Certificate and Marksheet (for lateral entry)",
+      "Diploma Certificate and Marksheet (where applicable)",
+      "Category Certificate (if applicable)",
+      "Study/Bonafide Certificate",
+      "Annual Family Income Certificate",
+      "Promotion Certificate (for renewal)"
+    ],
+    "application_mode": "Online",
+    "application_process": {
+      "online": [
+        {
+          "step": 1,
+          "title": "New Registration",
+          "description": "Register on the National Scholarship Portal (NSP) using mobile number and Aadhaar-based verification."
+        },
+        {
+          "step": 2,
+          "title": "Generate OTR",
+          "description": "Complete e-KYC and generate the One Time Registration (OTR) number."
+        },
+        {
+          "step": 3,
+          "title": "Login",
+          "description": "Login using the OTR number and password."
+        },
+        {
+          "step": 4,
+          "title": "Fill Application",
+          "description": "Complete the scholarship application form and provide academic and personal details."
+        },
+        {
+          "step": 5,
+          "title": "Upload Documents",
+          "description": "Upload all required supporting documents."
+        },
+        {
+          "step": 6,
+          "title": "Submit Application",
+          "description": "Review and submit the application online."
+        },
+        {
+          "step": 7,
+          "title": "Verification",
+          "description": "Application is verified by the institution and State Nodal Agency."
+        },
+        {
+          "step": 8,
+          "title": "Scholarship Disbursement",
+          "description": "Approved scholarship is credited through Direct Benefit Transfer (DBT)."
+        }
+      ],
+      "offline": []
+    },
+    "faq": [
+      {
+        "question": "Who can apply for the Saksham Scholarship?",
+        "answer": "Students with at least 40% disability admitted to AICTE-approved diploma institutions."
+      },
+      {
+        "question": "How much scholarship is provided?",
+        "answer": "\u20b950,000 per annum."
+      },
+      {
+        "question": "Is there an income limit?",
+        "answer": "Yes. Annual family income must not exceed \u20b98 lakh."
+      },
+      {
+        "question": "Can students receiving another scholarship apply?",
+        "answer": "No. Students receiving another scholarship or financial assistance are not eligible."
+      },
+      {
+        "question": "How is the scholarship paid?",
+        "answer": "Through Direct Benefit Transfer (DBT) into the student's bank account."
+      }
+    ],
+    "official_url": "https://www.aicte-india.org",
+    "application_url": "https://scholarships.gov.in",
+    "portal_name": "National Scholarship Portal (NSP)",
+    "priority_score": 8,
+    "title": "AICTE \u2013 Saksham Scholarship Scheme for Specially-Abled Students (Diploma)"
   },
   {
     "id": "atal-pension-yojana",
@@ -781,6 +1638,103 @@
     "title": "Begum Hazrat Mahal National Scholarship Program"
   },
   {
+    "scheme_id": "beti-bachao-beti-padhao-bbbp",
+    "scheme_name": "Beti Bachao Beti Padhao (BBBP)",
+    "launch_date": "2015-01-22",
+    "launch_location": "Panipat, Haryana",
+    "category": [
+      "Girl Child Welfare",
+      "Women Empowerment",
+      "Awareness Campaign",
+      "Education",
+      "Health & Social Reform"
+    ],
+    "ministries_involved": [
+      "Ministry of Women and Child Development",
+      "Ministry of Health and Family Welfare",
+      "Ministry of Education"
+    ],
+    "scheme_type": "Centrally Sponsored Awareness Campaign",
+    "funding_pattern": "100% Central Government funded",
+    "mission_structure": {
+      "umbrella_program": "Mission Shakti",
+      "vertical": "Sambal",
+      "implementation_level": "District-level convergence model"
+    },
+    "description": "Beti Bachao Beti Padhao is a Government of India national campaign launched to address the declining Child Sex Ratio (CSR), promote survival of the girl child, and improve education and empowerment outcomes for girls. It is primarily an awareness and behavior change program rather than a direct benefit transfer scheme.",
+    "core_objectives": [
+      "Prevent gender-biased sex selection",
+      "Ensure survival and protection of the girl child",
+      "Promote education of girls",
+      "Improve child sex ratio at birth",
+      "Encourage social awareness and behavioral change"
+    ],
+    "key_features": {
+      "nature_of_scheme": "Awareness and advocacy program (not a direct cash transfer scheme)",
+      "coverage": "All districts in India (initially 100 gender-critical districts)",
+      "implementation_strategy": "Multi-sector convergence of health, education, and social welfare departments",
+      "main_activities": [
+        "Public awareness campaigns",
+        "Community engagement programs",
+        "School-based interventions",
+        "Health system strengthening",
+        "Monitoring sex ratio indicators"
+      ]
+    },
+    "linked_financial_scheme": {
+      "name": "Sukanya Samriddhi Yojana (SSY)",
+      "relation": "Financial savings scheme aligned with BBBP objectives",
+      "eligibility": "Girl child below 10 years of age",
+      "benefits": [
+        "High interest rate (government notified)",
+        "Tax benefits under Income Tax Act",
+        "Long-term savings till maturity or marriage after 18 years",
+        "Partial withdrawal allowed for higher education"
+      ]
+    },
+    "eligibility": {
+      "target_group": [
+        "Expectant parents",
+        "Young and newly married couples",
+        "Adolescent girls and boys",
+        "Community institutions"
+      ],
+      "note": "No direct individual eligibility or application requirement as it is an awareness scheme"
+    },
+    "application_process": {
+      "mode": "No direct application (awareness-based scheme)",
+      "implementation": [
+        "District-level campaigns by government departments",
+        "Anganwadi and health worker outreach",
+        "School awareness programs",
+        "Media and public communication campaigns"
+      ]
+    },
+    "important_clarification": {
+      "cash_benefit": "No direct cash transfer or DBT component under BBBP",
+      "fraud_warning": "No official application form or registration is required for benefits"
+    },
+    "documents_required": [
+      "Not applicable (awareness campaign scheme only)"
+    ],
+    "outcomes_targeted": [
+      "Improve Sex Ratio at Birth (SRB)",
+      "Increase institutional deliveries",
+      "Increase early antenatal care registration",
+      "Reduce female dropout rates",
+      "Improve awareness on menstrual hygiene"
+    ],
+    "sources": [
+      "Ministry of Women and Child Development Guidelines",
+      "Press Information Bureau (PIB)",
+      "Mission Shakti Framework Documents"
+    ],
+    "last_updated": "2026-06-24",
+    "id": "beti-bachao-beti-padhao-mwcd-awareness-scheme",
+    "title": "Beti Bachao Beti Padhao (BBBP)",
+    "slug": "beti-bachao-beti-padhao-mwcd-awareness-scheme"
+  },
+  {
     "id": "csss-cus",
     "slug": "csss-cus",
     "scheme_name": "Pradhan Mantri Uchchatar Shiksha Protsahan (PM-USP) Central Sector Scheme of Scholarship for College and University Students",
@@ -961,6 +1915,848 @@
     "portal_name": "National Scholarship Portal",
     "priority_score": 10,
     "title": "Pradhan Mantri Uchchatar Shiksha Protsahan (PM-USP) Central Sector Scheme of Scholarship for College and University Students"
+  },
+  {
+    "scheme_id": "cgtmse-credit-guarantee-fund-trust-mse",
+    "scheme_name": "Credit Guarantee Fund Trust for Micro and Small Enterprises (CGTMSE)",
+    "ministry": "Ministry of Micro, Small and Medium Enterprises (MSME), Government of India",
+    "implementing_agency": "Credit Guarantee Fund Trust for Micro and Small Enterprises (CGTMSE)",
+    "launch_year": 2000,
+    "updated_ceiling": "Up to \u20b910 Crore per eligible borrower",
+    "category": [
+      "Micro Enterprises",
+      "Small Enterprises",
+      "MSME Credit Guarantee",
+      "Collateral Free Loan",
+      "Startup Finance"
+    ],
+    "description": "The CGTMSE scheme provides collateral-free and third-party guarantee-free credit facilities to Micro and Small Enterprises in India. It enables easier access to institutional finance by offering credit guarantees to lending institutions, reducing risk for banks and encouraging MSME lending.",
+    "eligibility": {
+      "included_entities": [
+        "Manufacturing Micro and Small Enterprises",
+        "Service Sector Enterprises",
+        "Retail and Wholesale Traders",
+        "DPIIT-recognized startups (as per conditions)"
+      ],
+      "excluded_entities": [
+        "Agriculture and pure farming activities",
+        "Self Help Groups (SHGs)",
+        "Joint Liability Groups (JLGs)",
+        "Educational institutions",
+        "Training institutions"
+      ],
+      "requirements": [
+        "Valid Udyam Registration Number (URN)",
+        "PAN card (mandatory above \u20b95 lakh loans)",
+        "GST registration (if applicable)",
+        "Business plan or Detailed Project Report (DPR)",
+        "Financial statements for existing businesses"
+      ]
+    },
+    "benefits": {
+      "loan_coverage": {
+        "up_to_50_lakh": {
+          "micro_enterprises": "85%",
+          "women_ner_units": "80%",
+          "other_mse": "75%"
+        },
+        "50_lakh_to_10_crore": {
+          "all_categories": "75%"
+        }
+      },
+      "key_benefits": [
+        "Collateral-free credit up to \u20b910 crore",
+        "No third-party guarantee required",
+        "Supports working capital and term loans",
+        "Encourages bank lending to MSMEs",
+        "Hybrid security model allowed"
+      ],
+      "hybrid_security_model": "Allows partial collateral coverage with remaining loan guaranteed under CGTMSE.",
+      "annual_guarantee_fee": "0.37% to 1.35% depending on loan size and borrower category"
+    },
+    "application_process": {
+      "mode": "Through Member Lending Institutions (Banks/NBFCs)",
+      "steps": [
+        "Approach a registered bank or NBFC (MLI)",
+        "Submit business plan and financial documents",
+        "Bank evaluates and sanctions loan",
+        "Bank applies for CGTMSE guarantee coverage",
+        "Guarantee fee (AGF) is paid and registered",
+        "Loan is disbursed to borrower"
+      ]
+    },
+    "documents_required": [
+      "Udyam Registration Certificate",
+      "PAN Card",
+      "GST Certificate (if applicable)",
+      "Detailed Project Report (DPR)",
+      "Financial statements (existing businesses)",
+      "Bank account details"
+    ],
+    "features": [
+      "Collateral-free lending",
+      "Credit guarantee support to banks",
+      "Supports MSME growth and expansion",
+      "Encourages startup and small business financing",
+      "Risk coverage up to \u20b910 crore"
+    ],
+    "limitations": [
+      "Agriculture activities not covered",
+      "SHGs and JLGs not eligible",
+      "Loan must be routed through banks/NBFCs only"
+    ],
+    "faq": [
+      "Who can apply for CGTMSE?",
+      "What is the maximum loan coverage under the scheme?",
+      "Is collateral required?",
+      "How is the guarantee fee calculated?",
+      "Can startups apply under CGTMSE?"
+    ],
+    "sources": [
+      "Official CGTMSE Guidelines",
+      "MSME Ministry Documentation",
+      "Member Lending Institution Manuals"
+    ],
+    "last_updated": "2026-06-24",
+    "id": "cgtmse-micro-small-enterprise-credit-guarantee-scheme",
+    "title": "Credit Guarantee Fund Trust for Micro and Small Enterprises (CGTMSE)",
+    "slug": "cgtmse-micro-small-enterprise-credit-guarantee-scheme"
+  },
+  {
+    "id": "craftsmen-training-scheme",
+    "slug": "craftsmen-training-scheme",
+    "scheme_name": "Craftsmen Training Scheme",
+    "abbreviation": "CTS",
+    "aliases": [
+      "CTS",
+      "Craftsmen Training Scheme",
+      "ITI Training Scheme",
+      "Industrial Training Institute Scheme",
+      "DGT Craftsmen Training",
+      "Vocational Training Scheme",
+      "ITI Skill Training",
+      "National Trade Certificate Scheme"
+    ],
+    "scheme_under": "Directorate General of Training (DGT)",
+    "description": "A flagship vocational training scheme providing industry-oriented skill training through Industrial Training Institutes (ITIs) and National Skill Training Institutes (NSTIs).",
+    "overview": "The Craftsmen Training Scheme (CTS) is implemented by the Directorate General of Training under the Ministry of Skill Development and Entrepreneurship. It provides vocational education in various engineering and non-engineering trades through a nationwide network of ITIs and NSTIs. Successful trainees receive nationally recognized certification after passing the All India Trade Test.",
+    "ministry": "Ministry of Skill Development and Entrepreneurship",
+    "department": "Directorate General of Training",
+    "scheme_type": "Central Government",
+    "status": "Active",
+    "launch_date": "1950-01-01",
+    "last_updated": "2026-06-26",
+    "category": [
+      "Skill Development",
+      "Vocational Training",
+      "Employment",
+      "Technical Education"
+    ],
+    "tags": [
+      "ITI",
+      "CTS",
+      "Skill India",
+      "Vocational Training",
+      "Industrial Training",
+      "Employment",
+      "Trade Certificate",
+      "Apprenticeship"
+    ],
+    "keywords": [
+      "craftsmen training scheme",
+      "cts",
+      "iti",
+      "industrial training institute",
+      "skill development",
+      "vocational training",
+      "dgt",
+      "trade certificate",
+      "national trade certificate",
+      "employment training"
+    ],
+    "target_beneficiaries": [
+      "Youth",
+      "School Pass-outs",
+      "Job Seekers",
+      "Unemployed Youth",
+      "Skill Aspirants"
+    ],
+    "gender": [
+      "All"
+    ],
+    "state": [
+      "All"
+    ],
+    "social_categories": [
+      "SC",
+      "ST",
+      "OBC",
+      "EWS",
+      "General",
+      "Minority",
+      "PwD"
+    ],
+    "education_levels": [
+      "8th Pass",
+      "10th Pass",
+      "12th Pass"
+    ],
+    "income_limit": null,
+    "age_min": 14,
+    "age_max": 40,
+    "minimum_marks_required": null,
+    "occupation_categories": [
+      "Students",
+      "Unemployed",
+      "Job Seekers",
+      "Youth"
+    ],
+    "benefits": [
+      {
+        "title": "Vocational Skill Training",
+        "description": "Industry-oriented practical training in engineering and non-engineering trades."
+      },
+      {
+        "title": "National Trade Certificate",
+        "description": "Nationally recognized certificate after passing the All India Trade Test."
+      },
+      {
+        "title": "Hands-on Practical Learning",
+        "description": "Training through workshops using modern industrial equipment."
+      },
+      {
+        "title": "Employment Opportunities",
+        "description": "Improves employability in public and private sector industries."
+      },
+      {
+        "title": "Industry Standard Curriculum",
+        "description": "Training aligned with current industrial requirements."
+      },
+      {
+        "title": "Access to ITIs Across India",
+        "description": "Training available through more than 15,000 ITIs and NSTIs."
+      }
+    ],
+    "eligibility": [
+      "Applicant must be an Indian citizen.",
+      "Minimum age is generally 14 years (trade specific).",
+      "Maximum age is generally 40 years (trade specific).",
+      "Applicant must possess the minimum educational qualification prescribed for the selected trade.",
+      "Applicant should be physically and medically fit for the chosen trade.",
+      "Applicant should possess basic aptitude for the selected trade.",
+      "Certain trades may require colour vision or other specific physical standards."
+    ],
+    "renewal_conditions": [
+      "Maintain at least 80% attendance.",
+      "Pass internal assessments.",
+      "Continue training as per institute regulations."
+    ],
+    "exclusions": [
+      "Applicants not meeting educational qualification requirements.",
+      "Applicants below minimum age.",
+      "Applicants medically unfit for the selected trade.",
+      "Applicants failing institute admission criteria."
+    ],
+    "documents_required": [
+      "Educational Certificates",
+      "Age Proof (Birth Certificate or Class 10 Certificate)",
+      "Aadhaar Card",
+      "Passport Size Photographs",
+      "Medical Fitness Certificate",
+      "Caste Certificate (if applicable)",
+      "Income Certificate (if applicable)",
+      "Domicile Certificate (if applicable)",
+      "Character Certificate",
+      "Transfer Certificate",
+      "Migration Certificate (if applicable)"
+    ],
+    "application_mode": "Offline",
+    "application_process": {
+      "online": [],
+      "offline": [
+        {
+          "step": 1,
+          "title": "Visit ITI",
+          "description": "Visit the nearest Industrial Training Institute offering your preferred trade."
+        },
+        {
+          "step": 2,
+          "title": "Collect Application Form",
+          "description": "Obtain the prescribed admission application form."
+        },
+        {
+          "step": 3,
+          "title": "Fill Application",
+          "description": "Complete the application form with personal, educational and trade details."
+        },
+        {
+          "step": 4,
+          "title": "Attach Documents",
+          "description": "Attach all required supporting documents."
+        },
+        {
+          "step": 5,
+          "title": "Submit Application",
+          "description": "Submit the completed application along with applicable fees before the deadline."
+        },
+        {
+          "step": 6,
+          "title": "Merit List",
+          "description": "Selected candidates are shortlisted based on eligibility and merit."
+        },
+        {
+          "step": 7,
+          "title": "Document Verification",
+          "description": "Attend verification and complete admission formalities."
+        },
+        {
+          "step": 8,
+          "title": "Training Begins",
+          "description": "Join vocational training as per the institute schedule."
+        }
+      ]
+    },
+    "faq": [
+      {
+        "question": "What is the duration of training?",
+        "answer": "Training duration varies between 6 months and 2 years depending on the trade."
+      },
+      {
+        "question": "What certificate is awarded after completion?",
+        "answer": "Successful trainees receive the National Trade Certificate after passing the All India Trade Test."
+      },
+      {
+        "question": "Is attendance compulsory?",
+        "answer": "Yes. Minimum 80% attendance is required to appear for the final trade test."
+      },
+      {
+        "question": "Who can apply?",
+        "answer": "Eligible Indian citizens meeting the age, educational and medical requirements for the chosen trade."
+      }
+    ],
+    "official_url": "https://dgt.gov.in",
+    "application_url": "https://dgt.gov.in",
+    "portal_name": "Directorate General of Training (DGT)",
+    "priority_score": 8,
+    "title": "Craftsmen Training Scheme"
+  },
+  {
+    "id": "deen-dayal-disabled-rehabilitation-scheme",
+    "slug": "deen-dayal-disabled-rehabilitation-scheme",
+    "scheme_name": "Deen Dayal Disabled Rehabilitation Scheme",
+    "abbreviation": "DDRS",
+    "aliases": [
+      "DDRS",
+      "Deen Dayal Rehabilitation Scheme",
+      "Disabled Rehabilitation Scheme",
+      "Disability NGO Grant Scheme",
+      "DEPwD DDRS",
+      "Grant in Aid for NGOs",
+      "Rehabilitation Scheme for Persons with Disabilities"
+    ],
+    "scheme_under": "Department of Empowerment of Persons with Disabilities (DEPwD)",
+    "description": "A Central Sector Scheme providing grant-in-aid to voluntary organizations working for education, rehabilitation, skill development and empowerment of persons with disabilities.",
+    "overview": "The Deen Dayal Disabled Rehabilitation Scheme (DDRS) provides financial assistance to eligible NGOs and voluntary organizations implementing projects for education, rehabilitation, vocational training, early intervention and community-based rehabilitation of persons with disabilities.",
+    "ministry": "Ministry of Social Justice and Empowerment",
+    "department": "Department of Empowerment of Persons with Disabilities",
+    "scheme_type": "Central Government",
+    "status": "Active",
+    "launch_date": "1999",
+    "last_updated": "2026-06-26",
+    "category": [
+      "Disability",
+      "Grant",
+      "Rehabilitation",
+      "NGO",
+      "Social Welfare"
+    ],
+    "tags": [
+      "DDRS",
+      "PwD",
+      "Grant-in-Aid",
+      "NGO",
+      "DEPwD",
+      "Special Schools",
+      "Vocational Training",
+      "Community Rehabilitation"
+    ],
+    "keywords": [
+      "ddrs",
+      "deen dayal disabled rehabilitation scheme",
+      "grant for ngo",
+      "disability rehabilitation",
+      "special school grant",
+      "pwd ngo funding",
+      "rehabilitation scheme",
+      "grant in aid"
+    ],
+    "target_beneficiaries": [
+      "NGOs",
+      "Voluntary Organizations",
+      "Trusts",
+      "Charitable Companies",
+      "Persons with Disabilities"
+    ],
+    "gender": [
+      "All"
+    ],
+    "state": [
+      "All"
+    ],
+    "social_categories": [
+      "All"
+    ],
+    "education_levels": [
+      "Not Applicable"
+    ],
+    "income_limit": null,
+    "age_min": null,
+    "age_max": null,
+    "minimum_marks_required": null,
+    "occupation_categories": [
+      "NGO",
+      "Trust",
+      "Charitable Organization"
+    ],
+    "benefits": [
+      {
+        "title": "Grant-in-Aid",
+        "description": "Financial assistance for approved rehabilitation projects."
+      },
+      {
+        "title": "Early Intervention",
+        "description": "Support for early intervention programmes for children with disabilities."
+      },
+      {
+        "title": "Special Education",
+        "description": "Funding for special schools and inclusive education programmes."
+      },
+      {
+        "title": "Skill Development",
+        "description": "Financial support for vocational training and employability programmes."
+      },
+      {
+        "title": "Community Rehabilitation",
+        "description": "Support for community-based rehabilitation and home-based rehabilitation."
+      },
+      {
+        "title": "Infrastructure Development",
+        "description": "Funding for accessible infrastructure and rehabilitation facilities."
+      }
+    ],
+    "eligibility": [
+      "Organization must be registered under the Societies Registration Act or relevant State Act.",
+      "Registered Public Trusts are eligible.",
+      "Charitable companies registered under Section 8 of the Companies Act are eligible.",
+      "Organization should have been functioning for at least two years.",
+      "Organization must have a properly constituted governing body.",
+      "Organization must possess adequate infrastructure and staff.",
+      "Organization must not operate for profit.",
+      "Organization should not discriminate on the basis of religion, caste, gender or creed."
+    ],
+    "renewal_conditions": [
+      "Submission of utilization certificates.",
+      "Submission of annual progress reports.",
+      "Satisfactory implementation of approved projects.",
+      "Compliance with Ministry guidelines."
+    ],
+    "exclusions": [
+      "Unregistered organizations.",
+      "Organizations existing for less than two years.",
+      "Profit-making organizations.",
+      "Organizations violating Government guidelines."
+    ],
+    "documents_required": [
+      "Application Form",
+      "NGO Registration Certificate",
+      "RPwD Registration Certificate",
+      "NGO Darpan Unique ID",
+      "Managing Committee Details",
+      "Rent Agreement or Building Ownership Proof",
+      "Staff Details",
+      "Beneficiary List",
+      "Project Proposal",
+      "Annual Report",
+      "Audited Financial Statements",
+      "Utilization Certificate",
+      "Resolution Copy",
+      "Indemnity Bond",
+      "Authorization Letter",
+      "Budget Estimate"
+    ],
+    "application_mode": "Online",
+    "application_process": {
+      "online": [
+        {
+          "step": 1,
+          "title": "Register on NGO Darpan",
+          "description": "Register the organization on the NGO Darpan Portal and obtain a Unique ID."
+        },
+        {
+          "step": 2,
+          "title": "Visit e-Anudaan Portal",
+          "description": "Login to the Ministry's e-Anudaan Portal."
+        },
+        {
+          "step": 3,
+          "title": "Fill Application",
+          "description": "Complete the online grant application."
+        },
+        {
+          "step": 4,
+          "title": "Upload Documents",
+          "description": "Upload all required supporting documents."
+        },
+        {
+          "step": 5,
+          "title": "Submit",
+          "description": "Submit the application for scrutiny."
+        }
+      ],
+      "offline": []
+    },
+    "faq": [
+      {
+        "question": "Who can apply under the DDRS scheme?",
+        "answer": "Only eligible NGOs, public trusts, charitable companies and voluntary organizations working for persons with disabilities can apply."
+      },
+      {
+        "question": "Can an individual apply directly under this scheme?",
+        "answer": "No. The scheme provides grant-in-aid to organizations, not individual beneficiaries."
+      },
+      {
+        "question": "What types of projects are supported?",
+        "answer": "Projects including early intervention, special schools, vocational training, community-based rehabilitation, home-based rehabilitation, low vision centres, rehabilitation of leprosy cured persons and human resource development are supported."
+      },
+      {
+        "question": "Is NGO Darpan registration mandatory?",
+        "answer": "Yes. Organizations must register on the NGO Darpan portal and obtain a Unique ID before applying."
+      },
+      {
+        "question": "How is financial assistance provided?",
+        "answer": "Grant-in-aid is released electronically after approval, subject to fulfillment of scheme guidelines."
+      },
+      {
+        "question": "What is the minimum age of the organization?",
+        "answer": "The organization should have been functioning for at least two years."
+      },
+      {
+        "question": "Where can organizations submit applications?",
+        "answer": "Applications are submitted online through the Ministry's e-Anudaan Portal."
+      },
+      {
+        "question": "Can private companies apply?",
+        "answer": "Only eligible charitable companies registered under Section 8 of the Companies Act and fulfilling scheme conditions are eligible."
+      }
+    ],
+    "official_url": "https://depwd.gov.in",
+    "application_url": "https://grants-msje.gov.in",
+    "portal_name": "e-Anudaan Portal",
+    "priority_score": 5,
+    "title": "Deen Dayal Disabled Rehabilitation Scheme"
+  },
+  {
+    "id": "deen-dayal-upadhyaya-grameen-kaushalya-yojana",
+    "slug": "deen-dayal-upadhyaya-grameen-kaushalya-yojana",
+    "scheme_name": "Deen Dayal Upadhyaya Grameen Kaushalya Yojana",
+    "abbreviation": "DDU-GKY",
+    "aliases": [
+      "DDU GKY",
+      "Deen Dayal Upadhyaya Grameen Kaushalya Yojana",
+      "Deen Dayal Upadhyaya Rural Skill Scheme",
+      "Rural Youth Skill Training Scheme",
+      "MoRD Skill Training Program"
+    ],
+    "scheme_under": "Ministry of Rural Development (MoRD), Government of India",
+    "description": "A rural skill development and placement-linked training scheme that aims to improve the employability of poor rural youth by providing industry-relevant skill training, placement assistance, and long-term career support.",
+    "overview": "Deen Dayal Upadhyaya Grameen Kaushalya Yojana (DDU-GKY) is a flagship skill development program of the Ministry of Rural Development that targets rural poor youth aged 15\u201335 years. The scheme provides free skill training across multiple sectors, placement assistance, post-placement support, and career progression services to ensure sustainable employment with regular wages at or above minimum wage levels.",
+    "ministry": "Ministry of Rural Development",
+    "department": "",
+    "scheme_type": "Central Government",
+    "status": "Active",
+    "launch_date": "",
+    "last_updated": "2026-06-24",
+    "category": [
+      "Skill Development",
+      "Employment",
+      "Training",
+      "Rural Development",
+      "Youth Welfare"
+    ],
+    "tags": [
+      "DDU GKY",
+      "Rural Skill India",
+      "Placement Training",
+      "Job Training Scheme",
+      "MoRD Scheme",
+      "Rural Youth Employment"
+    ],
+    "keywords": [
+      "ddu gky",
+      "rural skill training scheme",
+      "deen dayal upadhyaya skill scheme",
+      "rural employment training",
+      "placement linked training",
+      "government skill development program",
+      "moRD skill scheme"
+    ],
+    "target_beneficiaries": [
+      "Rural Poor Youth",
+      "Unemployed Rural Youth",
+      "Low-income Rural Households"
+    ],
+    "gender": [
+      "All"
+    ],
+    "state": [
+      "All"
+    ],
+    "social_categories": [
+      "SC",
+      "ST",
+      "OBC",
+      "General",
+      "Minority"
+    ],
+    "education_levels": [
+      "10th Pass",
+      "12th Pass",
+      "Dropouts"
+    ],
+    "income_limit": null,
+    "age_min": 15,
+    "age_max": 35,
+    "minimum_marks_required": null,
+    "occupation_categories": [
+      "Unemployed",
+      "Job Seeker",
+      "Rural Youth"
+    ],
+    "benefits": [
+      {
+        "title": "Skill Training",
+        "amount": null,
+        "description": "Provides industry-relevant skill training across sectors such as agriculture, construction, retail, hospitality, and more."
+      },
+      {
+        "title": "Placement Assistance",
+        "amount": null,
+        "description": "Connects trained candidates with employers and supports resume building and interview preparation."
+      },
+      {
+        "title": "Post-Placement Support",
+        "amount": null,
+        "description": "Provides mentoring, counseling, and support to help candidates adjust to new jobs."
+      },
+      {
+        "title": "Career Progression Support",
+        "amount": null,
+        "description": "Offers training and networking opportunities for career advancement."
+      },
+      {
+        "title": "Placement Incentives",
+        "amount": null,
+        "description": "Incentives provided to implementing agencies for placing candidates in higher-paying jobs."
+      }
+    ],
+    "eligibility": [
+      "Applicant must be a rural poor youth.",
+      "Applicant must be between 15 and 35 years of age.",
+      "Women and special category candidates may be eligible up to 45 years.",
+      "Applicant must belong to eligible rural households identified under government criteria such as BPL, MGNREGA, SHG, or SECC.",
+      "Applicant must meet any one of the recognized poverty or inclusion criteria if not in BPL list."
+    ],
+    "renewal_conditions": [],
+    "exclusions": [
+      "Urban youth are generally not eligible.",
+      "Applicants not belonging to identified rural poor households are not eligible.",
+      "Applicants outside prescribed age limits are not eligible unless under special category relaxation."
+    ],
+    "documents_required": [
+      "Proof of Identity",
+      "Proof of Age",
+      "BPL Card (if applicable)",
+      "MGNREGA Card (if applicable)",
+      "RSBY Card (if applicable)",
+      "AAY Card (if applicable)",
+      "SHG Identification (if applicable)",
+      "Disability Certificate (if applicable)",
+      "Caste Certificate (SC/ST if applicable)",
+      "Self-declaration for minority status (if applicable)"
+    ],
+    "application_mode": "Online",
+    "application_process": {
+      "online": [
+        {
+          "step": 1,
+          "title": "Visit Kaushal Panjee Portal",
+          "description": "Go to the official Kaushal Panjee registration platform for DDU-GKY."
+        },
+        {
+          "step": 2,
+          "title": "Candidate Registration",
+          "description": "Click on candidate registration and select fresh/new registration."
+        },
+        {
+          "step": 3,
+          "title": "Fill Application Form",
+          "description": "Enter all required personal and eligibility details in the form."
+        },
+        {
+          "step": 4,
+          "title": "Upload Documents",
+          "description": "Upload all required supporting documents as per eligibility category."
+        },
+        {
+          "step": 5,
+          "title": "Submit Registration",
+          "description": "Submit the form and note the registration ID for future tracking."
+        }
+      ],
+      "offline": []
+    },
+    "faq": [
+      {
+        "question": "What is DDU-GKY?",
+        "answer": "It is a rural skill development program that provides training and placement support to rural poor youth."
+      },
+      {
+        "question": "Who is eligible?",
+        "answer": "Rural youth aged 15\u201335 years belonging to poor households identified through government inclusion criteria."
+      },
+      {
+        "question": "Does the scheme provide placement?",
+        "answer": "Yes, the scheme provides placement assistance along with post-placement support."
+      },
+      {
+        "question": "Is training free?",
+        "answer": "Yes, training under DDU-GKY is provided free of cost."
+      }
+    ],
+    "official_url": "https://ddugky.gov.in/",
+    "application_url": "https://kaushalpanjee.nic.in/",
+    "portal_name": "Kaushal Panjee",
+    "priority_score": 9,
+    "title": "Deen Dayal Upadhyaya Grameen Kaushalya Yojana"
+  },
+  {
+    "id": "dr-ntr-vaidya-seva",
+    "slug": "dr-ntr-vaidya-seva",
+    "scheme_name": "Dr. NTR Vaidya Seva",
+    "abbreviation": "NTRVS",
+    "aliases": [
+      "YSR Aarogyasri",
+      "NTR Vaidya Seva",
+      "Dr NTR Vaidya Seva",
+      "Aarogyasri",
+      "Andhra Pradesh Health Insurance Scheme"
+    ],
+    "ministry": "Government of Andhra Pradesh",
+    "department": "Dr. NTR Vaidya Seva Health Care Trust",
+    "scheme_type": [
+      "Health Insurance",
+      "Healthcare",
+      "Cashless Treatment",
+      "Medical Assistance"
+    ],
+    "tags": [
+      "Health",
+      "Insurance",
+      "Hospital",
+      "Medical",
+      "Ayushman Bharat",
+      "Andhra Pradesh",
+      "Cashless Treatment"
+    ],
+    "description": "Dr. NTR Vaidya Seva is the flagship cashless health insurance scheme of the Government of Andhra Pradesh. Formerly known as YSR Aarogyasri, the scheme provides eligible families with cashless treatment for secondary and tertiary healthcare through empanelled government and private hospitals. It offers annual health coverage of up to \u20b925 lakh per family and includes post-treatment support under Aarogya Aasara.",
+    "benefits": [
+      "Cashless healthcare coverage up to \u20b925 lakh per family per year.",
+      "Coverage for more than 3,250 medical and surgical procedures.",
+      "Treatment available at empanelled government and private hospitals.",
+      "Covers consultation, diagnostics, surgeries, ICU charges, medicines and hospital stay.",
+      "Free follow-up consultations and medicines for 10\u201330 days after discharge.",
+      "Aarogya Aasara provides financial assistance during recovery after major surgeries."
+    ],
+    "eligibility": {
+      "residence": [
+        "Must be a permanent resident of Andhra Pradesh."
+      ],
+      "income_limit": "Annual family income should not exceed \u20b95 lakh.",
+      "ration_card": [
+        "Must possess a valid Rice Card or White Ration Card."
+      ],
+      "land_limit": [
+        "Up to 12 acres of wet land OR",
+        "Up to 35 acres of dry land OR",
+        "Combined landholding should not exceed prescribed limits."
+      ],
+      "urban_property": [
+        "Urban house size should generally be below 3000 sq. ft."
+      ],
+      "vehicle_limit": [
+        "Family should not own more than one personal four-wheeler."
+      ],
+      "other_conditions": [
+        "Eligible welfare pension beneficiaries are covered.",
+        "Contract employees, sanitation workers and outsourced government workers are also eligible under applicable rules."
+      ]
+    },
+    "application_process": {
+      "mode": [
+        "Offline",
+        "Online",
+        "Village/Ward Secretariat",
+        "Hospital Enrollment"
+      ],
+      "steps": [
+        "Eligible families are generally identified automatically using government databases.",
+        "If not enrolled, apply at the nearest Village or Ward Secretariat.",
+        "Receive or update the health card.",
+        "Visit an empanelled hospital when treatment is required.",
+        "Meet the Aarogya Mithra help desk for eligibility verification.",
+        "Hospital uploads medical reports for online pre-authorization.",
+        "Upon approval, treatment is provided completely cashless.",
+        "Follow-up treatment and medicines are also covered for the prescribed period."
+      ]
+    },
+    "documents_required": [
+      "Aadhaar Card",
+      "Rice Card / White Ration Card",
+      "Income Certificate",
+      "Residence Proof",
+      "Medical Reports",
+      "Doctor's Prescription",
+      "Diagnostic Reports",
+      "Passport Size Photograph (if required)"
+    ],
+    "coverage": {
+      "maximum_cover": "\u20b925,00,000 per family per year",
+      "hospital_type": [
+        "Government Hospitals",
+        "Empanelled Private Hospitals"
+      ],
+      "medical_categories": [
+        "Cardiology",
+        "Oncology",
+        "Neurosurgery",
+        "Orthopaedics",
+        "Nephrology",
+        "General Surgery",
+        "Critical Care",
+        "And other notified specialties"
+      ]
+    },
+    "important_points": [
+      "Entire treatment is cashless.",
+      "Biometric Aadhaar verification may be required.",
+      "Pre-authorization is mandatory before major procedures.",
+      "Aarogya Mithra assists beneficiaries throughout the treatment process.",
+      "Includes post-hospitalization support through Aarogya Aasara."
+    ],
+    "website": "https://www.drntrvaidyaseva.ap.gov.in",
+    "status": "Active",
+    "state": "Andhra Pradesh",
+    "title": "Dr. NTR Vaidya Seva"
   },
   {
     "id": "indira-gandhi-national-old-age-pension-scheme",
@@ -1539,6 +3335,122 @@
     "portal_name": "National Scholarship Portal",
     "priority_score": 9,
     "title": "Ishan Uday Special Scholarship Scheme For North Eastern Region"
+  },
+  {
+    "id": "jagananna-vasathi-deevena",
+    "slug": "jagananna-vasathi-deevena",
+    "scheme_name": "Jagananna Vasathi Deevena (Post Matric Scholarships - Maintenance Charges)",
+    "abbreviation": "JVD-MTF",
+    "aliases": [
+      "Jagananna Vasathi Deevena",
+      "Post Matric Scholarships MTF",
+      "Maintenance Charges Scholarship",
+      "MTF",
+      "Hostel Fee Assistance"
+    ],
+    "ministry": "Government of Andhra Pradesh",
+    "department": "Higher Education Department",
+    "scheme_type": [
+      "Scholarship",
+      "Education",
+      "Student Welfare",
+      "Maintenance Allowance"
+    ],
+    "tags": [
+      "Student",
+      "Scholarship",
+      "Hostel",
+      "Maintenance",
+      "Higher Education",
+      "Andhra Pradesh",
+      "SC",
+      "ST",
+      "BC",
+      "Minority",
+      "Differently Abled"
+    ],
+    "description": "Jagananna Vasathi Deevena, now administered as the Post Matric Scholarships (Maintenance Charges - MTF) scheme, provides financial assistance for hostel, food, and maintenance expenses of economically weaker students pursuing higher education in Andhra Pradesh. The assistance is transferred directly to the mother's Aadhaar-linked bank account through Direct Benefit Transfer (DBT).",
+    "benefits": [
+      "ITI students receive \u20b910,000 per year.",
+      "Polytechnic students receive \u20b915,000 per year.",
+      "Degree, B.Tech, PG and higher education students receive \u20b920,000 per year.",
+      "Maintenance support for hostel and food expenses.",
+      "Direct Benefit Transfer (DBT) to the mother's Aadhaar-linked bank account.",
+      "Disbursement generally made in two installments every academic year."
+    ],
+    "eligibility": {
+      "residence": [
+        "Applicant must be a permanent resident of Andhra Pradesh."
+      ],
+      "student": [
+        "Must be studying in an eligible higher education institution."
+      ],
+      "category": [
+        "SC",
+        "ST",
+        "BC",
+        "EBC",
+        "Kapu",
+        "Minority",
+        "Differently Abled"
+      ],
+      "income_limit": "Annual family income should not exceed \u20b92.5 lakh.",
+      "attendance": "Minimum 75% attendance is required.",
+      "land_limit": [
+        "Less than 10 acres of wet land OR",
+        "Less than 25 acres of dry land OR",
+        "Combined holding within prescribed limits."
+      ],
+      "other_conditions": [
+        "Student must be eligible under the Post Matric Tuition Fee Reimbursement (RTF) scheme.",
+        "Mother should have an Aadhaar-linked active bank account.",
+        "Student should satisfy institutional eligibility norms."
+      ]
+    },
+    "exclusions": [
+      "Income tax paying families.",
+      "Government employees and pensioners (except sanitation workers where applicable).",
+      "Families owning four-wheelers.",
+      "Students with attendance below 75%.",
+      "Applicants failing government database verification."
+    ],
+    "application_process": {
+      "mode": [
+        "Institution Based",
+        "Online Verification"
+      ],
+      "steps": [
+        "Apply for the Post Matric Tuition Fee Reimbursement (RTF) through the educational institution.",
+        "College uploads student details to the scholarship portal.",
+        "Student is automatically considered for the Maintenance Charges (MTF) benefit.",
+        "Government verifies income, land, vehicle ownership and eligibility through integrated databases.",
+        "Local Welfare Education Assistant completes physical verification and biometric e-KYC.",
+        "Eligible beneficiary list is published for social audit.",
+        "Approved amount is credited directly to the mother's Aadhaar-linked bank account through DBT."
+      ]
+    },
+    "documents_required": [
+      "Aadhaar Card of Student",
+      "Aadhaar Card of Mother",
+      "Rice Card / Ration Card",
+      "Income Certificate",
+      "Domicile Certificate",
+      "Caste Certificate",
+      "College Admission Letter",
+      "Student ID Card",
+      "Mother's Bank Passbook",
+      "Attendance Record (if required)"
+    ],
+    "important_points": [
+      "Maintenance assistance is separate from tuition fee reimbursement.",
+      "Funds are credited to the mother's bank account.",
+      "Payments are generally released in two installments annually.",
+      "Student records are verified digitally before approval."
+    ],
+    "website": "https://jnanabhumi.ap.gov.in",
+    "status": "Active",
+    "state": "Andhra Pradesh",
+    "title": "Jagananna Vasathi Deevena (Post Matric Scholarships - Maintenance Charges)"
   },
   {
     "id": "jagananna-vidya-deevena",
@@ -2886,6 +4798,562 @@
     "title": "Pradhan Mantri Mudra Yojana"
   },
   {
+    "id": "national-apprenticeship-promotion-scheme-2",
+    "slug": "national-apprenticeship-promotion-scheme-2",
+    "scheme_name": "National Apprenticeship Promotion Scheme-2",
+    "abbreviation": "NAPS-2",
+    "aliases": [
+      "NAPS",
+      "NAPS 2",
+      "National Apprenticeship Promotion Scheme",
+      "National Apprenticeship Promotion Scheme 2",
+      "Apprenticeship India",
+      "MSDE Apprenticeship Scheme",
+      "Skill India Apprenticeship",
+      "Government Apprenticeship Scheme"
+    ],
+    "scheme_under": "Skill India Programme",
+    "description": "A Central Sector Scheme promoting apprenticeship training by providing stipend support, strengthening the apprenticeship ecosystem and encouraging establishments to engage apprentices.",
+    "overview": "National Apprenticeship Promotion Scheme-2 (NAPS-2) is implemented by the Ministry of Skill Development and Entrepreneurship to promote apprenticeship training across India. The scheme provides partial stipend support through Direct Benefit Transfer (DBT), encourages MSMEs to hire apprentices, supports both Designated and Optional Trades, and enhances employability through on-the-job training.",
+    "ministry": "Ministry of Skill Development and Entrepreneurship",
+    "department": "Directorate General of Training",
+    "scheme_type": "Central Sector Scheme",
+    "status": "Active",
+    "launch_date": "2022-08-01",
+    "last_updated": "2026-06-26",
+    "category": [
+      "Skill Development",
+      "Apprenticeship",
+      "Employment",
+      "Vocational Training"
+    ],
+    "tags": [
+      "Skill India",
+      "NAPS",
+      "Apprenticeship",
+      "MSDE",
+      "On Job Training",
+      "DBT",
+      "ITI",
+      "Employment"
+    ],
+    "keywords": [
+      "naps",
+      "naps2",
+      "national apprenticeship promotion scheme",
+      "apprenticeship india",
+      "skill india",
+      "apprentice",
+      "stipend",
+      "on job training",
+      "optional trade",
+      "designated trade"
+    ],
+    "target_beneficiaries": [
+      "Students",
+      "ITI Pass-outs",
+      "Diploma Holders",
+      "Degree Holders",
+      "Skill Development Trainees",
+      "Job Seekers",
+      "Youth"
+    ],
+    "gender": [
+      "All"
+    ],
+    "state": [
+      "All"
+    ],
+    "social_categories": [
+      "SC",
+      "ST",
+      "OBC",
+      "EWS",
+      "General",
+      "Minority",
+      "PwD"
+    ],
+    "education_levels": [
+      "5th Pass",
+      "8th Pass",
+      "10th Pass",
+      "12th Pass",
+      "ITI",
+      "Diploma",
+      "Graduate",
+      "Vocational Certificate"
+    ],
+    "income_limit": null,
+    "age_min": 14,
+    "age_max": 35,
+    "minimum_marks_required": null,
+    "occupation_categories": [
+      "Students",
+      "ITI Graduates",
+      "Diploma Holders",
+      "Graduates",
+      "Apprentices",
+      "Job Seekers",
+      "Skilled Workers"
+    ],
+    "benefits": [
+      {
+        "title": "Government Stipend Support",
+        "amount": 1500,
+        "description": "Government provides 25% of the stipend up to \u20b91,500 per month through Direct Benefit Transfer."
+      },
+      {
+        "title": "On-the-Job Training",
+        "description": "Practical industry training in Designated Trades and Optional Trades."
+      },
+      {
+        "title": "Industry Exposure",
+        "description": "Hands-on workplace learning under experienced employers."
+      },
+      {
+        "title": "Employment Opportunities",
+        "description": "Successful apprentices can register quickly on the National Career Service portal for employment."
+      },
+      {
+        "title": "Skill Development",
+        "description": "Industry-relevant skill development improving long-term employability."
+      },
+      {
+        "title": "National Apprenticeship Certificate",
+        "description": "Certification after successful completion of apprenticeship training."
+      }
+    ],
+    "eligibility": [
+      "Applicant must be at least 14 years old.",
+      "Minimum age is 18 years for hazardous designated trades.",
+      "Upper age limit for Government stipend support is 35 years.",
+      "Applicant must complete Aadhaar e-KYC on the Apprenticeship Portal.",
+      "Applicant must register on the Apprenticeship India Portal.",
+      "Candidates from PMKVY, DDUGKY, NULM and other Government skill programmes are eligible.",
+      "Applicant must satisfy eligibility requirements prescribed for the selected trade."
+    ],
+    "renewal_conditions": [
+      "Continue apprenticeship as per Apprentices Act, 1961.",
+      "Maintain satisfactory performance during apprenticeship.",
+      "Follow employer and training guidelines."
+    ],
+    "exclusions": [
+      "No reimbursement of Basic Training Cost under NAPS-2.",
+      "No Government stipend support for apprentices engaged in Central Government Departments.",
+      "No Government stipend support for State Government Departments.",
+      "No Government stipend support for Central or State PSUs including Public Sector Banks."
+    ],
+    "documents_required": [
+      "Aadhaar Card",
+      "Trade Qualification Certificates",
+      "Educational Certificates",
+      "Bank Account Details",
+      "Documents required for selected trade"
+    ],
+    "application_mode": "Online",
+    "application_process": {
+      "online": [
+        {
+          "step": 1,
+          "title": "Visit Apprenticeship Portal",
+          "description": "Visit the Apprenticeship India Portal."
+        },
+        {
+          "step": 2,
+          "title": "Register",
+          "description": "Register as a Candidate using mobile number and email."
+        },
+        {
+          "step": 3,
+          "title": "Complete Aadhaar e-KYC",
+          "description": "Enter Aadhaar number and complete e-KYC verification."
+        },
+        {
+          "step": 4,
+          "title": "Mobile Verification",
+          "description": "Verify registration using OTP."
+        },
+        {
+          "step": 5,
+          "title": "Complete Candidate Profile",
+          "description": "Fill educational qualifications, skills and trade preferences."
+        },
+        {
+          "step": 6,
+          "title": "Apply for Apprenticeship",
+          "description": "Search available apprenticeship opportunities and apply."
+        }
+      ],
+      "offline": []
+    },
+    "faq": [
+      {
+        "question": "What is the maximum Government stipend support?",
+        "answer": "The Government provides 25% of the stipend up to \u20b91,500 per month."
+      },
+      {
+        "question": "What is the minimum age to apply?",
+        "answer": "Minimum age is 14 years and 18 years for hazardous designated trades."
+      },
+      {
+        "question": "Is Aadhaar mandatory?",
+        "answer": "Yes. Aadhaar e-KYC is mandatory for candidate registration."
+      },
+      {
+        "question": "Who implements NAPS-2?",
+        "answer": "The Ministry of Skill Development and Entrepreneurship through the Directorate General of Training."
+      }
+    ],
+    "official_url": "https://www.apprenticeshipindia.gov.in",
+    "application_url": "https://www.apprenticeshipindia.gov.in",
+    "portal_name": "Apprenticeship India Portal",
+    "priority_score": 9,
+    "title": "National Apprenticeship Promotion Scheme-2"
+  },
+  {
+    "id": "national-beekeeping-and-honey-mission",
+    "slug": "national-beekeeping-and-honey-mission",
+    "scheme_name": "National Beekeeping & Honey Mission",
+    "abbreviation": "NBHM",
+    "aliases": [
+      "Honey Mission India",
+      "Sweet Revolution Scheme",
+      "National Bee Mission",
+      "Beekeeping Development Scheme",
+      "Madhukranti Scheme"
+    ],
+    "scheme_under": "Ministry of Agriculture and Farmers Welfare, Government of India",
+    "department": "National Bee Board (NBB)",
+    "scheme_type": "Central Sector Scheme",
+    "status": "Active",
+    "launch_date": "",
+    "last_updated": "2026-06-24",
+    "description": "A government initiative promoting scientific and commercial beekeeping in India to increase farmer income and agricultural productivity through pollination and honey production.",
+    "overview": "The National Beekeeping & Honey Mission (NBHM) aims to promote scientific beekeeping and develop the honey value chain in India under the 'Sweet Revolution'. The scheme supports production, post-harvest management, processing infrastructure, research, and training through a structured three-mini-mission approach. It helps farmers, SHGs, FPOs, and rural entrepreneurs increase income through honey production and allied activities.",
+    "ministry": "Ministry of Agriculture and Farmers Welfare",
+    "category": [
+      "Agriculture",
+      "Beekeeping",
+      "Rural Development",
+      "Animal Husbandry",
+      "Agri Entrepreneurship"
+    ],
+    "tags": [
+      "Honey Production",
+      "Beekeeping",
+      "Sweet Revolution",
+      "Pollination",
+      "FPO",
+      "KVK Training",
+      "Agriculture Income"
+    ],
+    "keywords": [
+      "national beekeeping mission",
+      "honey mission india",
+      "beekeeping subsidy scheme",
+      "madhukranti portal",
+      "bee farming india",
+      "honey production scheme"
+    ],
+    "target_beneficiaries": [
+      "Farmers",
+      "Agricultural Labourers",
+      "Rural Youth",
+      "Self Help Groups",
+      "Farmer Producer Organizations",
+      "Cooperative Societies"
+    ],
+    "gender": [
+      "All"
+    ],
+    "state": [
+      "All"
+    ],
+    "social_categories": [
+      "All"
+    ],
+    "education_levels": [
+      "All"
+    ],
+    "income_limit": null,
+    "age_min": null,
+    "age_max": null,
+    "occupation_categories": [
+      "Farmer",
+      "Beekeeper",
+      "Entrepreneur",
+      "SHG Member",
+      "FPO Member"
+    ],
+    "benefits": [
+      {
+        "title": "Beekeeping Production Support",
+        "amount": null,
+        "description": "Support for bee colonies, equipment, and scientific beekeeping practices to improve productivity."
+      },
+      {
+        "title": "Post-Harvest Infrastructure",
+        "amount": null,
+        "description": "Assistance for honey extraction, processing units, and value addition facilities like beeswax and royal jelly."
+      },
+      {
+        "title": "Marketing & Value Chain Support",
+        "amount": null,
+        "description": "Support for branding, packaging, cold storage, and marketing of honey and bee products."
+      },
+      {
+        "title": "Training & Skill Development",
+        "amount": null,
+        "description": "Mandatory training through KVKs, SAUs, and approved institutes for scientific beekeeping practices."
+      },
+      {
+        "title": "Research & Technology Development",
+        "amount": null,
+        "description": "Support for research in bee diseases, pest control, and improved apiculture technologies."
+      }
+    ],
+    "eligibility": [
+      "Applicant must be a farmer, rural worker, SHG member, FPO member, or cooperative society.",
+      "Applicant must complete basic beekeeping training from an authorized institute such as KVK or SAU.",
+      "Applicant must be registered on the Madhukranti/National Bee Board portal for subsidy benefits."
+    ],
+    "renewal_conditions": [],
+    "exclusions": [
+      "Applicants without mandatory training certification are not eligible for subsidy support.",
+      "Unregistered beekeepers may not access financial assistance schemes."
+    ],
+    "documents_required": [
+      "Aadhaar Card",
+      "Address Proof",
+      "Bank Account Details",
+      "Training Certificate from KVK/SAU/NBB Institute",
+      "Passport Size Photograph",
+      "Caste Certificate (if applicable for subsidy category)"
+    ],
+    "application_mode": "Online",
+    "application_process": {
+      "online": [
+        {
+          "step": 1,
+          "title": "Visit Madhukranti Portal",
+          "description": "Register on the official National Bee Board / Madhukranti portal."
+        },
+        {
+          "step": 2,
+          "title": "Select Category",
+          "description": "Choose applicant type such as beekeeper, SHG, FPO, or entrepreneur."
+        },
+        {
+          "step": 3,
+          "title": "Fill Application",
+          "description": "Enter personal, geographic, and beekeeping details."
+        },
+        {
+          "step": 4,
+          "title": "Upload Documents",
+          "description": "Submit Aadhaar, training certificate, and bank details."
+        },
+        {
+          "step": 5,
+          "title": "Submit Application",
+          "description": "Complete registration and apply for scheme benefits and subsidies."
+        }
+      ],
+      "offline": []
+    },
+    "faq": [
+      {
+        "question": "What is the National Beekeeping & Honey Mission?",
+        "answer": "It is a government scheme promoting scientific beekeeping and honey production under the Sweet Revolution initiative."
+      },
+      {
+        "question": "Who can apply?",
+        "answer": "Farmers, rural workers, SHGs, FPOs, and cooperatives who complete required training can apply."
+      },
+      {
+        "question": "Is training mandatory?",
+        "answer": "Yes, basic beekeeping training from KVK or authorized institutes is required before subsidy approval."
+      },
+      {
+        "question": "What is the main objective?",
+        "answer": "To increase farmer income through pollination services and honey-based entrepreneurship."
+      }
+    ],
+    "official_url": "",
+    "application_url": "",
+    "portal_name": "Madhukranti Portal / National Bee Board",
+    "priority_score": 8,
+    "title": "National Beekeeping & Honey Mission"
+  },
+  {
+    "id": "national-career-service-centers-for-sc-sts",
+    "slug": "national-career-service-centers-for-sc-sts",
+    "scheme_name": "National Career Service Centers for SC/STs",
+    "abbreviation": "NCSC SC/ST",
+    "aliases": [
+      "National Career Service Centers for SC ST",
+      "NCSC for SC/ST",
+      "Coaching-cum-Guidance Centre for SC/STs",
+      "SC ST Coaching Scheme",
+      "SC ST Career Guidance Centers"
+    ],
+    "scheme_under": "Ministry of Labour and Employment, Government of India",
+    "description": "A government scheme aimed at improving employability of educated unemployed Scheduled Caste (SC) and Scheduled Tribe (ST) jobseekers through structured coaching, vocational guidance, computer training, personality development, and competitive exam preparation support.",
+    "overview": "The National Career Service Centers for SC/STs scheme provides free career counselling, coaching, and skill development training to eligible SC/ST jobseekers registered with Employment Exchanges. It also includes typing practice, shorthand training, computer courses, and structured preparation for competitive exams, along with financial assistance in the form of stipend and study materials.",
+    "ministry": "Ministry of Labour and Employment",
+    "department": "Directorate General of Employment (DGE)",
+    "scheme_type": "Central Government",
+    "status": "Active",
+    "launch_date": "",
+    "last_updated": "2026-06-24",
+    "category": [
+      "Employment",
+      "Skill Development",
+      "Training",
+      "Career Guidance"
+    ],
+    "tags": [
+      "SC",
+      "ST",
+      "Employment Scheme",
+      "Career Counselling",
+      "Competitive Exam Coaching",
+      "Computer Training",
+      "Vocational Training",
+      "Stipend"
+    ],
+    "keywords": [
+      "NCSC SC ST",
+      "SC ST coaching scheme",
+      "employment exchange training",
+      "career guidance center",
+      "typing shorthand training",
+      "computer training scheme",
+      "government coaching SC ST"
+    ],
+    "target_beneficiaries": [
+      "Educated Unemployed SC/ST Youth",
+      "Jobseekers registered with Employment Exchange"
+    ],
+    "gender": [
+      "All"
+    ],
+    "state": [
+      "All"
+    ],
+    "social_categories": [
+      "SC",
+      "ST"
+    ],
+    "education_levels": [
+      "10+2"
+    ],
+    "income_limit": 300000,
+    "age_min": null,
+    "age_max": null,
+    "minimum_marks_required": null,
+    "occupation_categories": [
+      "Unemployed",
+      "Job Seeker"
+    ],
+    "benefits": [
+      {
+        "title": "Vocational Guidance and Career Counselling",
+        "amount": null,
+        "description": "Provides career counselling and vocational guidance to help candidates choose suitable career paths."
+      },
+      {
+        "title": "Competitive Exam Coaching",
+        "amount": null,
+        "description": "Coaching for Group C and equivalent competitive examinations including general awareness, English, and computer training."
+      },
+      {
+        "title": "Computer Training Programs",
+        "amount": null,
+        "description": "Includes O Level software/hardware training, office automation, and web development skills."
+      },
+      {
+        "title": "Monthly Stipend",
+        "amount": 1000,
+        "description": "\u20b91,000 monthly stipend provided via DBT subject to 80% attendance."
+      },
+      {
+        "title": "Books and Stationery Support",
+        "amount": 1000,
+        "description": "Free books and stationery worth \u20b91,000 for the entire course duration."
+      }
+    ],
+    "eligibility": [
+      "Applicant must belong to SC or ST category.",
+      "Applicant must be unemployed.",
+      "Applicant must be registered with Employment Exchange.",
+      "Applicant must have passed 10+2 or equivalent qualification.",
+      "Annual family income must not exceed \u20b93,00,000."
+    ],
+    "renewal_conditions": [
+      "Continuation of benefits depends on maintaining required attendance (minimum 80%) and continued participation in training programs."
+    ],
+    "exclusions": [
+      "Applicants not belonging to SC/ST category are not eligible.",
+      "Employed candidates are not eligible.",
+      "Applicants not registered with Employment Exchange are not eligible.",
+      "Applicants exceeding income limit of \u20b93,00,000 are not eligible."
+    ],
+    "documents_required": [
+      "Caste Certificate (SC/ST)",
+      "10+2 Marksheet and Certificate",
+      "Employment Exchange Registration Card",
+      "Income Certificate",
+      "Aadhaar Card",
+      "Bank Account Details",
+      "Passport Size Photographs"
+    ],
+    "application_mode": "Offline",
+    "application_process": {
+      "online": [],
+      "offline": [
+        {
+          "step": 1,
+          "title": "Locate Nearest Center",
+          "description": "Find the nearest National Career Service Center for SC/STs in your state."
+        },
+        {
+          "step": 2,
+          "title": "Collect Application Form",
+          "description": "Obtain the application form directly from the center or through official contact channels."
+        },
+        {
+          "step": 3,
+          "title": "Submit Application",
+          "description": "Fill and submit the form with required documents to the center or designated officer."
+        }
+      ]
+    },
+    "faq": [
+      {
+        "question": "Who is eligible for this scheme?",
+        "answer": "Educated unemployed SC/ST candidates registered with Employment Exchanges."
+      },
+      {
+        "question": "What is the stipend amount?",
+        "answer": "\u20b91,000 per month is provided subject to attendance requirements."
+      },
+      {
+        "question": "Is there any income limit?",
+        "answer": "Yes, annual family income must not exceed \u20b93,00,000."
+      },
+      {
+        "question": "What training is provided?",
+        "answer": "Career counselling, competitive exam coaching, typing, shorthand, and computer training are provided."
+      }
+    ],
+    "official_url": "https://labour.gov.in/",
+    "application_url": "",
+    "portal_name": "National Career Service Centers",
+    "priority_score": 7,
+    "title": "National Career Service Centers for SC/STs"
+  },
+  {
     "id": "national-scholarship-portal",
     "slug": "national-scholarship-portal",
     "scheme_name": "National Scholarship Portal",
@@ -3105,6 +5573,409 @@
     "portal_name": "National Scholarship Portal",
     "priority_score": 10,
     "title": "National Scholarship Portal"
+  },
+  {
+    "id": "ntr-bharosa-pension-scheme",
+    "slug": "ntr-bharosa-pension-scheme",
+    "scheme_name": "NTR Bharosa Pension Scheme",
+    "abbreviation": "NTR Bharosa",
+    "aliases": [
+      "NTR Pension Scheme",
+      "NTR Bharosa",
+      "AP Pension Scheme",
+      "Andhra Pradesh Social Pension",
+      "NTR Social Security Pension"
+    ],
+    "ministry": "Government of Andhra Pradesh",
+    "department": "Department of Rural Development and Panchayat Raj",
+    "description": "The NTR Bharosa Pension Scheme is a social security pension scheme launched by the Government of Andhra Pradesh on 13 June 2024. It provides monthly financial assistance to elderly persons, widows, persons with disabilities, single women, CKDU patients, bedridden individuals and other vulnerable sections through Direct Benefit Transfer (DBT). The scheme replaced the YSR Pension Kanuka scheme and significantly increased pension amounts.",
+    "category": [
+      "Pension",
+      "Senior Citizen",
+      "Disability",
+      "Women",
+      "Social Welfare"
+    ],
+    "tags": [
+      "Pension",
+      "DBT",
+      "Senior Citizens",
+      "Widow Pension",
+      "Disability",
+      "Social Security",
+      "Andhra Pradesh"
+    ],
+    "benefits": [
+      "\u20b94,000 per month for eligible senior citizens.",
+      "\u20b94,000 per month for eligible widows.",
+      "\u20b94,000 per month for eligible single women.",
+      "\u20b96,000 per month for persons with disability (40% or above).",
+      "\u20b910,000 per month for fully disabled beneficiaries.",
+      "\u20b910,000 per month for CKDU patients undergoing dialysis.",
+      "\u20b915,000 per month for bedridden beneficiaries.",
+      "Direct Benefit Transfer (DBT) into Aadhaar-linked bank accounts."
+    ],
+    "eligibility": {
+      "citizenship": [
+        "Must be a permanent resident of Andhra Pradesh."
+      ],
+      "age": [
+        "Old Age Pension: 60 years or above.",
+        "Widow Pension: 18 years or above.",
+        "Single Women Pension: 50 years or above."
+      ],
+      "income": [
+        "Rural household income should not exceed \u20b910,000 per month.",
+        "Urban household income should not exceed \u20b912,000 per month."
+      ],
+      "other": [
+        "Must possess a valid White Ration Card/Rice Card.",
+        "Must have an Aadhaar-linked active bank account.",
+        "Must not be receiving another government social pension.",
+        "Household should not own luxury four-wheelers or air conditioners.",
+        "Persons with disabilities must possess a valid SADAREM disability certificate with at least 40% disability."
+      ]
+    },
+    "exclusions": [
+      "Applicants receiving another government social pension.",
+      "Households exceeding prescribed income limits.",
+      "Applicants without valid residence or identity documents.",
+      "Households owning disqualifying assets as per government norms."
+    ],
+    "application_process": {
+      "mode": [
+        "Offline"
+      ],
+      "steps": [
+        "Visit the nearest Grama Sachivalayam or Ward Sachivalayam.",
+        "Collect and fill the application form.",
+        "Submit the completed application along with all required documents.",
+        "Field verification will be conducted by Welfare Assistants.",
+        "The application will be scrutinized and approved by the competent authority.",
+        "After approval, the pension amount is credited directly to the beneficiary's Aadhaar-linked bank account through DBT."
+      ]
+    },
+    "documents_required": [
+      "Aadhaar Card",
+      "White Ration Card / Rice Card",
+      "Income Certificate",
+      "Residence Certificate",
+      "Bank Passbook",
+      "Recent Passport Size Photograph",
+      "Birth Certificate or Age Proof",
+      "Electricity Bill (if applicable)",
+      "SADAREM Disability Certificate (for disability pension)",
+      "Death Certificate of Husband (for widow pension)",
+      "Medical Certificate (for CKDU/Bedridden categories)"
+    ],
+    "faq": [
+      {
+        "question": "Who is eligible for the NTR Bharosa Pension Scheme?",
+        "answer": "Residents of Andhra Pradesh belonging to eligible vulnerable categories and satisfying the prescribed income and asset criteria."
+      },
+      {
+        "question": "How much pension is provided?",
+        "answer": "The pension ranges from \u20b94,000 to \u20b915,000 per month depending on the beneficiary category."
+      },
+      {
+        "question": "How is the pension paid?",
+        "answer": "The pension is transferred directly into the beneficiary's Aadhaar-linked bank account through DBT."
+      },
+      {
+        "question": "Where can I apply?",
+        "answer": "Applications can be submitted at the nearest Grama Sachivalayam or Ward Sachivalayam."
+      }
+    ],
+    "sources": [
+      "Government of Andhra Pradesh",
+      "NTR Bharosa Scheme Guidelines"
+    ],
+    "title": "NTR Bharosa Pension Scheme"
+  },
+  {
+    "scheme_id": "one-stop-centre-sakhi-osc",
+    "scheme_name": "One Stop Centre Scheme (Sakhi)",
+    "alias": [
+      "OSC Scheme",
+      "Sakhi One Stop Centre"
+    ],
+    "ministry": "Ministry of Women and Child Development (MWCD)",
+    "scheme_type": "Centrally Sponsored Scheme (Nirbhaya Fund supported)",
+    "mission_framework": {
+      "umbrella_program": "Mission Shakti",
+      "vertical": "Sambal"
+    },
+    "description": "The One Stop Centre Scheme provides integrated support and assistance to women affected by violence under a single roof, including medical aid, police facilitation, legal aid, psychological counseling, and temporary shelter. It is designed to ensure immediate safety and comprehensive rehabilitation support for women in distress.",
+    "target_beneficiaries": [
+      "Women affected by domestic violence",
+      "Women facing sexual harassment or assault",
+      "Women facing emotional or economic abuse",
+      "Minor girls requiring protection support"
+    ],
+    "eligibility": {
+      "general_rule": "All women and girl children in distress are eligible",
+      "restrictions": "No income, caste, religion, or documentation restrictions for initial access"
+    },
+    "core_services": {
+      "emergency_rescue": "Coordination with police (100/112) and ambulance (108) services",
+      "medical_assistance": "Immediate medical examination and hospital referral support",
+      "police_facilitation": "Assistance in filing FIR, NCR, or Domestic Incident Report",
+      "legal_aid": "Free legal counseling and assistance via legal services authorities",
+      "psychological_care": "Counseling and trauma recovery support by trained professionals",
+      "temporary_shelter": "Short-term stay facility for women and accompanying children",
+      "video_conferencing": "Support for recording statements for legal proceedings"
+    },
+    "application_process": {
+      "mode": "No formal application required",
+      "access_methods": [
+        "Toll-free Women Helpline 181",
+        "Emergency police/ambulance services",
+        "Direct walk-in to nearest OSC centre",
+        "Referral from hospitals, police, or NGOs"
+      ]
+    },
+    "infrastructure_and_management": {
+      "funding_source": "Nirbhaya Fund (100% Central assistance)",
+      "administration": "District Magistrate / District Collector",
+      "implementation_model": "District-level integrated service centre",
+      "staff_structure": [
+        "Centre Administrator",
+        "Case Workers",
+        "Psychological Counselors",
+        "Medical Support Staff",
+        "Security Personnel"
+      ],
+      "standard_facility_size": "Approximately 300 sq. meters or hospital-based integration"
+    },
+    "services_integration": {
+      "health_system": "Tie-up with nearby government/private hospitals",
+      "police_system": "Local police stations and women protection cells",
+      "legal_system": "District Legal Services Authority (DLSA)",
+      "emergency_services": "112 emergency response system integration"
+    },
+    "coverage_violence_types": [
+      "Domestic violence",
+      "Sexual harassment and assault",
+      "Cyber harassment",
+      "Human trafficking",
+      "Dowry-related violence",
+      "Acid attacks",
+      "Honour-based violence"
+    ],
+    "documents_required": [
+      "No mandatory documents required for immediate assistance"
+    ],
+    "key_features": [
+      "Single-window integrated support system",
+      "24x7 emergency response linkage",
+      "Free legal and psychological assistance",
+      "Temporary safe shelter",
+      "Multi-agency convergence model"
+    ],
+    "limitations": [
+      "Short-term shelter only (not permanent housing)",
+      "Requires coordination with external agencies for long-term rehabilitation"
+    ],
+    "sources": [
+      "Ministry of Women and Child Development Guidelines",
+      "Mission Shakti Framework Documents",
+      "Nirbhaya Fund Implementation Reports"
+    ],
+    "last_updated": "2026-06-24",
+    "id": "one-stop-centre-sakhi-mission-shakti-mwcd-support-scheme",
+    "title": "One Stop Centre Scheme (Sakhi)",
+    "slug": "one-stop-centre-sakhi-mission-shakti-mwcd-support-scheme"
+  },
+  {
+    "id": "paramparagat-krishi-vikas-yojana",
+    "slug": "paramparagat-krishi-vikas-yojana",
+    "scheme_name": "Paramparagat Krishi Vikas Yojana",
+    "abbreviation": "PKVY",
+    "aliases": [
+      "Organic Farming Scheme India",
+      "PGS Organic Farming Scheme",
+      "Paramparagat Krishi Vikas Yojana PKVY",
+      "Organic Cluster Farming Scheme",
+      "National Organic Farming Scheme"
+    ],
+    "scheme_under": "Department of Agriculture, Cooperation and Farmers Welfare, Ministry of Agriculture and Farmers Welfare, Government of India",
+    "description": "A government scheme promoting organic farming through cluster-based approach and Participatory Guarantee System (PGS) certification with financial assistance for farmers transitioning to organic agriculture.",
+    "overview": "Paramparagat Krishi Vikas Yojana (PKVY) is a centrally sponsored scheme under the National Mission on Sustainable Agriculture that promotes organic farming in India. It encourages farmers to form clusters and adopt organic farming practices through financial assistance, training, certification support, and marketing assistance. The scheme focuses on reducing chemical inputs, improving soil health, and ensuring sustainable agricultural practices through Participatory Guarantee System (PGS) certification.",
+    "ministry": "Ministry of Agriculture and Farmers Welfare",
+    "department": "Department of Agriculture, Cooperation and Farmers Welfare",
+    "scheme_type": "Centrally Sponsored Scheme",
+    "status": "Active",
+    "launch_date": "",
+    "last_updated": "2026-06-24",
+    "category": [
+      "Agriculture",
+      "Organic Farming",
+      "Sustainable Agriculture",
+      "Soil Health",
+      "Farmer Welfare"
+    ],
+    "tags": [
+      "Organic Farming",
+      "Cluster Farming",
+      "PGS Certification",
+      "Bio Fertilizer",
+      "Pesticide Free Farming",
+      "Natural Farming",
+      "Rural Development"
+    ],
+    "keywords": [
+      "organic farming scheme india",
+      "pkvy scheme",
+      "paramparagat krishi vikas yojana",
+      "pgs certification india",
+      "cluster organic farming",
+      "natural farming subsidy scheme"
+    ],
+    "target_beneficiaries": [
+      "Farmers",
+      "Organic Farming Groups",
+      "Agricultural Clusters"
+    ],
+    "gender": [
+      "All"
+    ],
+    "state": [
+      "All"
+    ],
+    "social_categories": [
+      "All"
+    ],
+    "education_levels": [
+      "All"
+    ],
+    "income_limit": null,
+    "age_min": null,
+    "age_max": null,
+    "minimum_marks_required": null,
+    "occupation_categories": [
+      "Farmer",
+      "Organic Farming Practitioner"
+    ],
+    "benefits": [
+      {
+        "title": "Cluster-Based Financial Assistance",
+        "amount": 1495030,
+        "description": "Financial assistance of \u20b914,95,030 per cluster of 20 hectares for 3 years for organic farming conversion and activities."
+      },
+      {
+        "title": "Per Farmer Support",
+        "amount": 50000,
+        "description": "Assistance up to \u20b950,000 per farmer per hectare (maximum 1 hectare per farmer)."
+      },
+      {
+        "title": "PGS Certification Support",
+        "amount": null,
+        "description": "Support for Participatory Guarantee System certification including inspection, testing, and registration activities."
+      },
+      {
+        "title": "Organic Input Support",
+        "amount": null,
+        "description": "Support for organic manure, bio-fertilizers, bio-pesticides, vermicompost, and PROM production units."
+      },
+      {
+        "title": "Marketing & Branding Support",
+        "amount": null,
+        "description": "Assistance for packaging, labeling, branding, transportation, and participation in organic fairs."
+      },
+      {
+        "title": "Custom Hiring Centre Support",
+        "amount": null,
+        "description": "Support for agricultural equipment required for organic farming operations."
+      }
+    ],
+    "eligibility": [
+      "Applicant must be a farmer willing to adopt organic farming practices.",
+      "Applicant must be part of a cluster or Local Group under PGS-India programme.",
+      "Cluster must typically cover around 20 hectares (50 acres) of contiguous land.",
+      "Farmers must follow Participatory Guarantee System (PGS) guidelines."
+    ],
+    "renewal_conditions": [
+      "Assistance is provided over a 3-year conversion period subject to compliance with organic farming guidelines and cluster participation requirements."
+    ],
+    "exclusions": [
+      "Individual farmers not part of a registered cluster are not eligible.",
+      "Non-compliance with PGS certification requirements may lead to disqualification."
+    ],
+    "documents_required": [
+      "PGS Local Group Application Form",
+      "Local Group Registration Form",
+      "Farmer Pledge Form",
+      "Farmer History Sheet",
+      "Land Records",
+      "Aadhaar Card",
+      "Bank Account Details",
+      "Soil Testing Reports",
+      "Inspection Reports"
+    ],
+    "application_mode": "Offline",
+    "application_process": {
+      "online": [],
+      "offline": [
+        {
+          "step": 1,
+          "title": "Form Cluster Group",
+          "description": "Farmers form or join a Local Group under a 20-hectare cluster."
+        },
+        {
+          "step": 2,
+          "title": "Submit Application",
+          "description": "Local Group submits application to Regional Council in prescribed format."
+        },
+        {
+          "step": 3,
+          "title": "Verification",
+          "description": "Regional Council verifies documents and cluster eligibility."
+        },
+        {
+          "step": 4,
+          "title": "PGS Registration",
+          "description": "Cluster is registered under Participatory Guarantee System (PGS-India)."
+        },
+        {
+          "step": 5,
+          "title": "Certification Process",
+          "description": "Field inspections, soil testing, and compliance checks are conducted."
+        },
+        {
+          "step": 6,
+          "title": "Certification Approval",
+          "description": "Certificate is issued after approval by Certification Committee."
+        },
+        {
+          "step": 7,
+          "title": "Financial Assistance",
+          "description": "Funds are released based on implementation progress and approved activities."
+        }
+      ]
+    },
+    "faq": [
+      {
+        "question": "What is PKVY scheme?",
+        "answer": "It is a government scheme promoting organic farming through cluster-based approach and PGS certification."
+      },
+      {
+        "question": "Who can apply?",
+        "answer": "Farmers who are part of a registered organic farming cluster under PGS-India."
+      },
+      {
+        "question": "What is the cluster size?",
+        "answer": "Approximately 20 hectares (50 acres) of contiguous farmland."
+      },
+      {
+        "question": "What support is provided?",
+        "answer": "Financial assistance, certification support, organic input production, and marketing assistance."
+      }
+    ],
+    "official_url": "",
+    "application_url": "",
+    "portal_name": "PGS-India / Ministry of Agriculture Framework",
+    "priority_score": 8,
+    "title": "Paramparagat Krishi Vikas Yojana"
   },
   {
     "id": "pm-vishwakarma",
@@ -4411,6 +7282,221 @@
     "title": "PM-YASASVI: Pre-Matric Scholarship for OBC, EBC and DNT Students"
   },
   {
+    "id": "post-matric-scholarship-students-with-disabilities",
+    "slug": "post-matric-scholarship-students-with-disabilities",
+    "scheme_name": "Post Matric Scholarship for Students with Disabilities",
+    "abbreviation": "PMSD",
+    "aliases": [
+      "Post Matric Scholarship for PwD",
+      "Scholarship for Students with Disabilities",
+      "Disability Post Matric Scholarship",
+      "DEPwD Post Matric Scholarship",
+      "PwD Scholarship",
+      "Post Matric Scholarship Disability",
+      "Scholarship for Disabled Students",
+      "Post Matric Scholarship SwD"
+    ],
+    "scheme_under": "Department of Empowerment of Persons with Disabilities (DEPwD)",
+    "description": "A Central Government scholarship scheme providing financial assistance to students with disabilities pursuing post-matric education in recognized institutions across India.",
+    "overview": "The Post Matric Scholarship for Students with Disabilities supports eligible students with benchmark disabilities pursuing Class 11, Class 12, diploma, undergraduate and postgraduate education by providing maintenance allowance, disability allowance and book grants.",
+    "ministry": "Ministry of Social Justice and Empowerment",
+    "department": "Department of Empowerment of Persons with Disabilities",
+    "scheme_type": "Central Government",
+    "status": "Active",
+    "launch_date": "",
+    "last_updated": "2026-06-26",
+    "category": [
+      "Scholarship",
+      "Education",
+      "Disability",
+      "Higher Education"
+    ],
+    "tags": [
+      "PwD",
+      "Scholarship",
+      "DEPwD",
+      "Post Matric",
+      "Class 11",
+      "Class 12",
+      "Graduation",
+      "Post Graduation",
+      "National Scholarship Portal"
+    ],
+    "keywords": [
+      "post matric scholarship disability",
+      "pwd scholarship",
+      "disabled student scholarship",
+      "scholarship for persons with disabilities",
+      "post matric scholarship",
+      "NSP scholarship",
+      "DEPwD scholarship",
+      "scholarship for disabled students"
+    ],
+    "target_beneficiaries": [
+      "Students with Disabilities",
+      "Class 11 Students",
+      "Class 12 Students",
+      "Diploma Students",
+      "Graduate Students",
+      "Postgraduate Students"
+    ],
+    "gender": [
+      "All"
+    ],
+    "state": [
+      "All"
+    ],
+    "social_categories": [
+      "SC",
+      "ST",
+      "OBC",
+      "EWS",
+      "General",
+      "Minority"
+    ],
+    "education_levels": [
+      "Class 11",
+      "Class 12",
+      "Diploma",
+      "Undergraduate",
+      "Postgraduate"
+    ],
+    "income_limit": 250000,
+    "age_min": null,
+    "age_max": null,
+    "minimum_marks_required": null,
+    "occupation_categories": [
+      "Student"
+    ],
+    "benefits": [
+      {
+        "title": "Maintenance Allowance",
+        "description": "Monthly maintenance allowance for hostellers and day scholars based on course group."
+      },
+      {
+        "title": "Book Allowance",
+        "amount": 1500,
+        "description": "Annual book allowance of \u20b91,500."
+      },
+      {
+        "title": "Disability Allowance",
+        "description": "Annual disability allowance ranging from \u20b92,000 to \u20b94,000 depending on disability category."
+      },
+      {
+        "title": "Financial Support",
+        "description": "Financial assistance for students pursuing post-matric education in recognized institutions."
+      }
+    ],
+    "eligibility": [
+      "Applicant must be an Indian student.",
+      "Applicant must have a benchmark disability of 40% or more.",
+      "Applicant must be studying Class 11, Class 12, Polytechnic, Diploma, Bachelor's Degree, Master's Degree or equivalent post-matric course.",
+      "Course must be pursued in a recognized institution in India.",
+      "Annual family income must not exceed \u20b92,50,000.",
+      "Applicant must not be receiving any other Government scholarship.",
+      "Not more than two children from the same family can receive the scholarship unless the second child is a twin."
+    ],
+    "renewal_conditions": [
+      "Student must pass the previous academic year.",
+      "Renewal application must be submitted through the National Scholarship Portal.",
+      "Regular attendance and satisfactory academic performance are required."
+    ],
+    "exclusions": [
+      "Students receiving another Government scholarship or stipend.",
+      "Students with disability below 40%.",
+      "Annual family income above \u20b92.5 lakh.",
+      "Students repeating the same class are not eligible for scholarship for that year.",
+      "False information or forged documents may lead to recovery of scholarship with interest and blacklisting."
+    ],
+    "documents_required": [
+      "Recent Passport Size Photograph",
+      "Aadhaar Card",
+      "Disability Certificate",
+      "Income Certificate",
+      "Previous Academic Marksheet",
+      "Admission Proof",
+      "Tuition Fee Receipt",
+      "Bank Passbook",
+      "Bonafide Certificate",
+      "Identity Proof"
+    ],
+    "application_mode": "Online",
+    "application_process": {
+      "online": [
+        {
+          "step": 1,
+          "title": "Visit NSP",
+          "description": "Visit the National Scholarship Portal."
+        },
+        {
+          "step": 2,
+          "title": "New Registration",
+          "description": "Complete new registration using Aadhaar/mobile number."
+        },
+        {
+          "step": 3,
+          "title": "Login",
+          "description": "Login using Application ID or OTR credentials."
+        },
+        {
+          "step": 4,
+          "title": "Fill Application",
+          "description": "Complete the scholarship application form."
+        },
+        {
+          "step": 5,
+          "title": "Upload Documents",
+          "description": "Upload all required documents."
+        },
+        {
+          "step": 6,
+          "title": "Submit",
+          "description": "Review and submit the application."
+        }
+      ],
+      "offline": []
+    },
+    "faq": [
+      {
+        "question": "Who can apply for this scholarship?",
+        "answer": "Students with benchmark disabilities of 40% or more pursuing post-matric education in recognized institutions."
+      },
+      {
+        "question": "What is the maximum family income allowed?",
+        "answer": "The annual family income should not exceed \u20b92,50,000."
+      },
+      {
+        "question": "Can I receive another government scholarship along with this one?",
+        "answer": "No. Students already receiving another government scholarship or stipend are not eligible."
+      },
+      {
+        "question": "Is the scholarship available for Class 11 and Class 12 students?",
+        "answer": "Yes. Students studying Class 11 and Class 12 are eligible if they satisfy all conditions."
+      },
+      {
+        "question": "Is renewal allowed?",
+        "answer": "Yes. Renewal is subject to passing the previous academic year and fulfilling the eligibility conditions."
+      },
+      {
+        "question": "How is the scholarship amount paid?",
+        "answer": "The scholarship is transferred directly to the student's bank account through Direct Benefit Transfer (DBT)."
+      },
+      {
+        "question": "Can diploma and postgraduate students apply?",
+        "answer": "Yes. Eligible diploma, undergraduate and postgraduate students can apply."
+      },
+      {
+        "question": "Where can I apply?",
+        "answer": "Applications are submitted online through the National Scholarship Portal."
+      }
+    ],
+    "official_url": "https://disabilityaffairs.gov.in",
+    "application_url": "https://scholarships.gov.in",
+    "portal_name": "National Scholarship Portal (NSP)",
+    "priority_score": 8,
+    "title": "Post Matric Scholarship for Students with Disabilities"
+  },
+  {
     "id": "tn-postmatric-scholarship",
     "slug": "tn-postmatric-scholarship",
     "scheme_name": "Postmatric Scholarship",
@@ -5196,6 +8282,390 @@
     "title": "Pradhan Mantri Jan Dhan Yojana"
   },
   {
+    "id": "pradhan-mantri-jeevan-jyoti-bima-yojana",
+    "slug": "pradhan-mantri-jeevan-jyoti-bima-yojana",
+    "scheme_name": "Pradhan Mantri Jeevan Jyoti Bima Yojana",
+    "abbreviation": "PMJJBY",
+    "aliases": [
+      "PMJJBY",
+      "Pradhan Mantri Jeevan Jyoti Bima Yojana",
+      "Jeevan Jyoti Bima",
+      "Life Insurance Scheme",
+      "Jan Suraksha Insurance Scheme",
+      "PM Life Insurance Scheme"
+    ],
+    "scheme_under": "Jan Suraksha Schemes",
+    "description": "A Government-backed one-year renewable life insurance scheme providing life cover against death due to any reason.",
+    "overview": "Pradhan Mantri Jeevan Jyoti Bima Yojana (PMJJBY) is a one-year renewable life insurance scheme offered through participating banks and post offices and administered by LIC and other participating life insurance companies. It provides life insurance coverage of \u20b92 lakh for death due to any reason at an affordable annual premium.",
+    "ministry": "Ministry of Finance",
+    "department": "Department of Financial Services",
+    "scheme_type": "Central Government",
+    "status": "Active",
+    "launch_date": "2015-05-09",
+    "last_updated": "2026-06-26",
+    "category": [
+      "Insurance",
+      "Life Insurance",
+      "Social Security",
+      "Financial Inclusion"
+    ],
+    "tags": [
+      "PMJJBY",
+      "Life Insurance",
+      "Jan Suraksha",
+      "LIC",
+      "Bank Insurance",
+      "Social Security",
+      "Insurance Cover"
+    ],
+    "keywords": [
+      "pmjjby",
+      "pradhan mantri jeevan jyoti bima yojana",
+      "life insurance",
+      "jansuraksha",
+      "lic insurance",
+      "insurance scheme",
+      "death insurance",
+      "government insurance"
+    ],
+    "target_beneficiaries": [
+      "Adults",
+      "Bank Account Holders",
+      "Post Office Account Holders",
+      "Citizens"
+    ],
+    "gender": [
+      "All"
+    ],
+    "state": [
+      "All"
+    ],
+    "social_categories": [
+      "All"
+    ],
+    "education_levels": [
+      "All"
+    ],
+    "income_limit": null,
+    "age_min": 18,
+    "age_max": 50,
+    "minimum_marks_required": null,
+    "occupation_categories": [
+      "All"
+    ],
+    "coverage_amount": 200000,
+    "coverage_type": "Life Insurance",
+    "benefits": [
+      {
+        "title": "Life Insurance Cover",
+        "amount": 200000,
+        "description": "Provides life insurance cover of \u20b92,00,000 in case of death due to any reason."
+      },
+      {
+        "title": "Affordable Premium",
+        "amount": 436,
+        "description": "Annual premium of \u20b9436 auto-debited from the subscriber's bank or post office account."
+      },
+      {
+        "title": "Renewable Coverage",
+        "description": "Insurance cover is renewed every year subject to premium payment."
+      },
+      {
+        "title": "Death Due to Any Reason",
+        "description": "Covers natural as well as accidental death."
+      }
+    ],
+    "eligibility": [
+      "Applicant must be between 18 and 50 years of age.",
+      "Applicant must have an individual savings bank or post office account.",
+      "Applicant must provide consent for auto-debit of annual premium.",
+      "Applicant should enroll through a participating bank or post office."
+    ],
+    "renewal_conditions": [
+      "Annual premium must be auto-debited before the renewal date.",
+      "Coverage continues every year until age 55, subject to timely premium payment."
+    ],
+    "exclusions": [
+      "Persons above 50 years cannot newly enroll.",
+      "Only one PMJJBY account is permitted per individual.",
+      "Coverage terminates if premium is not paid."
+    ],
+    "documents_required": [
+      "Aadhaar Card",
+      "Bank or Post Office Account Details",
+      "Consent-cum-Declaration Form",
+      "Identity Proof",
+      "Nominee Details"
+    ],
+    "application_mode": "Online and Offline",
+    "application_process": {
+      "online": [
+        {
+          "step": 1,
+          "title": "Login to Net Banking",
+          "description": "Login to the participating bank's internet banking portal."
+        },
+        {
+          "step": 2,
+          "title": "Select PMJJBY",
+          "description": "Choose the PMJJBY enrollment option under insurance or social security schemes."
+        },
+        {
+          "step": 3,
+          "title": "Provide Consent",
+          "description": "Fill the consent form and authorize auto-debit of premium."
+        },
+        {
+          "step": 4,
+          "title": "Submit",
+          "description": "Submit the application and receive confirmation."
+        }
+      ],
+      "offline": [
+        {
+          "step": 1,
+          "title": "Download Application Form",
+          "description": "Download or collect the Consent-cum-Declaration Form from the participating bank or post office."
+        },
+        {
+          "step": 2,
+          "title": "Fill the Form",
+          "description": "Complete the application form and sign the declaration."
+        },
+        {
+          "step": 3,
+          "title": "Attach Documents",
+          "description": "Attach self-attested copies of required documents."
+        },
+        {
+          "step": 4,
+          "title": "Submit Application",
+          "description": "Submit the application at the bank or post office."
+        },
+        {
+          "step": 5,
+          "title": "Receive Insurance Certificate",
+          "description": "Receive the acknowledgement slip and certificate of insurance after successful enrollment."
+        }
+      ]
+    },
+    "faq": [
+      {
+        "question": "What is the insurance cover under PMJJBY?",
+        "answer": "The scheme provides life insurance cover of \u20b92 lakh for death due to any reason."
+      },
+      {
+        "question": "What is the annual premium?",
+        "answer": "The annual premium is \u20b9436 and is auto-debited from the bank or post office account."
+      },
+      {
+        "question": "Can NRIs join PMJJBY?",
+        "answer": "Yes, NRIs having eligible bank accounts in India can enroll subject to scheme conditions."
+      },
+      {
+        "question": "Is the scheme renewable?",
+        "answer": "Yes. The insurance is renewable every year by payment of the annual premium."
+      }
+    ],
+    "official_url": "https://www.jansuraksha.gov.in",
+    "application_url": "https://www.jansuraksha.gov.in",
+    "portal_name": "Jan Suraksha Portal",
+    "priority_score": 10,
+    "title": "Pradhan Mantri Jeevan Jyoti Bima Yojana"
+  },
+  {
+    "id": "pradhan-mantri-kaushal-vikas-yojana-4-stt",
+    "slug": "pradhan-mantri-kaushal-vikas-yojana-4-stt",
+    "scheme_name": "Pradhan Mantri Kaushal Vikas Yojana 4.0 - Short-Term Training",
+    "abbreviation": "PMKVY 4.0 STT",
+    "aliases": [
+      "PMKVY 4.0",
+      "Pradhan Mantri Kaushal Vikas Yojana",
+      "PM Kaushal Vikas Yojana Short Term Training",
+      "Skill India Short Term Training Scheme",
+      "PMKVY STT",
+      "Kaushal Vikas Yojana 4.0"
+    ],
+    "scheme_under": "Ministry of Skill Development and Entrepreneurship (MSDE), Government of India",
+    "description": "A government skill development scheme under Skill India that provides short-term, industry-relevant, NSQF-aligned training with on-the-job training, certification, and placement support to improve employability of Indian youth.",
+    "overview": "Pradhan Mantri Kaushal Vikas Yojana 4.0 - Short-Term Training (PMKVY 4.0 STT) is a flagship initiative of the Ministry of Skill Development and Entrepreneurship aimed at providing free skill training to Indian youth, including school dropouts, unemployed individuals, and those seeking upskilling or reskilling. The scheme offers 300\u2013600 hours of training, on-the-job training, certification, insurance coverage, and post-training placement support through Skill India Digital and affiliated training centres.",
+    "ministry": "Ministry of Skill Development and Entrepreneurship",
+    "department": "National Skill Development Corporation (NSDC)",
+    "scheme_type": "Central Government",
+    "status": "Active",
+    "launch_date": "",
+    "last_updated": "2026-06-24",
+    "category": [
+      "Skill Development",
+      "Employment",
+      "Training",
+      "Youth Development"
+    ],
+    "tags": [
+      "PMKVY",
+      "Skill India",
+      "NSQF Training",
+      "Short Term Training",
+      "OJT",
+      "Certification",
+      "Youth Skill Scheme",
+      "Unemployed Training"
+    ],
+    "keywords": [
+      "pmkvy 4.0",
+      "skill india training",
+      "short term skill training india",
+      "nsqf training scheme",
+      "government skill course",
+      "job oriented training scheme",
+      "kaushal vikas yojana stt"
+    ],
+    "target_beneficiaries": [
+      "Indian Youth",
+      "Unemployed Youth",
+      "School Dropouts",
+      "College Dropouts",
+      "Skill Seekers",
+      "Reskilling Candidates",
+      "Upskilling Candidates"
+    ],
+    "gender": [
+      "All"
+    ],
+    "state": [
+      "All"
+    ],
+    "social_categories": [
+      "All"
+    ],
+    "education_levels": [
+      "Dropout",
+      "10th Pass",
+      "12th Pass",
+      "Graduate"
+    ],
+    "income_limit": null,
+    "age_min": 15,
+    "age_max": 45,
+    "minimum_marks_required": null,
+    "occupation_categories": [
+      "Unemployed",
+      "Student",
+      "Job Seeker"
+    ],
+    "benefits": [
+      {
+        "title": "Free Skill Training",
+        "amount": null,
+        "description": "Provides 300\u2013600 hours of NSQF-aligned industry-relevant training across multiple job roles."
+      },
+      {
+        "title": "On-the-Job Training (OJT)",
+        "amount": null,
+        "description": "Includes practical industry exposure as part of the training program."
+      },
+      {
+        "title": "Certification",
+        "amount": null,
+        "description": "NSQF-aligned graded certification issued digitally via DigiLocker after successful assessment."
+      },
+      {
+        "title": "Financial Support & Allowances",
+        "amount": 9540,
+        "description": "Average per-candidate training cost support including training, assessment, and scheme components."
+      },
+      {
+        "title": "Insurance Coverage",
+        "amount": null,
+        "description": "One-year accidental insurance coverage provided to certified candidates."
+      },
+      {
+        "title": "Post-Training Support",
+        "amount": null,
+        "description": "Job linkage, apprenticeship opportunities, and career tracking support for one year after certification."
+      }
+    ],
+    "eligibility": [
+      "Applicant must be an Indian citizen.",
+      "Applicant must be between 15 and 45 years of age.",
+      "Applicant must have a valid Aadhaar card.",
+      "Applicant may be a school/college dropout, unemployed youth, or seeking reskilling/upskilling.",
+      "Applicant must meet job-role specific eligibility criteria defined in the course.",
+      "Applicant should not be previously certified in the same job role under PMKVY."
+    ],
+    "renewal_conditions": [
+      "Candidates may enroll up to two times in the same sector only for higher NSQF-level job roles with a mandatory gap of 6 months between certifications."
+    ],
+    "exclusions": [
+      "Non-Indian citizens are not eligible.",
+      "Candidates without valid Aadhaar are not eligible.",
+      "Candidates already trained in the same job role are not eligible for re-enrollment.",
+      "Repeated enrollment in the same job role is not permitted."
+    ],
+    "documents_required": [
+      "Aadhaar Card (for eKYC and OTP verification)"
+    ],
+    "application_mode": "Online",
+    "application_process": {
+      "online": [
+        {
+          "step": 1,
+          "title": "Register on Skill India Digital",
+          "description": "Create a profile on the Skill India Digital platform using Aadhaar-based eKYC verification."
+        },
+        {
+          "step": 2,
+          "title": "Complete Candidate Profiling",
+          "description": "Fill in personal details and auto-fetch data from e-Shram and NCS portals if available."
+        },
+        {
+          "step": 3,
+          "title": "Course Selection",
+          "description": "Select suitable training course and nearest training center based on availability and rating."
+        },
+        {
+          "step": 4,
+          "title": "Enroll in Training",
+          "description": "Confirm enrollment and receive training schedule and program details."
+        },
+        {
+          "step": 5,
+          "title": "Complete Training & Assessment",
+          "description": "Attend training, complete OJT, and appear for assessment by NCVET-approved agencies."
+        },
+        {
+          "step": 6,
+          "title": "Certification",
+          "description": "Receive graded digital certificate via DigiLocker and Skill India Digital profile after passing assessment."
+        }
+      ],
+      "offline": []
+    },
+    "faq": [
+      {
+        "question": "What is PMKVY 4.0 Short-Term Training?",
+        "answer": "It is a government skill training program that provides free industry-relevant training with certification and placement support."
+      },
+      {
+        "question": "Who can apply?",
+        "answer": "Indian youth aged 15\u201345 years including unemployed individuals, dropouts, and reskilling candidates."
+      },
+      {
+        "question": "Is training free?",
+        "answer": "Yes, the training under PMKVY is provided free of cost."
+      },
+      {
+        "question": "Do I get a certificate?",
+        "answer": "Yes, candidates receive a graded NSQF-aligned digital certificate after assessment."
+      }
+    ],
+    "official_url": "https://www.skillindia.gov.in/",
+    "application_url": "https://www.skillindiadigital.gov.in/",
+    "portal_name": "Skill India Digital",
+    "priority_score": 10,
+    "title": "Pradhan Mantri Kaushal Vikas Yojana 4.0 - Short-Term Training"
+  },
+  {
     "id": "pradhan-mantri-kisan-maandhan-yojana",
     "slug": "pradhan-mantri-kisan-maandhan-yojana",
     "scheme_name": "Pradhan Mantri Kisan Maandhan Yojana",
@@ -5396,6 +8866,160 @@
     "title": "Pradhan Mantri Kisan Maandhan Yojana"
   },
   {
+    "id": "pradhan-mantri-national-dialysis-programme",
+    "slug": "pradhan-mantri-national-dialysis-programme",
+    "scheme_name": "Pradhan Mantri National Dialysis Programme",
+    "abbreviation": "PMNDP",
+    "aliases": [
+      "National Dialysis Programme",
+      "Free Dialysis Scheme India",
+      "PM Dialysis Scheme",
+      "Government Dialysis Program",
+      "NHM Dialysis Initiative"
+    ],
+    "scheme_under": "Ministry of Health and Family Welfare, Government of India",
+    "description": "A government health initiative providing free or subsidized dialysis treatment for patients suffering from chronic kidney disease, implemented under the National Health Mission.",
+    "overview": "Pradhan Mantri National Dialysis Programme (PMNDP) is a centrally supported initiative under the National Health Mission aimed at providing dialysis services in public healthcare facilities. The scheme reduces out-of-pocket expenditure for patients with chronic kidney failure by ensuring free dialysis for eligible poor patients and subsidized care for others through government hospitals.",
+    "ministry": "Ministry of Health and Family Welfare",
+    "department": "",
+    "scheme_type": "Central Government",
+    "status": "Active",
+    "launch_date": "2016-04-07",
+    "last_updated": "2026-06-24",
+    "category": [
+      "Health",
+      "Medical Treatment",
+      "Chronic Disease Support",
+      "Public Healthcare"
+    ],
+    "tags": [
+      "Dialysis",
+      "Kidney Disease",
+      "NHM",
+      "Free Treatment",
+      "Hospital Care",
+      "PMNDP"
+    ],
+    "keywords": [
+      "dialysis scheme india",
+      "free dialysis government hospital",
+      "pm dialysis programme",
+      "kidney treatment nhm",
+      "national dialysis program india"
+    ],
+    "target_beneficiaries": [
+      "Patients with Chronic Kidney Disease",
+      "End Stage Renal Disease Patients",
+      "BPL Families",
+      "Low Income Patients"
+    ],
+    "gender": [
+      "All"
+    ],
+    "state": [
+      "All"
+    ],
+    "social_categories": [
+      "All"
+    ],
+    "education_levels": [
+      "All"
+    ],
+    "income_limit": null,
+    "age_min": null,
+    "age_max": null,
+    "minimum_marks_required": null,
+    "occupation_categories": [
+      "Patients",
+      "General Public"
+    ],
+    "benefits": [
+      {
+        "title": "Free Dialysis for BPL Patients",
+        "amount": null,
+        "description": "Provides fully free dialysis treatment for eligible Below Poverty Line patients in government hospitals."
+      },
+      {
+        "title": "Subsidized Dialysis for Non-BPL Patients",
+        "amount": null,
+        "description": "Offers dialysis at reduced cost in public healthcare facilities for non-BPL patients."
+      },
+      {
+        "title": "Hemodialysis Services",
+        "amount": null,
+        "description": "Hospital-based blood filtration treatment for kidney failure patients."
+      },
+      {
+        "title": "Peritoneal Dialysis Support",
+        "amount": null,
+        "description": "Home-based dialysis option available in select cases as per hospital and state guidelines."
+      }
+    ],
+    "eligibility": [
+      "Applicant must be diagnosed with chronic kidney disease requiring dialysis.",
+      "Eligibility for free treatment depends on BPL status and state health policy.",
+      "Patient must be registered at a government hospital or designated dialysis center.",
+      "Medical recommendation from a qualified doctor is required."
+    ],
+    "renewal_conditions": [],
+    "exclusions": [
+      "Patients not diagnosed with kidney failure requiring dialysis are not eligible.",
+      "Eligibility for free treatment may not apply to non-BPL patients depending on state rules."
+    ],
+    "documents_required": [
+      "Aadhaar Card",
+      "Income Certificate (for BPL category)",
+      "Doctor Prescription / ESRD Diagnosis Report",
+      "Hospital Registration Card",
+      "Identity Proof"
+    ],
+    "application_mode": "Offline",
+    "application_process": {
+      "online": [],
+      "offline": [
+        {
+          "step": 1,
+          "title": "Visit Government Hospital",
+          "description": "Go to a government hospital with a dialysis unit or nephrology department."
+        },
+        {
+          "step": 2,
+          "title": "Medical Evaluation",
+          "description": "Get evaluated by a doctor and confirm diagnosis of kidney failure requiring dialysis."
+        },
+        {
+          "step": 3,
+          "title": "Registration",
+          "description": "Register the patient at the dialysis unit with required documents."
+        },
+        {
+          "step": 4,
+          "title": "Treatment Allocation",
+          "description": "Patient is assigned dialysis schedule based on medical priority and availability."
+        }
+      ]
+    },
+    "faq": [
+      {
+        "question": "Is dialysis free under PMNDP?",
+        "answer": "Yes, free dialysis is provided for eligible BPL patients in government hospitals."
+      },
+      {
+        "question": "What treatment is covered?",
+        "answer": "Hemodialysis is the primary treatment, with peritoneal dialysis available in select cases."
+      },
+      {
+        "question": "Where can I get treatment?",
+        "answer": "At designated government hospitals and dialysis centers under the National Health Mission."
+      }
+    ],
+    "official_url": "https://nhm.gov.in/",
+    "application_url": "",
+    "portal_name": "National Health Mission (NHM)",
+    "priority_score": 9,
+    "title": "Pradhan Mantri National Dialysis Programme"
+  },
+  {
     "id": "pradhan-mantri-shram-yogi-maan-dhan",
     "slug": "pradhan-mantri-shram-yogi-maan-dhan",
     "scheme_name": "Pradhan Mantri Shram Yogi Maan-dhan",
@@ -5568,6 +9192,126 @@
     "portal_name": "Maandhan Portal",
     "priority_score": 9,
     "title": "Pradhan Mantri Shram Yogi Maan-dhan"
+  },
+  {
+    "id": "pradhan-mantri-suraksha-bima-yojana",
+    "slug": "pradhan-mantri-suraksha-bima-yojana",
+    "scheme_name": "Pradhan Mantri Suraksha Bima Yojana",
+    "abbreviation": "PMSBY",
+    "aliases": [
+      "PM Suraksha Bima Yojana",
+      "Accident Insurance Scheme",
+      "PMSBY"
+    ],
+    "category": [
+      "Insurance",
+      "Accident Insurance",
+      "Social Security",
+      "Financial Inclusion"
+    ],
+    "tags": [
+      "Accident Insurance",
+      "Bank Account Holders",
+      "Death Insurance",
+      "Disability Insurance",
+      "Social Security"
+    ],
+    "ministry": "Ministry of Finance",
+    "department": "Department of Financial Services",
+    "implementing_agency": "Participating Banks, Post Offices and General Insurance Companies",
+    "description": "Pradhan Mantri Suraksha Bima Yojana (PMSBY) is a Government of India accident insurance scheme providing accidental death and disability cover to eligible bank or post office account holders. The scheme offers one-year renewable coverage at a nominal annual premium through auto-debit from the subscriber's account.",
+    "benefits": [
+      {
+        "type": "Accidental Death",
+        "amount": "\u20b92,00,000"
+      },
+      {
+        "type": "Total Permanent Disability",
+        "amount": "\u20b92,00,000"
+      },
+      {
+        "type": "Partial Permanent Disability",
+        "amount": "\u20b91,00,000"
+      }
+    ],
+    "eligibility": {
+      "citizenship": [
+        "Indian Citizens",
+        "NRIs having eligible bank accounts (subject to scheme conditions)"
+      ],
+      "age": {
+        "min": 18,
+        "max": 70
+      },
+      "gender": "All",
+      "income_limit": null,
+      "occupation": "All",
+      "bank_account_required": true,
+      "other_conditions": [
+        "Must have an individual savings bank or post office account.",
+        "Must provide consent for annual auto-debit of premium.",
+        "Only one insurance cover is allowed even if multiple accounts exist."
+      ]
+    },
+    "exclusions": [
+      "Insurance cover terminates on attaining 70 years of age.",
+      "Cover terminates if the bank/post office account is closed.",
+      "Cover lapses if there is insufficient balance for premium auto-debit.",
+      "If enrolled through multiple bank accounts, insurance benefit is restricted to one cover of \u20b92 lakh."
+    ],
+    "application_process": {
+      "mode": [
+        "Online",
+        "Offline"
+      ],
+      "steps": [
+        "Visit the nearest participating bank or post office OR download the enrolment form from the Jan Suraksha website.",
+        "Fill in the enrolment/consent form.",
+        "Submit the signed form to the bank/post office along with required details.",
+        "Alternatively, enroll through your bank's internet banking/mobile banking facility where available.",
+        "Provide consent for annual auto-debit of premium.",
+        "Receive the Acknowledgement Slip-cum-Certificate of Insurance."
+      ]
+    },
+    "documents_required": [
+      "Aadhaar Card",
+      "Bank/Post Office Savings Account",
+      "Completed Consent-cum-Declaration Form",
+      "Mobile Number",
+      "Identity Proof (if required by bank)",
+      "Nominee Details"
+    ],
+    "financial_details": {
+      "annual_premium": "\u20b920 per year",
+      "payment_mode": "Auto debit from savings bank/post office account",
+      "coverage_period": "1 June to 31 May (renewable annually)"
+    },
+    "features": [
+      "Government-backed accident insurance scheme.",
+      "Renewable every year.",
+      "Low annual premium.",
+      "Accidental death coverage.",
+      "Permanent disability coverage.",
+      "Direct claim settlement through insurance company.",
+      "Available through banks and post offices."
+    ],
+    "faq_keywords": [
+      "Premium payment",
+      "Eligibility",
+      "Claim process",
+      "Death claim",
+      "Disability claim",
+      "Multiple bank accounts",
+      "Coverage period",
+      "Natural calamities",
+      "NRI eligibility",
+      "Rejoining scheme"
+    ],
+    "status": "Active",
+    "dbt": false,
+    "official_portal": "https://jansuraksha.gov.in/",
+    "application_link": "https://jansuraksha.gov.in/Forms-PMSBY.aspx",
+    "title": "Pradhan Mantri Suraksha Bima Yojana"
   },
   {
     "id": "pradhan-mantri-bhartiya-janaushadhi-pariyojana",
@@ -6388,6 +10132,680 @@
     "title": "Pre-Matric Scholarship Scheme"
   },
   {
+    "id": "prime-ministers-fellowship-doctoral-research",
+    "slug": "prime-ministers-fellowship-doctoral-research",
+    "scheme_name": "Prime Minister's Fellowship for Doctoral Research",
+    "abbreviation": "PMFDR",
+    "aliases": [
+      "Prime Minister Fellowship",
+      "PM Fellowship",
+      "PM Doctoral Fellowship",
+      "Prime Minister's Fellowship Scheme",
+      "SERB PM Fellowship",
+      "PM Fellowship for PhD",
+      "Doctoral Research Fellowship"
+    ],
+    "scheme_under": "Science and Engineering Research Board (SERB)",
+    "description": "A fellowship scheme supporting industry-relevant doctoral research by providing enhanced financial assistance to full-time PhD scholars through collaboration between academia and industry.",
+    "overview": "The Prime Minister's Fellowship for Doctoral Research is an initiative of the Science and Engineering Research Board (SERB) under the Department of Science & Technology. It promotes collaborative research between academia and industry by providing enhanced fellowship support to full-time PhD scholars pursuing innovative research with industrial relevance. The fellowship is implemented by FICCI on behalf of SERB.",
+    "ministry": "Ministry of Science and Technology",
+    "department": "Department of Science and Technology (DST), Science and Engineering Research Board (SERB)",
+    "scheme_type": "Central Government",
+    "status": "Active",
+    "launch_date": "",
+    "last_updated": "2026-06-26",
+    "category": [
+      "Education",
+      "Research",
+      "Fellowship",
+      "Higher Education",
+      "Innovation"
+    ],
+    "tags": [
+      "PhD",
+      "Research",
+      "Industry Collaboration",
+      "SERB",
+      "DST",
+      "FICCI",
+      "Doctoral Fellowship",
+      "Innovation"
+    ],
+    "keywords": [
+      "pm fellowship",
+      "prime minister fellowship",
+      "doctoral fellowship",
+      "phd scholarship",
+      "research fellowship",
+      "serb fellowship",
+      "dst fellowship",
+      "industry phd",
+      "ficci fellowship"
+    ],
+    "target_beneficiaries": [
+      "Full-Time PhD Scholars",
+      "Research Students",
+      "Young Researchers"
+    ],
+    "gender": [
+      "All"
+    ],
+    "state": [
+      "All"
+    ],
+    "social_categories": [
+      "All"
+    ],
+    "education_levels": [
+      "PhD"
+    ],
+    "income_limit": null,
+    "age_min": null,
+    "age_max": null,
+    "minimum_marks_required": null,
+    "occupation_categories": [
+      "Research Scholar",
+      "PhD Student"
+    ],
+    "benefits": [
+      {
+        "title": "Enhanced Fellowship",
+        "description": "Selected scholars receive double the standard JRF/SRF fellowship amount."
+      },
+      {
+        "title": "Industry Funding",
+        "description": "Half of the fellowship amount is contributed by the Government and half by the industry partner."
+      },
+      {
+        "title": "Duration",
+        "description": "Financial assistance is provided for a maximum period of four years."
+      },
+      {
+        "title": "Industry Exposure",
+        "description": "Scholars receive mentorship and practical industry experience through the partner company."
+      },
+      {
+        "title": "Annual Intake",
+        "description": "Up to 100 new fellowships are awarded every year."
+      }
+    ],
+    "eligibility": [
+      "Applicant must be an Indian citizen.",
+      "Must be a full-time PhD scholar in a recognized Indian university, institute or research laboratory.",
+      "Application must be submitted within 14 months of PhD admission or registration, whichever is earlier.",
+      "Must have a valid industry partner willing to financially support the research.",
+      "Research topic must be innovative, industry-relevant and commercially applicable.",
+      "Applicant should be willing to work with the industry partner during the project period.",
+      "Applicant should not be receiving any other fellowship after selection."
+    ],
+    "renewal_conditions": [
+      "Fellowship continues subject to satisfactory academic and research progress.",
+      "Industry collaboration must remain active throughout the fellowship period."
+    ],
+    "exclusions": [
+      "Applicants without an industry partner.",
+      "Applicants registered for PhD more than 14 months before application.",
+      "Part-time PhD scholars.",
+      "Applicants receiving another fellowship after selection."
+    ],
+    "documents_required": [
+      "Recent Passport Size Photograph",
+      "PhD Enrollment Certificate",
+      "PhD Registration Certificate",
+      "10th Certificate",
+      "12th Certificate",
+      "Graduation Certificate",
+      "Post Graduation Certificate",
+      "Other Degree or Diploma Certificates (if applicable)",
+      "Profile of Host Institute",
+      "Bio-data of PhD Supervisor",
+      "Profile of Industry Partner",
+      "Bio-data of Industry Mentor",
+      "Institute Undertaking",
+      "Industry Undertaking",
+      "Industry Letter on Company Letterhead",
+      "Research Synopsis",
+      "Publication List",
+      "Any Other Supporting Documents"
+    ],
+    "application_mode": "Online",
+    "application_process": {
+      "online": [
+        {
+          "step": 1,
+          "title": "Student Registration",
+          "description": "Register on the Prime Minister Fellowship portal."
+        },
+        {
+          "step": 2,
+          "title": "Download Guidelines",
+          "description": "Download the proposal guidelines and document checklist."
+        },
+        {
+          "step": 3,
+          "title": "Identify Industry Partner",
+          "description": "Finalize an eligible industry partner for the research project."
+        },
+        {
+          "step": 4,
+          "title": "Collect Documents",
+          "description": "Obtain all required certificates, undertakings and research documents."
+        },
+        {
+          "step": 5,
+          "title": "Complete Application",
+          "description": "Fill the online application form and upload all required documents."
+        },
+        {
+          "step": 6,
+          "title": "Submit Application",
+          "description": "Submit the application online. No physical copy is required."
+        }
+      ],
+      "offline": []
+    },
+    "faq": [
+      {
+        "question": "Who implements the fellowship?",
+        "answer": "The fellowship is implemented by FICCI on behalf of SERB under the Department of Science and Technology."
+      },
+      {
+        "question": "What is the maximum duration of the fellowship?",
+        "answer": "The fellowship is awarded for a maximum period of four years."
+      },
+      {
+        "question": "Is an industry partner mandatory?",
+        "answer": "Yes. Every applicant must have an eligible industry partner supporting the research."
+      },
+      {
+        "question": "Can I receive another fellowship simultaneously?",
+        "answer": "No. Selected candidates cannot receive another fellowship during the fellowship period."
+      },
+      {
+        "question": "How many fellowships are awarded annually?",
+        "answer": "Up to 100 new fellowships are awarded every year."
+      }
+    ],
+    "official_url": "https://www.primeministerfellowshipscheme.in",
+    "application_url": "https://www.primeministerfellowshipscheme.in",
+    "portal_name": "Prime Minister Fellowship Portal",
+    "priority_score": 7,
+    "title": "Prime Minister's Fellowship for Doctoral Research"
+  },
+  {
+    "scheme_id": "ramp-dnhdd-energy-water-audit-reimbursement",
+    "scheme_name": "RAMP Interventions: Reimbursement of Energy and Water Audit Fees",
+    "state_ut": "Dadra & Nagar Haveli and Daman & Diu",
+    "ministry": "Ministry of Micro, Small and Medium Enterprises (MSME), Government of India",
+    "implementing_agency": "Department of Industries, UT Administration of Dadra & Nagar Haveli and Daman & Diu",
+    "scheme_type": "World Bank assisted RAMP programme intervention",
+    "launch_context": "Raising and Accelerating MSME Performance (RAMP) Scheme",
+    "category": [
+      "MSME Support",
+      "Audit Reimbursement",
+      "Energy Efficiency",
+      "Water Conservation",
+      "Sustainability",
+      "Industrial Development"
+    ],
+    "description": "This intervention under the RAMP scheme supports MSMEs in Dadra & Nagar Haveli and Daman & Diu by reimbursing the cost of Energy and Water Audits conducted by recognized agencies. The initiative promotes resource efficiency, cost savings, and sustainability among MSMEs by encouraging scientific assessment of energy and water usage.",
+    "benefits": {
+      "financial_assistance": {
+        "max_reimbursement": "\u20b91,00,000 per MSME",
+        "coverage": "Actual audit cost or \u20b91 lakh whichever is lower",
+        "eligible_audits": [
+          "Energy Audit",
+          "Water Audit"
+        ]
+      },
+      "target_coverage": {
+        "energy_audits": "300 MSMEs",
+        "water_audits": "100 MSMEs"
+      },
+      "conditions": [
+        "Reimbursement only after submission of audit report",
+        "Audit must be conducted by certified/recognized agency",
+        "Payment proof to auditor is mandatory",
+        "Audit must include professional recommendations"
+      ]
+    },
+    "eligibility": {
+      "location_requirement": "MSME must operate in UT of Dadra & Nagar Haveli and Daman & Diu",
+      "registration_requirement": "Must be Udyam registered",
+      "sector": [
+        "Manufacturing MSMEs",
+        "Service MSMEs"
+      ],
+      "other_conditions": [
+        "Must have commenced commercial operations",
+        "Must meet MSME classification norms",
+        "Subject to scheme-specific duration criteria"
+      ]
+    },
+    "application_process": {
+      "mode": "Online",
+      "portal": "http://swp.dddgov.in",
+      "steps": [
+        "Visit official SWP portal",
+        "Fill application form (Annexure I)",
+        "Upload required documents (Annexure II)",
+        "Submit application to DIC (District Industries Centre)",
+        "Verification by UT RAMP Programme Committee (UTRPC)",
+        "Sanction by DIC",
+        "Reimbursement transferred via RTGS/NEFT",
+        "Processing within 90 days (subject to completeness)",
+        "First-come-first-served basis subject to funds"
+      ]
+    },
+    "documents_required": [
+      "Udyam Registration Certificate",
+      "PAN Card of enterprise",
+      "GST Registration Certificate",
+      "Energy Audit Report or Water Audit Report",
+      "Auditor certification documents",
+      "Audit invoice/bill",
+      "Payment proof to auditor",
+      "Cancelled cheque for RTGS/NEFT",
+      "Annexure III undertaking on stamp paper",
+      "CA certified bills"
+    ],
+    "audit_requirements": {
+      "must_be_certified": true,
+      "audit_types": [
+        "Energy Audit",
+        "Water Audit"
+      ],
+      "mandatory_proof": [
+        "Audit report",
+        "Payment receipt",
+        "Auditor certification"
+      ]
+    },
+    "features": [
+      "Promotes MSME sustainability",
+      "Encourages energy efficiency",
+      "Supports water conservation",
+      "Reimbursement-based subsidy",
+      "World Bank assisted RAMP reform program"
+    ],
+    "limitations": [
+      "Only MSMEs in DNH&DD eligible",
+      "Reimbursement capped at \u20b91 lakh",
+      "Only certified audits accepted",
+      "Subject to fund availability",
+      "First-come-first-served processing"
+    ],
+    "faq": [
+      "What is the objective of the scheme?",
+      "Who is eligible for reimbursement?",
+      "What types of audits are covered?",
+      "What is the maximum subsidy?",
+      "How is the payment released?"
+    ],
+    "sources": [
+      "RAMP Scheme Guidelines (MSME Ministry)",
+      "UT Administration of DNH & DD Official Portal"
+    ],
+    "last_updated": "2026-06-24",
+    "id": "ramp-dnhdd-energy-water-audit-reimbursement-msmese",
+    "title": "RAMP Interventions: Reimbursement of Energy and Water Audit Fees",
+    "slug": "ramp-dnhdd-energy-water-audit-reimbursement-msmese"
+  },
+  {
+    "id": "rashtriya-vayoshri-yojana",
+    "slug": "rashtriya-vayoshri-yojana",
+    "scheme_name": "Rashtriya Vayoshri Yojana",
+    "abbreviation": "RVY",
+    "aliases": [
+      "RVY",
+      "Senior Citizen Assistive Device Scheme",
+      "Elderly Assistive Devices Scheme",
+      "Rashtriya Vayoshri Scheme",
+      "Vayoshri Yojana"
+    ],
+    "scheme_under": "Department of Social Justice and Empowerment",
+    "description": "A Central Government scheme providing free assistive living devices to eligible senior citizens suffering from age-related disabilities.",
+    "overview": "Rashtriya Vayoshri Yojana (RVY) was launched on 1 April 2017 to provide physical aids and assisted-living devices free of cost to senior citizens belonging to economically weaker families. The scheme is fully funded through the Senior Citizens' Welfare Fund and implemented by ALIMCO.",
+    "ministry": "Ministry of Social Justice and Empowerment",
+    "department": "Department of Social Justice and Empowerment",
+    "scheme_type": "Central Government",
+    "status": "Active",
+    "launch_date": "2017-04-01",
+    "last_updated": "2026-06-26",
+    "category": [
+      "Healthcare",
+      "Senior Citizens",
+      "Assistive Devices",
+      "Social Welfare"
+    ],
+    "tags": [
+      "Senior Citizen",
+      "Elderly",
+      "Wheelchair",
+      "Walking Stick",
+      "Hearing Aid",
+      "Dentures",
+      "ALIMCO",
+      "Healthcare"
+    ],
+    "keywords": [
+      "rashtriya vayoshri yojana",
+      "rvy",
+      "elderly scheme",
+      "senior citizen scheme",
+      "assistive devices",
+      "hearing aid",
+      "wheelchair",
+      "walking stick",
+      "alimco",
+      "old age scheme"
+    ],
+    "target_beneficiaries": [
+      "Senior Citizens",
+      "Economically Weaker Elderly",
+      "Persons with Age Related Disabilities"
+    ],
+    "gender": [
+      "All"
+    ],
+    "state": [
+      "All"
+    ],
+    "social_categories": [
+      "All"
+    ],
+    "education_levels": [
+      "Not Applicable"
+    ],
+    "income_limit": 15000,
+    "age_min": 60,
+    "age_max": null,
+    "minimum_marks_required": null,
+    "occupation_categories": [
+      "Retired",
+      "Senior Citizens",
+      "All"
+    ],
+    "benefits": [
+      {
+        "title": "Free Assistive Devices",
+        "description": "Provides assistive devices free of cost based on medical assessment."
+      },
+      {
+        "title": "Mobility Aids",
+        "description": "Walking sticks, walkers, wheelchairs, crutches and other mobility devices."
+      },
+      {
+        "title": "Sensory Aids",
+        "description": "Hearing aids and spectacles for eligible beneficiaries."
+      },
+      {
+        "title": "Body Support Devices",
+        "description": "Dentures, cervical collars, spinal braces, lumbar belts and similar appliances."
+      },
+      {
+        "title": "Free Maintenance",
+        "description": "One year free maintenance for distributed devices."
+      },
+      {
+        "title": "Doorstep Delivery",
+        "description": "Beneficiaries aged 80 years and above may receive doorstep delivery of devices."
+      }
+    ],
+    "eligibility": [
+      "Applicant must be an Indian citizen.",
+      "Must be 60 years of age or above.",
+      "Must belong to a BPL family or have monthly income up to \u20b915,000.",
+      "Must suffer from age-related disability or infirmity requiring assistive devices.",
+      "Medical assessment by authorized government medical authorities is mandatory."
+    ],
+    "renewal_conditions": [
+      "Fresh assessment may be required before replacement of assistive devices.",
+      "Replacement is subject to government guidelines."
+    ],
+    "exclusions": [
+      "Applicants below 60 years of age.",
+      "Applicants with monthly income above \u20b915,000.",
+      "Applicants without certified age-related disability.",
+      "Applicants not meeting economic eligibility criteria."
+    ],
+    "documents_required": [
+      "Aadhaar Card",
+      "Age Proof",
+      "Income Certificate or BPL Certificate",
+      "Medical Certificate",
+      "Recent Passport Size Photograph",
+      "Address Proof",
+      "Mobile Number"
+    ],
+    "application_mode": "Offline",
+    "application_process": {
+      "online": [],
+      "offline": [
+        {
+          "step": 1,
+          "title": "Identification",
+          "description": "Eligible beneficiaries are identified by district authorities."
+        },
+        {
+          "step": 2,
+          "title": "Assessment Camp",
+          "description": "Attend ALIMCO assessment camp for medical evaluation."
+        },
+        {
+          "step": 3,
+          "title": "Document Verification",
+          "description": "Submit required identity, income and medical documents."
+        },
+        {
+          "step": 4,
+          "title": "Device Recommendation",
+          "description": "Medical experts recommend suitable assistive devices."
+        },
+        {
+          "step": 5,
+          "title": "Distribution Camp",
+          "description": "Receive assistive devices free of cost at the distribution camp."
+        }
+      ]
+    },
+    "faq": [
+      {
+        "question": "Who implements Rashtriya Vayoshri Yojana?",
+        "answer": "The scheme is implemented by Artificial Limbs Manufacturing Corporation of India (ALIMCO)."
+      },
+      {
+        "question": "Who is eligible for the scheme?",
+        "answer": "Senior citizens aged 60 years or above belonging to BPL families or with monthly income up to \u20b915,000."
+      },
+      {
+        "question": "Are the assistive devices free?",
+        "answer": "Yes. All approved devices are provided completely free of cost."
+      },
+      {
+        "question": "Is there any maintenance support?",
+        "answer": "Yes. One year of free maintenance is provided for distributed devices."
+      },
+      {
+        "question": "What types of devices are covered?",
+        "answer": "Wheelchairs, walkers, walking sticks, hearing aids, dentures, spectacles, braces and other age-related assistive devices."
+      }
+    ],
+    "official_url": "https://socialjustice.gov.in",
+    "application_url": "",
+    "portal_name": "Department of Social Justice and Empowerment",
+    "priority_score": 8,
+    "title": "Rashtriya Vayoshri Yojana"
+  },
+  {
+    "id": "rkv-soil-health-card-scheme",
+    "slug": "rkv-soil-health-card-scheme",
+    "scheme_name": "RKVY Soil Health and Fertility - Soil Health Card Scheme",
+    "abbreviation": "SHC",
+    "aliases": [
+      "Soil Health Card Scheme",
+      "Soil Health Card Yojana",
+      "RKVY Soil Health Card",
+      "Soil Testing Scheme India",
+      "Farm Soil Testing Scheme",
+      "Soil Fertility Card Scheme"
+    ],
+    "scheme_under": "Ministry of Agriculture and Farmers Welfare, Government of India",
+    "description": "A government scheme that provides Soil Health Cards to farmers based on scientific soil testing to help improve soil fertility and optimize fertilizer usage.",
+    "overview": "The RKVY Soil Health and Fertility - Soil Health Card Scheme aims to promote sustainable agriculture by providing farmers with detailed soil analysis reports. The Soil Health Card contains information on 12 key soil parameters and provides customized fertilizer and nutrient recommendations to improve crop productivity while reducing input costs. The scheme also strengthens soil testing infrastructure and awareness among farmers.",
+    "ministry": "Ministry of Agriculture and Farmers Welfare",
+    "department": "",
+    "scheme_type": "Central Government",
+    "status": "Active",
+    "launch_date": "",
+    "last_updated": "2026-06-24",
+    "category": [
+      "Agriculture",
+      "Soil Health",
+      "Farmer Welfare",
+      "Sustainable Farming",
+      "Crop Management"
+    ],
+    "tags": [
+      "Soil Testing",
+      "Soil Health Card",
+      "Fertilizer Optimization",
+      "RKVY",
+      "Agriculture Scheme",
+      "Farmer Support"
+    ],
+    "keywords": [
+      "soil health card scheme",
+      "soil testing india",
+      "rkv soil fertility scheme",
+      "farmer soil report",
+      "fertilizer recommendation soil test",
+      "agriculture soil analysis"
+    ],
+    "target_beneficiaries": [
+      "Farmers",
+      "Agricultural Land Owners"
+    ],
+    "gender": [
+      "All"
+    ],
+    "state": [
+      "All"
+    ],
+    "social_categories": [
+      "All"
+    ],
+    "education_levels": [
+      "All"
+    ],
+    "income_limit": null,
+    "age_min": null,
+    "age_max": null,
+    "minimum_marks_required": null,
+    "occupation_categories": [
+      "Farmer",
+      "Agriculture Worker"
+    ],
+    "benefits": [
+      {
+        "title": "Soil Health Card",
+        "amount": null,
+        "description": "Provides farmers with a Soil Health Card containing detailed soil analysis of 12 key parameters."
+      },
+      {
+        "title": "Soil Testing and Analysis",
+        "amount": null,
+        "description": "Provides soil testing services to assess nutrient levels and soil properties."
+      },
+      {
+        "title": "Fertilizer Recommendations",
+        "amount": null,
+        "description": "Provides customized fertilizer and nutrient recommendations based on soil test results."
+      },
+      {
+        "title": "Cost Breakdown Support",
+        "amount": 300,
+        "description": "Soil sampling and testing services including collection (\u20b940), testing (\u20b9150), awareness (\u20b9110), and card generation."
+      },
+      {
+        "title": "Soil Fertility Optimization",
+        "amount": null,
+        "description": "Helps farmers reduce fertilizer costs and improve crop yield through scientific soil management."
+      }
+    ],
+    "eligibility": [
+      "Applicant must be a farmer.",
+      "Applicant must be a resident of India.",
+      "Applicant must own or cultivate agricultural land."
+    ],
+    "renewal_conditions": [],
+    "exclusions": [
+      "Non-farmers are not eligible for the scheme.",
+      "Applicants without agricultural land may not be eligible depending on state implementation rules."
+    ],
+    "documents_required": [
+      "Aadhaar Card",
+      "Identity Proof",
+      "Address Proof",
+      "Land Records",
+      "Mobile Number"
+    ],
+    "application_mode": "Offline",
+    "application_process": {
+      "online": [],
+      "offline": [
+        {
+          "step": 1,
+          "title": "Visit Agriculture Office",
+          "description": "Farmer approaches District or Block Agriculture Officer for soil testing request."
+        },
+        {
+          "step": 2,
+          "title": "Verification",
+          "description": "Officials verify eligibility and district inclusion under State Action Plan."
+        },
+        {
+          "step": 3,
+          "title": "Soil Sample Collection",
+          "description": "Soil sample is collected and geo-tagged from farmer\u2019s land."
+        },
+        {
+          "step": 4,
+          "title": "Soil Testing",
+          "description": "Sample is tested in soil testing laboratory for 12 parameters."
+        },
+        {
+          "step": 5,
+          "title": "Soil Health Card Generation",
+          "description": "Final Soil Health Card with recommendations is issued to the farmer."
+        }
+      ]
+    },
+    "faq": [
+      {
+        "question": "What is Soil Health Card Scheme?",
+        "answer": "It is a government scheme that provides farmers with soil testing-based recommendations to improve soil fertility."
+      },
+      {
+        "question": "Who can apply?",
+        "answer": "Any farmer or agricultural landholder in India can apply."
+      },
+      {
+        "question": "What information is in the Soil Health Card?",
+        "answer": "It includes analysis of 12 soil parameters such as nutrients, pH, EC, and organic carbon."
+      },
+      {
+        "question": "Is soil testing free?",
+        "answer": "It is provided at very low cost or subsidized rates depending on the state."
+      }
+    ],
+    "official_url": "",
+    "application_url": "",
+    "portal_name": "State Agriculture Department / RKVY Framework",
+    "priority_score": 8,
+    "title": "RKVY Soil Health and Fertility - Soil Health Card Scheme"
+  },
+  {
     "id": "saksham-scholarship-degree",
     "slug": "saksham-scholarship-degree",
     "scheme_name": "AICTE \u2013 Saksham Scholarship Scheme For Specially-Abled Student (Degree)",
@@ -6688,6 +11106,243 @@
     "title": "AICTE \u2013 Saksham Scholarship Scheme For Specially-Abled Student (Diploma)"
   },
   {
+    "id": "senior-citizens-savings-scheme",
+    "slug": "senior-citizens-savings-scheme",
+    "scheme_name": "Senior Citizens Savings Scheme",
+    "abbreviation": "SCSS",
+    "aliases": [
+      "SCSS",
+      "Senior Citizen Savings Scheme",
+      "Senior Citizens Savings Scheme",
+      "Post Office SCSS",
+      "SCSS Scheme",
+      "Senior Citizen Deposit Scheme",
+      "Senior Citizen Investment Scheme"
+    ],
+    "scheme_under": "Department of Economic Affairs",
+    "description": "A Government of India-backed retirement savings scheme offering secure investment, quarterly interest payouts, tax benefits, and guaranteed returns for senior citizens.",
+    "overview": "The Senior Citizens Savings Scheme (SCSS) is a Government-backed savings scheme designed for senior citizens to provide regular income after retirement. The scheme offers quarterly interest payments, tax benefits under Section 80C, a five-year tenure extendable by three years, and is available through India Post and authorized banks.",
+    "ministry": "Ministry of Finance",
+    "department": "Department of Economic Affairs",
+    "scheme_type": "Central Government",
+    "status": "Active",
+    "launch_date": "2004-08-02",
+    "last_updated": "2026-06-26",
+    "category": [
+      "Finance",
+      "Savings",
+      "Retirement",
+      "Senior Citizens",
+      "Investment"
+    ],
+    "tags": [
+      "SCSS",
+      "Retirement",
+      "Senior Citizen",
+      "Government Savings",
+      "Quarterly Interest",
+      "Tax Saving",
+      "Post Office",
+      "Bank Deposit"
+    ],
+    "keywords": [
+      "scss",
+      "senior citizen savings scheme",
+      "senior citizens savings scheme",
+      "retirement scheme",
+      "government savings scheme",
+      "post office scss",
+      "retirement investment",
+      "quarterly interest",
+      "tax saving scheme",
+      "senior citizen investment"
+    ],
+    "target_beneficiaries": [
+      "Senior Citizens",
+      "Retired Employees",
+      "Defence Pensioners",
+      "Voluntary Retirement Scheme (VRS) Retirees"
+    ],
+    "gender": [
+      "All"
+    ],
+    "state": [
+      "All"
+    ],
+    "social_categories": [
+      "All"
+    ],
+    "education_levels": [
+      "Not Applicable"
+    ],
+    "income_limit": null,
+    "age_min": 60,
+    "age_max": null,
+    "minimum_marks_required": null,
+    "occupation_categories": [
+      "Senior Citizen",
+      "Retired Employee",
+      "Pensioner",
+      "Defence Personnel"
+    ],
+    "benefits": [
+      {
+        "title": "Government Backed Investment",
+        "description": "Safe and secure investment backed by the Government of India."
+      },
+      {
+        "title": "High Interest Rate",
+        "description": "Interest rate is notified by the Government every quarter."
+      },
+      {
+        "title": "Maximum Investment",
+        "amount": 3000000,
+        "description": "Investment up to \u20b930 lakh is permitted under prevailing rules."
+      },
+      {
+        "title": "Quarterly Interest Payment",
+        "description": "Interest is credited quarterly on 1st April, 1st July, 1st October and 1st January."
+      },
+      {
+        "title": "Tax Benefit",
+        "description": "Investment qualifies for deduction under Section 80C of the Income Tax Act, subject to prevailing rules."
+      },
+      {
+        "title": "Extension Facility",
+        "description": "Account can be extended for an additional three years after maturity."
+      },
+      {
+        "title": "Nomination Facility",
+        "description": "Nomination facility is available and can be modified during the tenure."
+      }
+    ],
+    "eligibility": [
+      "Indian citizens aged 60 years or above.",
+      "Individuals aged 55 to 60 years who have retired under VRS or superannuation and invest within one month of receiving retirement benefits.",
+      "Retired defence personnel aged 50 years or above subject to Government rules.",
+      "Joint account can be opened only with spouse."
+    ],
+    "renewal_conditions": [
+      "The account can be extended for three years after the initial five-year maturity by submitting the prescribed application.",
+      "Interest on the extended account will be applicable as per the rate notified on the date of extension."
+    ],
+    "exclusions": [
+      "Non-Resident Indians (NRIs).",
+      "Hindu Undivided Families (HUFs).",
+      "Investments exceeding the prescribed maximum limit.",
+      "Applicants not satisfying retirement conditions for age relaxation."
+    ],
+    "documents_required": [
+      "Aadhaar Card",
+      "PAN Card",
+      "Passport Size Photographs",
+      "Address Proof",
+      "Age Proof",
+      "Retirement Certificate (where applicable)",
+      "VRS/Superannuation Certificate (if applicable)",
+      "Cancelled Cheque",
+      "Bank Passbook"
+    ],
+    "application_mode": "Online and Offline",
+    "application_process": {
+      "online": [
+        {
+          "step": 1,
+          "title": "Check Bank Availability",
+          "description": "Ensure your bank offers online SCSS account opening."
+        },
+        {
+          "step": 2,
+          "title": "Login",
+          "description": "Login to your Internet Banking or Mobile Banking account."
+        },
+        {
+          "step": 3,
+          "title": "Select SCSS",
+          "description": "Choose the Senior Citizens Savings Scheme option."
+        },
+        {
+          "step": 4,
+          "title": "Fill Details",
+          "description": "Enter personal details, nominee information and investment amount."
+        },
+        {
+          "step": 5,
+          "title": "Upload Documents",
+          "description": "Upload or verify KYC and retirement documents if required."
+        },
+        {
+          "step": 6,
+          "title": "Submit",
+          "description": "Submit the application and fund the SCSS account."
+        }
+      ],
+      "offline": [
+        {
+          "step": 1,
+          "title": "Visit Branch",
+          "description": "Visit any Post Office or authorized bank branch."
+        },
+        {
+          "step": 2,
+          "title": "Collect Form",
+          "description": "Obtain the Senior Citizens Savings Scheme application form."
+        },
+        {
+          "step": 3,
+          "title": "Fill Application",
+          "description": "Complete the application form and nomination details."
+        },
+        {
+          "step": 4,
+          "title": "Submit Documents",
+          "description": "Submit KYC documents, retirement proof and photographs."
+        },
+        {
+          "step": 5,
+          "title": "Deposit Amount",
+          "description": "Deposit the investment amount through cash or cheque as applicable."
+        },
+        {
+          "step": 6,
+          "title": "Account Opening",
+          "description": "The SCSS account is opened after successful verification."
+        }
+      ]
+    },
+    "faq": [
+      {
+        "question": "Who can open an SCSS account?",
+        "answer": "Indian citizens aged 60 years or above and eligible retirees under prescribed conditions."
+      },
+      {
+        "question": "What is the maximum investment limit?",
+        "answer": "Up to \u20b930 lakh as per the latest Government rules."
+      },
+      {
+        "question": "Can NRIs invest in SCSS?",
+        "answer": "No. NRIs are not eligible to open an SCSS account."
+      },
+      {
+        "question": "Is tax benefit available?",
+        "answer": "Yes. Investment qualifies for deduction under Section 80C subject to prevailing Income Tax rules."
+      },
+      {
+        "question": "Can the account be extended?",
+        "answer": "Yes. The account can be extended for an additional three years after maturity."
+      },
+      {
+        "question": "How is interest paid?",
+        "answer": "Interest is credited every quarter."
+      }
+    ],
+    "official_url": "https://www.indiapost.gov.in",
+    "application_url": "",
+    "portal_name": "India Post / Authorized Banks",
+    "priority_score": 10,
+    "title": "Senior Citizens Savings Scheme"
+  },
+  {
     "id": "stand-up-india",
     "slug": "stand-up-india",
     "scheme_name": "Stand-Up India",
@@ -6897,6 +11552,159 @@
     "title": "Stand-Up India"
   },
   {
+    "id": "startup-india-seed-fund-scheme-sisfs",
+    "slug": "startup-india-seed-fund-scheme-sisfs",
+    "scheme_name": "Startup India Seed Fund Scheme (SISFS)",
+    "abbreviation": "SISFS",
+    "aliases": [
+      "Startup Seed Fund Scheme",
+      "Startup India Seed Fund",
+      "DPIIT Seed Fund Scheme",
+      "Seed Funding for Startups India"
+    ],
+    "description": "The Startup India Seed Fund Scheme (SISFS) is a central government initiative launched by DPIIT to provide financial assistance to early-stage startups for proof of concept, prototype development, product trials, market entry, and commercialization through eligible incubators across India.",
+    "overview": "SISFS provides seed funding to DPIIT-recognized startups via incubators to support early-stage innovation. It helps startups validate ideas, develop prototypes, and scale to a level where they can attract private investment or loans from financial institutions.",
+    "ministry": "Ministry of Commerce and Industry",
+    "department": "Department for Promotion of Industry and Internal Trade (DPIIT)",
+    "scheme_type": "Central Sector Scheme",
+    "status": "Active",
+    "launch_date": "2021-04-19",
+    "last_updated": "2026-06-24",
+    "category": [
+      "Startup",
+      "Entrepreneurship",
+      "Financial Assistance",
+      "Innovation"
+    ],
+    "tags": [
+      "Seed Fund",
+      "Startup Funding",
+      "Incubator",
+      "DPIIT",
+      "Proof of Concept",
+      "Prototype Development"
+    ],
+    "keywords": [
+      "startup india seed fund scheme",
+      "sisfs",
+      "seed funding startup india",
+      "dpiit startup scheme",
+      "startup incubator funding",
+      "early stage startup grant india"
+    ],
+    "target_beneficiaries": [
+      "DPIIT-recognized Startups",
+      "Entrepreneurs",
+      "Early-stage Companies",
+      "Technology Startups"
+    ],
+    "gender": [
+      "All"
+    ],
+    "state": [
+      "All"
+    ],
+    "social_categories": [
+      "All"
+    ],
+    "education_levels": [
+      "All"
+    ],
+    "income_limit": null,
+    "age_min": null,
+    "age_max": null,
+    "occupation_categories": [
+      "Entrepreneur",
+      "Startup Founder"
+    ],
+    "benefits": [
+      {
+        "title": "Grant for Prototype Development",
+        "amount": "Up to \u20b920 Lakhs",
+        "description": "Financial assistance for proof of concept, prototype development, product trials, and validation."
+      },
+      {
+        "title": "Market Entry & Scaling Support",
+        "amount": "Up to \u20b950 Lakhs",
+        "description": "Funding via convertible debentures or debt instruments for commercialization and scaling."
+      },
+      {
+        "title": "Incubator-Based Support System",
+        "amount": null,
+        "description": "Funds are disbursed through selected incubators with milestone-based monitoring and support."
+      }
+    ],
+    "eligibility": [
+      "The startup must be DPIIT-recognized and not older than 2 years at the time of application.",
+      "The startup must have a scalable business idea using technology.",
+      "The startup should not have received more than \u20b910 lakh government funding (excluding prizes and infra support).",
+      "Indian promoters must hold at least 51% equity.",
+      "The startup must apply through eligible incubators on the Startup India portal."
+    ],
+    "exclusions": [
+      "Startups older than 2 years at the time of application.",
+      "Startups without DPIIT recognition.",
+      "Startups already exceeding \u20b910 lakh government support (as per scheme rules)."
+    ],
+    "documents_required": [
+      "Certificate of Incorporation",
+      "PAN Card",
+      "Aadhaar Card",
+      "Bank Account Details",
+      "Business Plan / Pitch Deck",
+      "Financial Statements (if available)",
+      "Board Resolution / Authorization Letter",
+      "GST Certificate (if applicable)",
+      "Startup Video Pitch"
+    ],
+    "application_mode": "Online (Startup India Portal via Incubators)",
+    "application_process": {
+      "online": [
+        {
+          "step": 1,
+          "title": "DPIIT Recognition",
+          "description": "Ensure the startup is recognized under DPIIT Startup India program."
+        },
+        {
+          "step": 2,
+          "title": "Apply on Startup India Portal",
+          "description": "Submit application through the official Startup India Seed Fund portal."
+        },
+        {
+          "step": 3,
+          "title": "Select Incubators",
+          "description": "Choose up to 3 preferred incubators for evaluation and funding."
+        },
+        {
+          "step": 4,
+          "title": "Evaluation by ISMC",
+          "description": "Incubator Seed Management Committee evaluates applications."
+        },
+        {
+          "step": 5,
+          "title": "Funding & Agreement",
+          "description": "Selected startups sign agreements with incubators and receive milestone-based funding."
+        }
+      ],
+      "offline": []
+    },
+    "faq": [
+      {
+        "question": "Who can apply for SISFS?",
+        "answer": "DPIIT-recognized startups not older than 2 years with a scalable business idea."
+      },
+      {
+        "question": "How much funding is available?",
+        "answer": "Up to \u20b920 lakh for PoC/prototype and up to \u20b950 lakh for scaling and commercialization."
+      }
+    ],
+    "official_url": "https://dpiit.gov.in/",
+    "application_url": "https://seedfund.startupindia.gov.in/",
+    "portal_name": "Startup India Seed Fund Portal",
+    "priority_score": 9,
+    "title": "Startup India Seed Fund Scheme (SISFS)"
+  },
+  {
     "id": "sukanya-samriddhi-yojana",
     "slug": "sukanya-samriddhi-yojana",
     "scheme_name": "Sukanya Samriddhi Yojana",
@@ -7084,6 +11892,129 @@
     "portal_name": "India Post Savings Schemes",
     "priority_score": 10,
     "title": "Sukanya Samriddhi Yojana"
+  },
+  {
+    "id": "thalliki-vandanam-scheme",
+    "slug": "thalliki-vandanam-scheme",
+    "scheme_name": "Thalliki Vandanam Scheme",
+    "abbreviation": "Thalliki Vandanam",
+    "aliases": [
+      "Jagananna Amma Vodi",
+      "Amma Vodi",
+      "Thalliki Vandanam",
+      "AP Education Assistance Scheme"
+    ],
+    "ministry": "Government of Andhra Pradesh",
+    "department": "School Education Department",
+    "description": "The Thalliki Vandanam Scheme is an education assistance scheme of the Government of Andhra Pradesh that replaced the Jagananna Amma Vodi Scheme. It provides annual financial assistance of \u20b915,000 per eligible school-going child to encourage school education and reduce dropout rates. The benefit is transferred directly to the mother's Aadhaar-linked bank account through DBT.",
+    "category": [
+      "Education",
+      "Scholarship",
+      "School Education",
+      "Women",
+      "Student"
+    ],
+    "tags": [
+      "School",
+      "DBT",
+      "Education",
+      "Class 1-12",
+      "Andhra Pradesh",
+      "Financial Assistance",
+      "Mother",
+      "Student"
+    ],
+    "benefits": [
+      "\u20b915,000 per eligible child every year.",
+      "\u20b913,000 is directly credited to the mother's bank account through DBT.",
+      "\u20b92,000 is retained by the Government towards school maintenance and development.",
+      "Supports students studying from Class 1 to Class 12.",
+      "Encourages regular school attendance and reduces dropout rates."
+    ],
+    "eligibility": {
+      "citizenship": [
+        "Must be a permanent resident of Andhra Pradesh."
+      ],
+      "education": [
+        "Student must study in Class 1 to Class 12.",
+        "Student must be enrolled in a Government, Government Aided or recognized Private School."
+      ],
+      "income": [
+        "Rural household monthly income should not exceed \u20b910,000.",
+        "Urban household monthly income should not exceed \u20b912,000."
+      ],
+      "other": [
+        "Minimum 75% attendance is mandatory.",
+        "Family should possess a valid Rice Card or White Ration Card.",
+        "Family should not own more than 3 acres of wet land or 10 acres of dry land.",
+        "No family member should be an Income Tax payer.",
+        "No family member should be a Government or PSU employee.",
+        "Household should not own a four-wheeler (except exempted categories).",
+        "Mother must have an Aadhaar-linked active bank account."
+      ]
+    },
+    "exclusions": [
+      "Families exceeding prescribed income limits.",
+      "Government or PSU employee families.",
+      "Income Tax paying families.",
+      "Households owning disqualifying four-wheelers.",
+      "Students with attendance below 75%.",
+      "Students studying outside eligible institutions."
+    ],
+    "application_process": {
+      "mode": [
+        "Automatic",
+        "Offline Verification"
+      ],
+      "steps": [
+        "Schools upload and update student information through the state education portal (UDISE/Child Info).",
+        "Government systems automatically verify eligibility using Aadhaar, Rice Card, income and household databases.",
+        "Welfare Education Assistants conduct field verification and biometric e-KYC.",
+        "Draft beneficiary lists are displayed at Village/Ward Secretariats for public verification.",
+        "Eligible families can submit corrections or grievances if required.",
+        "District authorities approve the final beneficiary list.",
+        "Financial assistance is transferred directly to the mother's Aadhaar-linked bank account through DBT."
+      ]
+    },
+    "documents_required": [
+      "Mother's Aadhaar Card",
+      "Student's Aadhaar Card",
+      "White Ration Card / Rice Card",
+      "Income Certificate",
+      "Residence Certificate",
+      "Student ID Card",
+      "School Bonafide/Enrollment Certificate",
+      "Mother's Bank Passbook",
+      "Passport Size Photograph of Mother"
+    ],
+    "faq": [
+      {
+        "question": "Who receives the financial assistance?",
+        "answer": "The benefit amount is transferred directly to the mother's Aadhaar-linked bank account."
+      },
+      {
+        "question": "How much assistance is provided?",
+        "answer": "\u20b915,000 per eligible child every academic year."
+      },
+      {
+        "question": "Is there an online application?",
+        "answer": "No. Beneficiary identification is done automatically through school records and government databases."
+      },
+      {
+        "question": "What is the minimum attendance required?",
+        "answer": "The student must maintain at least 75% attendance."
+      },
+      {
+        "question": "Can multiple children in the same family receive benefits?",
+        "answer": "Yes. The revised Thalliki Vandanam Scheme provides benefits for every eligible school-going child in the family."
+      }
+    ],
+    "sources": [
+      "Government of Andhra Pradesh",
+      "School Education Department",
+      "Thalliki Vandanam Guidelines"
+    ],
+    "title": "Thalliki Vandanam Scheme"
   },
   {
     "id": "top-class-education-for-scheduled-caste-students",
@@ -7616,5 +12547,83 @@
     "portal_name": "",
     "priority_score": 6,
     "title": "RKVY Soil Health and Fertility Village level Soil Testing Lab"
+  },
+  {
+    "scheme_id": "working-women-hostel-sakhi-niwas",
+    "scheme_name": "Working Women Hostel Scheme (Sakhi Niwas)",
+    "ministry": "Ministry of Women and Child Development",
+    "program_umbrella": "Mission Shakti",
+    "category": [
+      "Women Welfare",
+      "Housing Support",
+      "Employment Support",
+      "Child Care Support",
+      "Urban Accommodation"
+    ],
+    "objective": "To provide safe, affordable and conveniently located accommodation with childcare facilities for working women, thereby improving women's participation in the workforce.",
+    "eligibility": {
+      "primary_beneficiaries": "Working women across all categories without discrimination of caste, religion or marital status",
+      "conditions": [
+        "Women may be single, widowed, divorced, separated, or married but living away from immediate family",
+        "Job trainees allowed up to 30% of capacity (subject to vacancy)",
+        "Income limit: \u20b950,000/month in metro cities, \u20b935,000/month in other areas",
+        "Accompanying children allowed: girls up to 18 years, boys up to 5 years"
+      ],
+      "priority_groups": [
+        "Women from economically weaker sections",
+        "Women with disabilities",
+        "Socially disadvantaged groups"
+      ]
+    },
+    "benefits": [
+      "Safe and secure hostel accommodation",
+      "Affordable rent linked to income",
+      "Day-care / cr\u00e8che facilities for children",
+      "Supportive living environment for working women",
+      "Improved access to urban employment opportunities"
+    ],
+    "rent_structure": {
+      "single_room": "Up to 15% of gross salary",
+      "double_room": "Up to 10% of gross salary",
+      "dormitory": "Up to 7.5% of gross salary",
+      "day_care": "Up to 5% of mother's salary or actual cost (whichever is lower)",
+      "note": "Food and optional services are excluded from rent"
+    },
+    "duration_of_stay": {
+      "standard_limit": "3 years",
+      "extension": "Up to 5 years maximum (6 months at a time under special approval)"
+    },
+    "facilities_mandated": [
+      "24/7 security and supervision",
+      "In-house mess/canteen facility",
+      "Cr\u00e8che / childcare center",
+      "Common recreation area",
+      "Sanitation and hygiene infrastructure"
+    ],
+    "application_process": {
+      "mode": [
+        "Online via myScheme portal",
+        "Offline via District Social Welfare Office / State WCD Department"
+      ],
+      "steps": [
+        "Check availability of hostel under scheme",
+        "Submit application form",
+        "Provide eligibility documents",
+        "Verification by district authorities",
+        "Allotment of accommodation if selected"
+      ]
+    },
+    "documents_required": [
+      "Identity proof (Aadhaar / Voter ID)",
+      "Employment or training proof",
+      "Income certificate or salary slips",
+      "Proof of residence / family non-cohabitation",
+      "Passport size photographs"
+    ],
+    "scheme_type": "Centrally Sponsored Scheme",
+    "implementing_agency": "State Women and Child Development Departments under Ministry of Women and Child Development",
+    "id": "working-women-hostel-sakhi-niwas",
+    "title": "Working Women Hostel Scheme (Sakhi Niwas)",
+    "slug": "working-women-hostel-sakhi-niwas"
   }
 ]

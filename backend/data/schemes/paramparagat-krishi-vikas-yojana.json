@@ -1,0 +1,191 @@
+{
+    "id": "paramparagat-krishi-vikas-yojana",
+    "slug": "paramparagat-krishi-vikas-yojana",
+    "scheme_name": "Paramparagat Krishi Vikas Yojana",
+    "abbreviation": "PKVY",
+    "aliases": [
+        "Organic Farming Scheme India",
+        "PGS Organic Farming Scheme",
+        "Paramparagat Krishi Vikas Yojana PKVY",
+        "Organic Cluster Farming Scheme",
+        "National Organic Farming Scheme"
+    ],
+    "scheme_under": "Department of Agriculture, Cooperation and Farmers Welfare, Ministry of Agriculture and Farmers Welfare, Government of India",
+    "description": "A government scheme promoting organic farming through cluster-based approach and Participatory Guarantee System (PGS) certification with financial assistance for farmers transitioning to organic agriculture.",
+    "overview": "Paramparagat Krishi Vikas Yojana (PKVY) is a centrally sponsored scheme under the National Mission on Sustainable Agriculture that promotes organic farming in India. It encourages farmers to form clusters and adopt organic farming practices through financial assistance, training, certification support, and marketing assistance. The scheme focuses on reducing chemical inputs, improving soil health, and ensuring sustainable agricultural practices through Participatory Guarantee System (PGS) certification.",
+    "ministry": "Ministry of Agriculture and Farmers Welfare",
+    "department": "Department of Agriculture, Cooperation and Farmers Welfare",
+    "scheme_type": "Centrally Sponsored Scheme",
+    "status": "Active",
+    "launch_date": "",
+    "last_updated": "2026-06-24",
+    "category": [
+        "Agriculture",
+        "Organic Farming",
+        "Sustainable Agriculture",
+        "Soil Health",
+        "Farmer Welfare"
+    ],
+    "tags": [
+        "Organic Farming",
+        "Cluster Farming",
+        "PGS Certification",
+        "Bio Fertilizer",
+        "Pesticide Free Farming",
+        "Natural Farming",
+        "Rural Development"
+    ],
+    "keywords": [
+        "organic farming scheme india",
+        "pkvy scheme",
+        "paramparagat krishi vikas yojana",
+        "pgs certification india",
+        "cluster organic farming",
+        "natural farming subsidy scheme"
+    ],
+    "target_beneficiaries": [
+        "Farmers",
+        "Organic Farming Groups",
+        "Agricultural Clusters"
+    ],
+    "gender": [
+        "All"
+    ],
+    "state": [
+        "All"
+    ],
+    "social_categories": [
+        "All"
+    ],
+    "education_levels": [
+        "All"
+    ],
+    "income_limit": null,
+    "age_min": null,
+    "age_max": null,
+    "minimum_marks_required": null,
+    "occupation_categories": [
+        "Farmer",
+        "Organic Farming Practitioner"
+    ],
+    "benefits": [
+        {
+            "title": "Cluster-Based Financial Assistance",
+            "amount": 1495030,
+            "description": "Financial assistance of ₹14,95,030 per cluster of 20 hectares for 3 years for organic farming conversion and activities."
+        },
+        {
+            "title": "Per Farmer Support",
+            "amount": 50000,
+            "description": "Assistance up to ₹50,000 per farmer per hectare (maximum 1 hectare per farmer)."
+        },
+        {
+            "title": "PGS Certification Support",
+            "amount": null,
+            "description": "Support for Participatory Guarantee System certification including inspection, testing, and registration activities."
+        },
+        {
+            "title": "Organic Input Support",
+            "amount": null,
+            "description": "Support for organic manure, bio-fertilizers, bio-pesticides, vermicompost, and PROM production units."
+        },
+        {
+            "title": "Marketing & Branding Support",
+            "amount": null,
+            "description": "Assistance for packaging, labeling, branding, transportation, and participation in organic fairs."
+        },
+        {
+            "title": "Custom Hiring Centre Support",
+            "amount": null,
+            "description": "Support for agricultural equipment required for organic farming operations."
+        }
+    ],
+    "eligibility": [
+        "Applicant must be a farmer willing to adopt organic farming practices.",
+        "Applicant must be part of a cluster or Local Group under PGS-India programme.",
+        "Cluster must typically cover around 20 hectares (50 acres) of contiguous land.",
+        "Farmers must follow Participatory Guarantee System (PGS) guidelines."
+    ],
+    "renewal_conditions": [
+        "Assistance is provided over a 3-year conversion period subject to compliance with organic farming guidelines and cluster participation requirements."
+    ],
+    "exclusions": [
+        "Individual farmers not part of a registered cluster are not eligible.",
+        "Non-compliance with PGS certification requirements may lead to disqualification."
+    ],
+    "documents_required": [
+        "PGS Local Group Application Form",
+        "Local Group Registration Form",
+        "Farmer Pledge Form",
+        "Farmer History Sheet",
+        "Land Records",
+        "Aadhaar Card",
+        "Bank Account Details",
+        "Soil Testing Reports",
+        "Inspection Reports"
+    ],
+    "application_mode": "Offline",
+    "application_process": {
+        "online": [],
+        "offline": [
+            {
+                "step": 1,
+                "title": "Form Cluster Group",
+                "description": "Farmers form or join a Local Group under a 20-hectare cluster."
+            },
+            {
+                "step": 2,
+                "title": "Submit Application",
+                "description": "Local Group submits application to Regional Council in prescribed format."
+            },
+            {
+                "step": 3,
+                "title": "Verification",
+                "description": "Regional Council verifies documents and cluster eligibility."
+            },
+            {
+                "step": 4,
+                "title": "PGS Registration",
+                "description": "Cluster is registered under Participatory Guarantee System (PGS-India)."
+            },
+            {
+                "step": 5,
+                "title": "Certification Process",
+                "description": "Field inspections, soil testing, and compliance checks are conducted."
+            },
+            {
+                "step": 6,
+                "title": "Certification Approval",
+                "description": "Certificate is issued after approval by Certification Committee."
+            },
+            {
+                "step": 7,
+                "title": "Financial Assistance",
+                "description": "Funds are released based on implementation progress and approved activities."
+            }
+        ]
+    },
+    "faq": [
+        {
+            "question": "What is PKVY scheme?",
+            "answer": "It is a government scheme promoting organic farming through cluster-based approach and PGS certification."
+        },
+        {
+            "question": "Who can apply?",
+            "answer": "Farmers who are part of a registered organic farming cluster under PGS-India."
+        },
+        {
+            "question": "What is the cluster size?",
+            "answer": "Approximately 20 hectares (50 acres) of contiguous farmland."
+        },
+        {
+            "question": "What support is provided?",
+            "answer": "Financial assistance, certification support, organic input production, and marketing assistance."
+        }
+    ],
+    "official_url": "",
+    "application_url": "",
+    "portal_name": "PGS-India / Ministry of Agriculture Framework",
+    "priority_score": 8,
+    "title": "Paramparagat Krishi Vikas Yojana"
+}

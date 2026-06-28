@@ -1,0 +1,200 @@
+{
+    "id": "aicte-saksham-scholarship-diploma",
+    "slug": "aicte-saksham-scholarship-diploma",
+    "scheme_name": "AICTE – Saksham Scholarship Scheme for Specially-Abled Students (Diploma)",
+    "abbreviation": "SAKSHAM",
+    "aliases": [
+        "Saksham Scholarship",
+        "AICTE Saksham Scholarship",
+        "Saksham Diploma Scholarship",
+        "AICTE Scholarship for PwD Students",
+        "Specially Abled Scholarship",
+        "PwD Diploma Scholarship",
+        "AICTE Disability Scholarship"
+    ],
+    "scheme_under": "All India Council for Technical Education (AICTE)",
+    "description": "A scholarship scheme by AICTE under the Ministry of Education to support specially-abled students pursuing diploma-level technical education in AICTE-approved institutions.",
+    "overview": "The Saksham Scholarship Scheme provides financial assistance of ₹50,000 per annum to specially-abled students pursuing diploma education in AICTE-approved institutions. The scholarship supports tuition fees, purchase of books, computers, stationery, software and other educational expenses through Direct Benefit Transfer (DBT).",
+    "ministry": "Ministry of Education",
+    "department": "All India Council for Technical Education (AICTE)",
+    "scheme_type": "Central Government",
+    "status": "Active",
+    "launch_date": "",
+    "last_updated": "2026-06-26",
+    "category": [
+        "Education",
+        "Scholarship",
+        "Technical Education",
+        "Disability Welfare"
+    ],
+    "tags": [
+        "AICTE",
+        "Saksham",
+        "Scholarship",
+        "PwD",
+        "Disability",
+        "Diploma",
+        "Technical Education",
+        "DBT"
+    ],
+    "keywords": [
+        "saksham scholarship",
+        "aicte saksham",
+        "pwd scholarship",
+        "disabled student scholarship",
+        "technical diploma scholarship",
+        "special abled scholarship",
+        "aicte diploma scholarship",
+        "scholarship for disabled students"
+    ],
+    "target_beneficiaries": [
+        "Students with Disabilities",
+        "Diploma Students",
+        "Technical Education Students"
+    ],
+    "gender": [
+        "All"
+    ],
+    "state": [
+        "All"
+    ],
+    "social_categories": [
+        "All"
+    ],
+    "education_levels": [
+        "Diploma"
+    ],
+    "income_limit": 800000,
+    "age_min": null,
+    "age_max": null,
+    "minimum_marks_required": null,
+    "occupation_categories": [
+        "Student"
+    ],
+    "benefits": [
+        {
+            "title": "Annual Scholarship",
+            "amount": 50000,
+            "description": "₹50,000 per annum for every year of study."
+        },
+        {
+            "title": "Maximum Duration",
+            "description": "Up to 3 years for first-year admitted students and up to 2 years for second-year lateral entry students."
+        },
+        {
+            "title": "Educational Expenses",
+            "description": "Scholarship may be used for tuition fees, books, computer, stationery, equipment and software."
+        },
+        {
+            "title": "Direct Benefit Transfer",
+            "description": "Scholarship amount is transferred directly to the student's bank account through DBT."
+        },
+        {
+            "title": "Renewal",
+            "description": "Renewable every academic year upon successful promotion and submission through NSP."
+        }
+    ],
+    "eligibility": [
+        "Applicant must be admitted to the first year of a diploma course or second year through lateral entry.",
+        "Institution must be AICTE-approved.",
+        "Applicant must have a disability of at least 40%.",
+        "Annual family income from all sources should not exceed ₹8,00,000.",
+        "Valid income certificate issued by the competent authority must be submitted."
+    ],
+    "renewal_conditions": [
+        "Student must be promoted to the next academic year.",
+        "Renewal application must be submitted through the National Scholarship Portal.",
+        "Promotion certificate or marksheet must be uploaded.",
+        "Student must continue studying in the approved institution."
+    ],
+    "exclusions": [
+        "Students who fail to get promoted to the next year.",
+        "Students who discontinue or drop out of the course.",
+        "Gap between qualifying examination and admission exceeding two years.",
+        "Students receiving another scholarship, stipend or financial assistance during the course."
+    ],
+    "documents_required": [
+        "Aadhaar Card",
+        "10th Certificate and Marksheet",
+        "12th Certificate and Marksheet (if applicable)",
+        "ITI Certificate and Marksheet (for lateral entry)",
+        "Diploma Certificate and Marksheet (where applicable)",
+        "Category Certificate (if applicable)",
+        "Study/Bonafide Certificate",
+        "Annual Family Income Certificate",
+        "Promotion Certificate (for renewal)"
+    ],
+    "application_mode": "Online",
+    "application_process": {
+        "online": [
+            {
+                "step": 1,
+                "title": "New Registration",
+                "description": "Register on the National Scholarship Portal (NSP) using mobile number and Aadhaar-based verification."
+            },
+            {
+                "step": 2,
+                "title": "Generate OTR",
+                "description": "Complete e-KYC and generate the One Time Registration (OTR) number."
+            },
+            {
+                "step": 3,
+                "title": "Login",
+                "description": "Login using the OTR number and password."
+            },
+            {
+                "step": 4,
+                "title": "Fill Application",
+                "description": "Complete the scholarship application form and provide academic and personal details."
+            },
+            {
+                "step": 5,
+                "title": "Upload Documents",
+                "description": "Upload all required supporting documents."
+            },
+            {
+                "step": 6,
+                "title": "Submit Application",
+                "description": "Review and submit the application online."
+            },
+            {
+                "step": 7,
+                "title": "Verification",
+                "description": "Application is verified by the institution and State Nodal Agency."
+            },
+            {
+                "step": 8,
+                "title": "Scholarship Disbursement",
+                "description": "Approved scholarship is credited through Direct Benefit Transfer (DBT)."
+            }
+        ],
+        "offline": []
+    },
+    "faq": [
+        {
+            "question": "Who can apply for the Saksham Scholarship?",
+            "answer": "Students with at least 40% disability admitted to AICTE-approved diploma institutions."
+        },
+        {
+            "question": "How much scholarship is provided?",
+            "answer": "₹50,000 per annum."
+        },
+        {
+            "question": "Is there an income limit?",
+            "answer": "Yes. Annual family income must not exceed ₹8 lakh."
+        },
+        {
+            "question": "Can students receiving another scholarship apply?",
+            "answer": "No. Students receiving another scholarship or financial assistance are not eligible."
+        },
+        {
+            "question": "How is the scholarship paid?",
+            "answer": "Through Direct Benefit Transfer (DBT) into the student's bank account."
+        }
+    ],
+    "official_url": "https://www.aicte-india.org",
+    "application_url": "https://scholarships.gov.in",
+    "portal_name": "National Scholarship Portal (NSP)",
+    "priority_score": 8,
+    "title": "AICTE – Saksham Scholarship Scheme for Specially-Abled Students (Diploma)"
+}

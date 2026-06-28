@@ -1,0 +1,103 @@
+{
+    "scheme_id": "cgtmse-credit-guarantee-fund-trust-mse",
+    "scheme_name": "Credit Guarantee Fund Trust for Micro and Small Enterprises (CGTMSE)",
+    "ministry": "Ministry of Micro, Small and Medium Enterprises (MSME), Government of India",
+    "implementing_agency": "Credit Guarantee Fund Trust for Micro and Small Enterprises (CGTMSE)",
+    "launch_year": 2000,
+    "updated_ceiling": "Up to ₹10 Crore per eligible borrower",
+    "category": [
+        "Micro Enterprises",
+        "Small Enterprises",
+        "MSME Credit Guarantee",
+        "Collateral Free Loan",
+        "Startup Finance"
+    ],
+    "description": "The CGTMSE scheme provides collateral-free and third-party guarantee-free credit facilities to Micro and Small Enterprises in India. It enables easier access to institutional finance by offering credit guarantees to lending institutions, reducing risk for banks and encouraging MSME lending.",
+    "eligibility": {
+        "included_entities": [
+            "Manufacturing Micro and Small Enterprises",
+            "Service Sector Enterprises",
+            "Retail and Wholesale Traders",
+            "DPIIT-recognized startups (as per conditions)"
+        ],
+        "excluded_entities": [
+            "Agriculture and pure farming activities",
+            "Self Help Groups (SHGs)",
+            "Joint Liability Groups (JLGs)",
+            "Educational institutions",
+            "Training institutions"
+        ],
+        "requirements": [
+            "Valid Udyam Registration Number (URN)",
+            "PAN card (mandatory above ₹5 lakh loans)",
+            "GST registration (if applicable)",
+            "Business plan or Detailed Project Report (DPR)",
+            "Financial statements for existing businesses"
+        ]
+    },
+    "benefits": {
+        "loan_coverage": {
+            "up_to_50_lakh": {
+                "micro_enterprises": "85%",
+                "women_ner_units": "80%",
+                "other_mse": "75%"
+            },
+            "50_lakh_to_10_crore": {
+                "all_categories": "75%"
+            }
+        },
+        "key_benefits": [
+            "Collateral-free credit up to ₹10 crore",
+            "No third-party guarantee required",
+            "Supports working capital and term loans",
+            "Encourages bank lending to MSMEs",
+            "Hybrid security model allowed"
+        ],
+        "hybrid_security_model": "Allows partial collateral coverage with remaining loan guaranteed under CGTMSE.",
+        "annual_guarantee_fee": "0.37% to 1.35% depending on loan size and borrower category"
+    },
+    "application_process": {
+        "mode": "Through Member Lending Institutions (Banks/NBFCs)",
+        "steps": [
+            "Approach a registered bank or NBFC (MLI)",
+            "Submit business plan and financial documents",
+            "Bank evaluates and sanctions loan",
+            "Bank applies for CGTMSE guarantee coverage",
+            "Guarantee fee (AGF) is paid and registered",
+            "Loan is disbursed to borrower"
+        ]
+    },
+    "documents_required": [
+        "Udyam Registration Certificate",
+        "PAN Card",
+        "GST Certificate (if applicable)",
+        "Detailed Project Report (DPR)",
+        "Financial statements (existing businesses)",
+        "Bank account details"
+    ],
+    "features": [
+        "Collateral-free lending",
+        "Credit guarantee support to banks",
+        "Supports MSME growth and expansion",
+        "Encourages startup and small business financing",
+        "Risk coverage up to ₹10 crore"
+    ],
+    "limitations": [
+        "Agriculture activities not covered",
+        "SHGs and JLGs not eligible",
+        "Loan must be routed through banks/NBFCs only"
+    ],
+    "faq": [
+        "Who can apply for CGTMSE?",
+        "What is the maximum loan coverage under the scheme?",
+        "Is collateral required?",
+        "How is the guarantee fee calculated?",
+        "Can startups apply under CGTMSE?"
+    ],
+    "sources": [
+        "Official CGTMSE Guidelines",
+        "MSME Ministry Documentation",
+        "Member Lending Institution Manuals"
+    ],
+    "last_updated": "2026-06-24"
+}

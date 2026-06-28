@@ -8,5 +8,4 @@ chat_bp = Blueprint('chat', __name__)
 # but logged-in users get their chat history saved to their account.
 chat_bp.route('/', methods=['POST'])(optional_token(ChatController.handle_chat))
 
-# Only logged-in users can fetch their history
 chat_bp.route('/history', methods=['GET'])(token_required(ChatController.get_chat_history))

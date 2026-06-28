@@ -8,9 +8,12 @@ import { ChatMessage } from "@/components/chat/chat-message"
 import { ChatInput } from "@/components/chat/chat-input"
 import { ChatWelcome } from "@/components/chat/chat-welcome"
 import { ThemeToggle } from "@/components/theme-toggle"
-import { Menu, Trash2, Bot } from "lucide-react"
+import { GovGuideLogo } from "@/components/govguide-logo"
+import { Menu, Trash2 } from "lucide-react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
+import { getScopedItem, setScopedItem, removeScopedItem, STORAGE_KEYS } from "@/lib/userStorage"
+import { saveUserProfile, getUserProfile, clearUserProfile } from "@/lib/utils"
 import { apiService } from "@/services/api"
 import { ChatSession } from "@/lib/data"
 import schemes from "@/data/schemes.json"
@@ -20,6 +23,9 @@ interface Message {
   role: "user" | "assistant"
   content: string
   timestamp: Date
+  isTyping?: boolean
+  isStreaming?: boolean
+  loadingText?: string
 }
 
 // Removed hardcoded aiResponses
@@ -60,6 +66,65 @@ function isGreetingMessage(message: string): boolean {
   const clean = message.toLowerCase().replace(/[^\w\s]/g, '').trim();
   const greetings = ["hi", "hello", "hey", "hi there", "hello there", "hey there", "good morning", "good afternoon", "good evening", "good day", "yo"];
   return greetings.includes(clean);
+}
+
+function extractSpeakableText(content: string): string {
+  try {
+    const parsed = JSON.parse(content)
+    if (typeof parsed?.message === "string") {
+      return parsed.message
+    }
+  } catch {
+    // Plain text response.
+  }
+  return content
+}
+
+function speakAssistantResponse(content: string) {
+  if (typeof window === "undefined") return
+  if (localStorage.getItem("voiceAssistant") !== "true") return
+  if (!("speechSynthesis" in window)) return
+
+  const text = extractSpeakableText(content).replace(/[*_`#>-]/g, " ").trim()
+  if (!text) return
+
+  window.speechSynthesis.cancel()
+  const utterance = new SpeechSynthesisUtterance(text)
+  const preferredLanguage = localStorage.getItem("preferredLanguage") || "en"
+  const languageMap: Record<string, string> = {
+    en: "en-IN",
+    hi: "hi-IN",
+    te: "te-IN",
+    ta: "ta-IN",
+    kn: "kn-IN",
+    ml: "ml-IN",
+    bn: "bn-IN",
+    mr: "mr-IN",
+  }
+  utterance.lang = languageMap[preferredLanguage] || "en-IN"
+  window.speechSynthesis.speak(utterance)
+}
+
+function wait(ms: number) {
+  return new Promise(resolve => setTimeout(resolve, ms))
+}
+
+function buildStreamFrames(content: string): string[] {
+  const text = extractSpeakableText(content).trim()
+  if (!text) return [content]
+
+  const words = text.split(/(\s+)/)
+  const frames: string[] = []
+  let current = ""
+
+  for (const word of words) {
+    current += word
+    if (word.trim()) {
+      frames.push(current)
+    }
+  }
+
+  return frames.length > 0 ? frames : [text]
 }
 
 function reconstructSessionsFromHistory(history: any[]): ChatSession[] {
@@ -146,7 +211,7 @@ export default function ChatPage() {
     const token = typeof window !== 'undefined' ? localStorage.getItem("token") : null
 
     const loadLocalStorageSessions = () => {
-      const saved = localStorage.getItem("chat_sessions")
+      const saved = getScopedItem(STORAGE_KEYS.chatSessions)
       if (saved) {
         try {
           const parsed = JSON.parse(saved)
@@ -204,18 +269,32 @@ export default function ChatPage() {
     fetchHistory()
   }, [router])
 
+  // Auto-open search from ?q= query param (e.g. from homepage category cards)
+  useEffect(() => {
+    if (typeof window === 'undefined') return
+    const params = new URLSearchParams(window.location.search)
+    const q = params.get('q')
+    if (!q) return
+    window.history.replaceState({}, '', '/chat')
+    const timer = setTimeout(() => {
+      handleSend(decodeURIComponent(q))
+    }, 400)
+    return () => clearTimeout(timer)
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
   // Save sessions to localStorage whenever they change
   useEffect(() => {
     if (sessions.length > 0) {
-      localStorage.setItem("chat_sessions", JSON.stringify(sessions))
+      setScopedItem(STORAGE_KEYS.chatSessions, JSON.stringify(sessions))
     } else {
-      localStorage.removeItem("chat_sessions")
+      removeScopedItem(STORAGE_KEYS.chatSessions)
     }
   }, [sessions])
 
   const handleResetProfile = async () => {
-    // 1. Clear saved profile locally and all related caches
-    localStorage.removeItem("user_profile")
+    clearUserProfile()
+    removeScopedItem(STORAGE_KEYS.profile)
     localStorage.removeItem("eligibility_cache")
     localStorage.removeItem("extracted_profile")
     localStorage.removeItem("recommendation_cache")
@@ -302,6 +381,40 @@ export default function ChatPage() {
     })
   }
 
+  const updateAssistantMessage = (sessionId: string, messageId: string, updates: Partial<Message>) => {
+    setSessions(prev => prev.map(session => {
+      if (session.id !== sessionId) return session
+      return {
+        ...session,
+        messages: session.messages.map(message =>
+          message.id === messageId ? { ...message, ...updates } : message
+        ),
+        updatedAt: new Date()
+      }
+    }))
+  }
+
+  const streamAssistantMessage = async (sessionId: string, messageId: string, finalContent: string) => {
+    const frames = buildStreamFrames(finalContent)
+    updateAssistantMessage(sessionId, messageId, {
+      content: "",
+      isTyping: false,
+      isStreaming: true,
+      loadingText: undefined,
+    })
+
+    for (let index = 0; index < frames.length; index++) {
+      updateAssistantMessage(sessionId, messageId, { content: frames[index] })
+      await wait(index < 8 ? 24 : 14)
+    }
+
+    updateAssistantMessage(sessionId, messageId, {
+      content: finalContent,
+      isStreaming: false,
+    })
+    speakAssistantResponse(finalContent)
+  }
+
   const handleSend = async (content: string) => {
     const userMessage: Message = {
       id: Date.now().toString(),
@@ -365,17 +478,36 @@ export default function ChatPage() {
     if (isGreeting) {
       loadingMsg = "Thinking...";
     } else if (loaderIsEligibilityQuery) {
-      loadingMsg = "Analyzing eligibility...";
+      loadingMsg = "Checking your eligibility...";
     } else if (loaderIsDocQuery) {
-      loadingMsg = "Fetching scheme details...";
+      loadingMsg = "Fetching required documents...";
     } else if (loaderIsBenefitsQuery) {
-      loadingMsg = "Fetching benefits...";
+      loadingMsg = "Verifying scheme details...";
     } else if (loaderIsSearchQuery) {
-      loadingMsg = "Searching schemes...";
+      loadingMsg = "Finding matching schemes...";
     }
 
     setLoadingText(loadingMsg)
     setIsLoading(true)
+    const sessionId = currentSessionId
+    const assistantMessageId = `${Date.now()}_assistant_pending`
+    const pendingAssistantMessage: Message = {
+      id: assistantMessageId,
+      role: "assistant",
+      content: "",
+      timestamp: new Date(),
+      isTyping: true,
+      loadingText: loadingMsg,
+    }
+
+    setSessions(prev => prev.map(session => {
+      if (session.id !== sessionId) return session
+      return {
+        ...session,
+        messages: [...session.messages, pendingAssistantMessage],
+        updatedAt: new Date()
+      }
+    }))
 
     // Detect personal eligibility check vs general info check
     const personalTriggers = ["am i", "can i", "my", "check my", "check if i", "eligible for me", "qualify for me"];
@@ -563,8 +695,21 @@ export default function ChatPage() {
 
     const matchedScheme = findMatchingSchemeLocal(cleanQuery, schemes);
 
-    // We only intercept client-side if a scheme is matched AND it is NOT a personal check
-    if (matchedScheme && !isPersonalCheck) {
+    const categoryPhrases = [
+      "pension schemes", "pension scheme", "pensions", "pension",
+      "student scholarships", "scholarship schemes", "scholarships", "scholarship",
+      "farmer schemes", "farmer scheme", "farmers", "farmer",
+      "health schemes", "health scheme", "health",
+      "women schemes", "women scheme", "women",
+      "insurance schemes", "insurance scheme", "insurance",
+      "msme schemes", "msme scheme", "msme",
+      "housing schemes", "housing scheme", "housing",
+      "loan schemes", "loan scheme", "loan"
+    ];
+    const isCategoryQuery = categoryPhrases.some(phrase => userMessageLower.includes(phrase));
+
+    // We only intercept client-side if a scheme is matched AND it is NOT a personal check AND NOT a category query
+    if (matchedScheme && !isPersonalCheck && !isCategoryQuery) {
       // Format benefits list
       let benefitsText = "Available as per scheme rules.";
       if (Array.isArray(matchedScheme.benefits)) {
@@ -625,19 +770,7 @@ ${eligibilityText}
 **Required Documents:** ${docsText}`;
       }
 
-      const aiMessage: Message = {
-        id: (Date.now() + 1).toString(),
-        role: "assistant",
-        content: responseText.trim(),
-        timestamp: new Date(),
-      }
-
-      setSessions(prev => prev.map(s => {
-        if (s.id === currentSessionId) {
-          return { ...s, messages: [...s.messages, aiMessage], updatedAt: new Date() }
-        }
-        return s
-      }))
+      await streamAssistantMessage(sessionId, assistantMessageId, responseText.trim())
       setIsLoading(false)
       return;
     }
@@ -654,19 +787,7 @@ ${eligibilityText}
       (userMessageLower.includes("yojana") && !isPersonalCheck);
 
     if (isExplicitRequest && !matchedScheme) {
-      const aiMessage: Message = {
-        id: (Date.now() + 1).toString(),
-        role: "assistant",
-        content: "Sorry, I couldn't identify the scheme. Try another name.",
-        timestamp: new Date(),
-      }
-
-      setSessions(prev => prev.map(s => {
-        if (s.id === currentSessionId) {
-          return { ...s, messages: [...s.messages, aiMessage], updatedAt: new Date() }
-        }
-        return s
-      }))
+      await streamAssistantMessage(sessionId, assistantMessageId, "Sorry, I couldn't identify the scheme. Try another name.")
       setIsLoading(false)
       return;
     }
@@ -677,8 +798,7 @@ ${eligibilityText}
 
       if (responseData.profile) {
         try {
-          const storedProfile = localStorage.getItem("user_profile")
-          const localProfile = storedProfile ? JSON.parse(storedProfile) : {}
+          const localProfile = getUserProfile() || {}
           
           const keyMap: Record<string, string> = {
             "age": "age",
@@ -691,7 +811,7 @@ ${eligibilityText}
             "land_required": "land_required"
           }
 
-          const mergedProfile = { ...localProfile }
+          const mergedProfile: Record<string, unknown> = { ...localProfile }
           for (const [bk, bv] of Object.entries(responseData.profile)) {
             const fk = keyMap[bk] || bk
             if (bv !== undefined && bv !== null && String(bv).trim() !== "" && String(bv).trim().toUpperCase() !== "N/A") {
@@ -699,38 +819,15 @@ ${eligibilityText}
             }
           }
 
-          localStorage.setItem("user_profile", JSON.stringify(mergedProfile))
-          window.dispatchEvent(new Event("profileUpdated"))
+          saveUserProfile(mergedProfile)
         } catch (e) {
           console.error("Error updating user profile in chat page:", e)
         }
       }
 
-      const aiMessage: Message = {
-        id: (Date.now() + 1).toString(),
-        role: "assistant",
-        content: responseText,
-        timestamp: new Date(),
-      }
-      setSessions(prev => prev.map(s => {
-        if (s.id === currentSessionId) {
-          return { ...s, messages: [...s.messages, aiMessage], updatedAt: new Date() }
-        }
-        return s
-      }))
+      await streamAssistantMessage(sessionId, assistantMessageId, responseText)
     } catch (error) {
-      const errorMessage: Message = {
-        id: (Date.now() + 1).toString(),
-        role: "assistant",
-        content: "Sorry, I am having trouble connecting to my servers. Please try again later.",
-        timestamp: new Date(),
-      }
-      setSessions(prev => prev.map(s => {
-        if (s.id === currentSessionId) {
-          return { ...s, messages: [...s.messages, errorMessage], updatedAt: new Date() }
-        }
-        return s
-      }))
+      await streamAssistantMessage(sessionId, assistantMessageId, "Sorry, I am having trouble connecting to my servers. Please try again later.")
     } finally {
       setIsLoading(false)
     }
@@ -742,6 +839,24 @@ ${eligibilityText}
     }
   }
 
+  const handlePinChat = (id: string) => {
+    setSessions(prev => prev.map(s => {
+      if (s.id === id) {
+        return { ...s, isPinned: !s.isPinned }
+      }
+      return s
+    }))
+  }
+
+  const handleRenameChat = (id: string, newTitle: string) => {
+    setSessions(prev => prev.map(s => {
+      if (s.id === id) {
+        return { ...s, title: newTitle }
+      }
+      return s
+    }))
+  }
+
   return (
     <div className="flex h-screen w-screen overflow-hidden bg-background">
       {/* Desktop Sidebar */}
@@ -750,6 +865,8 @@ ${eligibilityText}
           onNewChat={handleNewChat}
           onSelectChat={handleSelectChat}
           onDeleteChat={handleDeleteChat}
+          onPinChat={handlePinChat}
+          onRenameChat={handleRenameChat}
           sessions={sessions}
           activeChatId={activeSessionId || undefined}
         />
@@ -763,6 +880,8 @@ ${eligibilityText}
             onNewChat={handleNewChat}
             onSelectChat={handleSelectChat}
             onDeleteChat={handleDeleteChat}
+            onPinChat={handlePinChat}
+            onRenameChat={handleRenameChat}
             sessions={sessions}
             activeChatId={activeSessionId || undefined}
           />
@@ -782,9 +901,7 @@ ${eligibilityText}
               </SheetTrigger>
             </Sheet>
             <Link href="/" className="flex items-center gap-2 lg:hidden">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary">
-                <Bot className="h-4 w-4 text-primary-foreground" />
-              </div>
+              <GovGuideLogo size={32} />
               <span className="font-semibold">GovGuide AI</span>
             </Link>
             <div className="hidden lg:block">
@@ -830,16 +947,12 @@ ${eligibilityText}
                   role={message.role}
                   content={message.content}
                   timestamp={message.timestamp}
+                  isTyping={message.isTyping}
+                  isStreaming={message.isStreaming}
+                  loadingText={message.loadingText}
+                  onAction={handleSend}
                 />
               ))}
-              {isLoading && (
-                <ChatMessage
-                  role="assistant"
-                  content=""
-                  isTyping
-                  loadingText={loadingText}
-                />
-              )}
               <div ref={messagesEndRef} className="h-4" />
             </div>
           )}

@@ -69,10 +69,10 @@ class ProfileExtractor:
                 if occ in text:
                     profile["occupation"] = occ.title()
 
-        # 4. Gender
-        if "female" in text or "woman" in text or "girl" in text:
+        # 4. Gender — word boundaries prevent "female" matching "male"
+        if re.search(r'\b(female|woman|girl|women)\b', text):
             profile["gender"] = "Female"
-        elif "male" in text or "man" in text or "boy" in text:
+        elif re.search(r'\b(male|man|boy|men)\b', text) and not re.search(r'\b(female|woman|women)\b', text):
             profile["gender"] = "Male"
 
         # Social Category
@@ -203,8 +203,7 @@ class ProfileExtractor:
                 profile["age"] = int(age_match.group(1))
                 break
 
-        # 7. Income extraction
-        # Handle lakh patterns first
+        # 7. Income extraction — only when income is explicitly mentioned
         lakh_match = re.search(r'(\d+(?:\.\d+)?)\s*lakhs?\b', text)
         if lakh_match:
             try:
@@ -214,13 +213,12 @@ class ProfileExtractor:
                 pass
         else:
             text_no_commas = text.replace(",", "")
-            income_keyword_match = re.search(r'\b(?:income|salary|earn|earning|earns|family\s+income)\s*(?:is|:|of)?\s*(\d{3,10})\b', text_no_commas)
+            income_keyword_match = re.search(
+                r'\b(?:income|salary|earn|earning|earns|family\s+income)\s*(?:is|:|of)?\s*(\d{3,10})\b',
+                text_no_commas
+            )
             if income_keyword_match:
                 profile["income"] = int(income_keyword_match.group(1))
-            else:
-                raw_number_match = re.search(r'\b(\d{4,10})\b', text_no_commas)
-                if raw_number_match:
-                    profile["income"] = int(raw_number_match.group(1))
 
         # 8. Land ownership
         if "own land" in text or "agricultural land" in text or "cultivable land" in text:

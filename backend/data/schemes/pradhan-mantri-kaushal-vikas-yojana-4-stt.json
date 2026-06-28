@@ -1,0 +1,192 @@
+{
+    "id": "pradhan-mantri-kaushal-vikas-yojana-4-stt",
+    "slug": "pradhan-mantri-kaushal-vikas-yojana-4-stt",
+    "scheme_name": "Pradhan Mantri Kaushal Vikas Yojana 4.0 - Short-Term Training",
+    "abbreviation": "PMKVY 4.0 STT",
+    "aliases": [
+        "PMKVY 4.0",
+        "Pradhan Mantri Kaushal Vikas Yojana",
+        "PM Kaushal Vikas Yojana Short Term Training",
+        "Skill India Short Term Training Scheme",
+        "PMKVY STT",
+        "Kaushal Vikas Yojana 4.0"
+    ],
+    "scheme_under": "Ministry of Skill Development and Entrepreneurship (MSDE), Government of India",
+    "description": "A government skill development scheme under Skill India that provides short-term, industry-relevant, NSQF-aligned training with on-the-job training, certification, and placement support to improve employability of Indian youth.",
+    "overview": "Pradhan Mantri Kaushal Vikas Yojana 4.0 - Short-Term Training (PMKVY 4.0 STT) is a flagship initiative of the Ministry of Skill Development and Entrepreneurship aimed at providing free skill training to Indian youth, including school dropouts, unemployed individuals, and those seeking upskilling or reskilling. The scheme offers 300–600 hours of training, on-the-job training, certification, insurance coverage, and post-training placement support through Skill India Digital and affiliated training centres.",
+    "ministry": "Ministry of Skill Development and Entrepreneurship",
+    "department": "National Skill Development Corporation (NSDC)",
+    "scheme_type": "Central Government",
+    "status": "Active",
+    "launch_date": "",
+    "last_updated": "2026-06-24",
+    "category": [
+        "Skill Development",
+        "Employment",
+        "Training",
+        "Youth Development"
+    ],
+    "tags": [
+        "PMKVY",
+        "Skill India",
+        "NSQF Training",
+        "Short Term Training",
+        "OJT",
+        "Certification",
+        "Youth Skill Scheme",
+        "Unemployed Training"
+    ],
+    "keywords": [
+        "pmkvy 4.0",
+        "skill india training",
+        "short term skill training india",
+        "nsqf training scheme",
+        "government skill course",
+        "job oriented training scheme",
+        "kaushal vikas yojana stt"
+    ],
+    "target_beneficiaries": [
+        "Indian Youth",
+        "Unemployed Youth",
+        "School Dropouts",
+        "College Dropouts",
+        "Skill Seekers",
+        "Reskilling Candidates",
+        "Upskilling Candidates"
+    ],
+    "gender": [
+        "All"
+    ],
+    "state": [
+        "All"
+    ],
+    "social_categories": [
+        "All"
+    ],
+    "education_levels": [
+        "Dropout",
+        "10th Pass",
+        "12th Pass",
+        "Graduate"
+    ],
+    "income_limit": null,
+    "age_min": 15,
+    "age_max": 45,
+    "minimum_marks_required": null,
+    "occupation_categories": [
+        "Unemployed",
+        "Student",
+        "Job Seeker"
+    ],
+    "benefits": [
+        {
+            "title": "Free Skill Training",
+            "amount": null,
+            "description": "Provides 300–600 hours of NSQF-aligned industry-relevant training across multiple job roles."
+        },
+        {
+            "title": "On-the-Job Training (OJT)",
+            "amount": null,
+            "description": "Includes practical industry exposure as part of the training program."
+        },
+        {
+            "title": "Certification",
+            "amount": null,
+            "description": "NSQF-aligned graded certification issued digitally via DigiLocker after successful assessment."
+        },
+        {
+            "title": "Financial Support & Allowances",
+            "amount": 9540,
+            "description": "Average per-candidate training cost support including training, assessment, and scheme components."
+        },
+        {
+            "title": "Insurance Coverage",
+            "amount": null,
+            "description": "One-year accidental insurance coverage provided to certified candidates."
+        },
+        {
+            "title": "Post-Training Support",
+            "amount": null,
+            "description": "Job linkage, apprenticeship opportunities, and career tracking support for one year after certification."
+        }
+    ],
+    "eligibility": [
+        "Applicant must be an Indian citizen.",
+        "Applicant must be between 15 and 45 years of age.",
+        "Applicant must have a valid Aadhaar card.",
+        "Applicant may be a school/college dropout, unemployed youth, or seeking reskilling/upskilling.",
+        "Applicant must meet job-role specific eligibility criteria defined in the course.",
+        "Applicant should not be previously certified in the same job role under PMKVY."
+    ],
+    "renewal_conditions": [
+        "Candidates may enroll up to two times in the same sector only for higher NSQF-level job roles with a mandatory gap of 6 months between certifications."
+    ],
+    "exclusions": [
+        "Non-Indian citizens are not eligible.",
+        "Candidates without valid Aadhaar are not eligible.",
+        "Candidates already trained in the same job role are not eligible for re-enrollment.",
+        "Repeated enrollment in the same job role is not permitted."
+    ],
+    "documents_required": [
+        "Aadhaar Card (for eKYC and OTP verification)"
+    ],
+    "application_mode": "Online",
+    "application_process": {
+        "online": [
+            {
+                "step": 1,
+                "title": "Register on Skill India Digital",
+                "description": "Create a profile on the Skill India Digital platform using Aadhaar-based eKYC verification."
+            },
+            {
+                "step": 2,
+                "title": "Complete Candidate Profiling",
+                "description": "Fill in personal details and auto-fetch data from e-Shram and NCS portals if available."
+            },
+            {
+                "step": 3,
+                "title": "Course Selection",
+                "description": "Select suitable training course and nearest training center based on availability and rating."
+            },
+            {
+                "step": 4,
+                "title": "Enroll in Training",
+                "description": "Confirm enrollment and receive training schedule and program details."
+            },
+            {
+                "step": 5,
+                "title": "Complete Training & Assessment",
+                "description": "Attend training, complete OJT, and appear for assessment by NCVET-approved agencies."
+            },
+            {
+                "step": 6,
+                "title": "Certification",
+                "description": "Receive graded digital certificate via DigiLocker and Skill India Digital profile after passing assessment."
+            }
+        ],
+        "offline": []
+    },
+    "faq": [
+        {
+            "question": "What is PMKVY 4.0 Short-Term Training?",
+            "answer": "It is a government skill training program that provides free industry-relevant training with certification and placement support."
+        },
+        {
+            "question": "Who can apply?",
+            "answer": "Indian youth aged 15–45 years including unemployed individuals, dropouts, and reskilling candidates."
+        },
+        {
+            "question": "Is training free?",
+            "answer": "Yes, the training under PMKVY is provided free of cost."
+        },
+        {
+            "question": "Do I get a certificate?",
+            "answer": "Yes, candidates receive a graded NSQF-aligned digital certificate after assessment."
+        }
+    ],
+    "official_url": "https://www.skillindia.gov.in/",
+    "application_url": "https://www.skillindiadigital.gov.in/",
+    "portal_name": "Skill India Digital",
+    "priority_score": 10,
+    "title": "Pradhan Mantri Kaushal Vikas Yojana 4.0 - Short-Term Training"
+}

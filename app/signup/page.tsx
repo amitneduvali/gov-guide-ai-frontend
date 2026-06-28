@@ -12,6 +12,7 @@ import { Separator } from "@/components/ui/separator"
 import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Bot, Mail, Lock, Eye, EyeOff, ArrowRight, User, Smartphone, AlertCircle } from "lucide-react"
 import { ThemeToggle } from "@/components/theme-toggle"
+import { GovGuideLogo } from "@/components/govguide-logo"
 
 function mapAuthError(error: any): string {
   const code = error?.code || error?.message || "";
@@ -55,19 +56,40 @@ export default function SignupPage() {
     setError("")
     
     try {
-      if (formData.password !== formData.confirmPassword) {
-        throw new Error("Passwords do not match");
+      const cleanedPassword = formData.password.trim()
+      
+      if (!cleanedPassword) {
+        throw new Error("Password cannot be empty")
+      }
+      if (cleanedPassword.length < 8 || cleanedPassword.length > 128) {
+        throw new Error("Password must be between 8 and 128 characters")
+      }
+      if (!/[A-Z]/.test(cleanedPassword)) {
+        throw new Error("Password must contain at least one uppercase letter")
+      }
+      if (!/[a-z]/.test(cleanedPassword)) {
+        throw new Error("Password must contain at least one lowercase letter")
+      }
+      if (!/\d/.test(cleanedPassword)) {
+        throw new Error("Password must contain at least one number")
+      }
+      if (cleanedPassword !== formData.confirmPassword.trim()) {
+        throw new Error("Passwords do not match")
       }
       if (!formData.agreeTerms) {
-        throw new Error("Please agree to the Terms of Service");
+        throw new Error("Please agree to the Terms of Service")
       }
 
       const { apiService } = await import("@/services/api");
-      const result = await apiService.signup(formData.name, formData.email, formData.password);
+      const result = await apiService.signup(formData.name, formData.email, cleanedPassword);
       
       // Store token and user data
       localStorage.setItem("token", result.token);
       localStorage.setItem("user", JSON.stringify(result.user));
+
+      const { onUserAuthChange } = await import("@/lib/userStorage");
+      const userId = result.user._id || result.user.id || result.user.email;
+      onUserAuthChange(String(userId));
       
       // Dispatch custom event to notify Navbar immediately
       window.dispatchEvent(new Event("authUpdated"));
@@ -127,6 +149,10 @@ export default function SignupPage() {
       // Store token and user data
       localStorage.setItem("token", loginResult.token);
       localStorage.setItem("user", JSON.stringify(loginResult.user));
+
+      const { onUserAuthChange } = await import("@/lib/userStorage");
+      const userId = loginResult.user._id || loginResult.user.id || loginResult.user.email;
+      onUserAuthChange(String(userId));
       
       // Dispatch custom event
       window.dispatchEvent(new Event("authUpdated"));
@@ -144,9 +170,7 @@ export default function SignupPage() {
       {/* Header */}
       <header className="flex h-16 items-center justify-between border-b border-border px-4">
         <Link href="/" className="flex items-center gap-2">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary">
-            <Bot className="h-5 w-5 text-primary-foreground" />
-          </div>
+          <GovGuideLogo size={36} />
           <span className="font-semibold">GovGuide AI</span>
         </Link>
         <ThemeToggle />

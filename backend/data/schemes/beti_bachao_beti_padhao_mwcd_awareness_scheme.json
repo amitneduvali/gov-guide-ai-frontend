@@ -1,0 +1,94 @@
+{
+    "scheme_id": "beti-bachao-beti-padhao-bbbp",
+    "scheme_name": "Beti Bachao Beti Padhao (BBBP)",
+    "launch_date": "2015-01-22",
+    "launch_location": "Panipat, Haryana",
+    "category": [
+        "Girl Child Welfare",
+        "Women Empowerment",
+        "Awareness Campaign",
+        "Education",
+        "Health & Social Reform"
+    ],
+    "ministries_involved": [
+        "Ministry of Women and Child Development",
+        "Ministry of Health and Family Welfare",
+        "Ministry of Education"
+    ],
+    "scheme_type": "Centrally Sponsored Awareness Campaign",
+    "funding_pattern": "100% Central Government funded",
+    "mission_structure": {
+        "umbrella_program": "Mission Shakti",
+        "vertical": "Sambal",
+        "implementation_level": "District-level convergence model"
+    },
+    "description": "Beti Bachao Beti Padhao is a Government of India national campaign launched to address the declining Child Sex Ratio (CSR), promote survival of the girl child, and improve education and empowerment outcomes for girls. It is primarily an awareness and behavior change program rather than a direct benefit transfer scheme.",
+    "core_objectives": [
+        "Prevent gender-biased sex selection",
+        "Ensure survival and protection of the girl child",
+        "Promote education of girls",
+        "Improve child sex ratio at birth",
+        "Encourage social awareness and behavioral change"
+    ],
+    "key_features": {
+        "nature_of_scheme": "Awareness and advocacy program (not a direct cash transfer scheme)",
+        "coverage": "All districts in India (initially 100 gender-critical districts)",
+        "implementation_strategy": "Multi-sector convergence of health, education, and social welfare departments",
+        "main_activities": [
+            "Public awareness campaigns",
+            "Community engagement programs",
+            "School-based interventions",
+            "Health system strengthening",
+            "Monitoring sex ratio indicators"
+        ]
+    },
+    "linked_financial_scheme": {
+        "name": "Sukanya Samriddhi Yojana (SSY)",
+        "relation": "Financial savings scheme aligned with BBBP objectives",
+        "eligibility": "Girl child below 10 years of age",
+        "benefits": [
+            "High interest rate (government notified)",
+            "Tax benefits under Income Tax Act",
+            "Long-term savings till maturity or marriage after 18 years",
+            "Partial withdrawal allowed for higher education"
+        ]
+    },
+    "eligibility": {
+        "target_group": [
+            "Expectant parents",
+            "Young and newly married couples",
+            "Adolescent girls and boys",
+            "Community institutions"
+        ],
+        "note": "No direct individual eligibility or application requirement as it is an awareness scheme"
+    },
+    "application_process": {
+        "mode": "No direct application (awareness-based scheme)",
+        "implementation": [
+            "District-level campaigns by government departments",
+            "Anganwadi and health worker outreach",
+            "School awareness programs",
+            "Media and public communication campaigns"
+        ]
+    },
+    "important_clarification": {
+        "cash_benefit": "No direct cash transfer or DBT component under BBBP",
+        "fraud_warning": "No official application form or registration is required for benefits"
+    },
+    "documents_required": [
+        "Not applicable (awareness campaign scheme only)"
+    ],
+    "outcomes_targeted": [
+        "Improve Sex Ratio at Birth (SRB)",
+        "Increase institutional deliveries",
+        "Increase early antenatal care registration",
+        "Reduce female dropout rates",
+        "Improve awareness on menstrual hygiene"
+    ],
+    "sources": [
+        "Ministry of Women and Child Development Guidelines",
+        "Press Information Bureau (PIB)",
+        "Mission Shakti Framework Documents"
+    ],
+    "last_updated": "2026-06-24"
+}

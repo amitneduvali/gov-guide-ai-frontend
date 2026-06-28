@@ -10,12 +10,13 @@ import { ArrowRight, Bookmark, CheckCircle2, Gift } from "lucide-react"
 import { cn, isBookmarked, toggleBookmark, getUserProfile } from "@/lib/utils"
 
 interface SchemeCardProps {
-  scheme: Scheme
+  scheme: any
   className?: string
   variant?: "default" | "compact"
+  onViewDetails?: (scheme: any) => void
 }
 
-export function SchemeCard({ scheme, className, variant = "default" }: SchemeCardProps) {
+export function SchemeCard({ scheme, className, variant = "default", onViewDetails }: SchemeCardProps) {
   const [isSaved, setIsSaved] = useState(false)
   const [profile, setProfile] = useState<any>(null)
 
@@ -32,7 +33,7 @@ export function SchemeCard({ scheme, className, variant = "default" }: SchemeCar
 
     window.addEventListener("bookmarksUpdated", handleBookmarksUpdate)
     window.addEventListener("profileUpdated", handleProfileUpdate)
-    
+
     return () => {
       window.removeEventListener("bookmarksUpdated", handleBookmarksUpdate)
       window.removeEventListener("profileUpdated", handleProfileUpdate)
@@ -53,8 +54,8 @@ export function SchemeCard({ scheme, className, variant = "default" }: SchemeCar
     if (profile.income && scheme.maxIncome) {
       const pIncome = parseInt(profile.income)
       if (pIncome <= scheme.maxIncome) {
-        const readableLimit = scheme.maxIncome >= 100000 
-          ? `${scheme.maxIncome / 100000} Lakh` 
+        const readableLimit = scheme.maxIncome >= 100000
+          ? `${scheme.maxIncome / 100000} Lakh`
           : scheme.maxIncome.toLocaleString('en-IN')
         reasons.push(`Income is below ₹${readableLimit}`)
       }
@@ -63,7 +64,7 @@ export function SchemeCard({ scheme, className, variant = "default" }: SchemeCar
     // 2. Gender Check
     if (profile.gender && scheme.targetGroup) {
       const pGen = profile.gender.toLowerCase()
-      const isFemaleScheme = scheme.targetGroup.some(g => g.toLowerCase().includes('women') || g.toLowerCase().includes('girl') || g.toLowerCase().includes('female'))
+      const isFemaleScheme = (scheme.targetGroup || []).some((g: string) => g.toLowerCase().includes('women') || g.toLowerCase().includes('girl') || g.toLowerCase().includes('female'))
       if (pGen === 'female' && isFemaleScheme) {
         reasons.push("Female applicant priority")
       } else if (pGen === 'male' && !isFemaleScheme) {
@@ -74,15 +75,15 @@ export function SchemeCard({ scheme, className, variant = "default" }: SchemeCar
     // 3. Occupation Check
     if (profile.occupation) {
       const pOcc = profile.occupation.toLowerCase()
-      const targets = scheme.targetGroup.map(t => t.toLowerCase())
-      const isFarmerScheme = targets.some(t => t.includes('farmer') || t.includes('agriculture') || t.includes('rural') || t.includes('kisan'))
-      const isStudentScheme = targets.some(t => t.includes('student') || t.includes('youth') || t.includes('child') || t.includes('sc/st/obc') || t.includes('scholarship'))
-      
+      const targets = (scheme.targetGroup || []).map((t: string) => t.toLowerCase())
+      const isFarmerScheme = targets.some((t: string) => t.includes('farmer') || t.includes('agriculture') || t.includes('rural') || t.includes('kisan'))
+      const isStudentScheme = targets.some((t: string) => t.includes('student') || t.includes('youth') || t.includes('child') || t.includes('sc/st/obc') || t.includes('scholarship'))
+
       if (pOcc === 'farmer' && isFarmerScheme) {
         reasons.push("Farmer target group benefits")
       } else if (pOcc === 'student' && isStudentScheme) {
         reasons.push("Student category criteria")
-      } else if (targets.some(t => t.includes(pOcc))) {
+      } else if (targets.some((t: string) => t.includes(pOcc))) {
         reasons.push(`${profile.occupation} target group matches`)
       }
     }
@@ -90,34 +91,44 @@ export function SchemeCard({ scheme, className, variant = "default" }: SchemeCar
     // 4. Category Check
     if (profile.category) {
       const pCat = profile.category.toLowerCase()
-      const categoryMatches = scheme.category?.toLowerCase() === pCat || 
-                               scheme.targetGroup.some(t => t.toLowerCase().includes(pCat))
+      const categoryMatches = scheme.category?.toLowerCase() === pCat ||
+        (scheme.targetGroup || []).some((t: string) => t.toLowerCase().includes(pCat))
       if (categoryMatches) {
         reasons.push(`${profile.category} social category`)
       }
     }
 
     // 5. State Check
-    if (profile.state && scheme.states) {
-      const pState = profile.state.toLowerCase()
-      const stateMatches = scheme.states.some(s => s.toLowerCase() === pState || s.toLowerCase() === 'all india')
+    const states = Array.isArray(scheme.states)
+      ? scheme.states
+      : ["All India"];
+
+    if (profile.state) {
+      const pState = profile.state.toLowerCase();
+
+      const stateMatches = states.some(
+        (s: string) =>
+          s.toLowerCase() === pState ||
+          s.toLowerCase() === "all india"
+      );
+
       if (stateMatches) {
-        reasons.push(`Resident of eligible state (${profile.state})`)
+        reasons.push(`Resident of eligible state (${profile.state})`);
       }
     }
 
     // Fallback using matchPercent or reasoning if reasons are empty but matchPercent is high
     if (reasons.length === 0 && scheme.matchPercent && scheme.matchPercent >= 50) {
       if (scheme.reasoning && scheme.reasoning.matched_on.length > 0) {
-        scheme.reasoning.matched_on.slice(0, 3).forEach(field => {
-          reasons.push(`${field} criteria satisfied`)
-        })
+        scheme.reasoning.matched_on.slice(0, 3).forEach((field: string) => {
+          reasons.push(`${field} criteria satisfied`);
+        });
       } else {
-        reasons.push("Satisfies demographic rules")
+        reasons.push("Satisfies demographic rules");
       }
     }
 
-    return reasons
+    return reasons;
   }, [profile, scheme])
 
   return (
@@ -127,16 +138,18 @@ export function SchemeCard({ scheme, className, variant = "default" }: SchemeCar
       className
     )}>
       <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-accent/5 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-      
+
       <CardHeader className="relative pb-3">
         <div className="flex items-start justify-between gap-2">
           <div className="flex flex-wrap gap-1.5 items-center">
-            <Badge variant="secondary" className="text-xs">
-              {scheme.category}
-            </Badge>
+            {(scheme.category || scheme.match_label) && (
+              <Badge variant="secondary" className="text-xs">
+                {scheme.match_label || scheme.category}
+              </Badge>
+            )}
             {scheme.matchPercent !== undefined && (
-              <Badge 
-                variant="outline" 
+              <Badge
+                variant="outline"
                 className={cn(
                   "text-xs font-bold border rounded-full px-2.5 py-0.5",
                   scheme.matchPercent >= 75
@@ -148,9 +161,9 @@ export function SchemeCard({ scheme, className, variant = "default" }: SchemeCar
               </Badge>
             )}
           </div>
-          <Button 
-            variant="ghost" 
-            size="icon" 
+          <Button
+            variant="ghost"
+            size="icon"
             className="h-8 w-8 shrink-0 rounded-full hover:bg-muted"
             onClick={handleBookmarkToggle}
           >
@@ -162,7 +175,7 @@ export function SchemeCard({ scheme, className, variant = "default" }: SchemeCar
           {scheme.name}
         </CardTitle>
         <CardDescription className="line-clamp-2">
-          {scheme.shortDescription}
+          {scheme.shortDescription || (typeof scheme.benefits === 'string' ? scheme.benefits : "Scheme benefits and details available.")}
         </CardDescription>
       </CardHeader>
 
@@ -192,11 +205,13 @@ export function SchemeCard({ scheme, className, variant = "default" }: SchemeCar
                 Eligibility
               </div>
               <ul className="space-y-1 pl-6 text-sm text-muted-foreground">
-                {scheme.eligibility.slice(0, 2).map((item, index) => (
+                {scheme.eligibility ? scheme.eligibility.slice(0, 2).map((item: string, index: number) => (
                   <li key={index} className="list-disc">
                     {item}
                   </li>
-                ))}
+                )) : (
+                  <li className="list-disc">Check detailed eligibility criteria</li>
+                )}
               </ul>
             </div>
 
@@ -206,11 +221,13 @@ export function SchemeCard({ scheme, className, variant = "default" }: SchemeCar
                 Benefits
               </div>
               <ul className="space-y-1 pl-6 text-sm text-muted-foreground">
-                {scheme.benefits.slice(0, 2).map((item, index) => (
-                  <li key={index} className="list-disc">
-                    {item}
+                {Array.isArray(scheme.benefits) ? scheme.benefits.slice(0, 2).map((item: any, index: number) => (
+                  <li key={index} className="list-disc line-clamp-1">
+                    {typeof item === 'string' ? item : JSON.stringify(item)}
                   </li>
-                ))}
+                )) : (
+                  <li className="list-disc line-clamp-2">{typeof scheme.benefits === 'string' ? scheme.benefits : "Financial and social benefits included."}</li>
+                )}
               </ul>
             </div>
           </>
@@ -235,7 +252,7 @@ export function SchemeCard({ scheme, className, variant = "default" }: SchemeCar
         )}
 
         <div className="flex flex-wrap gap-1.5">
-          {scheme.targetGroup.slice(0, 3).map((group) => (
+          {scheme.targetGroup && scheme.targetGroup.slice(0, 3).map((group: string) => (
             <Badge key={group} variant="outline" className="text-xs">
               {group}
             </Badge>
@@ -243,18 +260,22 @@ export function SchemeCard({ scheme, className, variant = "default" }: SchemeCar
         </div>
       </CardContent>
 
-      <CardFooter className="relative flex gap-2 pt-0">
-        <Button variant="outline" className="flex-1" size="sm" asChild>
-          <Link href={`/schemes/${scheme.slug}`}>
-            Learn More
+      <CardFooter className="relative pt-0 pb-4 flex gap-2">
+        {onViewDetails ? (
+          <Button onClick={() => onViewDetails(scheme)} className="w-full gap-2 transition-all hover:gap-3 rounded-xl">
+            View Details <ArrowRight className="h-4 w-4" />
+          </Button>
+        ) : scheme.id ? (
+          <Link href={`/schemes/${scheme.id}`} className="w-full">
+            <Button className="w-full gap-2 transition-all hover:gap-3 rounded-xl">
+              View Details <ArrowRight className="h-4 w-4" />
+            </Button>
           </Link>
-        </Button>
-        <Button className="flex-1 gap-2" size="sm" asChild>
-          <Link href={`/schemes/${scheme.slug}`}>
-            Apply Now
-            <ArrowRight className="h-3 w-3" />
-          </Link>
-        </Button>
+        ) : (
+          <Button disabled className="w-full gap-2 rounded-xl">
+            View Details <ArrowRight className="h-4 w-4" />
+          </Button>
+        )}
       </CardFooter>
     </Card>
   )

@@ -1,3 +1,11 @@
+from dotenv import load_dotenv
+import os
+
+load_dotenv()
+# Temporary test
+print("XAI Key Loaded:", os.getenv("XAI_API_KEY") is not None)
+
+
 from flask import Flask, jsonify
 from flask_cors import CORS
 from config import Config

@@ -1,0 +1,192 @@
+{
+    "id": "pradhan-mantri-jeevan-jyoti-bima-yojana",
+    "slug": "pradhan-mantri-jeevan-jyoti-bima-yojana",
+    "scheme_name": "Pradhan Mantri Jeevan Jyoti Bima Yojana",
+    "abbreviation": "PMJJBY",
+    "aliases": [
+        "PMJJBY",
+        "Pradhan Mantri Jeevan Jyoti Bima Yojana",
+        "Jeevan Jyoti Bima",
+        "Life Insurance Scheme",
+        "Jan Suraksha Insurance Scheme",
+        "PM Life Insurance Scheme"
+    ],
+    "scheme_under": "Jan Suraksha Schemes",
+    "description": "A Government-backed one-year renewable life insurance scheme providing life cover against death due to any reason.",
+    "overview": "Pradhan Mantri Jeevan Jyoti Bima Yojana (PMJJBY) is a one-year renewable life insurance scheme offered through participating banks and post offices and administered by LIC and other participating life insurance companies. It provides life insurance coverage of ₹2 lakh for death due to any reason at an affordable annual premium.",
+    "ministry": "Ministry of Finance",
+    "department": "Department of Financial Services",
+    "scheme_type": "Central Government",
+    "status": "Active",
+    "launch_date": "2015-05-09",
+    "last_updated": "2026-06-26",
+    "category": [
+        "Insurance",
+        "Life Insurance",
+        "Social Security",
+        "Financial Inclusion"
+    ],
+    "tags": [
+        "PMJJBY",
+        "Life Insurance",
+        "Jan Suraksha",
+        "LIC",
+        "Bank Insurance",
+        "Social Security",
+        "Insurance Cover"
+    ],
+    "keywords": [
+        "pmjjby",
+        "pradhan mantri jeevan jyoti bima yojana",
+        "life insurance",
+        "jansuraksha",
+        "lic insurance",
+        "insurance scheme",
+        "death insurance",
+        "government insurance"
+    ],
+    "target_beneficiaries": [
+        "Adults",
+        "Bank Account Holders",
+        "Post Office Account Holders",
+        "Citizens"
+    ],
+    "gender": [
+        "All"
+    ],
+    "state": [
+        "All"
+    ],
+    "social_categories": [
+        "All"
+    ],
+    "education_levels": [
+        "All"
+    ],
+    "income_limit": null,
+    "age_min": 18,
+    "age_max": 50,
+    "minimum_marks_required": null,
+    "occupation_categories": [
+        "All"
+    ],
+    "coverage_amount": 200000,
+    "coverage_type": "Life Insurance",
+    "benefits": [
+        {
+            "title": "Life Insurance Cover",
+            "amount": 200000,
+            "description": "Provides life insurance cover of ₹2,00,000 in case of death due to any reason."
+        },
+        {
+            "title": "Affordable Premium",
+            "amount": 436,
+            "description": "Annual premium of ₹436 auto-debited from the subscriber's bank or post office account."
+        },
+        {
+            "title": "Renewable Coverage",
+            "description": "Insurance cover is renewed every year subject to premium payment."
+        },
+        {
+            "title": "Death Due to Any Reason",
+            "description": "Covers natural as well as accidental death."
+        }
+    ],
+    "eligibility": [
+        "Applicant must be between 18 and 50 years of age.",
+        "Applicant must have an individual savings bank or post office account.",
+        "Applicant must provide consent for auto-debit of annual premium.",
+        "Applicant should enroll through a participating bank or post office."
+    ],
+    "renewal_conditions": [
+        "Annual premium must be auto-debited before the renewal date.",
+        "Coverage continues every year until age 55, subject to timely premium payment."
+    ],
+    "exclusions": [
+        "Persons above 50 years cannot newly enroll.",
+        "Only one PMJJBY account is permitted per individual.",
+        "Coverage terminates if premium is not paid."
+    ],
+    "documents_required": [
+        "Aadhaar Card",
+        "Bank or Post Office Account Details",
+        "Consent-cum-Declaration Form",
+        "Identity Proof",
+        "Nominee Details"
+    ],
+    "application_mode": "Online and Offline",
+    "application_process": {
+        "online": [
+            {
+                "step": 1,
+                "title": "Login to Net Banking",
+                "description": "Login to the participating bank's internet banking portal."
+            },
+            {
+                "step": 2,
+                "title": "Select PMJJBY",
+                "description": "Choose the PMJJBY enrollment option under insurance or social security schemes."
+            },
+            {
+                "step": 3,
+                "title": "Provide Consent",
+                "description": "Fill the consent form and authorize auto-debit of premium."
+            },
+            {
+                "step": 4,
+                "title": "Submit",
+                "description": "Submit the application and receive confirmation."
+            }
+        ],
+        "offline": [
+            {
+                "step": 1,
+                "title": "Download Application Form",
+                "description": "Download or collect the Consent-cum-Declaration Form from the participating bank or post office."
+            },
+            {
+                "step": 2,
+                "title": "Fill the Form",
+                "description": "Complete the application form and sign the declaration."
+            },
+            {
+                "step": 3,
+                "title": "Attach Documents",
+                "description": "Attach self-attested copies of required documents."
+            },
+            {
+                "step": 4,
+                "title": "Submit Application",
+                "description": "Submit the application at the bank or post office."
+            },
+            {
+                "step": 5,
+                "title": "Receive Insurance Certificate",
+                "description": "Receive the acknowledgement slip and certificate of insurance after successful enrollment."
+            }
+        ]
+    },
+    "faq": [
+        {
+            "question": "What is the insurance cover under PMJJBY?",
+            "answer": "The scheme provides life insurance cover of ₹2 lakh for death due to any reason."
+        },
+        {
+            "question": "What is the annual premium?",
+            "answer": "The annual premium is ₹436 and is auto-debited from the bank or post office account."
+        },
+        {
+            "question": "Can NRIs join PMJJBY?",
+            "answer": "Yes, NRIs having eligible bank accounts in India can enroll subject to scheme conditions."
+        },
+        {
+            "question": "Is the scheme renewable?",
+            "answer": "Yes. The insurance is renewable every year by payment of the annual premium."
+        }
+    ],
+    "official_url": "https://www.jansuraksha.gov.in",
+    "application_url": "https://www.jansuraksha.gov.in",
+    "portal_name": "Jan Suraksha Portal",
+    "priority_score": 10,
+    "title": "Pradhan Mantri Jeevan Jyoti Bima Yojana"
+}

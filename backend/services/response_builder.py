@@ -166,10 +166,104 @@ class ResponseBuilder:
         return json.dumps({"message": response_msg, "schemes": schemes_list}, ensure_ascii=False)
 
     @staticmethod
+    def build_profile_update_response(extracted_fields, missing_fields):
+        """Acknowledges ONLY fields extracted from the current message."""
+        if not extracted_fields:
+            extracted_fields = {}
+
+        name_map = {
+            "gender": "Gender",
+            "state": "State",
+            "occupation": "Occupation",
+            "income": "Annual Income",
+            "category": "Social Category",
+            "education_level": "Education Level",
+            "land_required": "Land Ownership",
+            "age": "Age"
+        }
+
+        saved_labels = []
+        for field, val in extracted_fields.items():
+            if field == "is_other_person":
+                continue
+            if val is not None and str(val).strip() != "" and str(val).strip().upper() != "N/A":
+                saved_labels.append(name_map.get(field, field.replace("_", " ").title()))
+
+        if not saved_labels:
+            return json.dumps({"message": "I couldn't detect any profile details in your message. Please share your age, gender, state, occupation, or income."}, ensure_ascii=False)
+
+        response = "I've saved the following from your message:\n\n"
+        for label in saved_labels:
+            response += f"✓ **{label}**\n"
+
+        if missing_fields:
+            response += "\nTo check your precise eligibility, please provide the remaining details:\n\n"
+            for idx, field in enumerate(missing_fields, 1):
+                question = ResponseBuilder.FIELD_QUESTIONS.get(field, f"Please specify your {field}.")
+                response += f"{idx}. **{question}**\n"
+
+        return json.dumps({"message": response.strip()}, ensure_ascii=False)
+
+    @staticmethod
+    def _format_application_response(scheme, name, link):
+        app_mode = scheme.get("application_mode", "Online & Offline")
+        app_url = scheme.get("application_url") or scheme.get("official_url") or scheme.get("official_link") or link
+        process_raw = scheme.get("application_process") or scheme.get("how_to_apply") or {}
+
+        lines = [f"Here is how to apply for **{name}**:\n"]
+        lines.append(f"**Application Mode:** {app_mode}")
+        if app_url and app_url != "#":
+            lines.append(f"**Official Portal:** {app_url}\n")
+
+        if isinstance(process_raw, dict):
+            online = process_raw.get("online") or process_raw.get("online_process") or []
+            offline = process_raw.get("offline") or process_raw.get("offline_process") or []
+            if online:
+                lines.append("**Online Process:**")
+                for idx, step in enumerate(online, 1):
+                    if isinstance(step, dict):
+                        lines.append(f"{idx}. {step.get('title') or step.get('step') or 'Step'}: {step.get('description', '')}")
+                    else:
+                        lines.append(f"{idx}. {step}")
+            if offline:
+                lines.append("\n**Offline Process:**")
+                for idx, step in enumerate(offline, 1):
+                    if isinstance(step, dict):
+                        lines.append(f"{idx}. {step.get('title') or step.get('step') or 'Step'}: {step.get('description', '')}")
+                    else:
+                        lines.append(f"{idx}. {step}")
+        elif isinstance(process_raw, list):
+            lines.append("**Application Steps:**")
+            for idx, step in enumerate(process_raw, 1):
+                lines.append(f"{idx}. {step}")
+
+        if len(lines) <= 2:
+            lines.append("\nVisit the official portal or your nearest Common Service Centre to apply.")
+
+        return "\n".join(lines)
+
+    @staticmethod
+    def _format_faq_response(scheme, name):
+        faq_raw = scheme.get("faq") or scheme.get("faqs") or []
+        if not faq_raw:
+            return f"No FAQs are available for **{name}** at the moment."
+
+        lines = [f"Here are frequently asked questions about **{name}**:\n"]
+        for item in faq_raw:
+            if isinstance(item, dict):
+                q = item.get("question", "")
+                a = item.get("answer", "")
+                lines.append(f"**Q:** {q}\n**A:** {a}\n")
+            else:
+                lines.append(f"- {item}")
+        return "\n".join(lines).strip()
+
+    @staticmethod
     def build_scheme_intent_response(scheme, intent):
-        """Formats specific scheme details based on the user's intent: documents, eligibility, benefits, or amount."""
+        """Formats specific scheme details based on the user's intent."""
         name = scheme.get("scheme_name") or scheme.get("title")
         link = scheme.get("official_url") or scheme.get("official_link") or "#"
+        desc = scheme.get("description") or scheme.get("overview") or ""
         state_val = scheme.get("state", "All India")
         state_str = state_val if isinstance(state_val, str) else ", ".join(state_val)
 
@@ -253,6 +347,10 @@ class ResponseBuilder:
             msg = f"Here are the benefits of **{name}**:\n\n{benefits_str}"
         elif intent == "amount":
             msg = f"Here is the amount-related information for **{name}**:\n\n{amount_str}"
+        elif intent == "application":
+            msg = ResponseBuilder._format_application_response(scheme, name, link)
+        elif intent == "faq":
+            msg = ResponseBuilder._format_faq_response(scheme, name)
         else:
             msg = f"Information for **{name}**:\n\n{desc}"
 
@@ -268,14 +366,15 @@ class ResponseBuilder:
         }, ensure_ascii=False)
 
     @staticmethod
-    def build_category_response(category_name, schemes):
+    def build_category_response(category_name, schemes, custom_message=None):
         """Builds a deterministic response for category-based scheme searches."""
         schemes_list = []
-        msg = f"Here are the government schemes for **{category_name}**:\n\n"
+        msg = custom_message if custom_message else f"Here are the government schemes for **{category_name}**:\n\n"
         for s in schemes:
             name = s.get("scheme_name") or s.get("title")
             desc = s.get("description") or s.get("overview") or ""
-            msg += f"- **{name}**: {desc}\n"
+            if not custom_message:
+                msg += f"- **{name}**: {desc}\n"
             
             # format benefits list for cards
             benefits_raw = s.get("benefits")

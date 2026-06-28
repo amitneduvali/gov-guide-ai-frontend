@@ -1,0 +1,116 @@
+{
+    "scheme_id": "ramp-dnhdd-energy-water-audit-reimbursement",
+    "scheme_name": "RAMP Interventions: Reimbursement of Energy and Water Audit Fees",
+    "state_ut": "Dadra & Nagar Haveli and Daman & Diu",
+    "ministry": "Ministry of Micro, Small and Medium Enterprises (MSME), Government of India",
+    "implementing_agency": "Department of Industries, UT Administration of Dadra & Nagar Haveli and Daman & Diu",
+    "scheme_type": "World Bank assisted RAMP programme intervention",
+    "launch_context": "Raising and Accelerating MSME Performance (RAMP) Scheme",
+    "category": [
+        "MSME Support",
+        "Audit Reimbursement",
+        "Energy Efficiency",
+        "Water Conservation",
+        "Sustainability",
+        "Industrial Development"
+    ],
+    "description": "This intervention under the RAMP scheme supports MSMEs in Dadra & Nagar Haveli and Daman & Diu by reimbursing the cost of Energy and Water Audits conducted by recognized agencies. The initiative promotes resource efficiency, cost savings, and sustainability among MSMEs by encouraging scientific assessment of energy and water usage.",
+    "benefits": {
+        "financial_assistance": {
+            "max_reimbursement": "₹1,00,000 per MSME",
+            "coverage": "Actual audit cost or ₹1 lakh whichever is lower",
+            "eligible_audits": [
+                "Energy Audit",
+                "Water Audit"
+            ]
+        },
+        "target_coverage": {
+            "energy_audits": "300 MSMEs",
+            "water_audits": "100 MSMEs"
+        },
+        "conditions": [
+            "Reimbursement only after submission of audit report",
+            "Audit must be conducted by certified/recognized agency",
+            "Payment proof to auditor is mandatory",
+            "Audit must include professional recommendations"
+        ]
+    },
+    "eligibility": {
+        "location_requirement": "MSME must operate in UT of Dadra & Nagar Haveli and Daman & Diu",
+        "registration_requirement": "Must be Udyam registered",
+        "sector": [
+            "Manufacturing MSMEs",
+            "Service MSMEs"
+        ],
+        "other_conditions": [
+            "Must have commenced commercial operations",
+            "Must meet MSME classification norms",
+            "Subject to scheme-specific duration criteria"
+        ]
+    },
+    "application_process": {
+        "mode": "Online",
+        "portal": "http://swp.dddgov.in",
+        "steps": [
+            "Visit official SWP portal",
+            "Fill application form (Annexure I)",
+            "Upload required documents (Annexure II)",
+            "Submit application to DIC (District Industries Centre)",
+            "Verification by UT RAMP Programme Committee (UTRPC)",
+            "Sanction by DIC",
+            "Reimbursement transferred via RTGS/NEFT",
+            "Processing within 90 days (subject to completeness)",
+            "First-come-first-served basis subject to funds"
+        ]
+    },
+    "documents_required": [
+        "Udyam Registration Certificate",
+        "PAN Card of enterprise",
+        "GST Registration Certificate",
+        "Energy Audit Report or Water Audit Report",
+        "Auditor certification documents",
+        "Audit invoice/bill",
+        "Payment proof to auditor",
+        "Cancelled cheque for RTGS/NEFT",
+        "Annexure III undertaking on stamp paper",
+        "CA certified bills"
+    ],
+    "audit_requirements": {
+        "must_be_certified": true,
+        "audit_types": [
+            "Energy Audit",
+            "Water Audit"
+        ],
+        "mandatory_proof": [
+            "Audit report",
+            "Payment receipt",
+            "Auditor certification"
+        ]
+    },
+    "features": [
+        "Promotes MSME sustainability",
+        "Encourages energy efficiency",
+        "Supports water conservation",
+        "Reimbursement-based subsidy",
+        "World Bank assisted RAMP reform program"
+    ],
+    "limitations": [
+        "Only MSMEs in DNH&DD eligible",
+        "Reimbursement capped at ₹1 lakh",
+        "Only certified audits accepted",
+        "Subject to fund availability",
+        "First-come-first-served processing"
+    ],
+    "faq": [
+        "What is the objective of the scheme?",
+        "Who is eligible for reimbursement?",
+        "What types of audits are covered?",
+        "What is the maximum subsidy?",
+        "How is the payment released?"
+    ],
+    "sources": [
+        "RAMP Scheme Guidelines (MSME Ministry)",
+        "UT Administration of DNH & DD Official Portal"
+    ],
+    "last_updated": "2026-06-24"
+}

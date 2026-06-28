@@ -1,0 +1,91 @@
+{
+    "scheme_id": "one-stop-centre-sakhi-osc",
+    "scheme_name": "One Stop Centre Scheme (Sakhi)",
+    "alias": [
+        "OSC Scheme",
+        "Sakhi One Stop Centre"
+    ],
+    "ministry": "Ministry of Women and Child Development (MWCD)",
+    "scheme_type": "Centrally Sponsored Scheme (Nirbhaya Fund supported)",
+    "mission_framework": {
+        "umbrella_program": "Mission Shakti",
+        "vertical": "Sambal"
+    },
+    "description": "The One Stop Centre Scheme provides integrated support and assistance to women affected by violence under a single roof, including medical aid, police facilitation, legal aid, psychological counseling, and temporary shelter. It is designed to ensure immediate safety and comprehensive rehabilitation support for women in distress.",
+    "target_beneficiaries": [
+        "Women affected by domestic violence",
+        "Women facing sexual harassment or assault",
+        "Women facing emotional or economic abuse",
+        "Minor girls requiring protection support"
+    ],
+    "eligibility": {
+        "general_rule": "All women and girl children in distress are eligible",
+        "restrictions": "No income, caste, religion, or documentation restrictions for initial access"
+    },
+    "core_services": {
+        "emergency_rescue": "Coordination with police (100/112) and ambulance (108) services",
+        "medical_assistance": "Immediate medical examination and hospital referral support",
+        "police_facilitation": "Assistance in filing FIR, NCR, or Domestic Incident Report",
+        "legal_aid": "Free legal counseling and assistance via legal services authorities",
+        "psychological_care": "Counseling and trauma recovery support by trained professionals",
+        "temporary_shelter": "Short-term stay facility for women and accompanying children",
+        "video_conferencing": "Support for recording statements for legal proceedings"
+    },
+    "application_process": {
+        "mode": "No formal application required",
+        "access_methods": [
+            "Toll-free Women Helpline 181",
+            "Emergency police/ambulance services",
+            "Direct walk-in to nearest OSC centre",
+            "Referral from hospitals, police, or NGOs"
+        ]
+    },
+    "infrastructure_and_management": {
+        "funding_source": "Nirbhaya Fund (100% Central assistance)",
+        "administration": "District Magistrate / District Collector",
+        "implementation_model": "District-level integrated service centre",
+        "staff_structure": [
+            "Centre Administrator",
+            "Case Workers",
+            "Psychological Counselors",
+            "Medical Support Staff",
+            "Security Personnel"
+        ],
+        "standard_facility_size": "Approximately 300 sq. meters or hospital-based integration"
+    },
+    "services_integration": {
+        "health_system": "Tie-up with nearby government/private hospitals",
+        "police_system": "Local police stations and women protection cells",
+        "legal_system": "District Legal Services Authority (DLSA)",
+        "emergency_services": "112 emergency response system integration"
+    },
+    "coverage_violence_types": [
+        "Domestic violence",
+        "Sexual harassment and assault",
+        "Cyber harassment",
+        "Human trafficking",
+        "Dowry-related violence",
+        "Acid attacks",
+        "Honour-based violence"
+    ],
+    "documents_required": [
+        "No mandatory documents required for immediate assistance"
+    ],
+    "key_features": [
+        "Single-window integrated support system",
+        "24x7 emergency response linkage",
+        "Free legal and psychological assistance",
+        "Temporary safe shelter",
+        "Multi-agency convergence model"
+    ],
+    "limitations": [
+        "Short-term shelter only (not permanent housing)",
+        "Requires coordination with external agencies for long-term rehabilitation"
+    ],
+    "sources": [
+        "Ministry of Women and Child Development Guidelines",
+        "Mission Shakti Framework Documents",
+        "Nirbhaya Fund Implementation Reports"
+    ],
+    "last_updated": "2026-06-24"
+}

@@ -1,0 +1,75 @@
+{
+    "scheme_id": "working-women-hostel-sakhi-niwas",
+    "scheme_name": "Working Women Hostel Scheme (Sakhi Niwas)",
+    "ministry": "Ministry of Women and Child Development",
+    "program_umbrella": "Mission Shakti",
+    "category": [
+        "Women Welfare",
+        "Housing Support",
+        "Employment Support",
+        "Child Care Support",
+        "Urban Accommodation"
+    ],
+    "objective": "To provide safe, affordable and conveniently located accommodation with childcare facilities for working women, thereby improving women's participation in the workforce.",
+    "eligibility": {
+        "primary_beneficiaries": "Working women across all categories without discrimination of caste, religion or marital status",
+        "conditions": [
+            "Women may be single, widowed, divorced, separated, or married but living away from immediate family",
+            "Job trainees allowed up to 30% of capacity (subject to vacancy)",
+            "Income limit: ₹50,000/month in metro cities, ₹35,000/month in other areas",
+            "Accompanying children allowed: girls up to 18 years, boys up to 5 years"
+        ],
+        "priority_groups": [
+            "Women from economically weaker sections",
+            "Women with disabilities",
+            "Socially disadvantaged groups"
+        ]
+    },
+    "benefits": [
+        "Safe and secure hostel accommodation",
+        "Affordable rent linked to income",
+        "Day-care / crèche facilities for children",
+        "Supportive living environment for working women",
+        "Improved access to urban employment opportunities"
+    ],
+    "rent_structure": {
+        "single_room": "Up to 15% of gross salary",
+        "double_room": "Up to 10% of gross salary",
+        "dormitory": "Up to 7.5% of gross salary",
+        "day_care": "Up to 5% of mother's salary or actual cost (whichever is lower)",
+        "note": "Food and optional services are excluded from rent"
+    },
+    "duration_of_stay": {
+        "standard_limit": "3 years",
+        "extension": "Up to 5 years maximum (6 months at a time under special approval)"
+    },
+    "facilities_mandated": [
+        "24/7 security and supervision",
+        "In-house mess/canteen facility",
+        "Crèche / childcare center",
+        "Common recreation area",
+        "Sanitation and hygiene infrastructure"
+    ],
+    "application_process": {
+        "mode": [
+            "Online via myScheme portal",
+            "Offline via District Social Welfare Office / State WCD Department"
+        ],
+        "steps": [
+            "Check availability of hostel under scheme",
+            "Submit application form",
+            "Provide eligibility documents",
+            "Verification by district authorities",
+            "Allotment of accommodation if selected"
+        ]
+    },
+    "documents_required": [
+        "Identity proof (Aadhaar / Voter ID)",
+        "Employment or training proof",
+        "Income certificate or salary slips",
+        "Proof of residence / family non-cohabitation",
+        "Passport size photographs"
+    ],
+    "scheme_type": "Centrally Sponsored Scheme",
+    "implementing_agency": "State Women and Child Development Departments under Ministry of Women and Child Development"
+}

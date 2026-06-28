@@ -1,0 +1,186 @@
+{
+    "id": "rashtriya-vayoshri-yojana",
+    "slug": "rashtriya-vayoshri-yojana",
+    "scheme_name": "Rashtriya Vayoshri Yojana",
+    "abbreviation": "RVY",
+    "aliases": [
+        "RVY",
+        "Senior Citizen Assistive Device Scheme",
+        "Elderly Assistive Devices Scheme",
+        "Rashtriya Vayoshri Scheme",
+        "Vayoshri Yojana"
+    ],
+    "scheme_under": "Department of Social Justice and Empowerment",
+    "description": "A Central Government scheme providing free assistive living devices to eligible senior citizens suffering from age-related disabilities.",
+    "overview": "Rashtriya Vayoshri Yojana (RVY) was launched on 1 April 2017 to provide physical aids and assisted-living devices free of cost to senior citizens belonging to economically weaker families. The scheme is fully funded through the Senior Citizens' Welfare Fund and implemented by ALIMCO.",
+    "ministry": "Ministry of Social Justice and Empowerment",
+    "department": "Department of Social Justice and Empowerment",
+    "scheme_type": "Central Government",
+    "status": "Active",
+    "launch_date": "2017-04-01",
+    "last_updated": "2026-06-26",
+    "category": [
+        "Healthcare",
+        "Senior Citizens",
+        "Assistive Devices",
+        "Social Welfare"
+    ],
+    "tags": [
+        "Senior Citizen",
+        "Elderly",
+        "Wheelchair",
+        "Walking Stick",
+        "Hearing Aid",
+        "Dentures",
+        "ALIMCO",
+        "Healthcare"
+    ],
+    "keywords": [
+        "rashtriya vayoshri yojana",
+        "rvy",
+        "elderly scheme",
+        "senior citizen scheme",
+        "assistive devices",
+        "hearing aid",
+        "wheelchair",
+        "walking stick",
+        "alimco",
+        "old age scheme"
+    ],
+    "target_beneficiaries": [
+        "Senior Citizens",
+        "Economically Weaker Elderly",
+        "Persons with Age Related Disabilities"
+    ],
+    "gender": [
+        "All"
+    ],
+    "state": [
+        "All"
+    ],
+    "social_categories": [
+        "All"
+    ],
+    "education_levels": [
+        "Not Applicable"
+    ],
+    "income_limit": 15000,
+    "age_min": 60,
+    "age_max": null,
+    "minimum_marks_required": null,
+    "occupation_categories": [
+        "Retired",
+        "Senior Citizens",
+        "All"
+    ],
+    "benefits": [
+        {
+            "title": "Free Assistive Devices",
+            "description": "Provides assistive devices free of cost based on medical assessment."
+        },
+        {
+            "title": "Mobility Aids",
+            "description": "Walking sticks, walkers, wheelchairs, crutches and other mobility devices."
+        },
+        {
+            "title": "Sensory Aids",
+            "description": "Hearing aids and spectacles for eligible beneficiaries."
+        },
+        {
+            "title": "Body Support Devices",
+            "description": "Dentures, cervical collars, spinal braces, lumbar belts and similar appliances."
+        },
+        {
+            "title": "Free Maintenance",
+            "description": "One year free maintenance for distributed devices."
+        },
+        {
+            "title": "Doorstep Delivery",
+            "description": "Beneficiaries aged 80 years and above may receive doorstep delivery of devices."
+        }
+    ],
+    "eligibility": [
+        "Applicant must be an Indian citizen.",
+        "Must be 60 years of age or above.",
+        "Must belong to a BPL family or have monthly income up to ₹15,000.",
+        "Must suffer from age-related disability or infirmity requiring assistive devices.",
+        "Medical assessment by authorized government medical authorities is mandatory."
+    ],
+    "renewal_conditions": [
+        "Fresh assessment may be required before replacement of assistive devices.",
+        "Replacement is subject to government guidelines."
+    ],
+    "exclusions": [
+        "Applicants below 60 years of age.",
+        "Applicants with monthly income above ₹15,000.",
+        "Applicants without certified age-related disability.",
+        "Applicants not meeting economic eligibility criteria."
+    ],
+    "documents_required": [
+        "Aadhaar Card",
+        "Age Proof",
+        "Income Certificate or BPL Certificate",
+        "Medical Certificate",
+        "Recent Passport Size Photograph",
+        "Address Proof",
+        "Mobile Number"
+    ],
+    "application_mode": "Offline",
+    "application_process": {
+        "online": [],
+        "offline": [
+            {
+                "step": 1,
+                "title": "Identification",
+                "description": "Eligible beneficiaries are identified by district authorities."
+            },
+            {
+                "step": 2,
+                "title": "Assessment Camp",
+                "description": "Attend ALIMCO assessment camp for medical evaluation."
+            },
+            {
+                "step": 3,
+                "title": "Document Verification",
+                "description": "Submit required identity, income and medical documents."
+            },
+            {
+                "step": 4,
+                "title": "Device Recommendation",
+                "description": "Medical experts recommend suitable assistive devices."
+            },
+            {
+                "step": 5,
+                "title": "Distribution Camp",
+                "description": "Receive assistive devices free of cost at the distribution camp."
+            }
+        ]
+    },
+    "faq": [
+        {
+            "question": "Who implements Rashtriya Vayoshri Yojana?",
+            "answer": "The scheme is implemented by Artificial Limbs Manufacturing Corporation of India (ALIMCO)."
+        },
+        {
+            "question": "Who is eligible for the scheme?",
+            "answer": "Senior citizens aged 60 years or above belonging to BPL families or with monthly income up to ₹15,000."
+        },
+        {
+            "question": "Are the assistive devices free?",
+            "answer": "Yes. All approved devices are provided completely free of cost."
+        },
+        {
+            "question": "Is there any maintenance support?",
+            "answer": "Yes. One year of free maintenance is provided for distributed devices."
+        },
+        {
+            "question": "What types of devices are covered?",
+            "answer": "Wheelchairs, walkers, walking sticks, hearing aids, dentures, spectacles, braces and other age-related assistive devices."
+        }
+    ],
+    "official_url": "https://socialjustice.gov.in",
+    "application_url": "",
+    "portal_name": "Department of Social Justice and Empowerment",
+    "priority_score": 8,
+    "title": "Rashtriya Vayoshri Yojana"
+}

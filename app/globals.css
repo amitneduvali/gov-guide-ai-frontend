@@ -40,37 +40,38 @@
 }
 
 .dark {
-  --background: oklch(0.12 0.02 250);
-  --foreground: oklch(0.95 0.01 240);
-  --card: oklch(0.16 0.02 250);
-  --card-foreground: oklch(0.95 0.01 240);
-  --popover: oklch(0.16 0.02 250);
-  --popover-foreground: oklch(0.95 0.01 240);
+  /* GitHub Dark / Perplexity-inspired palette */
+  --background: #0F172A;
+  --foreground: #F8FAFC;
+  --card: #1E293B;
+  --card-foreground: #F8FAFC;
+  --popover: #1E293B;
+  --popover-foreground: #F8FAFC;
   --primary: oklch(0.65 0.2 250);
-  --primary-foreground: oklch(0.1 0.02 250);
-  --secondary: oklch(0.22 0.02 250);
-  --secondary-foreground: oklch(0.95 0.01 240);
-  --muted: oklch(0.22 0.02 250);
-  --muted-foreground: oklch(0.65 0.02 240);
+  --primary-foreground: #0F172A;
+  --secondary: #26364D;
+  --secondary-foreground: #F8FAFC;
+  --muted: #1E293B;
+  --muted-foreground: #CBD5E1;
   --accent: oklch(0.6 0.15 195);
-  --accent-foreground: oklch(0.95 0.01 240);
+  --accent-foreground: #F8FAFC;
   --destructive: oklch(0.5 0.2 25);
-  --destructive-foreground: oklch(0.95 0.01 240);
-  --border: oklch(0.28 0.02 250);
-  --input: oklch(0.22 0.02 250);
+  --destructive-foreground: #F8FAFC;
+  --border: #334155;
+  --input: #1E293B;
   --ring: oklch(0.65 0.2 250);
   --chart-1: oklch(0.65 0.2 250);
   --chart-2: oklch(0.6 0.15 195);
   --chart-3: oklch(0.7 0.18 280);
   --chart-4: oklch(0.65 0.12 165);
   --chart-5: oklch(0.6 0.15 220);
-  --sidebar: oklch(0.14 0.02 250);
-  --sidebar-foreground: oklch(0.95 0.01 240);
+  --sidebar: #0F172A;
+  --sidebar-foreground: #F8FAFC;
   --sidebar-primary: oklch(0.65 0.2 250);
-  --sidebar-primary-foreground: oklch(0.1 0.02 250);
-  --sidebar-accent: oklch(0.22 0.02 250);
-  --sidebar-accent-foreground: oklch(0.95 0.01 240);
-  --sidebar-border: oklch(0.28 0.02 250);
+  --sidebar-primary-foreground: #0F172A;
+  --sidebar-accent: #26364D;
+  --sidebar-accent-foreground: #F8FAFC;
+  --sidebar-border: #334155;
   --sidebar-ring: oklch(0.65 0.2 250);
 }
 
@@ -205,6 +206,66 @@
 
 .typing-dot:nth-child(3) {
   animation-delay: 0.4s;
+}
+
+@keyframes chat-message-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes chat-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes avatar-pulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 oklch(0.62 0.16 195 / 0.28);
+  }
+  50% {
+    transform: scale(1.04);
+    box-shadow: 0 0 0 8px oklch(0.62 0.16 195 / 0);
+  }
+}
+
+@keyframes cursor-blink {
+  0%, 45% {
+    opacity: 1;
+  }
+  46%, 100% {
+    opacity: 0;
+  }
+}
+
+.animate-chat-message-in {
+  animation: chat-message-in 220ms ease-out both;
+}
+
+.animate-chat-card-in {
+  animation: chat-card-in 260ms ease-out both;
+}
+
+.animate-avatar-pulse {
+  animation: avatar-pulse 1.5s ease-in-out infinite;
+}
+
+.typing-cursor {
+  display: inline-block;
+  color: currentColor;
+  animation: cursor-blink 0.9s steps(1) infinite;
 }
 
 /* Gradient text */

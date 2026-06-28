@@ -1,0 +1,155 @@
+{
+    "id": "rashtriya-krishi-vikas-yojana-rkvy-raftaar",
+    "slug": "rashtriya-krishi-vikas-yojana-rkvy-raftaar",
+    "scheme_name": "Rashtriya Krishi Vikas Yojana (RKVY-RAFTAAR)",
+    "abbreviation": "RKVY-RAFTAAR",
+    "aliases": [
+        "Rashtriya Krishi Vikas Yojana",
+        "RKVY",
+        "PM-RKVY",
+        "RKVY Scheme",
+        "RKVY Agriculture Scheme"
+    ],
+    "description": "Rashtriya Krishi Vikas Yojana (RKVY-RAFTAAR) is a Centrally Sponsored Scheme aimed at strengthening agriculture and allied sectors through state-led planning, infrastructure development, and innovation support. It promotes sustainable agriculture, agri-infrastructure, and entrepreneurship by providing flexible funding to states based on local agricultural priorities.",
+    "overview": "RKVY-RAFTAAR is a restructured version of the Rashtriya Krishi Vikas Yojana designed to increase agricultural productivity, strengthen rural infrastructure, and promote agribusiness and startups. The scheme allows states to design and implement agriculture projects based on local needs with central financial assistance.",
+    "ministry": "Ministry of Agriculture and Farmers Welfare",
+    "department": "Department of Agriculture and Farmers Welfare",
+    "scheme_type": "Centrally Sponsored Scheme",
+    "status": "Active",
+    "launch_date": "2007",
+    "last_updated": "2026-06-24",
+    "category": [
+        "Agriculture",
+        "Infrastructure",
+        "Farmer Development",
+        "Agri Startup"
+    ],
+    "tags": [
+        "RKVY",
+        "RAFTAAR",
+        "Agriculture Scheme",
+        "State Funding",
+        "Farm Infrastructure",
+        "Agri Entrepreneurship"
+    ],
+    "keywords": [
+        "rkvy",
+        "raftaar",
+        "rashtriya krishi vikas yojana",
+        "agriculture infrastructure scheme",
+        "farmers scheme india",
+        "agri startup scheme"
+    ],
+    "target_beneficiaries": [
+        "Farmers",
+        "Farmer Producer Organizations (FPOs)",
+        "Agri Entrepreneurs",
+        "State Governments",
+        "Self Help Groups (SHGs)"
+    ],
+    "gender": [
+        "All"
+    ],
+    "state": [
+        "All"
+    ],
+    "social_categories": [
+        "General",
+        "SC",
+        "ST",
+        "OBC"
+    ],
+    "education_levels": [
+        "All"
+    ],
+    "income_limit": null,
+    "age_min": null,
+    "age_max": null,
+    "occupation_categories": [
+        "Farmer",
+        "Entrepreneur",
+        "Agriculture Worker"
+    ],
+    "benefits": [
+        {
+            "title": "State Agricultural Project Funding",
+            "amount": null,
+            "description": "Financial assistance to states for agriculture and allied sector development projects based on local priorities."
+        },
+        {
+            "title": "Agri Infrastructure Development",
+            "amount": null,
+            "description": "Support for building cold storage, markets, irrigation systems, and supply chain infrastructure."
+        },
+        {
+            "title": "Agri Startup & Innovation Support",
+            "amount": null,
+            "description": "Funding and incubation support for agri-entrepreneurs and startups under RAFTAAR component."
+        }
+    ],
+    "eligibility": [
+        "The applicant must be involved in agriculture or allied activities either directly or through FPOs or institutions.",
+        "State governments must prepare approved agricultural development projects under SAP/DAP.",
+        "Entrepreneurs must submit viable agri-business or innovation proposals under RAFTAAR component."
+    ],
+    "exclusions": [
+        "Standalone individual cash transfer beneficiaries are not directly covered under core RKVY projects.",
+        "Projects not approved under State Agriculture Plans are not eligible."
+    ],
+    "documents_required": [
+        "Aadhaar Card",
+        "Land Records (if applicable)",
+        "Bank Account Details",
+        "Project Report (for startups)",
+        "Registration Certificate (for FPOs/SHGs)"
+    ],
+    "application_mode": "Online / State Portal / Project Based",
+    "application_process": {
+        "online": [
+            {
+                "step": 1,
+                "title": "Visit State Agriculture Portal",
+                "description": "Access the official agriculture department portal of your state."
+            },
+            {
+                "step": 2,
+                "title": "Identify Scheme Component",
+                "description": "Select the relevant RKVY-RAFTAAR project or subsidy component."
+            },
+            {
+                "step": 3,
+                "title": "Submit Application / DPR",
+                "description": "Submit detailed project report or application through district agriculture office or portal."
+            },
+            {
+                "step": 4,
+                "title": "Verification",
+                "description": "Application is verified by district and state agriculture authorities."
+            },
+            {
+                "step": 5,
+                "title": "Approval & Funding",
+                "description": "Approved projects receive funding based on central-state allocation norms."
+            }
+        ],
+        "offline": [
+            "Visit District Agriculture Office or Krishi Vigyan Kendra (KVK)",
+            "Submit project proposal or subsidy request",
+            "Follow state-specific approval process"
+        ]
+    },
+    "faq": [
+        {
+            "question": "Is RKVY-RAFTAAR a direct benefit transfer scheme?",
+            "answer": "No, it is primarily a project-based funding scheme implemented through states."
+        },
+        {
+            "question": "Can individual farmers directly apply?",
+            "answer": "Generally no, benefits are routed through state projects, FPOs, or institutions."
+        }
+    ],
+    "official_url": "https://agricoop.nic.in/",
+    "application_url": "",
+    "portal_name": "State Agriculture Portals",
+    "priority_score": 9
+}

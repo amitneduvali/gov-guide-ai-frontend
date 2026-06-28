@@ -1,0 +1,168 @@
+{
+    "id": "rkv-soil-health-card-scheme",
+    "slug": "rkv-soil-health-card-scheme",
+    "scheme_name": "RKVY Soil Health and Fertility - Soil Health Card Scheme",
+    "abbreviation": "SHC",
+    "aliases": [
+        "Soil Health Card Scheme",
+        "Soil Health Card Yojana",
+        "RKVY Soil Health Card",
+        "Soil Testing Scheme India",
+        "Farm Soil Testing Scheme",
+        "Soil Fertility Card Scheme"
+    ],
+    "scheme_under": "Ministry of Agriculture and Farmers Welfare, Government of India",
+    "description": "A government scheme that provides Soil Health Cards to farmers based on scientific soil testing to help improve soil fertility and optimize fertilizer usage.",
+    "overview": "The RKVY Soil Health and Fertility - Soil Health Card Scheme aims to promote sustainable agriculture by providing farmers with detailed soil analysis reports. The Soil Health Card contains information on 12 key soil parameters and provides customized fertilizer and nutrient recommendations to improve crop productivity while reducing input costs. The scheme also strengthens soil testing infrastructure and awareness among farmers.",
+    "ministry": "Ministry of Agriculture and Farmers Welfare",
+    "department": "",
+    "scheme_type": "Central Government",
+    "status": "Active",
+    "launch_date": "",
+    "last_updated": "2026-06-24",
+    "category": [
+        "Agriculture",
+        "Soil Health",
+        "Farmer Welfare",
+        "Sustainable Farming",
+        "Crop Management"
+    ],
+    "tags": [
+        "Soil Testing",
+        "Soil Health Card",
+        "Fertilizer Optimization",
+        "RKVY",
+        "Agriculture Scheme",
+        "Farmer Support"
+    ],
+    "keywords": [
+        "soil health card scheme",
+        "soil testing india",
+        "rkv soil fertility scheme",
+        "farmer soil report",
+        "fertilizer recommendation soil test",
+        "agriculture soil analysis"
+    ],
+    "target_beneficiaries": [
+        "Farmers",
+        "Agricultural Land Owners"
+    ],
+    "gender": [
+        "All"
+    ],
+    "state": [
+        "All"
+    ],
+    "social_categories": [
+        "All"
+    ],
+    "education_levels": [
+        "All"
+    ],
+    "income_limit": null,
+    "age_min": null,
+    "age_max": null,
+    "minimum_marks_required": null,
+    "occupation_categories": [
+        "Farmer",
+        "Agriculture Worker"
+    ],
+    "benefits": [
+        {
+            "title": "Soil Health Card",
+            "amount": null,
+            "description": "Provides farmers with a Soil Health Card containing detailed soil analysis of 12 key parameters."
+        },
+        {
+            "title": "Soil Testing and Analysis",
+            "amount": null,
+            "description": "Provides soil testing services to assess nutrient levels and soil properties."
+        },
+        {
+            "title": "Fertilizer Recommendations",
+            "amount": null,
+            "description": "Provides customized fertilizer and nutrient recommendations based on soil test results."
+        },
+        {
+            "title": "Cost Breakdown Support",
+            "amount": 300,
+            "description": "Soil sampling and testing services including collection (₹40), testing (₹150), awareness (₹110), and card generation."
+        },
+        {
+            "title": "Soil Fertility Optimization",
+            "amount": null,
+            "description": "Helps farmers reduce fertilizer costs and improve crop yield through scientific soil management."
+        }
+    ],
+    "eligibility": [
+        "Applicant must be a farmer.",
+        "Applicant must be a resident of India.",
+        "Applicant must own or cultivate agricultural land."
+    ],
+    "renewal_conditions": [],
+    "exclusions": [
+        "Non-farmers are not eligible for the scheme.",
+        "Applicants without agricultural land may not be eligible depending on state implementation rules."
+    ],
+    "documents_required": [
+        "Aadhaar Card",
+        "Identity Proof",
+        "Address Proof",
+        "Land Records",
+        "Mobile Number"
+    ],
+    "application_mode": "Offline",
+    "application_process": {
+        "online": [],
+        "offline": [
+            {
+                "step": 1,
+                "title": "Visit Agriculture Office",
+                "description": "Farmer approaches District or Block Agriculture Officer for soil testing request."
+            },
+            {
+                "step": 2,
+                "title": "Verification",
+                "description": "Officials verify eligibility and district inclusion under State Action Plan."
+            },
+            {
+                "step": 3,
+                "title": "Soil Sample Collection",
+                "description": "Soil sample is collected and geo-tagged from farmer’s land."
+            },
+            {
+                "step": 4,
+                "title": "Soil Testing",
+                "description": "Sample is tested in soil testing laboratory for 12 parameters."
+            },
+            {
+                "step": 5,
+                "title": "Soil Health Card Generation",
+                "description": "Final Soil Health Card with recommendations is issued to the farmer."
+            }
+        ]
+    },
+    "faq": [
+        {
+            "question": "What is Soil Health Card Scheme?",
+            "answer": "It is a government scheme that provides farmers with soil testing-based recommendations to improve soil fertility."
+        },
+        {
+            "question": "Who can apply?",
+            "answer": "Any farmer or agricultural landholder in India can apply."
+        },
+        {
+            "question": "What information is in the Soil Health Card?",
+            "answer": "It includes analysis of 12 soil parameters such as nutrients, pH, EC, and organic carbon."
+        },
+        {
+            "question": "Is soil testing free?",
+            "answer": "It is provided at very low cost or subsidized rates depending on the state."
+        }
+    ],
+    "official_url": "",
+    "application_url": "",
+    "portal_name": "State Agriculture Department / RKVY Framework",
+    "priority_score": 8,
+    "title": "RKVY Soil Health and Fertility - Soil Health Card Scheme"
+}

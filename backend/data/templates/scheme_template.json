@@ -4,6 +4,7 @@
   "scheme_name": "",
   "abbreviation": "",
   "aliases": [],
+  "scheme_under": "",
   "description": "",
   "overview": "",
   "ministry": "",
@@ -31,9 +32,11 @@
   "income_limit": null,
   "age_min": null,
   "age_max": null,
+  "minimum_marks_required": null,
   "occupation_categories": [],
   "benefits": [],
   "eligibility": [],
+  "renewal_conditions": [],
   "exclusions": [],
   "documents_required": [],
   "application_mode": "",
@@ -45,5 +48,6 @@
   "official_url": "",
   "application_url": "",
   "portal_name": "",
-  "priority_score": 5
+  "priority_score": 5,
+  "title": ""
 }

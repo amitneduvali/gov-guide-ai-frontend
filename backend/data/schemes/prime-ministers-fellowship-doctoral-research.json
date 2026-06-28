@@ -1,0 +1,201 @@
+{
+    "id": "prime-ministers-fellowship-doctoral-research",
+    "slug": "prime-ministers-fellowship-doctoral-research",
+    "scheme_name": "Prime Minister's Fellowship for Doctoral Research",
+    "abbreviation": "PMFDR",
+    "aliases": [
+        "Prime Minister Fellowship",
+        "PM Fellowship",
+        "PM Doctoral Fellowship",
+        "Prime Minister's Fellowship Scheme",
+        "SERB PM Fellowship",
+        "PM Fellowship for PhD",
+        "Doctoral Research Fellowship"
+    ],
+    "scheme_under": "Science and Engineering Research Board (SERB)",
+    "description": "A fellowship scheme supporting industry-relevant doctoral research by providing enhanced financial assistance to full-time PhD scholars through collaboration between academia and industry.",
+    "overview": "The Prime Minister's Fellowship for Doctoral Research is an initiative of the Science and Engineering Research Board (SERB) under the Department of Science & Technology. It promotes collaborative research between academia and industry by providing enhanced fellowship support to full-time PhD scholars pursuing innovative research with industrial relevance. The fellowship is implemented by FICCI on behalf of SERB.",
+    "ministry": "Ministry of Science and Technology",
+    "department": "Department of Science and Technology (DST), Science and Engineering Research Board (SERB)",
+    "scheme_type": "Central Government",
+    "status": "Active",
+    "launch_date": "",
+    "last_updated": "2026-06-26",
+    "category": [
+        "Education",
+        "Research",
+        "Fellowship",
+        "Higher Education",
+        "Innovation"
+    ],
+    "tags": [
+        "PhD",
+        "Research",
+        "Industry Collaboration",
+        "SERB",
+        "DST",
+        "FICCI",
+        "Doctoral Fellowship",
+        "Innovation"
+    ],
+    "keywords": [
+        "pm fellowship",
+        "prime minister fellowship",
+        "doctoral fellowship",
+        "phd scholarship",
+        "research fellowship",
+        "serb fellowship",
+        "dst fellowship",
+        "industry phd",
+        "ficci fellowship"
+    ],
+    "target_beneficiaries": [
+        "Full-Time PhD Scholars",
+        "Research Students",
+        "Young Researchers"
+    ],
+    "gender": [
+        "All"
+    ],
+    "state": [
+        "All"
+    ],
+    "social_categories": [
+        "All"
+    ],
+    "education_levels": [
+        "PhD"
+    ],
+    "income_limit": null,
+    "age_min": null,
+    "age_max": null,
+    "minimum_marks_required": null,
+    "occupation_categories": [
+        "Research Scholar",
+        "PhD Student"
+    ],
+    "benefits": [
+        {
+            "title": "Enhanced Fellowship",
+            "description": "Selected scholars receive double the standard JRF/SRF fellowship amount."
+        },
+        {
+            "title": "Industry Funding",
+            "description": "Half of the fellowship amount is contributed by the Government and half by the industry partner."
+        },
+        {
+            "title": "Duration",
+            "description": "Financial assistance is provided for a maximum period of four years."
+        },
+        {
+            "title": "Industry Exposure",
+            "description": "Scholars receive mentorship and practical industry experience through the partner company."
+        },
+        {
+            "title": "Annual Intake",
+            "description": "Up to 100 new fellowships are awarded every year."
+        }
+    ],
+    "eligibility": [
+        "Applicant must be an Indian citizen.",
+        "Must be a full-time PhD scholar in a recognized Indian university, institute or research laboratory.",
+        "Application must be submitted within 14 months of PhD admission or registration, whichever is earlier.",
+        "Must have a valid industry partner willing to financially support the research.",
+        "Research topic must be innovative, industry-relevant and commercially applicable.",
+        "Applicant should be willing to work with the industry partner during the project period.",
+        "Applicant should not be receiving any other fellowship after selection."
+    ],
+    "renewal_conditions": [
+        "Fellowship continues subject to satisfactory academic and research progress.",
+        "Industry collaboration must remain active throughout the fellowship period."
+    ],
+    "exclusions": [
+        "Applicants without an industry partner.",
+        "Applicants registered for PhD more than 14 months before application.",
+        "Part-time PhD scholars.",
+        "Applicants receiving another fellowship after selection."
+    ],
+    "documents_required": [
+        "Recent Passport Size Photograph",
+        "PhD Enrollment Certificate",
+        "PhD Registration Certificate",
+        "10th Certificate",
+        "12th Certificate",
+        "Graduation Certificate",
+        "Post Graduation Certificate",
+        "Other Degree or Diploma Certificates (if applicable)",
+        "Profile of Host Institute",
+        "Bio-data of PhD Supervisor",
+        "Profile of Industry Partner",
+        "Bio-data of Industry Mentor",
+        "Institute Undertaking",
+        "Industry Undertaking",
+        "Industry Letter on Company Letterhead",
+        "Research Synopsis",
+        "Publication List",
+        "Any Other Supporting Documents"
+    ],
+    "application_mode": "Online",
+    "application_process": {
+        "online": [
+            {
+                "step": 1,
+                "title": "Student Registration",
+                "description": "Register on the Prime Minister Fellowship portal."
+            },
+            {
+                "step": 2,
+                "title": "Download Guidelines",
+                "description": "Download the proposal guidelines and document checklist."
+            },
+            {
+                "step": 3,
+                "title": "Identify Industry Partner",
+                "description": "Finalize an eligible industry partner for the research project."
+            },
+            {
+                "step": 4,
+                "title": "Collect Documents",
+                "description": "Obtain all required certificates, undertakings and research documents."
+            },
+            {
+                "step": 5,
+                "title": "Complete Application",
+                "description": "Fill the online application form and upload all required documents."
+            },
+            {
+                "step": 6,
+                "title": "Submit Application",
+                "description": "Submit the application online. No physical copy is required."
+            }
+        ],
+        "offline": []
+    },
+    "faq": [
+        {
+            "question": "Who implements the fellowship?",
+            "answer": "The fellowship is implemented by FICCI on behalf of SERB under the Department of Science and Technology."
+        },
+        {
+            "question": "What is the maximum duration of the fellowship?",
+            "answer": "The fellowship is awarded for a maximum period of four years."
+        },
+        {
+            "question": "Is an industry partner mandatory?",
+            "answer": "Yes. Every applicant must have an eligible industry partner supporting the research."
+        },
+        {
+            "question": "Can I receive another fellowship simultaneously?",
+            "answer": "No. Selected candidates cannot receive another fellowship during the fellowship period."
+        },
+        {
+            "question": "How many fellowships are awarded annually?",
+            "answer": "Up to 100 new fellowships are awarded every year."
+        }
+    ],
+    "official_url": "https://www.primeministerfellowshipscheme.in",
+    "application_url": "https://www.primeministerfellowshipscheme.in",
+    "portal_name": "Prime Minister Fellowship Portal",
+    "priority_score": 7,
+    "title": "Prime Minister's Fellowship for Doctoral Research"
+}
