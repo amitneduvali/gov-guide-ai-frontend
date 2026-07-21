@@ -3,11 +3,22 @@ import re
 import time
 
 import google.generativeai as genai
+from google.api_core import exceptions as api_exceptions
 from groq import Groq
 
+try:
+    import grpc
+except Exception:
+    grpc = None
+
 from config import Config
+from services.analytics_logger import AnalyticsLogger
 
 logger = logging.getLogger(__name__)
+
+class RecoverableAIError(Exception):
+    """Raised when an AI provider failure is recoverable and the caller should fallback."""
+    pass
 
 SUPPORTED_LANGUAGES = {
     "en": "English",
@@ -116,50 +127,135 @@ def _usage_from_groq(response):
     }
 
 
-def _log_ai_call(provider, model, start_time, usage=None, failover=False):
+def _is_recoverable_ai_error(error):
+    if isinstance(error, api_exceptions.ResourceExhausted):
+        return True
+    if isinstance(error, api_exceptions.ServiceUnavailable):
+        return True
+    if isinstance(error, api_exceptions.InternalServerError):
+        return True
+    if isinstance(error, api_exceptions.DeadlineExceeded):
+        return True
+
+    if grpc is not None and isinstance(error, grpc.RpcError):
+        try:
+            return error.code() in {
+                grpc.StatusCode.RESOURCE_EXHAUSTED,
+                grpc.StatusCode.UNAVAILABLE,
+                grpc.StatusCode.INTERNAL,
+                grpc.StatusCode.DEADLINE_EXCEEDED,
+            }
+        except Exception:
+            pass
+
+    message = str(error).lower()
+    if "quota" in message or "resource exhausted" in message or "rate limit" in message or "temporarily unavailable" in message:
+        return True
+
+    return False
+
+
+def _log_ai_call(provider, model, start_time, usage=None, failover=False, success=True, error=None, retry_count=0, session_id=None, conversation_id=None):
     latency_ms = round((time.perf_counter() - start_time) * 1000, 2)
     logger.info(
-        "AI provider=%s model=%s latency_ms=%s usage=%s failover=%s",
+        "AI provider=%s model=%s latency_ms=%s usage=%s failover=%s error=%s",
         provider,
         model,
         latency_ms,
         usage,
         failover,
+        error
+    )
+    
+    prompt_tokens = usage.get("prompt_tokens") or 0 if usage else 0
+    completion_tokens = usage.get("completion_tokens") or 0 if usage else 0
+    
+    AnalyticsLogger.log_ai_call(
+        provider=provider,
+        model=model,
+        prompt_tokens=prompt_tokens,
+        completion_tokens=completion_tokens,
+        response_time=latency_ms,
+        success=success,
+        failure=not success,
+        error=error,
+        retry_count=retry_count,
+        session_id=session_id,
+        conversation_id=conversation_id
     )
 
 
-def ask_gemini(prompt):
+def ask_gemini(prompt, session_id=None, conversation_id=None, retry_count=0):
     start_time = time.perf_counter()
     _configure_gemini()
     model = genai.GenerativeModel(Config.GEMINI_MODEL)
-    response = model.generate_content(prompt)
-    text = getattr(response, "text", None)
-    if not text:
-        raise RuntimeError("Gemini returned an empty response")
-    _log_ai_call("gemini", Config.GEMINI_MODEL, start_time, _usage_from_gemini(response))
-    return text
+    if Config.DEBUG_AI_PIPELINE:
+        logger.info("========== GEMINI API CALL ==========")
+        logger.info(f"Query: {prompt}")
+    try:
+        response = model.generate_content(prompt)
+        text = getattr(response, "text", None)
+        if not text:
+            raise RuntimeError("Gemini returned an empty response")
+        
+        usage = _usage_from_gemini(response)
+        if Config.DEBUG_AI_PIPELINE:
+            logger.info("Gemini Response Received")
+            logger.info(f"Latency: {round((time.perf_counter() - start_time) * 1000, 2)}ms")
+            if usage:
+                logger.info(f"Tokens - Prompt: {usage.get('prompt_tokens', 0)}, Completion: {usage.get('completion_tokens', 0)}, Total: {usage.get('total_tokens', 0)}")
+                
+        _log_ai_call("gemini", Config.GEMINI_MODEL, start_time, usage, success=True, session_id=session_id, conversation_id=conversation_id, retry_count=retry_count)
+        return text
+    except Exception as e:
+        _log_ai_call("gemini", Config.GEMINI_MODEL, start_time, success=False, error=str(e), session_id=session_id, conversation_id=conversation_id, retry_count=retry_count)
+        if _is_recoverable_ai_error(e):
+            logger.warning("Recoverable Gemini error detected: %s", e)
+            raise RecoverableAIError(str(e)) from e
+        raise
+
+def generate_embeddings(text, model="gemini-embedding-2"):
+    try:
+        from google import genai as new_genai
+        from config import Config
+        client = new_genai.Client(api_key=Config.GEMINI_API_KEY)
+        response = client.models.embed_content(
+            model=model,
+            contents=text
+        )
+        return response.embeddings[0].values
+    except Exception as e:
+        logger.error(f"Error generating embeddings: {e}")
+        return None
 
 
-def ask_groq(prompt):
+def ask_groq(prompt, session_id=None, conversation_id=None, retry_count=0):
     start_time = time.perf_counter()
     client = _get_groq_client()
-    response = client.chat.completions.create(
-        model=Config.GROQ_MODEL,
-        messages=[
-            {
-                "role": "system",
-                "content": "You are GovGuide AI, an assistant specializing in Indian government schemes.",
-            },
-            {"role": "user", "content": prompt},
-        ],
-        temperature=0.4,
-        max_tokens=1024,
-    )
-    text = response.choices[0].message.content if response.choices else None
-    if not text:
-        raise RuntimeError("Groq returned an empty response")
-    _log_ai_call("groq", Config.GROQ_MODEL, start_time, _usage_from_groq(response))
-    return text
+    try:
+        response = client.chat.completions.create(
+            model=Config.GROQ_MODEL,
+            messages=[
+                {
+                    "role": "system",
+                    "content": "You are GovGuide AI, an assistant specializing in Indian government schemes.",
+                },
+                {"role": "user", "content": prompt},
+            ],
+            temperature=0.4,
+            max_tokens=1024,
+        )
+        text = response.choices[0].message.content if response.choices else None
+        if not text:
+            raise RuntimeError("Groq returned an empty response")
+        _log_ai_call("groq", Config.GROQ_MODEL, start_time, _usage_from_groq(response), success=True, session_id=session_id, conversation_id=conversation_id, retry_count=retry_count)
+        return text
+    except Exception as e:
+        _log_ai_call("groq", Config.GROQ_MODEL, start_time, success=False, error=str(e), session_id=session_id, conversation_id=conversation_id, retry_count=retry_count)
+        if _is_recoverable_ai_error(e):
+            logger.warning("Recoverable Groq error detected: %s", e)
+            raise RecoverableAIError(str(e)) from e
+        raise
 
 
 def _provider_for_task(task_type):
@@ -167,20 +263,20 @@ def _provider_for_task(task_type):
     return TASK_PROVIDER_ROUTE.get(task_type, configured_default)
 
 
-def _call_provider(provider, prompt):
+def _call_provider(provider, prompt, session_id=None, conversation_id=None, retry_count=0):
     if provider == "groq":
-        return ask_groq(prompt)
-    return ask_gemini(prompt)
+        return ask_groq(prompt, session_id=session_id, conversation_id=conversation_id, retry_count=retry_count)
+    return ask_gemini(prompt, session_id=session_id, conversation_id=conversation_id, retry_count=retry_count)
 
 
-def generate_llm_response(prompt, task_type, language=None):
-    language_code = language or detect_language(prompt)
+def generate_llm_response(prompt, task_type, language=None, session_id=None, conversation_id=None):
+    language_code = language if language else "en"
     routed_provider = _provider_for_task(task_type)
     fallback_provider = "groq" if routed_provider == "gemini" else "gemini"
     localized_prompt = f"{language_instruction(language_code)}\n\n{prompt}"
 
     try:
-        return _call_provider(routed_provider, localized_prompt)
+        return _call_provider(routed_provider, localized_prompt, session_id=session_id, conversation_id=conversation_id, retry_count=0)
     except Exception as primary_error:
         logger.warning(
             "AI provider failover from %s to %s for task=%s: %s",
@@ -190,11 +286,8 @@ def generate_llm_response(prompt, task_type, language=None):
             primary_error,
         )
 
-    start_time = time.perf_counter()
     try:
-        result = _call_provider(fallback_provider, localized_prompt)
-        model = Config.GROQ_MODEL if fallback_provider == "groq" else Config.GEMINI_MODEL
-        _log_ai_call(fallback_provider, model, start_time, usage=None, failover=True)
+        result = _call_provider(fallback_provider, localized_prompt, session_id=session_id, conversation_id=conversation_id, retry_count=1)
         return result
     except Exception as fallback_error:
         logger.error(
@@ -204,3 +297,21 @@ def generate_llm_response(prompt, task_type, language=None):
             fallback_error,
         )
         return None
+
+
+def list_models():
+    """Return a list of model names that support generation. Uses configured Gemini client."""
+    _configure_gemini()
+    try:
+        models = genai.list_models()
+        result = []
+        for m in models:
+            methods = getattr(m, "supported_generation_methods", None)
+            if methods and "generateContent" in methods:
+                result.append(getattr(m, "name", None))
+        return result
+    except Exception as e:
+        if _is_recoverable_ai_error(e):
+            logger.warning("Recoverable error listing Gemini models: %s", e)
+            raise RecoverableAIError(str(e)) from e
+        raise

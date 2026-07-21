@@ -236,16 +236,28 @@ export const schemeService = {
       const result = await response.json();
       if (result.status === 'success' && result.data) {
         const localSchemes = rawSchemes.map(normalizeScheme);
-        return result.data.map((item: any, index: number) => {
-          const localMatch = localSchemes.find(m => m.name.toLowerCase() === item.scheme_name.toLowerCase());
+        const backendSchemes = Array.isArray(result.data.schemes) ? result.data.schemes : [];
+        return backendSchemes.map((item: any, index: number) => {
+          const normalizedItem = normalizeScheme(item);
+          const localMatch = localSchemes.find(
+            (m) =>
+              m.id === normalizedItem.id ||
+              m.name.toLowerCase() === normalizedItem.name.toLowerCase()
+          );
+          const merged = {
+            ...normalizedItem,
+            ...(localMatch || {}),
+            matchPercent: item.match_percent ?? item.matchPercent ?? item.compatibility_score ?? 0,
+            semantic_similarity: item.semantic_similarity ?? item.semanticSimilarity ?? item.semantic_match ?? item.semanticMatch ?? undefined,
+            explainability_sources: item.explainability_sources ?? item.explainabilitySources ?? [],
+            reasoning: item.reasoning ?? {},
+            confidence: item.confidence ?? item.compatibility_score ?? item.match_percent ?? item.matchPercent ?? undefined
+          };
           return {
-            ...normalizeScheme(item),
-            id: item._id || `backend_${index}`,
-            matchPercent: item.match_percent,
-            reasoning: item.reasoning,
-            overview: item.overview || localMatch?.overview || item.description,
-            applyProcess: localMatch?.applyProcess || [],
-            faq: localMatch?.faq || []
+            ...merged,
+            overview: localMatch?.overview || normalizedItem.overview || item.description,
+            applyProcess: localMatch?.applyProcess || normalizedItem.applyProcess || [],
+            faq: localMatch?.faq || normalizedItem.faq || []
           };
         });
       }

@@ -1,5 +1,15 @@
-from flask import jsonify
+from flask import jsonify, request
+import logging
+import os
+from datetime import datetime
 
+# Setup error logging
+os.makedirs("logs", exist_ok=True)
+logging.basicConfig(
+    filename='logs/error.log',
+    level=logging.ERROR,
+    format='%(asctime)s %(levelname)s: %(message)s [in %(pathname)s:%(lineno)d]'
+)
 class APIError(Exception):
     def __init__(self, message, status_code=400):
         super().__init__()
@@ -14,6 +24,7 @@ class APIError(Exception):
 def register_error_handlers(app):
     @app.errorhandler(APIError)
     def handle_api_error(error):
+        logging.error(f"APIError: {error.message} - Path: {request.path} - Method: {request.method}")
         response = jsonify(error.to_dict())
         response.status_code = error.status_code
         return response
@@ -25,9 +36,13 @@ def register_error_handlers(app):
             "message": "Resource not found"
         }), 404
 
-    @app.errorhandler(500)
+    @app.errorhandler(Exception)
     def handle_internal_server_error(error):
+        import traceback
+        trace_str = traceback.format_exc()
+        logging.error(f"InternalServerError: {str(error)}\nPath: {request.path}\nMethod: {request.method}\n{trace_str}")
+        print(trace_str)
         return jsonify({
             "status": "error",
-            "message": "Internal server error"
+            "message": "Internal server error. Please try again later."
         }), 500

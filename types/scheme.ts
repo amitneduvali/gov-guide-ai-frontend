@@ -34,9 +34,19 @@ export interface Scheme {
   applicationMode: "Online" | "Offline" | "Hybrid"
   applyProcess: ApplyStep[]
   matchPercent?: number
+  semantic_similarity?: number
+  compatibility_score?: number
+  compatibility_label?: string
+  confidence?: number
+  explainability_sources?: {
+    title: string
+    section?: string
+    score?: number
+  }[]
   reasoning?: {
     matched_on: string[]
     missing_fields: string[]
+    rejection_reasons?: string[]
   }
 }
 

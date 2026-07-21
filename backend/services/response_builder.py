@@ -516,11 +516,58 @@ class ResponseBuilder:
                 key = dim.lower().replace(' ', '_')
                 if key in weighting:
                     breakdown[key] = weighting[key]
-            result["schemes"].append({
-                "name": s.get('scheme_name'),
-                "compatibility_score": pct,
-                "compatibility_label": comp_label,
-                "reasoning": s.get('reasoning'),
-                "score_breakdown": breakdown
-            })
+
+            semantic_similarity = s.get('semantic_similarity')
+            raw_confidence = s.get('confidence')
+            confidence_pct = None
+            if raw_confidence is not None:
+                try:
+                    confidence_pct = float(raw_confidence)
+                    if confidence_pct <= 1.0:
+                        confidence_pct *= 100
+                except Exception:
+                    confidence_pct = None
+
+            if confidence_pct is None:
+                if semantic_similarity is not None:
+                    profile_complete_score = 100 if len(ResponseBuilder._detect_missing_fields(profile)) == 0 else 70
+                    confidence_pct = round((semantic_similarity * 0.5 + pct / 100 * 0.3 + profile_complete_score / 100 * 0.2) * 100, 2)
+                else:
+                    confidence_pct = pct
+
+            sources = []
+            if semantic_similarity is not None:
+                sources.append({
+                    "title": "Semantic Retrieval",
+                    "section": "Vector Search",
+                    "score": round(semantic_similarity * 100, 2)
+                })
+            if matched_on:
+                sources.append({
+                    "title": "Eligibility Rules",
+                    "section": "Rule Engine",
+                    "score": pct
+                })
+            if len(ResponseBuilder._detect_missing_fields(profile)) == 0:
+                sources.append({
+                    "title": "Profile Completeness",
+                    "section": "Profile",
+                    "score": 100
+                })
+            if s.get('rank') is not None or breakdown:
+                sources.append({
+                    "title": "Ranking Score",
+                    "section": "Ranking",
+                    "score": round(100 - (s.get('rank', 1) - 1) * 5, 2)
+                })
+
+            scheme_payload = {**s}
+            scheme_payload["compatibility_score"] = pct
+            scheme_payload["compatibility_label"] = comp_label
+            scheme_payload["score_breakdown"] = breakdown
+            scheme_payload["match_percent"] = pct
+            scheme_payload["confidence"] = confidence_pct
+            scheme_payload["semantic_similarity"] = semantic_similarity
+            scheme_payload["explainability_sources"] = sources
+            result["schemes"].append(scheme_payload)
         return result

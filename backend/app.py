@@ -2,6 +2,12 @@ from dotenv import load_dotenv
 import os
 
 load_dotenv()
+import os
+
+print("=" * 40)
+print("Gemini Key Loaded:", bool(os.getenv("GEMINI_API_KEY")))
+print("Gemini Key Length:", len(os.getenv("GEMINI_API_KEY") or ""))
+print("=" * 40)
 # Temporary test
 print("XAI Key Loaded:", os.getenv("XAI_API_KEY") is not None)
 
@@ -17,6 +23,9 @@ from routes.auth_routes import auth_bp
 from routes.scheme_routes import scheme_bp
 from routes.chat_routes import chat_bp
 from routes.user_routes import user_bp
+from routes.stats_routes import stats_bp
+from routes.admin_routes import admin_bp
+from routes.feedback_routes import feedback_bp
 
 def create_app():
     app = Flask(__name__)
@@ -44,6 +53,9 @@ def create_app():
     app.register_blueprint(scheme_bp, url_prefix='/api/schemes')
     app.register_blueprint(chat_bp, url_prefix='/api/chat')
     app.register_blueprint(user_bp, url_prefix='/api/user')
+    app.register_blueprint(stats_bp, url_prefix='/api/stats')
+    app.register_blueprint(admin_bp, url_prefix='/api/admin')
+    app.register_blueprint(feedback_bp, url_prefix='/api/feedback')
 
     @app.route('/', methods=['GET'])
     def health_check():

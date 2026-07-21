@@ -34,7 +34,8 @@ import {
   GitCompare,
   BookOpen,
   Moon,
-  Sun
+  Sun,
+  ShieldCheck
 } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { onUserLogout } from "@/lib/userStorage"
@@ -143,6 +144,12 @@ export function Navbar() {
                     <LayoutDashboard className="mr-2 h-4 w-4" />
                     <span>Dashboard</span>
                   </DropdownMenuItem>
+                  {user.email === "amitneduvali@gmail.com" && (
+                    <DropdownMenuItem onClick={() => router.push("/admin")} className="cursor-pointer">
+                      <ShieldCheck className="mr-2 h-4 w-4" />
+                      <span>Admin Panel</span>
+                    </DropdownMenuItem>
+                  )}
                   <DropdownMenuItem onClick={() => router.push("/dashboard#saved")} className="cursor-pointer">
                     <Bookmark className="mr-2 h-4 w-4" />
                     <span>Saved Schemes</span>
@@ -228,6 +235,14 @@ export function Navbar() {
                             Saved Schemes
                           </Button>
                         </Link>
+                        {user.email === "amitneduvali@gmail.com" && (
+                          <Link href="/admin" onClick={() => setIsOpen(false)}>
+                            <Button variant="ghost" className="w-full justify-start gap-3">
+                              <ShieldCheck className="h-4 w-4" />
+                              Admin Panel
+                            </Button>
+                          </Link>
+                        )}
                         <Link href="/settings" onClick={() => setIsOpen(false)}>
                           <Button variant="ghost" className="w-full justify-start gap-3">
                             <Settings className="h-4 w-4" />

@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { useRouter } from "next/navigation"
-import { motion } from "framer-motion"
+import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion"
 import CountUp from "react-countup"
 import { TypeAnimation } from "react-type-animation"
 import { Button } from "@/components/ui/button"
@@ -10,376 +10,537 @@ import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
-import { SchemeCard } from "@/components/scheme-card"
-import { CategoryCarousel } from "@/components/category-carousel"
-import { schemes } from "@/lib/data"
+import { Input } from "@/components/ui/input"
 import { useTranslation } from "@/lib/i18n/provider"
 import { 
-  ArrowRight, 
-  Bot, 
-  CheckCircle2, 
-  FileSearch, 
-  Lightbulb, 
-  MessageSquare, 
-  Shield, 
-  Sparkles,
-  Users,
-  Zap,
-  TrendingUp,
-  Award,
-  Sprout,
-  GraduationCap,
-  Activity,
-  Coins,
-  Heart,
-  Briefcase,
-  Users2
+  Bot, FileSearch, MessageSquare, Sparkles, Sprout, GraduationCap, 
+  Heart, Users2, Shield, Activity, Briefcase, Globe,
+  Search, CheckCircle2, ArrowRight, Zap, RefreshCw, Smartphone, 
+  ChevronRight, ChevronLeft, Mic
 } from "lucide-react"
+import { useState, useEffect, useRef } from "react"
+import { apiService } from "@/services/api"
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion"
 
-import { welfareCategories } from "@/lib/content/categories"
-
-const features = [
-  {
-    icon: MessageSquare,
-    title: "AI Chat Assistant",
-    description: "Get instant answers about government schemes through natural conversation with our AI."
-  },
-  {
-    icon: FileSearch,
-    title: "Eligibility Checker",
-    description: "Find schemes you qualify for by answering a few simple questions about yourself."
-  },
-  {
-    icon: Lightbulb,
-    title: "Smart Recommendations",
-    description: "AI-powered suggestions based on your profile, location, and specific needs."
-  },
-  {
-    icon: Shield,
-    title: "Verified Information",
-    description: "All scheme details are sourced from official government portals and regularly updated."
-  },
+// Floating Cards Data
+const floatingCards = [
+  { id: "student", icon: GraduationCap, title: "Student", scheme: "Post Matric Scholarship", amount: "₹50,000 Assistance", tag: "95% Match", color: "blue", pos: "top-4 right-10", delay: 0 },
+  { id: "farmer", icon: Sprout, title: "Farmer", scheme: "PM-KISAN", amount: "₹6,000/year", tag: "Eligible", color: "emerald", pos: "top-1/4 -left-8", delay: 1 },
+  { id: "woman", icon: Heart, title: "Women", scheme: "PMMVY", amount: "₹5,000", tag: "Available", color: "rose", pos: "bottom-1/4 -right-4", delay: 2 },
+  { id: "senior", icon: Users2, title: "Senior Citizen", scheme: "IGNOAPS Pension", amount: "₹1,000/month", tag: "Eligible", color: "slate", pos: "bottom-8 left-10", delay: 3 },
+  { id: "disability", icon: Activity, title: "Disability", scheme: "Niramaya Health", amount: "₹1 Lakh Cover", tag: "Available", color: "purple", pos: "-top-8 left-1/4", delay: 1.5 },
 ]
 
-const stats = [
-  { value: "500+", label: "Government Schemes", icon: Award },
-  { value: "10M+", label: "Citizens Helped", icon: Users },
-  { value: "98%", label: "Accuracy Rate", icon: TrendingUp },
-  { value: "24/7", label: "AI Assistance", icon: Zap },
+// Categories Data
+const categories = [
+  { name: "Education", icon: GraduationCap, gradient: "from-blue-500/20 to-blue-500/5", border: "border-blue-500/20", color: "text-blue-500" },
+  { name: "Agriculture", icon: Sprout, gradient: "from-emerald-500/20 to-emerald-500/5", border: "border-emerald-500/20", color: "text-emerald-500" },
+  { name: "Healthcare", icon: Activity, gradient: "from-cyan-500/20 to-cyan-500/5", border: "border-cyan-500/20", color: "text-cyan-500" },
+  { name: "Women", icon: Heart, gradient: "from-rose-500/20 to-rose-500/5", border: "border-rose-500/20", color: "text-rose-500" },
+  { name: "Business", icon: Briefcase, gradient: "from-amber-500/20 to-amber-500/5", border: "border-amber-500/20", color: "text-amber-500" },
+  { name: "Housing", icon: Globe, gradient: "from-indigo-500/20 to-indigo-500/5", border: "border-indigo-500/20", color: "text-indigo-500" },
+  { name: "Pension", icon: Users2, gradient: "from-slate-500/20 to-slate-500/5", border: "border-slate-500/20", color: "text-slate-500" },
+  { name: "Disability", icon: Shield, gradient: "from-purple-500/20 to-purple-500/5", border: "border-purple-500/20", color: "text-purple-500" },
+]
+
+const testimonials = [
+  { initials: "RK", name: "Ramesh K.", role: "Farmer, Punjab", text: "GovGuide AI helped me find the PM Kisan subsidy in seconds. The voice feature in Hindi made it so easy!" },
+  { initials: "SP", name: "Sneha P.", role: "Student, Kerala", text: "I found a scholarship I didn't even know I was eligible for. The AI explained the required documents clearly." },
+  { initials: "AM", name: "Anjali M.", role: "Small Business Owner", text: "Applying for MSME loans used to be confusing. The chatbot guided me step-by-step through the Mudra Yojana." }
+]
+
+const faqs = [
+  { q: "Is GovGuide AI free to use?", a: "Yes, our platform is completely free for all citizens." },
+  { q: "Are the scheme details accurate?", a: "We sync directly with official government portals to ensure all eligibility criteria and benefits are up-to-date." },
+  { q: "Does the voice assistant support local languages?", a: "Yes, we currently support English, Hindi, Tamil, Telugu, Kannada, Malayalam, Bengali, and Marathi." },
+  { q: "Do I need to create an account?", a: "You can chat with the AI without an account, but saving schemes and checking detailed eligibility requires a quick sign-up." }
+]
+
+const popularSchemes = [
+  { title: "PM-KISAN", desc: "Financial support of ₹6000/year to landholding farmer families.", tags: ["Farmers", "₹6,000/yr"] },
+  { title: "PMAY (Housing)", desc: "Affordable housing for all with interest subsidies on home loans.", tags: ["Housing", "Subsidy"] },
+  { title: "Ayushman Bharat", desc: "Health insurance cover of ₹5 Lakhs per family per year.", tags: ["Health", "₹5 Lakhs"] },
+  { title: "Mudra Loan", desc: "Loans up to ₹10 Lakhs for non-corporate, non-farm small/micro enterprises.", tags: ["Business", "Up to 10L"] },
+  { title: "PM Vishwakarma", desc: "End-to-end support to artisans and craftspeople.", tags: ["Artisans", "Skill Training"] }
 ]
 
 export default function HomePage() {
   const router = useRouter()
   const { t } = useTranslation()
+  const [searchQuery, setSearchQuery] = useState("")
+  
+  const handleSearchSubmit = (e: React.FormEvent) => {
+    e.preventDefault()
+    if (searchQuery.trim()) {
+      router.push(`/chat?q=${encodeURIComponent(searchQuery)}`)
+    }
+  }
+
+  const handleCategoryClick = (category: string) => {
+    router.push(`/schemes?category=${encodeURIComponent(category)}`)
+  }
 
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="flex min-h-screen flex-col bg-background selection:bg-primary/20 overflow-x-hidden">
       <Navbar />
       
       <main className="flex-1">
-        {/* Hero Section */}
-        <section className="relative overflow-hidden lg:bg-transparent">
-          {/* Mobile Background Image & Overlay */}
-          <div 
-            className="absolute inset-0 bg-cover bg-center lg:hidden"
-            style={{ backgroundImage: "url('/national_welfare_banner.png')" }}
+        {/* PREMIUM HERO SECTION */}
+        <section className="relative min-h-[95vh] flex items-center justify-center overflow-hidden pt-24 pb-16">
+          {/* Background Elements */}
+          <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px] pointer-events-none"></div>
+          <div className="absolute inset-0 bg-background/50 [mask-image:radial-gradient(ellipse_at_center,transparent_20%,black)] pointer-events-none" />
+          
+          <motion.div 
+            animate={{ opacity: [0.3, 0.5, 0.3] }}
+            transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+            className="absolute top-1/4 left-1/4 h-[500px] w-[500px] rounded-full bg-blue-500/20 blur-[120px] mix-blend-screen pointer-events-none"
           />
-          <div className="absolute inset-0 bg-black/60 lg:hidden" />
-          
-          {/* Desktop background gradients */}
-          <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-background to-accent/10 hidden lg:block" />
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-primary/20 via-transparent to-transparent hidden lg:block" />
-          
-          <div className="container relative mx-auto px-4 py-16 md:py-24 lg:py-28">
-            <div className="grid lg:grid-cols-12 gap-12 items-center">
-              {/* Left Column: Text & Stats */}
-              <div className="lg:col-span-7 flex flex-col text-left">
-                <div className="flex items-center gap-3 mb-6">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-full bg-white lg:bg-background p-1.5 shadow border border-white/20 lg:border-border/80 glow">
-                    <img
-                      src="https://upload.wikimedia.org/wikipedia/commons/5/55/Emblem_of_India.svg"
-                      alt="National Emblem of India"
-                      className="h-full w-auto object-contain dark:invert"
-                    />
-                  </div>
-                  <Badge variant="secondary" className="px-3 py-1 bg-white/10 text-white border-white/20 lg:bg-secondary lg:text-secondary-foreground lg:border-transparent">
-                    <Sparkles className="mr-2 h-3.5 w-3.5 text-amber-500 animate-pulse" />
-                    Official AI Government Services
+          <motion.div 
+            animate={{ opacity: [0.3, 0.6, 0.3] }}
+            transition={{ duration: 10, repeat: Infinity, ease: "easeInOut", delay: 1 }}
+            className="absolute bottom-1/4 right-1/4 h-[600px] w-[600px] rounded-full bg-emerald-500/10 blur-[150px] mix-blend-screen pointer-events-none"
+          />
+
+          <div className="container relative z-10 mx-auto px-4">
+            <div className="flex flex-col lg:flex-row items-center justify-between gap-16 w-full max-w-7xl mx-auto">
+              
+              {/* LEFT SIDE: Content */}
+              <div className="flex-1 flex flex-col items-center lg:items-start text-center lg:text-left space-y-8 max-w-2xl">
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5 }}
+                >
+                  <Badge variant="outline" className="px-4 py-2 border-primary/20 bg-primary/5 backdrop-blur-md rounded-full shadow-sm">
+                    <Sparkles className="mr-2 h-4 w-4 text-primary animate-pulse" />
+                    <span className="font-medium text-primary">India's AI Assistant for Government Schemes</span>
                   </Badge>
-                </div>
-                
-                <h1 className="mb-6 text-4xl font-bold tracking-tight md:text-5xl lg:text-6xl text-left leading-[1.15] text-white lg:text-foreground">
-                  National Portal for
-                  <br />
-                  <span className="gradient-text">AI Government Schemes</span>
-                </h1>
-                
-                <div className="mb-8 text-left text-base text-slate-200 lg:text-muted-foreground md:text-lg max-w-xl leading-relaxed h-[60px] sm:h-[84px] md:h-[60px]">
-                  One-stop AI eligibility checker and welfare advisor. Find{" "}
+                </motion.div>
+
+                <motion.h1 
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: 0.1 }}
+                  className="text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.1]"
+                >
+                  Find Every Government Scheme You're Eligible For
+                </motion.h1>
+
+                <motion.div 
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: 0.2 }}
+                  className="text-lg md:text-xl text-muted-foreground h-[60px]"
+                >
+                  AI-powered assistant helping you discover{" "}
                   <TypeAnimation
                     sequence={[
-                      "Scholarships", 2500,
-                      "Farmer Subsidies", 2500,
-                      "Startup Loans", 2500,
-                      "Women Welfare", 2500,
-                      "Student Benefits", 2500,
+                      "Scholarships", 2000,
+                      "Healthcare", 2000,
+                      "Farmer Benefits", 2000,
+                      "Business Loans", 2000,
+                      "Women Welfare", 2000,
+                      "Pension Schemes", 2000,
+                      "Disability Benefits", 2000,
                     ]}
                     wrapper="span"
                     speed={50}
-                    className="font-semibold text-white lg:text-foreground underline decoration-primary/30 underline-offset-4"
+                    className="font-semibold text-foreground"
                     repeat={Infinity}
                   />
-                  {" "}tailored directly to your profile.
-                </div>
-                
-                <div className="flex flex-col sm:flex-row gap-4 mb-10 justify-start">
-                  <Link href="/chat">
-                    <Button size="lg" className="w-full sm:w-auto gap-2 px-8 py-6 text-base transition-all duration-300 hover:scale-[1.05] hover:shadow-lg active:scale-[0.97] hover:bg-primary/95">
-                      <MessageSquare className="h-5 w-5 animate-bounce" />
-                      Start Chat Assistant
-                    </Button>
-                  </Link>
-                  <Link href="/eligibility">
-                    <Button size="lg" variant="outline" className="w-full sm:w-auto gap-2 px-8 py-6 text-base transition-all duration-300 hover:scale-[1.05] hover:shadow-md active:scale-[0.97] bg-white/10 text-white border-white/20 lg:bg-background lg:text-foreground lg:border-border">
-                      Check Eligibility
-                      <ArrowRight className="h-4 w-4" />
-                    </Button>
-                  </Link>
-                </div>
-
-                <motion.div 
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.5, duration: 0.8 }}
-                  className="mb-10 flex flex-col gap-1 text-sm text-slate-300 lg:text-muted-foreground border-l-2 border-primary/50 pl-4"
-                >
-                  <p className="font-medium text-white lg:text-foreground">Trusted AI for Indian Welfare Discovery</p>
-                  <p className="text-slate-300 lg:text-muted-foreground">Powered by AI + Government Data</p>
+                  {" "}in seconds.
                 </motion.div>
 
-                {/* Left side stats - matching reference image */}
-                <div className="flex flex-wrap items-center gap-8 border-t border-white/20 lg:border-border/60 pt-8 text-sm">
-                  <div className="flex flex-col">
-                    <span className="text-2xl font-bold text-white lg:text-foreground">
-                      <CountUp end={500} duration={2.5} />+
-                    </span>
-                    <span className="text-[10px] text-slate-300 lg:text-muted-foreground uppercase tracking-wider font-semibold">Schemes Enrolled</span>
+                {/* Search Bar */}
+                <motion.form 
+                  onSubmit={handleSearchSubmit}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: 0.3 }}
+                  className="w-full relative group"
+                >
+                  <div className="absolute inset-y-0 left-4 flex items-center pointer-events-none">
+                    <Search className="h-5 w-5 text-muted-foreground group-focus-within:text-primary transition-colors" />
                   </div>
-                  <div className="h-8 w-px bg-white/20 lg:bg-border/60 hidden sm:block" />
-                  <div className="flex flex-col">
-                    <span className="text-2xl font-bold text-white lg:text-foreground">
-                      <CountUp end={28} duration={2.5} /> States
-                    </span>
-                    <span className="text-[10px] text-slate-300 lg:text-muted-foreground uppercase tracking-wider font-semibold">Regional Coverage</span>
-                  </div>
-                  <div className="h-8 w-px bg-white/20 lg:bg-border/60 hidden sm:block" />
-                  <div className="flex flex-col">
-                    <span className="text-2xl font-bold text-white lg:text-foreground">
-                      <CountUp end={24} duration={2.5} />/7 Live
-                    </span>
-                    <span className="text-[10px] text-slate-300 lg:text-muted-foreground uppercase tracking-wider font-semibold">Instant AI Analysis</span>
-                  </div>
-                </div>
+                  <Input 
+                    type="text" 
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    placeholder="Ask about any government scheme... (e.g. Scholarship, PM Kisan)"
+                    className="h-16 pl-12 pr-32 text-lg rounded-2xl border-2 border-border/50 bg-background/50 backdrop-blur-xl shadow-lg focus-visible:ring-primary/20 focus-visible:border-primary transition-all placeholder:text-muted-foreground/60"
+                  />
+                  <Button type="submit" size="sm" className="absolute right-2 top-2 bottom-2 h-12 rounded-xl px-6 font-medium shadow-md hover:shadow-lg transition-all">
+                    Ask GovGuide
+                  </Button>
+                </motion.form>
+
+                <motion.div 
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: 0.4 }}
+                  className="flex flex-col sm:flex-row gap-4 pt-2 w-full"
+                >
+                  <Link href="/chat" className="flex-1">
+                    <Button size="lg" className="w-full h-14 text-base rounded-2xl shadow-lg hover:shadow-primary/25 transition-all hover:-translate-y-1">
+                      Ask GovGuide AI
+                    </Button>
+                  </Link>
+                  <Link href="/eligibility" className="flex-1">
+                    <Button size="lg" variant="outline" className="w-full h-14 text-base rounded-2xl backdrop-blur-md bg-background/50 border-2 border-border hover:bg-accent transition-all hover:-translate-y-1">
+                      Find My Eligible Schemes
+                    </Button>
+                  </Link>
+                </motion.div>
+
+                {/* Trust Row */}
+                <motion.div 
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ duration: 0.8, delay: 0.6 }}
+                  className="flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-3 pt-6 text-sm font-medium text-muted-foreground"
+                >
+                  <div className="flex items-center gap-1.5"><Bot className="h-4 w-4" /> AI Powered</div>
+                  <div className="flex items-center gap-1.5"><FileSearch className="h-4 w-4" /> 72+ Government Schemes</div>
+                  <div className="flex items-center gap-1.5"><Globe className="h-4 w-4" /> Multilingual</div>
+                  <div className="flex items-center gap-1.5"><Shield className="h-4 w-4" /> Secure Login</div>
+                </motion.div>
               </div>
 
-              {/* Right Column: Category Carousel */}
-              <div className="lg:col-span-5 relative w-full mx-auto lg:max-w-none mt-8 lg:mt-0 h-[450px]">
-                <CategoryCarousel />
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Welfare Category Cards */}
-        <section className="relative py-16 md:py-20 bg-gradient-to-b from-muted/40 via-background to-background">
-          <div className="container mx-auto px-4">
-            <div className="mx-auto mb-10 max-w-2xl text-center">
-              <Badge variant="secondary" className="mb-4">Explore by Category</Badge>
-              <h2 className="mb-3 text-3xl font-bold md:text-4xl">Find Schemes For You</h2>
-              <p className="text-muted-foreground">
-                Tap a category to instantly search welfare programs with our AI assistant.
-              </p>
-            </div>
-            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {welfareCategories.map((cat) => {
-                const Icon = cat.icon
-                return (
+              {/* RIGHT SIDE: Floating Centerpiece */}
+              <div className="flex-1 relative h-[600px] w-full max-w-lg hidden lg:block">
+                
+                {/* Center Glowing Bot */}
+                <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-20">
                   <motion.div
-                    key={cat.id}
-                    whileHover={{ y: -6, scale: 1.02 }}
-                    transition={{ type: "spring", stiffness: 300, damping: 20 }}
+                    animate={{ scale: [1, 1.03, 1] }}
+                    transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }}
+                    className="relative"
                   >
-                    <Card
-                      className={`group cursor-pointer overflow-hidden border-0 bg-gradient-to-br ${cat.gradient} text-white shadow-lg transition-shadow hover:shadow-2xl`}
-                      onClick={() => router.push(`/chat?q=${encodeURIComponent(cat.query)}`)}
+                    <div className="absolute inset-0 bg-primary/40 blur-3xl rounded-full"></div>
+                    <div className="bg-background/80 backdrop-blur-xl p-8 rounded-full border-2 border-primary/30 shadow-2xl relative z-10">
+                      <Bot className="h-24 w-24 text-primary drop-shadow-lg" />
+                    </div>
+                    {/* Orbiting ring */}
+                    <motion.div 
+                      animate={{ rotate: 360 }}
+                      transition={{ repeat: Infinity, duration: 20, ease: "linear" }}
+                      className="absolute inset-[-40px] rounded-full border border-primary/20 border-dashed"
                     >
-                      <CardContent className="relative p-6">
-                        <div className="absolute -right-4 -top-4 text-7xl opacity-20 select-none">{cat.emoji}</div>
-                        <div className="relative flex items-start gap-4">
-                          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white/20 backdrop-blur-sm">
-                            <Icon className="h-6 w-6" />
-                          </div>
-                          <div>
-                            <h3 className="text-lg font-bold">{t(cat.titleKey)}</h3>
-                            <p className="mt-1 text-sm text-white/85 leading-relaxed">{t(cat.descriptionKey)}</p>
-                            <p className="mt-3 text-xs font-semibold uppercase tracking-wider text-white/70 group-hover:text-white transition-colors">
-                              Search now →
-                            </p>
-                          </div>
-                        </div>
-                      </CardContent>
-                    </Card>
+                      <div className="absolute top-0 left-1/2 w-3 h-3 bg-primary rounded-full transform -translate-x-1/2 -translate-y-1/2 shadow-[0_0_10px_rgba(var(--primary),0.8)]"></div>
+                      <div className="absolute bottom-0 left-1/2 w-2 h-2 bg-primary/60 rounded-full transform -translate-x-1/2 translate-y-1/2"></div>
+                    </motion.div>
                   </motion.div>
-                )
-              })}
-            </div>
-          </div>
-        </section>
+                </div>
 
-        {/* Stats Section */}
-        <section className="border-y border-border bg-card/50">
-          <div className="container mx-auto px-4 py-12">
-            <div className="grid grid-cols-2 gap-8 md:grid-cols-4">
-              {stats.map((stat) => {
-                const Icon = stat.icon
-                return (
-                  <div key={stat.label} className="text-center">
-                    <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10">
-                      <Icon className="h-6 w-6 text-primary" />
-                    </div>
-                    <div className="text-3xl font-bold">
-                       {stat.value.includes('+') && !stat.value.includes('M') ? (
-                         <><CountUp end={parseInt(stat.value)} duration={2.5} />+</>
-                       ) : stat.value.includes('%') ? (
-                         <><CountUp end={parseInt(stat.value)} duration={2.5} />%</>
-                       ) : stat.value.includes('M') ? (
-                         <><CountUp end={parseInt(stat.value)} duration={2.5} />M+</>
-                       ) : stat.value}
-                    </div>
-                    <div className="text-sm text-muted-foreground">{stat.label}</div>
-                  </div>
-                )
-              })}
-            </div>
-          </div>
-        </section>
-
-        {/* Features Section */}
-        <section className="py-20 md:py-28">
-          <div className="container mx-auto px-4">
-            <div className="mx-auto mb-12 max-w-2xl text-center">
-              <Badge variant="secondary" className="mb-4">Features</Badge>
-              <h2 className="mb-4 text-3xl font-bold md:text-4xl">
-                Everything You Need to Find Benefits
-              </h2>
-              <p className="text-muted-foreground">
-                Our AI-powered platform makes it easy to discover, understand, and apply for government schemes.
-              </p>
-            </div>
-
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-              {features.map((feature) => {
-                const Icon = feature.icon
-                return (
-                  <Card key={feature.title} className="group relative overflow-hidden border-border/50 bg-card transition-all duration-300 hover:border-primary/30 hover:shadow-lg">
-                    <CardContent className="p-6">
-                      <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 transition-colors group-hover:bg-primary/20">
-                        <Icon className="h-6 w-6 text-primary" />
+                {/* Floating Cards */}
+                {floatingCards.map((card, i) => {
+                  const Icon = card.icon;
+                  return (
+                    <motion.div
+                      key={card.id}
+                      initial={{ opacity: 0, scale: 0.8 }}
+                      animate={{ opacity: 1, scale: 1, y: [0, -15, 0] }}
+                      transition={{ 
+                        opacity: { delay: 0.5 + i * 0.1, duration: 0.5 },
+                        scale: { delay: 0.5 + i * 0.1, duration: 0.5 },
+                        y: { repeat: Infinity, duration: 6, ease: "easeInOut", delay: card.delay }
+                      }}
+                      className={`absolute ${card.pos} glass p-3.5 rounded-2xl shadow-xl border border-border/50 bg-background/80 backdrop-blur-xl flex flex-col gap-2 min-w-[200px] z-30 hover:scale-105 transition-transform cursor-default group`}
+                    >
+                      <div className="flex items-center gap-3 border-b border-border/50 pb-2">
+                        <div className={`bg-${card.color}-500/10 p-2 rounded-xl group-hover:bg-${card.color}-500/20 transition-colors`}>
+                          <Icon className={`h-5 w-5 text-${card.color}-500`} />
+                        </div>
+                        <p className="font-bold text-sm">{card.title}</p>
                       </div>
-                      <h3 className="mb-2 font-semibold">{feature.title}</h3>
-                      <p className="text-sm text-muted-foreground">{feature.description}</p>
+                      <div className="flex flex-col gap-1">
+                        <p className="text-xs text-muted-foreground truncate">{card.scheme}</p>
+                        <div className="flex items-center justify-between mt-1">
+                          <p className="text-sm font-semibold text-foreground">{card.amount}</p>
+                          <Badge variant="secondary" className={`bg-${card.color}-500/10 text-${card.color}-500 text-[10px] px-1.5 py-0`}>
+                            {card.tag}
+                          </Badge>
+                        </div>
+                      </div>
+                    </motion.div>
+                  )
+                })}
+              </div>
+
+              {/* Mobile Swipe Carousel for Floating Cards (Visible only on small screens) */}
+              <div className="w-full flex lg:hidden overflow-x-auto pb-6 snap-x snap-mandatory hide-scrollbar gap-4">
+                {floatingCards.map((card) => {
+                  const Icon = card.icon;
+                  return (
+                    <div key={card.id} className="snap-center shrink-0 w-[240px] glass p-4 rounded-2xl shadow-lg border border-border/50 bg-background/80">
+                      <div className="flex items-center gap-3 border-b border-border/50 pb-2 mb-2">
+                        <div className={`bg-${card.color}-500/10 p-2 rounded-xl`}>
+                          <Icon className={`h-5 w-5 text-${card.color}-500`} />
+                        </div>
+                        <p className="font-bold">{card.title}</p>
+                      </div>
+                      <p className="text-sm text-muted-foreground truncate">{card.scheme}</p>
+                      <div className="flex items-center justify-between mt-2">
+                        <p className="font-semibold">{card.amount}</p>
+                        <Badge variant="secondary">{card.tag}</Badge>
+                      </div>
+                    </div>
+                  )
+                })}
+              </div>
+
+            </div>
+          </div>
+        </section>
+
+        {/* LIVE STATISTICS */}
+        <section className="py-12 border-y border-border bg-muted/20 relative overflow-hidden">
+          <div className="absolute inset-0 bg-gradient-to-r from-primary/5 via-transparent to-primary/5"></div>
+          <div className="container mx-auto px-4 relative z-10">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+              {[
+                { label: "Government Schemes", value: 72, suffix: "+" },
+                { label: "Categories", value: 15, suffix: "+" },
+                { label: "AI Assistant", value: 24, suffix: "×7" },
+                { label: "Free Access", value: 100, suffix: "%" },
+              ].map((stat, i) => (
+                <div key={i} className="flex flex-col items-center justify-center space-y-2 p-6 rounded-3xl bg-background/50 border border-border/50 backdrop-blur-sm shadow-sm hover:shadow-md transition-shadow">
+                  <h3 className="text-4xl md:text-5xl font-black text-primary">
+                    <CountUp end={stat.value} duration={2.5} enableScrollSpy scrollSpyOnce />
+                    {stat.suffix}
+                  </h3>
+                  <p className="text-sm md:text-base font-medium text-muted-foreground uppercase tracking-wider text-center">{stat.label}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* HOW IT WORKS */}
+        <section className="py-24 bg-background">
+          <div className="container mx-auto px-4">
+            <div className="text-center mb-16">
+              <Badge variant="outline" className="mb-4">Simple Process</Badge>
+              <h2 className="text-3xl md:text-5xl font-bold mb-4">How GovGuide AI Works</h2>
+              <p className="text-muted-foreground text-lg max-w-2xl mx-auto">Discovering your eligible government benefits is as simple as having a conversation.</p>
+            </div>
+
+            <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto relative">
+              {/* Connecting Line */}
+              <div className="hidden md:block absolute top-1/2 left-0 w-full h-0.5 bg-border/50 -translate-y-1/2 z-0"></div>
+
+              {[
+                { step: "1", title: "Tell us about yourself", desc: "Chat in your local language or fill out a simple profile about your age, occupation, and income.", icon: MessageSquare },
+                { step: "2", title: "AI checks eligibility", desc: "Our AI instantly cross-references your details with thousands of official government rules.", icon: Zap },
+                { step: "3", title: "Get personalized schemes", desc: "Receive a tailored list of benefits you qualify for, complete with application links.", icon: Sparkles }
+              ].map((item, i) => (
+                <motion.div 
+                  key={i}
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-50px" }}
+                  transition={{ duration: 0.5, delay: i * 0.2 }}
+                  whileHover={{ y: -10 }}
+                  className="relative z-10 flex flex-col items-center text-center p-8 rounded-3xl bg-card border shadow-sm hover:shadow-xl transition-all"
+                >
+                  <div className="w-16 h-16 rounded-full bg-primary flex items-center justify-center text-primary-foreground font-black text-2xl mb-6 shadow-lg shadow-primary/25">
+                    {item.step}
+                  </div>
+                  <h3 className="text-xl font-bold mb-3">{item.title}</h3>
+                  <p className="text-muted-foreground leading-relaxed">{item.desc}</p>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* CATEGORIES GRID */}
+        <section className="py-24 bg-muted/10 border-t border-border">
+          <div className="container mx-auto px-4">
+            <div className="flex flex-col md:flex-row items-end justify-between mb-12 gap-4">
+              <div>
+                <h2 className="text-3xl md:text-5xl font-bold mb-4">Explore by Category</h2>
+                <p className="text-muted-foreground text-lg">Browse schemes tailored to specific sectors and communities.</p>
+              </div>
+              <Button variant="ghost" className="group" onClick={() => router.push('/schemes')}>
+                View All Categories <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
+              </Button>
+            </div>
+
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+              {categories.map((cat, i) => (
+                <motion.div
+                  key={cat.name}
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.4, delay: i * 0.05 }}
+                  onClick={() => handleCategoryClick(cat.name)}
+                  className={`group cursor-pointer relative overflow-hidden rounded-3xl border ${cat.border} bg-gradient-to-br ${cat.gradient} p-6 hover:shadow-lg transition-all hover:-translate-y-1`}
+                >
+                  <div className={`absolute -right-4 -top-4 w-24 h-24 bg-white/10 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-500`}></div>
+                  <cat.icon className={`h-8 w-8 mb-4 ${cat.color}`} />
+                  <h3 className="font-bold text-lg md:text-xl">{cat.name}</h3>
+                  <div className="mt-4 flex items-center text-sm font-medium opacity-0 -translate-x-4 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300">
+                    Explore Schemes <ArrowRight className="ml-1 h-4 w-4" />
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* WHY GOVGUIDE AI */}
+        <section className="py-24 bg-background border-t border-border overflow-hidden relative">
+          <div className="absolute right-0 top-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-primary/5 rounded-full blur-[100px] pointer-events-none"></div>
+          <div className="container mx-auto px-4 relative z-10">
+            <div className="text-center mb-16">
+              <h2 className="text-3xl md:text-5xl font-bold mb-4">Why GovGuide AI?</h2>
+              <p className="text-muted-foreground text-lg max-w-2xl mx-auto">Built with cutting-edge technology to make government services accessible to everyone.</p>
+            </div>
+
+            <div className="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto">
+              {[
+                { title: "AI Eligibility Engine", desc: "No more guessing. Our advanced rules engine accurately determines your eligibility based on complex government criteria.", icon: Zap },
+                { title: "Multilingual Support", desc: "Access information in your native language. We support English, Hindi, Tamil, Telugu, and many more regional languages.", icon: Globe },
+                { title: "Voice Assistant", desc: "Don't want to type? Just speak to our AI in your preferred language and get instant, spoken responses.", icon: Mic },
+                { title: "Real-Time Scheme Updates", desc: "We constantly monitor official sources to ensure all financial limits, deadlines, and requirements are perfectly up-to-date.", icon: RefreshCw },
+              ].map((feat, i) => (
+                <motion.div 
+                  key={i}
+                  initial={{ opacity: 0, x: i % 2 === 0 ? -20 : 20 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5 }}
+                  className="flex gap-4 p-6 rounded-3xl bg-card border shadow-sm hover:shadow-md transition-shadow"
+                >
+                  <div className="shrink-0 w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center">
+                    <feat.icon className="h-6 w-6 text-primary" />
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-xl mb-2">{feat.title}</h3>
+                    <p className="text-muted-foreground">{feat.desc}</p>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* POPULAR SCHEMES CAROUSEL */}
+        <section className="py-24 bg-background">
+          <div className="container mx-auto px-4">
+            <div className="flex flex-col md:flex-row items-end justify-between mb-12 gap-4">
+              <div>
+                <Badge variant="outline" className="mb-4">Most Searched</Badge>
+                <h2 className="text-3xl md:text-5xl font-bold mb-4">Popular Schemes</h2>
+                <p className="text-muted-foreground text-lg max-w-2xl">Discover the most frequently accessed government benefits by citizens like you.</p>
+              </div>
+              <div className="flex gap-2">
+                <Button variant="outline" size="icon" className="rounded-full h-12 w-12"><ChevronLeft className="h-5 w-5" /></Button>
+                <Button variant="outline" size="icon" className="rounded-full h-12 w-12"><ChevronRight className="h-5 w-5" /></Button>
+              </div>
+            </div>
+
+            <div className="flex overflow-x-auto pb-8 snap-x snap-mandatory hide-scrollbar gap-6">
+              {popularSchemes.map((scheme, i) => (
+                <Card key={i} className="snap-center shrink-0 w-[300px] md:w-[350px] bg-card border-border hover:shadow-lg transition-shadow rounded-3xl overflow-hidden cursor-pointer group">
+                  <div className="h-2 bg-gradient-to-r from-primary to-primary/50 w-0 group-hover:w-full transition-all duration-500"></div>
+                  <CardContent className="p-6">
+                    <h3 className="text-2xl font-bold mb-2 group-hover:text-primary transition-colors">{scheme.title}</h3>
+                    <p className="text-muted-foreground mb-6 line-clamp-3 h-[72px]">{scheme.desc}</p>
+                    <div className="flex flex-wrap gap-2 mb-6">
+                      {scheme.tags.map(tag => (
+                        <Badge key={tag} variant="secondary" className="bg-primary/5 text-primary">{tag}</Badge>
+                      ))}
+                    </div>
+                    <Button variant="ghost" className="w-full justify-between group/btn">
+                      View Details <ArrowRight className="h-4 w-4 group-hover/btn:translate-x-1 transition-transform" />
+                    </Button>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* TESTIMONIALS */}
+        <section className="py-24 bg-muted/20 border-y border-border">
+          <div className="container mx-auto px-4">
+            <div className="text-center mb-16">
+              <Badge variant="outline" className="mb-4 bg-background">Sample Testimonials</Badge>
+              <h2 className="text-3xl md:text-5xl font-bold mb-4">Loved by Citizens</h2>
+              <p className="text-muted-foreground text-lg max-w-2xl mx-auto">See how GovGuide AI is helping people discover life-changing benefits.</p>
+            </div>
+
+            <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+              {testimonials.map((t, i) => (
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: i * 0.1 }}
+                >
+                  <Card className="h-full bg-background border-border shadow-sm hover:shadow-md transition-shadow rounded-3xl overflow-hidden relative">
+                    <div className="absolute top-0 right-8 text-8xl text-primary/5 font-serif leading-none">"</div>
+                    <CardContent className="p-8 pt-10">
+                      <p className="text-lg italic text-muted-foreground mb-8 relative z-10">"{t.text}"</p>
+                      <div className="flex items-center gap-4 mt-auto">
+                        <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center font-bold text-primary">
+                          {t.initials}
+                        </div>
+                        <div>
+                          <p className="font-bold">{t.name}</p>
+                          <p className="text-sm text-muted-foreground">{t.role}</p>
+                        </div>
+                      </div>
                     </CardContent>
                   </Card>
-                )
-              })}
+                </motion.div>
+              ))}
             </div>
           </div>
         </section>
 
-        {/* Government Sectors & Initiative Support */}
-        <section className="border-t border-border bg-card/65 py-20 relative overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-br from-amber-500/5 via-transparent to-emerald-500/5 opacity-50" />
-          <div className="container relative mx-auto px-4">
-            <div className="mx-auto mb-16 max-w-2xl text-center">
-              <Badge variant="secondary" className="mb-4">National Portals</Badge>
-              <h2 className="mb-4 text-3xl font-bold md:text-4xl">
-                Official Scheme Portals We Track
-              </h2>
-              <p className="text-muted-foreground">
-                We synthesize, verify, and cross-reference welfare initiatives, benefits, and loans across key sectors.
-              </p>
+        {/* FAQs */}
+        <section className="py-24 bg-background">
+          <div className="container mx-auto px-4 max-w-3xl">
+            <div className="text-center mb-12">
+              <h2 className="text-3xl md:text-5xl font-bold mb-4">Frequently Asked Questions</h2>
             </div>
-
-            <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-              <div className="flex flex-col items-center text-center p-6 bg-background/90 backdrop-blur rounded-2xl border border-border shadow-sm transition-all duration-300 hover:border-amber-500/30 hover:-translate-y-1">
-                <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-500">
-                  <Sprout className="h-8 w-8" />
-                </div>
-                <h3 className="font-semibold text-lg mb-2">Agriculture & Farmers</h3>
-                <p className="text-xs text-muted-foreground">PM Kisan installments, crop insurance subsidies, and rural development grants.</p>
-              </div>
-
-              <div className="flex flex-col items-center text-center p-6 bg-background/90 backdrop-blur rounded-2xl border border-border shadow-sm transition-all duration-300 hover:border-blue-500/30 hover:-translate-y-1">
-                <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-500">
-                  <GraduationCap className="h-8 w-8" />
-                </div>
-                <h3 className="font-semibold text-lg mb-2">Education & Scholarships</h3>
-                <p className="text-xs text-muted-foreground">National scholarship portals, state fellowships, and educational subsidies.</p>
-              </div>
-
-              <div className="flex flex-col items-center text-center p-6 bg-background/90 backdrop-blur rounded-2xl border border-border shadow-sm transition-all duration-300 hover:border-rose-500/30 hover:-translate-y-1">
-                <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-rose-500/10 text-rose-600 dark:text-rose-500">
-                  <Activity className="h-8 w-8" />
-                </div>
-                <h3 className="font-semibold text-lg mb-2">Healthcare & Wellness</h3>
-                <p className="text-xs text-muted-foreground">Ayushman Bharat insurance coverage, cashless facilities, and child welfares.</p>
-              </div>
-
-              <div className="flex flex-col items-center text-center p-6 bg-background/90 backdrop-blur rounded-2xl border border-border shadow-sm transition-all duration-300 hover:border-emerald-500/30 hover:-translate-y-1">
-                <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-500">
-                  <Coins className="h-8 w-8" />
-                </div>
-                <h3 className="font-semibold text-lg mb-2">Subsidies & Direct Benefits</h3>
-                <p className="text-xs text-muted-foreground">LPG cooking gas reliefs, affordable housing PMAY subsidies, and DBT benefits.</p>
-              </div>
-            </div>
+            <Accordion type="single" collapsible className="w-full">
+              {faqs.map((faq, i) => (
+                <AccordionItem key={i} value={`item-${i}`} className="border-border">
+                  <AccordionTrigger className="text-left text-lg font-medium hover:text-primary transition-colors py-6">
+                    {faq.q}
+                  </AccordionTrigger>
+                  <AccordionContent className="text-muted-foreground text-base leading-relaxed pb-6">
+                    {faq.a}
+                  </AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
+          </div>
+        </section>
+        
+        {/* LATEST UPDATES (Coming Soon) */}
+        <section className="py-16 bg-primary text-primary-foreground">
+          <div className="container mx-auto px-4 text-center">
+            <h2 className="text-2xl md:text-4xl font-bold mb-4">Latest Government Updates</h2>
+            <p className="text-primary-foreground/80 max-w-2xl mx-auto mb-8">Stay informed about new schemes, deadline extensions, and policy changes directly from official sources.</p>
+            <Badge variant="secondary" className="px-6 py-2 text-lg rounded-full bg-white text-primary hover:bg-white/90">
+              Coming Soon
+            </Badge>
           </div>
         </section>
 
-
-
-        {/* CTA Section */}
-        <section className="py-20 md:py-28">
-          <div className="container mx-auto px-4">
-            <Card className="relative overflow-hidden border-0 bg-gradient-to-br from-primary/90 to-primary">
-              <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-accent/30 via-transparent to-transparent" />
-              <CardContent className="relative p-8 md:p-12 lg:p-16">
-                <div className="mx-auto max-w-2xl text-center text-primary-foreground">
-                  <h2 className="mb-4 text-3xl font-bold md:text-4xl">
-                    Ready to Find Your Benefits?
-                  </h2>
-                  <p className="mb-8 text-primary-foreground/80">
-                    Start a conversation with our AI assistant and discover government schemes 
-                    you may be eligible for. It only takes a few minutes.
-                  </p>
-                  <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
-                    <Link href="/chat">
-                      <Button size="lg" variant="secondary" className="gap-2 px-8 transition-all duration-300 hover:scale-[1.05] hover:shadow-lg active:scale-[0.97]">
-                        <MessageSquare className="h-5 w-5" />
-                        Chat with AI
-                      </Button>
-                    </Link>
-                    <Link href="/eligibility">
-                      <Button size="lg" variant="outline" className="gap-2 border-primary-foreground/30 bg-transparent px-8 text-primary-foreground hover:scale-[1.05] hover:bg-primary-foreground/10 hover:text-primary-foreground transition-all duration-300 active:scale-[0.97]">
-                        Check Eligibility
-                      </Button>
-                    </Link>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
-        </section>
       </main>
 
       <Footer />

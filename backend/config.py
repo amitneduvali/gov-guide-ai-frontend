@@ -15,3 +15,8 @@ class Config:
     FIREBASE_SERVICE_ACCOUNT = os.getenv("FIREBASE_SERVICE_ACCOUNT", "firebase-adminsdk.json")
     PORT = int(os.getenv("PORT", 5000))
     DEBUG = os.getenv("FLASK_ENV") == "development"
+    DEBUG_AI_PIPELINE = os.getenv("DEBUG_AI_PIPELINE", "false").lower() == "true"
+
+print("===================================")
+print(f"DEBUG_AI_PIPELINE = {Config.DEBUG_AI_PIPELINE}")
+print("===================================")

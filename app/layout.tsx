@@ -4,6 +4,7 @@ import { ThemeProvider } from '@/components/theme-provider'
 import { I18nProvider } from '@/lib/i18n'
 import { AuthInit } from '@/components/auth-init'
 import { SessionManager } from '@/components/session-manager'
+import { FeaturesProvider } from '@/components/features-provider'
 import { Toaster } from '@/components/ui/sonner'
 import './globals.css'
 
@@ -47,10 +48,12 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           <I18nProvider>
-            <AuthInit />
-            <SessionManager />
-            {children}
-            <Toaster />
+            <FeaturesProvider>
+              <AuthInit />
+              <SessionManager />
+              {children}
+              <Toaster />
+            </FeaturesProvider>
           </I18nProvider>
         </ThemeProvider>
       </body>

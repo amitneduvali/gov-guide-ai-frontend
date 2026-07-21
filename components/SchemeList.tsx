@@ -16,14 +16,17 @@ import {
   getRecentSearches, 
   clearRecentSearches 
 } from "@/lib/utils"
+import { apiService } from "@/services/api"
 
 // Step 3: Import JSON from single source of truth
 import rawSchemes from "@/data/schemes.json"
 
 export default function SchemeList() {
   const [search, setSearch] = useState("")
+  const [debouncedSearch, setDebouncedSearch] = useState("")
   const [selectedCategory, setSelectedCategory] = useState("All")
   const [sortBy, setSortBy] = useState("popular")
+  const [visibleCount, setVisibleCount] = useState(12)
   
   // Advanced filters state
   const [filtersOpen, setFiltersOpen] = useState(false)
@@ -56,6 +59,19 @@ export default function SchemeList() {
     console.log("Loaded schemes from JSON successfully:", rawSchemes);
   }, []);
 
+  // Debounce search
+  useEffect(() => {
+    const handler = setTimeout(() => {
+      setDebouncedSearch(search)
+      setVisibleCount(12) // Reset visible count on search
+    }, 300)
+    return () => clearTimeout(handler)
+  }, [search])
+
+  useEffect(() => {
+    setVisibleCount(12)
+  }, [selectedCategory, sortBy, profileFilters])
+
   // Step 4: Normalize and display
   const normalizedSchemes = useMemo(() => {
     return rawSchemes.map(normalizeScheme);
@@ -75,9 +91,9 @@ export default function SchemeList() {
     let result = normalizedSchemes.filter((scheme) => {
       // 1. Search text filter
       const matchesSearch = 
-        scheme.name.toLowerCase().includes(search.toLowerCase()) ||
-        scheme.shortDescription.toLowerCase().includes(search.toLowerCase()) ||
-        scheme.ministry.toLowerCase().includes(search.toLowerCase());
+        scheme.name.toLowerCase().includes(debouncedSearch.toLowerCase()) ||
+        scheme.shortDescription.toLowerCase().includes(debouncedSearch.toLowerCase()) ||
+        scheme.ministry.toLowerCase().includes(debouncedSearch.toLowerCase());
       
       // 2. Sector Category filter
       const matchesCategory = 
@@ -164,7 +180,11 @@ export default function SchemeList() {
     }
 
     return result;
-  }, [normalizedSchemes, search, selectedCategory, sortBy, profileFilters]);
+  }, [normalizedSchemes, debouncedSearch, selectedCategory, sortBy, profileFilters]);
+
+  const displayedSchemes = useMemo(() => {
+    return filteredSchemes.slice(0, visibleCount)
+  }, [filteredSchemes, visibleCount]);
 
   const handleResetFilters = () => {
     setSearch("");
@@ -186,6 +206,7 @@ export default function SchemeList() {
   const handleSearchBlurOrEnter = () => {
     if (search.trim()) {
       saveSearchQuery(search)
+      apiService.logSearch(search, selectedCategory).catch(console.error)
     }
   }
 
@@ -365,19 +386,19 @@ export default function SchemeList() {
         )}
       </div>
 
-      {/* Category Tabs */}
-      <div className="flex flex-wrap gap-2 pb-1 overflow-x-auto scrollbar-none">
-        {sectorCategories.map((category) => (
-          <Button
-            key={category}
-            variant={selectedCategory === category ? "default" : "outline"}
-            size="sm"
-            onClick={() => handleCategorySelect(category)}
-            className="rounded-full px-4 py-1.5 h-auto text-xs font-semibold shadow-sm transition-all"
-          >
-            {category}
-          </Button>
-        ))}
+      {/* Category Dropdown */}
+      <div className="flex flex-col mb-4">
+        <select
+          value={selectedCategory}
+          onChange={(e) => handleCategorySelect(e.target.value)}
+          className="w-full sm:w-64 h-11 px-4 rounded-xl border border-border/50 bg-background/50 text-sm font-medium outline-none focus:ring-2 focus:ring-primary/20 transition-all cursor-pointer"
+        >
+          {sectorCategories.map((category) => (
+            <option key={category} value={category}>
+              {category === "All" ? "Browse Categories ▼" : category}
+            </option>
+          ))}
+        </select>
       </div>
 
       {/* Dynamic Count Indicator */}
@@ -387,27 +408,52 @@ export default function SchemeList() {
         </p>
       </div>
 
-      <SchemeRecommendationList schemes={filteredSchemes} />
 
-      {/* Empty State */}
-      {filteredSchemes.length === 0 && (
-        <motion.div 
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          className="flex flex-col items-center justify-center py-20 text-center border border-dashed border-border/80 rounded-2xl bg-card/30 backdrop-blur-sm"
-        >
-          <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-muted/60 mb-4 text-muted-foreground">
-            <BookOpen className="h-8 w-8" />
+      {filteredSchemes.length === 0 ? (
+          <div className="flex flex-col items-center justify-center p-12 text-center rounded-2xl border border-dashed border-border bg-card/30">
+            <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-4">
+              <BookOpen className="h-8 w-8 text-primary opacity-50" />
+            </div>
+            <h3 className="text-xl font-bold mb-2">No Schemes Found</h3>
+            <p className="text-muted-foreground max-w-md mx-auto mb-6">
+              We couldn't find any schemes matching your current filters. Try adjusting your search criteria or resetting filters.
+            </p>
+            <Button onClick={handleResetFilters} variant="outline" className="rounded-full">
+              <RefreshCw className="mr-2 h-4 w-4" /> Reset Filters
+            </Button>
           </div>
-          <h3 className="text-lg font-bold text-foreground">No schemes match your criteria</h3>
-          <p className="text-sm text-muted-foreground max-w-sm mt-1">
-            Try adjusting your search keywords, exploring other category tags, or clearing your active filters.
-          </p>
-          <Button variant="outline" className="mt-6 rounded-xl" onClick={handleResetFilters}>
-            Reset Filters
-          </Button>
-        </motion.div>
-      )}
+        ) : (
+          <>
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              <AnimatePresence>
+                {displayedSchemes.map((scheme, index) => (
+                  <motion.div
+                    key={scheme.id}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, scale: 0.95 }}
+                    transition={{ duration: 0.4, delay: Math.min(index * 0.05, 0.3) }}
+                  >
+                    <SchemeCard scheme={scheme} />
+                  </motion.div>
+                ))}
+              </AnimatePresence>
+            </div>
+            
+            {visibleCount < filteredSchemes.length && (
+              <div className="mt-12 flex justify-center">
+                <Button 
+                  onClick={() => setVisibleCount(prev => prev + 12)}
+                  variant="outline" 
+                  size="lg"
+                  className="rounded-full px-8 shadow-sm hover:shadow-md transition-all"
+                >
+                  Load More Schemes
+                </Button>
+              </div>
+            )}
+          </>
+        )}
     </div>
   );
 }

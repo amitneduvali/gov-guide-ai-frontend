@@ -8,6 +8,9 @@ import { Scheme } from "@/types/scheme"
 import Link from "next/link"
 import { ArrowRight, Bookmark, CheckCircle2, Gift } from "lucide-react"
 import { cn, isBookmarked, toggleBookmark, getUserProfile } from "@/lib/utils"
+import { ExplainabilityDashboard } from "./explainability/explainability-dashboard"
+import { RejectionReasons } from "./explainability/rejection-reasons"
+import { RecommendationFeedback } from "./explainability/recommendation-feedback"
 
 interface SchemeCardProps {
   scheme: any
@@ -233,23 +236,30 @@ export function SchemeCard({ scheme, className, variant = "default", onViewDetai
           </>
         )}
 
-        {scheme.reasoning && scheme.reasoning.matched_on.length > 0 && (
-          <div className="space-y-1.5 rounded-lg border border-border/40 bg-muted/20 p-2.5">
-            <div className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wider">Reasoning Breakdown</div>
-            <div className="flex flex-wrap gap-1 items-center">
-              {scheme.reasoning.matched_on.map((field) => (
-                <span key={field} className="inline-flex items-center text-[10px] font-semibold text-primary bg-primary/10 px-1.5 py-0.5 rounded-md border border-primary/20">
-                  ✓ {field}
-                </span>
-              ))}
-              {scheme.reasoning.missing_fields.map((field) => (
-                <span key={field} className="inline-flex items-center text-[10px] font-semibold text-muted-foreground/80 bg-muted px-1.5 py-0.5 rounded-md border border-border/50">
-                  ? {field}
-                </span>
-              ))}
-            </div>
-          </div>
+        {((scheme.reasoning && Object.keys(scheme.reasoning).length > 0) || scheme.confidence != null || scheme.semantic_similarity != null) && (
+          <ExplainabilityDashboard
+            confidence={scheme.confidence ?? scheme.compatibility_score ?? scheme.match_percent ?? scheme.matchPercent}
+            semanticMatch={scheme.semantic_similarity != null ? scheme.semantic_similarity : undefined}
+            matchedFields={scheme.reasoning?.matched_on ?? []}
+            missingFields={scheme.reasoning?.missing_fields ?? []}
+            explainabilitySources={scheme.explainability_sources ?? scheme.explainabilitySources ?? []}
+            reason={
+              scheme.reasoning?.matched_on?.length
+                ? `Matched on ${scheme.reasoning.matched_on.join(", ")}.`
+                : scheme.reasoning?.missing_fields?.length
+                ? `Missing profile fields: ${scheme.reasoning.missing_fields.join(", ")}.`
+                : scheme.reasoning?.rejection_reasons?.length
+                ? `Not eligible because ${scheme.reasoning.rejection_reasons.join("; ")}.`
+                : `Eligibility inference based on available profile criteria.`
+            }
+          />
         )}
+
+        {scheme.is_eligible === false && scheme.reasoning?.rejection_reasons && (
+          <RejectionReasons reasons={scheme.reasoning.rejection_reasons} />
+        )}
+        
+        {scheme.id && <RecommendationFeedback schemeId={scheme.id} />}
 
         <div className="flex flex-wrap gap-1.5">
           {scheme.targetGroup && scheme.targetGroup.slice(0, 3).map((group: string) => (

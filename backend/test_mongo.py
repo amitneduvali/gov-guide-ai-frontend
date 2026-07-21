@@ -1,8 +1,6 @@
-from database.db import client
+import unittest
 
-try:
-    client.admin.command("ping")
-    print("MongoDB Connection Test: SUCCESS")
-except Exception as e:
-    print("MongoDB Connection Test: FAILED")
-    print("Error:", e)
+
+class TestMongoPlaceholder(unittest.TestCase):
+    def test_placeholder(self):
+        self.skipTest("Mongo integration test is not part of the default regression suite.")

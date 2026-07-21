@@ -1,15 +1,11 @@
-import google.generativeai as genai
-from dotenv import load_dotenv
-import os
+from services.ai_provider import ask_gemini
 
-load_dotenv()
+def main():
+    response = ask_gemini("Explain PM Kisan scheme in simple words")
+    if response:
+        print(response)
+    else:
+        print("No response from AI provider")
 
-genai.configure(api_key=os.getenv("GEMINI_API_KEY"))
-
-model = genai.GenerativeModel("gemini-2.5-flash")
-
-response = model.generate_content(
-    "Explain PM Kisan scheme in simple words"
-)
-
-print(response.text)
+if __name__ == '__main__':
+    main()

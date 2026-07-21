@@ -26,6 +26,7 @@ interface Message {
   isTyping?: boolean
   isStreaming?: boolean
   loadingText?: string
+  metadata?: any
 }
 
 // Removed hardcoded aiResponses
@@ -130,32 +131,92 @@ function buildStreamFrames(content: string): string[] {
 function reconstructSessionsFromHistory(history: any[]): ChatSession[] {
   if (!history || history.length === 0) return []
 
+  // Group by session_id
+  const sessionMap = new Map<string, any[]>()
+  
+  // Some old history might not have session_id. Let's fall back to grouping by 30-min gap for legacy ones.
+  for (const item of history) {
+    const sId = item.session_id || 'legacy_group';
+    if (!sessionMap.has(sId)) {
+      sessionMap.set(sId, []);
+    }
+    sessionMap.get(sId)!.push(item);
+  }
+
   const sessionsList: ChatSession[] = []
-  let currentSession: ChatSession | null = null
 
-  // Sort history by timestamp ascending
-  const sortedHistory = [...history].sort((a, b) => 
-    new Date(a.timestamp).getTime() - new Date(b.timestamp).getTime()
-  )
+  // For each group, we can sort by timestamp
+  for (const [sId, items] of sessionMap.entries()) {
+    if (sId === 'legacy_group') {
+      // do the 30 min gap logic for legacy group
+      let currentLegacySession: ChatSession | null = null;
+      const sortedItems = [...items].sort((a, b) => new Date(a.timestamp).getTime() - new Date(b.timestamp).getTime());
+      
+      for (const item of sortedItems) {
+        const itemTime = new Date(item.timestamp);
+        const startNewSession = !currentLegacySession || (itemTime.getTime() - currentLegacySession.updatedAt.getTime() > 30 * 60 * 1000);
+        
+        if (startNewSession) {
+          const sessionId = item._id || itemTime.getTime().toString();
+          const title = isGreetingMessage(item.user_message)
+            ? "New Chat"
+            : item.user_message.slice(0, 30) + (item.user_message.length > 30 ? '...' : '');
+          currentLegacySession = {
+            id: sessionId,
+            title: title,
+            messages: [
+              {
+                id: "welcome_" + sessionId,
+                role: "assistant",
+                content: "Hello! I am GovGuide AI. Ask me about government schemes, eligibility, loans, subsidies, scholarships, or benefits.",
+                timestamp: new Date(itemTime.getTime() - 1000)
+              }
+            ],
+            createdAt: new Date(itemTime.getTime() - 1000),
+            updatedAt: itemTime
+          }
+          sessionsList.push(currentLegacySession)
+        }
+        
+        if (currentLegacySession) {
+          currentLegacySession.messages.push({
+            id: (item._id || Date.now().toString()) + "_user",
+            role: "user",
+            content: item.user_message,
+            timestamp: itemTime
+          })
+          currentLegacySession.messages.push({
+            id: (item._id || Date.now().toString()) + "_assistant",
+            role: "assistant",
+            content: item.ai_response,
+            timestamp: itemTime
+          })
+          if (currentLegacySession.title === "New Chat" && !isGreetingMessage(item.user_message)) {
+            currentLegacySession.title = item.user_message.slice(0, 30) + (item.user_message.length > 30 ? '...' : '');
+          }
+          currentLegacySession.updatedAt = itemTime
+        }
+      }
+    } else {
+      // Normal session_id grouping
+      const sortedItems = [...items].sort((a, b) => new Date(a.timestamp).getTime() - new Date(b.timestamp).getTime());
+      const firstItem = sortedItems[0];
+      const itemTime = new Date(firstItem.timestamp);
+      
+      let title = "New Chat";
+      for (const item of sortedItems) {
+        if (!isGreetingMessage(item.user_message)) {
+          title = item.user_message.slice(0, 30) + (item.user_message.length > 30 ? '...' : '');
+          break;
+        }
+      }
 
-  for (const item of sortedHistory) {
-    const itemTime = new Date(item.timestamp)
-    
-    // Start a new session if no current session or gap > 30 minutes
-    const startNewSession = !currentSession || 
-      (itemTime.getTime() - currentSession.updatedAt.getTime() > 30 * 60 * 1000)
-
-    if (startNewSession) {
-      const sessionId = item._id || itemTime.getTime().toString()
-      const title = isGreetingMessage(item.user_message)
-        ? "New Chat"
-        : item.user_message.slice(0, 30) + (item.user_message.length > 30 ? '...' : '');
-      currentSession = {
-        id: sessionId,
+      const currentSession: ChatSession = {
+        id: sId,
         title: title,
         messages: [
           {
-            id: "welcome_" + sessionId,
+            id: "welcome_" + sId,
             role: "assistant",
             content: "Hello! I am GovGuide AI. Ask me about government schemes, eligibility, loans, subsidies, scholarships, or benefits.",
             timestamp: new Date(itemTime.getTime() - 1000)
@@ -163,35 +224,31 @@ function reconstructSessionsFromHistory(history: any[]): ChatSession[] {
         ],
         createdAt: new Date(itemTime.getTime() - 1000),
         updatedAt: itemTime
+      };
+      
+      for (const item of sortedItems) {
+        const iTime = new Date(item.timestamp);
+        currentSession.messages.push({
+          id: (item._id || Date.now().toString()) + "_user",
+          role: "user",
+          content: item.user_message,
+          timestamp: iTime
+        });
+        currentSession.messages.push({
+          id: (item._id || Date.now().toString()) + "_assistant",
+          role: "assistant",
+          content: item.ai_response,
+          timestamp: iTime
+        });
+        currentSession.updatedAt = iTime;
       }
-      sessionsList.push(currentSession)
-    }
-
-    if (currentSession) {
-      currentSession.messages.push({
-        id: (item._id || Date.now().toString()) + "_user",
-        role: "user",
-        content: item.user_message,
-        timestamp: itemTime
-      })
-
-      currentSession.messages.push({
-        id: (item._id || Date.now().toString()) + "_assistant",
-        role: "assistant",
-        content: item.ai_response,
-        timestamp: itemTime
-      })
-
-      // If the current title is "New Chat", check if the current user message is not a greeting
-      if (currentSession.title === "New Chat" && !isGreetingMessage(item.user_message)) {
-        currentSession.title = item.user_message.slice(0, 30) + (item.user_message.length > 30 ? '...' : '');
-      }
-
-      currentSession.updatedAt = itemTime
+      sessionsList.push(currentSession);
     }
   }
 
-  return sessionsList.reverse()
+  // Final sort of all sessions by updatedAt descending
+  sessionsList.sort((a, b) => b.updatedAt.getTime() - a.updatedAt.getTime());
+  return sessionsList;
 }
 
 export default function ChatPage() {
@@ -274,10 +331,11 @@ export default function ChatPage() {
     if (typeof window === 'undefined') return
     const params = new URLSearchParams(window.location.search)
     const q = params.get('q')
+    const cat = params.get('cat')
     if (!q) return
     window.history.replaceState({}, '', '/chat')
     const timer = setTimeout(() => {
-      handleSend(decodeURIComponent(q))
+      handleSend(decodeURIComponent(q), cat ? { action: "category_search", category: cat } : undefined)
     }, 400)
     return () => clearTimeout(timer)
   // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -394,13 +452,14 @@ export default function ChatPage() {
     }))
   }
 
-  const streamAssistantMessage = async (sessionId: string, messageId: string, finalContent: string) => {
+  const streamAssistantMessage = async (sessionId: string, messageId: string, finalContent: string, responseMetadata?: any) => {
     const frames = buildStreamFrames(finalContent)
     updateAssistantMessage(sessionId, messageId, {
       content: "",
       isTyping: false,
       isStreaming: true,
       loadingText: undefined,
+      metadata: responseMetadata,
     })
 
     for (let index = 0; index < frames.length; index++) {
@@ -411,11 +470,12 @@ export default function ChatPage() {
     updateAssistantMessage(sessionId, messageId, {
       content: finalContent,
       isStreaming: false,
+      metadata: responseMetadata,
     })
     speakAssistantResponse(finalContent)
   }
 
-  const handleSend = async (content: string) => {
+  const handleSend = async (content: string, metadata?: any) => {
     const userMessage: Message = {
       id: Date.now().toString(),
       role: "user",
@@ -445,6 +505,14 @@ export default function ChatPage() {
       }
       setSessions(prev => [newSession, ...prev.filter(s => s.messages.filter(m => m.role === "user").length > 0)])
       setActiveSessionId(currentSessionId)
+
+      // Auto-generate title asynchronously
+      if (!isGreetingMessage(content)) {
+        apiService.generateTitle(content).then(newTitle => {
+          setSessions(prev => prev.map(s => s.id === currentSessionId ? { ...s, title: newTitle } : s))
+        }).catch(e => console.error(e))
+      }
+
     } else {
       // Add user message to existing session
       setSessions(prev => prev.map(s => {
@@ -452,6 +520,10 @@ export default function ChatPage() {
           let updatedTitle = s.title;
           if (s.title === "New Chat" && !isGreetingMessage(content)) {
             updatedTitle = content.slice(0, 30) + (content.length > 30 ? '...' : '');
+            // Also generate asynchronously if it was just "New Chat"
+            apiService.generateTitle(content).then(newTitle => {
+              setSessions(innerPrev => innerPrev.map(innerS => innerS.id === currentSessionId ? { ...innerS, title: newTitle } : innerS))
+            }).catch(e => console.error(e))
           }
           return { ...s, title: updatedTitle, messages: [...s.messages, userMessage], updatedAt: new Date() }
         }
@@ -696,17 +768,18 @@ export default function ChatPage() {
     const matchedScheme = findMatchingSchemeLocal(cleanQuery, schemes);
 
     const categoryPhrases = [
-      "pension schemes", "pension scheme", "pensions", "pension",
-      "student scholarships", "scholarship schemes", "scholarships", "scholarship",
-      "farmer schemes", "farmer scheme", "farmers", "farmer",
-      "health schemes", "health scheme", "health",
-      "women schemes", "women scheme", "women",
-      "insurance schemes", "insurance scheme", "insurance",
-      "msme schemes", "msme scheme", "msme",
-      "housing schemes", "housing scheme", "housing",
-      "loan schemes", "loan scheme", "loan"
+      "pension", "scholarship", "farmer", "health", "healthcare", "medical", "hospital", "ayushman", "insurance", "women", "msme", "housing", "loan"
     ];
-    const isCategoryQuery = categoryPhrases.some(phrase => userMessageLower.includes(phrase));
+    let isCategoryQuery = false;
+    for (const phrase of categoryPhrases) {
+      if (userMessageLower.includes(phrase)) {
+         const remainder = userMessageLower.replace(phrase, "").replace(/schemes?|yojana|find|search|show|me|all|list/gi, "").trim();
+         if (remainder.length < 4) {
+             isCategoryQuery = true;
+             break;
+         }
+      }
+    }
 
     // We only intercept client-side if a scheme is matched AND it is NOT a personal check AND NOT a category query
     if (matchedScheme && !isPersonalCheck && !isCategoryQuery) {
@@ -770,7 +843,7 @@ ${eligibilityText}
 **Required Documents:** ${docsText}`;
       }
 
-      await streamAssistantMessage(sessionId, assistantMessageId, responseText.trim())
+      await streamAssistantMessage(sessionId, assistantMessageId, responseText.trim(), undefined)
       setIsLoading(false)
       return;
     }
@@ -786,14 +859,14 @@ ${eligibilityText}
       (userMessageLower.includes("scheme") && !isPersonalCheck) ||
       (userMessageLower.includes("yojana") && !isPersonalCheck);
 
-    if (isExplicitRequest && !matchedScheme) {
+    if (isExplicitRequest && !matchedScheme && !isCategoryQuery) {
       await streamAssistantMessage(sessionId, assistantMessageId, "Sorry, I couldn't identify the scheme. Try another name.")
       setIsLoading(false)
       return;
     }
 
     try {
-      const responseData = await apiService.sendMessage(content)
+      const responseData = await apiService.sendMessage(content, metadata)
       const responseText = responseData.response
 
       if (responseData.profile) {
@@ -825,7 +898,7 @@ ${eligibilityText}
         }
       }
 
-      await streamAssistantMessage(sessionId, assistantMessageId, responseText)
+      await streamAssistantMessage(sessionId, assistantMessageId, responseText, responseData.metadata)
     } catch (error) {
       await streamAssistantMessage(sessionId, assistantMessageId, "Sorry, I am having trouble connecting to my servers. Please try again later.")
     } finally {
@@ -892,17 +965,17 @@ ${eligibilityText}
       <div className="flex h-full flex-1 flex-col overflow-hidden">
         {/* Header */}
         <header className="flex h-14 items-center justify-between border-b border-border px-4">
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 shrink-0">
             <Sheet open={sidebarOpen} onOpenChange={setSidebarOpen}>
-              <SheetTrigger asChild className="lg:hidden">
+              <SheetTrigger asChild className="lg:hidden shrink-0">
                 <Button variant="ghost" size="icon">
                   <Menu className="h-5 w-5" />
                 </Button>
               </SheetTrigger>
             </Sheet>
-            <Link href="/" className="flex items-center gap-2 lg:hidden">
+            <Link href="/" className="flex items-center gap-2 lg:hidden shrink-0">
               <GovGuideLogo size={32} />
-              <span className="font-semibold">GovGuide AI</span>
+              <span className="font-semibold hidden sm:inline-block">GovGuide AI</span>
             </Link>
             <div className="hidden lg:block">
               <h1 className="font-medium">Chat Assistant</h1>
@@ -941,7 +1014,7 @@ ${eligibilityText}
             <ChatWelcome onSuggestionClick={handleSend} />
           ) : (
             <div className="mx-auto max-w-3xl">
-              {activeMessages.map((message) => (
+              {activeMessages.map((message, index) => (
                 <ChatMessage
                   key={message.id}
                   role={message.role}
@@ -950,7 +1023,9 @@ ${eligibilityText}
                   isTyping={message.isTyping}
                   isStreaming={message.isStreaming}
                   loadingText={message.loadingText}
+                  query={message.role === "assistant" && index > 0 && activeMessages[index - 1].role === "user" ? activeMessages[index - 1].content : ""}
                   onAction={handleSend}
+                  metadata={message.metadata}
                 />
               ))}
               <div ref={messagesEndRef} className="h-4" />

@@ -32,7 +32,7 @@ export function getCurrentUserId(): string {
   }
 }
 
-function scopedKey(baseKey: string, userId?: string): string {
+export function scopedKey(baseKey: string, userId?: string): string {
   const uid = userId ?? getCurrentUserId()
   return `${baseKey}__${uid}`
 }

@@ -1,10 +1,24 @@
-import { getScopedItem, getCurrentUserId, STORAGE_KEYS } from '@/lib/userStorage';
+import { getScopedItem, getCurrentUserId, scopedKey, STORAGE_KEYS, onUserLogout } from '@/lib/userStorage';
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:5000/api';
 
-function scopedKey(baseKey: string): string {
-  const uid = typeof window !== 'undefined' ? getCurrentUserId() : 'anonymous';
-  return `${baseKey}__${uid}`;
+// Simple in-memory cache for API responses
+const apiCache: Record<string, { data: any; expiry: number }> = {};
+const CACHE_TTL_MS = 1000 * 60 * 5; // 5 minutes
+
+function getCached(key: string) {
+  const cached = apiCache[key];
+  if (cached && cached.expiry > Date.now()) {
+    return cached.data;
+  }
+  return null;
+}
+
+function setCache(key: string, data: any, ttl = CACHE_TTL_MS) {
+  apiCache[key] = {
+    data,
+    expiry: Date.now() + ttl
+  };
 }
 
 export interface ChatResponse {
@@ -12,6 +26,7 @@ export interface ChatResponse {
   data: {
     response: string;
     profile?: any;
+    metadata?: any;
     speech?: {
       text: string;
       audio_url?: string | null;
@@ -26,7 +41,7 @@ export const apiService = {
    * @param message The user's input message
    * @returns The AI generated response
    */
-  async sendMessage(message: string) {
+  async sendMessage(message: string, metadata?: any) {
     try {
       let sessionId = 'anonymous_default';
       if (typeof window !== 'undefined') {
@@ -44,49 +59,85 @@ export const apiService = {
       const headers: Record<string, string> = {
         'Content-Type': 'application/json',
       };
-      
+
       const token = this.getToken();
       if (token) {
         headers['Authorization'] = `Bearer ${token}`;
       }
 
       // Get user profile from localStorage if available
-      let userProfile: any = null;
+      let userProfile: Record<string, any> | null = null;
+
       if (typeof window !== 'undefined') {
         const storedProfile = getScopedItem(STORAGE_KEYS.profile);
+
         if (storedProfile) {
           try {
-            const rawProfile = JSON.parse(storedProfile);
+            const parsed = JSON.parse(storedProfile);
+
+            // Ensure parsed data is actually an object
+            const rawProfile =
+              parsed && typeof parsed === "object" && !Array.isArray(parsed)
+                ? parsed
+                : {};
+
             userProfile = {};
+
             const keyMap: Record<string, string> = {
-              "age": "age",
-              "gender": "gender",
-              "state": "state",
-              "occupation": "occupation",
-              "income": "income",
-              "category": "category",
-              "education": "education_level"
+              age: "age",
+              gender: "gender",
+              state: "state",
+              occupation: "occupation",
+              income: "income",
+              category: "category",
+              education: "education_level",
             };
+
             for (const [key, val] of Object.entries(rawProfile)) {
-              if (val !== undefined && val !== null && String(val).trim() !== "" && String(val).trim().toUpperCase() !== "N/A") {
+              if (
+                val !== undefined &&
+                val !== null &&
+                String(val).trim() !== "" &&
+                String(val).trim().toUpperCase() !== "N/A"
+              ) {
                 const backendKey = keyMap[key] || key;
                 userProfile[backendKey] = val;
               }
             }
-          } catch (e) {
-            console.error('Error parsing user profile from localStorage', e);
+
+            // Don't send an empty object
+            if (Object.keys(userProfile).length === 0) {
+              userProfile = null;
+            }
+          } catch (err) {
+            console.error("Failed to parse stored profile:", err);
+            userProfile = null;
           }
         }
       }
+      const payload: Record<string, any> = {
+        message,
+        session_id: sessionId,
+      };
+
+      if (metadata) {
+        payload.metadata = metadata;
+        if (metadata.language) {
+          payload.language = metadata.language;
+        }
+        if (metadata.is_voice !== undefined) {
+          payload.is_voice = metadata.is_voice;
+        }
+      }
+
+      if (userProfile) {
+        payload.profile = userProfile;
+      }
 
       const response = await fetch(`${API_BASE_URL}/chat/`, {
-        method: 'POST',
-        headers: headers,
-        body: JSON.stringify({ 
-          message,
-          session_id: sessionId,
-          profile: userProfile
-        }),
+        method: "POST",
+        headers,
+        body: JSON.stringify(payload),
       });
 
       if (!response.ok) {
@@ -94,7 +145,7 @@ export const apiService = {
       }
 
       const result: ChatResponse = await response.json();
-      
+
       if (result.status === 'success' && result.data && result.data.response) {
         return result.data;
       } else {
@@ -163,6 +214,12 @@ export const apiService = {
 
       if (response.status === 401) {
         console.warn('Unauthorized request to getChatHistory - user might not be logged in or token expired');
+        if (typeof window !== 'undefined') {
+          onUserLogout();
+          localStorage.removeItem('token');
+          localStorage.removeItem('user');
+          window.dispatchEvent(new Event('authUpdated'));
+        }
         return [];
       }
 
@@ -171,14 +228,29 @@ export const apiService = {
       }
 
       const result = await response.json();
-      if (result.status === 'success' && Array.isArray(result.data)) {
-        return result.data;
-      } else {
-        throw new Error('Invalid history format from server');
-      }
+      return result.data || result;
     } catch (error) {
       console.error('Error fetching chat history:', error);
       return [];
+    }
+  },
+
+  async generateTitle(query: string) {
+    try {
+      const response = await fetch(`${API_BASE_URL}/chat/title`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${this.getToken()}`
+        },
+        body: JSON.stringify({ query })
+      });
+      if (!response.ok) return "New Chat";
+      const result = await response.json();
+      return result.data?.title || "New Chat";
+    } catch (error) {
+      console.error('Error generating title:', error);
+      return "New Chat";
     }
   },
 
@@ -227,6 +299,176 @@ export const apiService = {
     if (!response.ok) {
       throw new Error(result.error || 'Signup failed');
     }
+    return result;
+  },
+
+  /**
+   * Retrieves aggregated statistics from the backend
+   */
+  async getStats() {
+    const cacheKey = 'stats';
+    const cached = getCached(cacheKey);
+    if (cached) return cached;
+
+    try {
+      const response = await fetch(`${API_BASE_URL}/stats/`);
+      if (!response.ok) {
+        throw new Error(`Server error: ${response.status}`);
+      }
+      const result = await response.json();
+      if (result.status === 'success' && result.data) {
+        setCache(cacheKey, result.data);
+        return result.data;
+      }
+      throw new Error('Invalid response format');
+    } catch (error) {
+      console.error('Error fetching stats:', error);
+      return null;
+    }
+  },
+
+  /**
+   * Logs a search event to the backend
+   */
+  async logSearch(query: string, category: string = "All") {
+    try {
+      let sessionId = 'anonymous_default';
+      if (typeof window !== 'undefined') {
+        const storedSession = localStorage.getItem(scopedKey(STORAGE_KEYS.session));
+        if (storedSession) sessionId = storedSession;
+      }
+      
+      const payload = {
+        query,
+        category,
+        recommendation_type: "search",
+        session_id: sessionId,
+      };
+
+      const response = await fetch(`${API_BASE_URL}/stats/search`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          ...(this.getToken() ? { 'Authorization': `Bearer ${this.getToken()}` } : {})
+        },
+        body: JSON.stringify(payload),
+      });
+      return response.ok;
+    } catch (error) {
+      console.error('Error logging search:', error);
+      return false;
+    }
+  },
+
+  async submitFeedback(data: {
+    query: string;
+    response: string;
+    rating: number;
+    reason?: string;
+    comment?: string;
+    provider: string;
+    language: string;
+    voice: boolean;
+  }) {
+    let sessionId = 'anonymous_default';
+    if (typeof window !== 'undefined') {
+      const storedSession = localStorage.getItem(scopedKey(STORAGE_KEYS.session));
+      if (storedSession) sessionId = storedSession;
+    }
+
+    const payload = {
+      ...data,
+      session_id: sessionId,
+    };
+
+    const response = await fetch(`${API_BASE_URL}/feedback/`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        ...(this.getToken() ? { 'Authorization': `Bearer ${this.getToken()}` } : {})
+      },
+      body: JSON.stringify(payload),
+    });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.message || 'Failed to submit feedback');
+    return result;
+  },
+
+  async getAdminOverview() {
+    const cacheKey = 'admin_overview';
+    const cached = getCached(cacheKey);
+    if (cached) return cached;
+
+    const response = await fetch(`${API_BASE_URL}/admin/overview`, {
+      headers: { 'Authorization': `Bearer ${this.getToken()}` }
+    });
+    if (!response.ok) throw new Error('Unauthorized');
+    const data = (await response.json()).data;
+    setCache(cacheKey, data, 1000 * 60); // 1 min cache for admin
+    return data;
+  },
+
+  async getAdminAIUsage() {
+    const response = await fetch(`${API_BASE_URL}/admin/ai-usage`, {
+      headers: { 'Authorization': `Bearer ${this.getToken()}` }
+    });
+    if (!response.ok) throw new Error('Unauthorized');
+    return (await response.json()).data;
+  },
+
+  async getAdminSearchAnalytics() {
+    const response = await fetch(`${API_BASE_URL}/admin/search-analytics`, {
+      headers: { 'Authorization': `Bearer ${this.getToken()}` }
+    });
+    if (!response.ok) throw new Error('Unauthorized');
+    return (await response.json()).data;
+  },
+
+  async getAdminUsers() {
+    const response = await fetch(`${API_BASE_URL}/admin/users`, {
+      headers: { 'Authorization': `Bearer ${this.getToken()}` }
+    });
+    if (!response.ok) {
+      console.error("getAdminUsers failed with status", response.status);
+      throw new Error(`Error ${response.status}`);
+    }
+    return (await response.json()).data;
+  },
+
+  async getAdminFeedback() {
+    const response = await fetch(`${API_BASE_URL}/admin/feedback`, {
+      headers: { 'Authorization': `Bearer ${this.getToken()}` }
+    });
+    if (!response.ok) throw new Error('Unauthorized');
+    return (await response.json()).data;
+  },
+
+  async getFeatures() {
+    const cacheKey = 'features';
+    const cached = getCached(cacheKey);
+    if (cached) return cached;
+
+    const response = await fetch(`${API_BASE_URL}/admin/config/features`);
+    const data = (await response.json()).data || {};
+    setCache(cacheKey, data);
+    return data;
+  },
+
+  async updateFeatures(features: Record<string, boolean>) {
+    const cacheKey = 'features';
+    const response = await fetch(`${API_BASE_URL}/admin/config/features`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${this.getToken()}`
+      },
+      body: JSON.stringify(features)
+    });
+    if (!response.ok) throw new Error('Failed to update features');
+    const result = await response.json();
+    
+    // Invalidate or update cache
+    setCache(cacheKey, features);
     return result;
   }
 };

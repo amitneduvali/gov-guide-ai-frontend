@@ -1,0 +1,13 @@
+{
+  "Home": {
+    "heroTitle": "Find Schemes You Qualify For",
+    "heroSubtitle": "Answer a few quick questions and our AI will find government schemes that match your eligibility criteria.",
+    "checkEligibility": "Check Eligibility"
+  },
+  "Navbar": {
+    "home": "Home",
+    "schemes": "Schemes",
+    "eligibility": "Eligibility",
+    "dashboard": "Dashboard"
+  }
+}

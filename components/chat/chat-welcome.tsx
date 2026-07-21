@@ -3,6 +3,7 @@
 import { Card, CardContent } from "@/components/ui/card"
 import { GovGuideLogo } from "@/components/govguide-logo"
 import { useTranslation } from "@/lib/i18n"
+import Image from "next/image"
 import {
   Sprout,
   GraduationCap,
@@ -73,7 +74,7 @@ const suggestions = [
     prompt: "Pension schemes",
     colorClass: "bg-slate-500/10 text-slate-600 dark:text-slate-400 border-slate-500/20 hover:border-slate-500/40 hover:bg-slate-500/15",
     gradient: "from-slate-500/20 to-zinc-600/5",
-    image: "/images/categories/elderly.webp",
+    image: "/images/categories/elderly_new.png",
   },
 ]
 
@@ -113,13 +114,19 @@ export function ChatWelcome({ onSuggestionClick }: ChatWelcomeProps) {
                 className="group cursor-pointer overflow-hidden border bg-card transition-all duration-300 hover:-translate-y-1 hover:shadow-xl flex flex-col h-[280px] shadow-sm"
                 onClick={() => onSuggestionClick(suggestion.prompt)}
               >
-                {/* Image Section (approx 65%) */}
-                <div className="relative h-[65%] w-full overflow-hidden shrink-0">
-                  <img src={suggestion.image} alt={suggestion.title} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                {/* Image Section */}
+                <div className="relative h-44 w-full overflow-hidden shrink-0 bg-muted/30">
+                  <Image 
+                    src={suggestion.image} 
+                    alt={suggestion.title} 
+                    fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                    className="object-cover transition-transform duration-700 group-hover:scale-105" 
+                  />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-60 transition-opacity duration-300 group-hover:opacity-40" />
                 </div>
 
-                {/* Text Content (approx 35%) */}
+                {/* Text Content */}
                 <CardContent className="flex flex-col items-start justify-center p-4 pt-3 text-left flex-1 bg-card">
                   <div className="flex items-center gap-2 mb-1 w-full">
                     <span className="text-lg leading-none">{suggestion.emoji}</span>

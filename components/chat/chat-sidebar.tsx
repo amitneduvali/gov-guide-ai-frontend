@@ -50,13 +50,13 @@ function getSessionMetadata(session: ChatSession) {
     return { name: "Insurance", image: "/images/categories/healthcare.webp", icon: "🛡️" };
   }
   if (text.includes("pension") || text.includes("old age")) {
-    return { name: "Pension", image: "/images/categories/elderly.webp", icon: "🧓" };
+    return { name: "Pension", image: "/images/categories/elderly.png", icon: "🧓" };
   }
   if (text.includes("hous") || text.includes("awas")) {
     return { name: "Housing", image: "/images/categories/housing.webp", icon: "🏠" };
   }
   if (text.includes("skill") || text.includes("train")) {
-    return { name: "Skill Dev", image: "/images/categories/skill.webp", icon: "🛠️" };
+    return { name: "Skill Dev", image: "/images/categories/skill.png", icon: "🛠️" };
   }
   return { name: "General Gov", image: "/images/categories/housing.webp", icon: "🏛️" };
 }

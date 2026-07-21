@@ -105,30 +105,49 @@ class MockCursor:
 
 
 class MockCollection:
-    def add(self, data):
-        class MockRef:
-            id = "mock_id_123"
+    def __init__(self, name=""):
+        self.name = name
+        self.store = {}
 
+    def add(self, data):
+        import uuid
+        new_id = str(uuid.uuid4())
+        self.store[new_id] = data
+        class MockRef:
+            id = new_id
         return None, MockRef()
 
     def document(self, id):
+        collection_store = self.store
         class MockDoc:
             def get(self):
                 class Doc:
-                    exists = False
-
+                    def __init__(self, exists, data):
+                        self.exists = exists
+                        self.id = id
+                        self._data = data
                     def to_dict(self):
-                        return {}
+                        return self._data
+                
+                if id in collection_store:
+                    return Doc(True, collection_store[id])
+                return Doc(False, {})
 
-                return Doc()
-
-            def set(self, data):
+            def set(self, data, merge=False):
+                if merge and id in collection_store:
+                    collection_store[id].update(data)
+                else:
+                    collection_store[id] = data
                 return None
 
             def update(self, data):
+                if id in collection_store:
+                    collection_store[id].update(data)
                 return None
 
             def delete(self):
+                if id in collection_store:
+                    del collection_store[id]
                 return None
 
         return MockDoc()
@@ -140,15 +159,37 @@ class MockCollection:
         return self
 
     def stream(self):
-        return MockCursor()
+        docs = []
+        class StreamDoc:
+            def __init__(self, id, data):
+                self.id = id
+                self._data = data
+            def to_dict(self):
+                return self._data
+        for k, v in self.store.items():
+            docs.append(StreamDoc(k, v))
+        return MockCursor(docs)
 
     def get(self):
-        return MockCursor()
-
+        return self.stream()
 
 class MockDB:
+    def __init__(self):
+        self.collections = {}
+        # Pre-populate with admin user to survive backend restarts in mock mode
+        admin_email = "amitneduvali@gmail.com"
+        self.collection("users").store[admin_email] = {
+            "name": "Amith Admin",
+            "email": admin_email,
+            "password": b"", # Mock password
+            "saved_schemes": [],
+            "created_at": "2026-07-12T00:00:00Z"
+        }
+
     def collection(self, name):
-        return MockCollection()
+        if name not in self.collections:
+            self.collections[name] = MockCollection(name)
+        return self.collections[name]
 
     def __getattr__(self, name):
         return self.collection(name)

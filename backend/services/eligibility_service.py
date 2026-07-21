@@ -20,6 +20,14 @@ class EligibilityService:
     }
 
     @staticmethod
+    def filter(schemes, user_profile):
+        """Alias required by DecisionController"""
+        print(f'Retrieved schemes: {len(schemes)}')
+        matched = EligibilityService.filter_schemes(schemes, user_profile)
+        print(f'Eligible schemes: {len(matched)}')
+        return matched
+
+    @staticmethod
     def filter_schemes(schemes, user_profile):
         """
         Bulletproof compatibility alias that supports both (schemes, user_profile) 
@@ -69,6 +77,9 @@ class EligibilityService:
         cat_raw = str(profile.get("category", "")).strip().upper()
         if cat_raw in ["OBC", "OTHER BACKWARD CLASS", "OTHER BACKWARD CLASSES"]:
             p["social_category"] = "OBC"
+        elif cat_raw in ["HEALTHCARE", "HEALTH", "MEDICAL"]:
+            p["category"] = "healthcare"
+            p["social_category"] = None
         elif cat_raw in ["SC", "SCHEDULED CASTE", "SCHEDULED CASTES"]:
             p["social_category"] = "SC"
         elif cat_raw in ["ST", "SCHEDULED TRIBE", "SCHEDULED TRIBES"]:
@@ -83,27 +94,27 @@ class EligibilityService:
             p["social_category"] = None
 
         # Education Level canonicalization
-        edu_raw = str(profile.get("education", "") or profile.get("education_level", "")).strip().lower()
+        edu_raw = str(profile.get("education") or profile.get("education_level", "")).strip().lower()
         if "post" in edu_raw or "pg" in edu_raw or "master" in edu_raw:
-            p["education"] = "post graduate"
+            p["education_level"] = "post graduate"
         elif "doctor" in edu_raw or "phd" in edu_raw:
-            p["education"] = "doctorate"
+            p["education_level"] = "doctorate"
         elif "diploma" in edu_raw:
-            p["education"] = "diploma"
+            p["education_level"] = "diploma"
         elif "grad" in edu_raw or "btech" in edu_raw or "degree" in edu_raw or "ug" in edu_raw or "bachelor" in edu_raw:
-            p["education"] = "graduate"
+            p["education_level"] = "graduate"
         elif "higher secondary" in edu_raw or "12" in edu_raw or "twelfth" in edu_raw or "intermediate" in edu_raw or "inter" in edu_raw:
-            p["education"] = "higher secondary"
+            p["education_level"] = "higher secondary"
         elif "high school" in edu_raw or "secondary" in edu_raw or "10" in edu_raw or "tenth" in edu_raw or "matric" in edu_raw:
-            p["education"] = "high school"
+            p["education_level"] = "high school"
         elif "middle" in edu_raw or "class 8" in edu_raw or "8th" in edu_raw or "eight" in edu_raw:
-            p["education"] = "middle school"
+            p["education_level"] = "middle school"
         elif "primary" in edu_raw or "class 5" in edu_raw or "5th" in edu_raw:
-            p["education"] = "primary school"
+            p["education_level"] = "primary school"
         elif "no formal" in edu_raw or "illiterate" in edu_raw:
-            p["education"] = "no formal education"
+            p["education_level"] = "no formal education"
         else:
-            p["education"] = None
+            p["education_level"] = None
 
         # Occupation normalization utilizing Aliases
         occ_raw = str(profile.get("occupation", "")).strip().lower()
@@ -117,261 +128,241 @@ class EligibilityService:
                     break
             p["occupation"] = canonical_occ if canonical_occ else occ_raw
 
+        # Disability normalization
+        dis_val = profile.get("disability")
+        if dis_val is not None:
+            dis_str = str(dis_val).strip().lower()
+            if dis_str in ["yes", "true", "1", "disabled", "specially-abled", "specially abled"]:
+                p["disability"] = True
+            elif dis_str in ["no", "false", "0", "not disabled"]:
+                p["disability"] = False
+            else:
+                p["disability"] = None
+        else:
+            p["disability"] = None
+
+        # Minority normalization
+        min_val = profile.get("minority")
+        if min_val is not None:
+            min_str = str(min_val).strip().lower()
+            if min_str in ["yes", "true", "1", "minority"]:
+                p["minority"] = True
+            elif min_str in ["no", "false", "0", "not minority"]:
+                p["minority"] = False
+            else:
+                p["minority"] = None
+        else:
+            p["minority"] = None
+
         return p
+
+    @staticmethod
+    def _education_matches(user_education, scheme_edus_lower):
+        """Match normalized user education levels against scheme-specific education labels."""
+        alias_groups = {
+            "higher secondary": ["class 11", "class 12", "12th", "twelfth", "intermediate", "higher secondary"],
+            "high school": ["class 9", "class 10", "10th", "tenth", "secondary", "high school", "ssc"],
+            "graduate": ["undergraduate", "degree", "bachelor", "graduate", "ug", "btech", "be", "ba", "bsc", "bcom"],
+            "post graduate": ["postgraduate", "master", "pg", "mba", "mtech", "mca", "msc", "ma", "mcom"],
+            "diploma": ["diploma", "polytechnic"]
+        }
+        for normalized, aliases in alias_groups.items():
+            if user_education == normalized:
+                if any(alias in scheme_edus_lower for alias in aliases):
+                    return True
+        return False
 
     @staticmethod
     def check_eligibility(user_profile, schemes):
         """
-        Deterministic, config-driven scoring matching algorithm.
-        Returns matching schemes with calculated compatibility scores, sorted descending.
+        Deterministic, config-driven scoring matching algorithm with strict validation.
+        Returns matching schemes that satisfy all provided conditions (strict AND validation).
         """
         if not schemes:
             return []
 
         normalized_user = EligibilityService._normalize_profile(user_profile)
-        matched_schemes = []
+        eligible_schemes = []
 
-        # Print debug header for active validation checking
-        print(f"\n--- Deterministic Matching Run for Profile: {normalized_user} ---")
+        print(f"\n--- Deterministic Strict Matching Run for Profile: {normalized_user} ---")
 
         for raw_scheme in schemes:
             scheme_name = raw_scheme.get("scheme_name", "Unknown Scheme")
-            
-            # Ensure we operate on a copy of the scheme dict so we don't modify database cache
             scheme = raw_scheme.copy()
 
-            # Active check
             if not scheme.get("active", True):
                 continue
 
-            score = 0
             matched_on = []
             missing_fields = []
             is_rejected = False
-            rejection_reason = ""
+            rejection_reasons = []
 
-            # ----------------------------------------------------
-            # 1. Gender Validation (Weight: 15)
-            # ----------------------------------------------------
-            scheme_genders = [g.lower() for g in scheme.get("gender", ["All"])]
+            # 1. Gender Validation (Strict)
+            scheme_genders = [g.lower() for g in scheme.get("gender", [])]
+            if not scheme_genders:
+                scheme_genders = ["all"]
+                
             is_all_gender = "all" in scheme_genders or "any" in scheme_genders
-            
             user_gender = normalized_user.get("gender")
-            if is_all_gender:
-                score += EligibilityService.SCORING_WEIGHTS["gender"]
-                matched_on.append("Gender")
-            elif user_gender:
-                if user_gender in scheme_genders:
-                    score += EligibilityService.SCORING_WEIGHTS["gender"]
-                    matched_on.append("Gender")
-                else:
+            if not is_all_gender:
+                if not user_gender:
                     is_rejected = True
-                    rejection_reason = f"Gender mismatch (User: '{user_gender}', Scheme expects: {scheme_genders})"
-            else:
-                # Profile Completeness Penalty
-                score += EligibilityService.SCORING_WEIGHTS["gender"] * 0.5
-                missing_fields.append("Gender")
+                    rejection_reasons.append("Gender required but not provided")
+                elif user_gender not in scheme_genders:
+                    is_rejected = True
+                    rejection_reasons.append(f"Gender mismatch (User: '{user_gender}', Scheme expects: {scheme_genders})")
+                else:
+                    matched_on.append("Gender")
 
-            if is_rejected:
-                print(f"[REJECTION LOG] Scheme: {scheme_name} | Reason: {rejection_reason}")
-                continue
-
-            # ----------------------------------------------------
-            # 2. State Validation (Weight: 15)
-            # ----------------------------------------------------
+            # 2. State Validation (Strict)
             scheme_states = [s.lower() for s in scheme.get("state", ["All"])]
             is_all_state = "all" in scheme_states or "all india" in scheme_states or "any" in scheme_states
-            
             user_state = normalized_user.get("state")
-            if is_all_state:
-                score += EligibilityService.SCORING_WEIGHTS["state"]
-                matched_on.append("State")
-            elif user_state:
-                if user_state.lower() in scheme_states:
-                    score += EligibilityService.SCORING_WEIGHTS["state"]
-                    matched_on.append("State")
-                else:
+            if not is_all_state:
+                if not user_state:
                     is_rejected = True
-                    rejection_reason = f"State mismatch (User: '{user_state}', Scheme expects: {scheme_states})"
-            else:
-                score += EligibilityService.SCORING_WEIGHTS["state"] * 0.5
-                missing_fields.append("State")
+                    rejection_reasons.append("State required but not provided")
+                elif user_state.lower() not in scheme_states:
+                    is_rejected = True
+                    rejection_reasons.append(f"State mismatch (User: '{user_state}', Scheme expects: {scheme_states})")
+                else:
+                    matched_on.append("State")
 
-            if is_rejected:
-                print(f"[REJECTION LOG] Scheme: {scheme_name} | Reason: {rejection_reason}")
-                continue
-
-            # ----------------------------------------------------
-            # 3. Income Validation (Weight: 20)
-            # ----------------------------------------------------
+            # 3. Income Validation (Strict)
             income_val = scheme.get("income_limit")
             income_limit = int(income_val) if income_val is not None and str(income_val).strip() not in ("", "None", "null") else 99999999
             is_no_income_limit = income_limit >= 99999999
-            
             user_income = normalized_user.get("income")
-            if is_no_income_limit:
-                score += EligibilityService.SCORING_WEIGHTS["income"]
-                matched_on.append("Annual Income")
-            elif user_income is not None:
-                if user_income <= income_limit:
-                    score += EligibilityService.SCORING_WEIGHTS["income"]
-                    matched_on.append("Annual Income")
-                else:
+            if not is_no_income_limit:
+                if user_income is None:
                     is_rejected = True
-                    rejection_reason = f"Income limit exceeded (User: Rs. {user_income}, Scheme limit: Rs. {income_limit})"
-            else:
-                score += EligibilityService.SCORING_WEIGHTS["income"] * 0.5
-                missing_fields.append("Annual Income")
-
-            if is_rejected:
-                print(f"[REJECTION LOG] Scheme: {scheme_name} | Reason: {rejection_reason}")
-                continue
-
-            # ----------------------------------------------------
-            # 4. Occupation Validation (Weight: 20)
-            # ----------------------------------------------------
-            scheme_categories = [c.lower() for c in scheme.get("category", ["All"])]
-            is_all_occ = "all" in scheme_categories or "any" in scheme_categories
-            
-            user_occ = normalized_user.get("occupation")
-            if is_all_occ:
-                score += EligibilityService.SCORING_WEIGHTS["occupation"]
-                matched_on.append("Occupation")
-            elif user_occ:
-                # Occupation matches category list or keywords list
-                occ_keywords = [k.lower() for k in scheme.get("keywords", [])]
-                if user_occ in scheme_categories or user_occ in occ_keywords:
-                    score += EligibilityService.SCORING_WEIGHTS["occupation"]
-                    matched_on.append("Occupation")
+                    rejection_reasons.append("Income required but not provided")
+                elif user_income > income_limit:
+                    is_rejected = True
+                    rejection_reasons.append(f"Income limit exceeded (User: Rs. {user_income}, Scheme limit: Rs. {income_limit})")
                 else:
-                    # Double check if any aliases of user_occ match category elements
-                    occ_matched = False
-                    aliases = EligibilityService.OCCUPATION_ALIASES.get(user_occ, [])
-                    for alias in aliases:
-                        if alias in scheme_categories:
-                            occ_matched = True
-                            break
+                    matched_on.append("Annual Income")
+
+            # 4. Occupation Validation (Strict)
+            scheme_categories = [c.lower() for c in scheme.get("category", ["All"])]
+            scheme_occs = [o.lower() for o in scheme.get("occupation_categories", [])]
+            is_all_occ = "all" in scheme_categories or "any" in scheme_categories or ("all" in scheme_occs)
+            user_occ = normalized_user.get("occupation")
+            
+            if not is_all_occ:
+                if not user_occ:
+                    is_rejected = True
+                    rejection_reasons.append("Occupation required but not provided")
+                else:
+                    user_occ_lower = user_occ.lower()
+                    occ_matched = True
+                        
+                    if occ_matched and not is_all_occ:
+                        # Check strict target list
+                        occ_keywords = [k.lower() for k in scheme.get("keywords", [])]
+                        target_list = scheme_occs if scheme_occs else scheme_categories
+                        if user_occ_lower in target_list or user_occ_lower in occ_keywords:
+                            pass # Matched
+                        else:
+                            aliases = EligibilityService.OCCUPATION_ALIASES.get(user_occ_lower, [])
+                            if not any(alias in target_list or alias in occ_keywords for alias in aliases):
+                                occ_matched = False
+
                     if occ_matched:
-                        score += EligibilityService.SCORING_WEIGHTS["occupation"]
                         matched_on.append("Occupation")
                     else:
                         is_rejected = True
-                        rejection_reason = f"Occupation mismatch (User: '{user_occ}', Scheme targets: {scheme_categories})"
-            else:
-                score += EligibilityService.SCORING_WEIGHTS["occupation"] * 0.5
-                missing_fields.append("Occupation")
+                        rejection_reasons.append(f"Occupation mismatch (User: '{user_occ}', Scheme targets: {scheme_occs or scheme_categories})")
 
-            if is_rejected:
-                print(f"[REJECTION LOG] Scheme: {scheme_name} | Reason: {rejection_reason}")
-                continue
-
-            # ----------------------------------------------------
-            # 5. Social Category Validation (Weight: 15)
-            # ----------------------------------------------------
+            # 5. Social Category Validation (Strict)
             scheme_social_cats = [sc.upper() for sc in scheme.get("social_categories", ["All"])]
             is_all_social = "ALL" in scheme_social_cats or "ANY" in scheme_social_cats
-            
             user_social_cat = normalized_user.get("social_category")
-            if is_all_social:
-                score += EligibilityService.SCORING_WEIGHTS["social_category"]
-                matched_on.append("Social Category")
-            elif user_social_cat:
-                if user_social_cat in scheme_social_cats:
-                    score += EligibilityService.SCORING_WEIGHTS["social_category"]
-                    matched_on.append("Social Category")
-                else:
+            if not is_all_social:
+                if not user_social_cat:
                     is_rejected = True
-                    rejection_reason = f"Social Category mismatch (User: '{user_social_cat}', Scheme targets: {scheme_social_cats})"
-            else:
-                score += EligibilityService.SCORING_WEIGHTS["social_category"] * 0.5
-                missing_fields.append("Social Category")
+                    rejection_reasons.append("Social Category required but not provided")
+                elif user_social_cat not in scheme_social_cats:
+                    is_rejected = True
+                    rejection_reasons.append(f"Social Category mismatch (User: '{user_social_cat}', Scheme targets: {scheme_social_cats})")
+                else:
+                    matched_on.append("Social Category")
 
-            if is_rejected:
-                print(f"[REJECTION LOG] Scheme: {scheme_name} | Reason: {rejection_reason}")
-                continue
-
-            # ----------------------------------------------------
-            # 6. Education Level Validation (Weight: 15)
-            # ----------------------------------------------------
+            # 6. Education Level Validation (Strict)
             scheme_edus = scheme.get("education_levels", ["All"])
             scheme_edus_lower = [e.lower() for e in scheme_edus] if isinstance(scheme_edus, list) else [str(scheme_edus).lower()]
             is_all_edu = "all" in scheme_edus_lower or "any" in scheme_edus_lower or "not applicable" in scheme_edus_lower
-            
-            user_edu = normalized_user.get("education")
-            if is_all_edu:
-                score += EligibilityService.SCORING_WEIGHTS["education"]
-                matched_on.append("Education Level")
-            elif user_edu:
-                matched = False
-                user_edu_lower = user_edu.lower()
-                
-                for se in scheme_edus_lower:
-                    if user_edu_lower == se:
-                        matched = True
-                        break
-                    
-                    if user_edu_lower == "primary school":
-                        if re.search(r'\b(class|standard|std)\s+[1-5]\b', se):
-                            matched = True
-                            break
-                    elif user_edu_lower == "middle school":
-                        if re.search(r'\b(class|standard|std)\s+[6-8]\b', se) or "8th" in se:
-                            matched = True
-                            break
-                    elif user_edu_lower == "high school":
-                        if re.search(r'\b(class|standard|std)\s+(9|10)\b', se) or "9th" in se or "10th" in se or "secondary" in se:
-                            matched = True
-                            break
-                    elif user_edu_lower == "higher secondary":
-                        if re.search(r'\b(class|standard|std)\s+(11|12)\b', se) or "11th" in se or "12th" in se or any(w in se for w in ["intermediate", "diploma", "iti", "polytechnic"]):
-                            matched = True
-                            break
-                    elif user_edu_lower == "diploma":
-                        if any(w in se for w in ["diploma", "polytechnic", "iti", "technical", "higher secondary", "12th", "graduate"]):
-                            matched = True
-                            break
-                    elif user_edu_lower == "graduate":
-                        if any(w in se for w in ["undergraduate", "degree", "graduate", "bachelor", "b.pharma", "engineering", "diploma", "polytechnic", "iti", "technical", "professional"]):
-                            matched = True
-                            break
-                    elif user_edu_lower == "post graduate":
-                        if any(w in se for w in ["postgraduate", "master", "integrated", "professional", "post graduate"]):
-                            matched = True
-                            break
-                    elif user_edu_lower == "doctorate":
-                        if any(w in se for w in ["phd", "doctorate", "doctor"]):
-                            matched = True
-                            break
-
-                if matched:
-                    score += EligibilityService.SCORING_WEIGHTS["education"]
-                    matched_on.append("Education Level")
-                else:
+            user_edu = normalized_user.get("education_level")
+            if not is_all_edu:
+                if not user_edu:
                     is_rejected = True
-                    rejection_reason = f"Education level mismatch (User: '{user_edu}', Scheme expects: {scheme_edus})"
-            else:
-                score += EligibilityService.SCORING_WEIGHTS["education"] * 0.5
-                missing_fields.append("Education Level")
+                    rejection_reasons.append("Education Level required but not provided")
+                else:
+                    matched = False
+                    user_edu_lower = user_edu.lower()
+                    if user_edu_lower in scheme_edus_lower:
+                        matched = True
+                    elif EligibilityService._education_matches(user_edu_lower, scheme_edus_lower):
+                        matched = True
+                            
+                    if matched:
+                        matched_on.append("Education Level")
+                    else:
+                        is_rejected = True
+                        rejection_reasons.append(f"Education level mismatch (User: '{user_edu}', Scheme expects: {scheme_edus})")
+
+            # 7. Age Validation (Strict AND check)
+            user_age = normalized_user.get("age")
+            age_min = scheme.get("age_min")
+            age_max = scheme.get("age_max")
+            
+            if age_min is not None or age_max is not None:
+                if user_age is None:
+                    is_rejected = True
+                    rejection_reasons.append("Age required but not provided")
+                else:
+                    if age_min is not None and user_age < age_min:
+                        is_rejected = True
+                        rejection_reasons.append(f"Age under limit (User age: {user_age}, Min age: {age_min})")
+                    elif age_max is not None and user_age > age_max:
+                        is_rejected = True
+                        rejection_reasons.append(f"Age over limit (User age: {user_age}, Max age: {age_max})")
+                    else:
+                        matched_on.append("Age")
+
+            # 8. Disability Validation (Strict)
+            user_disability = normalized_user.get("disability")
+            is_disability_scheme = bool(scheme.get("disability_required", False))
+            if is_disability_scheme:
+                if user_disability is not True:
+                    is_rejected = True
+                    rejection_reasons.append("Disability required but user is explicitly not disabled or unknown")
+
+            # 9. Minority Validation (Strict)
+            user_minority = normalized_user.get("minority")
+            is_minority_scheme = bool(scheme.get("minority_required", False))
+            if is_minority_scheme:
+                if user_minority is not True:
+                    is_rejected = True
+                    rejection_reasons.append("Minority status required but user is explicitly not a minority or unknown")
 
             if is_rejected:
-                print(f"[REJECTION LOG] Scheme: {scheme_name} | Reason: {rejection_reason}")
+                print(f"[REJECTION LOG] Scheme: {scheme_name} | Reasons: {'; '.join(rejection_reasons)}")
+                # Do not return rejected schemes in the eligible result set.
                 continue
 
-            # ----------------------------------------------------
-            # 7. Final Score Processing & Filter
-            # ----------------------------------------------------
-            final_percent = int(round(score))
-            
-            # Filter threshold is >= 50%
-            if final_percent >= 50:
-                scheme["match_percent"] = final_percent
-                scheme["reasoning"] = {
-                    "matched_on": matched_on,
-                    "missing_fields": missing_fields
-                }
-                matched_schemes.append(scheme)
-                print(f"[MATCH LOG] Scheme: {scheme_name} | Compatibility Score: {final_percent}%")
+            # 12. Final Processing
+            # If it passed all rejection rules, it's a 100% match.
+            scheme["is_eligible"] = True
+            scheme["match_percent"] = 100
+            scheme["reasoning"] = {
+                "matched_on": matched_on,
+                "missing_fields": missing_fields,
+                "rejection_reasons": []
+            }
+            eligible_schemes.append(scheme)
+            print(f"[MATCH LOG] Scheme: {scheme_name} | Compatibility Score: 100%")
 
-        # Sort candidate matching schemes by match_percent desc, and then by priority_score desc
-        matched_schemes.sort(key=lambda s: (s.get("match_percent", 0), s.get("priority_score", 0)), reverse=True)
-        return matched_schemes
+        eligible_schemes.sort(key=lambda s: (-s.get("priority_score", 0), -s.get("match_percent", 0)))
+        return eligible_schemes

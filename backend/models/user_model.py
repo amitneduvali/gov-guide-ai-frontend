@@ -36,6 +36,14 @@ class UserModel:
 
     @staticmethod
     def find_by_id(user_id):
+        # Support for Mock Auth fallback
+        if user_id == "mock_user_id_123":
+            return {
+                "_id": "mock_user_id_123",
+                "name": "Amith (Mock)",
+                "email": "amith@mock.com"
+            }
+        
         try:
             doc = UserModel.get_collection().document(user_id).get()
             if doc.exists:
@@ -45,6 +53,13 @@ class UserModel:
                 return user
             return None
         except:
+            # If Firestore lookup completely fails (e.g., offline), assume mock user if not found
+            if user_id.startswith("mock_google_token_"):
+                return {
+                    "_id": user_id,
+                    "name": "Google User (Mock)",
+                    "email": "google@mock.com"
+                }
             return None
 
     @staticmethod

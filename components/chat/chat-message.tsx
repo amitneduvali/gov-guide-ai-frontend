@@ -8,6 +8,13 @@ import { useState, useEffect } from "react"
 import { AssistantAvatar } from "@/components/assistant-avatar"
 import { SchemeRecommendationList } from "@/components/scheme-recommendation-list"
 import { getUserProfile } from "@/lib/utils"
+import { FeedbackModal } from "@/components/feedback-modal"
+import { ThumbsDown, ThumbsUp, RefreshCw, Share2 } from "lucide-react"
+import { apiService } from "@/services/api"
+import ReactMarkdown from 'react-markdown'
+import remarkGfm from 'remark-gfm'
+import { DeveloperDebugPanel } from "@/components/explainability/developer-debug-panel"
+import { ProfileCompleteness } from "@/components/explainability/profile-completeness"
 
 interface ChatMessageProps {
   role: "user" | "assistant"
@@ -16,12 +23,16 @@ interface ChatMessageProps {
   isTyping?: boolean
   loadingText?: string
   isStreaming?: boolean
+  query?: string
   onAction?: (action: string) => void
+  metadata?: any
 }
 
-export function ChatMessage({ role, content, timestamp, isTyping, loadingText, isStreaming, onAction }: ChatMessageProps) {
+export function ChatMessage({ role, content, timestamp, isTyping, loadingText, isStreaming, query = "", onAction, metadata }: ChatMessageProps) {
   const [copied, setCopied] = useState(false)
   const [profile, setProfile] = useState<any>(null)
+  const [showFeedback, setShowFeedback] = useState(false)
+  const [feedbackSubmitted, setFeedbackSubmitted] = useState<boolean>(false)
 
   useEffect(() => {
     if (role === 'user' && typeof window !== "undefined") {
@@ -40,11 +51,44 @@ export function ChatMessage({ role, content, timestamp, isTyping, loadingText, i
     setTimeout(() => setCopied(false), 2000)
   }
 
+  const handlePositiveFeedback = async () => {
+    if (feedbackSubmitted) return
+    setFeedbackSubmitted(true)
+    try {
+      await apiService.submitFeedback({
+        query,
+        response: content,
+        rating: 1,
+        provider: "Unknown", // Can be dynamically injected later
+        language: "en",
+        voice: false
+      })
+    } catch (e) {
+      console.error(e)
+    }
+  }
+
+  const handleShare = async () => {
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: 'GovGuide AI Response',
+          text: content,
+        });
+      } catch (e) {
+        console.error('Error sharing', e)
+      }
+    } else {
+      handleCopy();
+    }
+  }
+
   const userName = profile?.name?.trim() || "You"
   const userInitial = userName !== "You" ? userName.charAt(0).toUpperCase() : null
 
   let parsedData = null
   let textContent = content
+  const effectiveMetadata = metadata || (parsedData?.metadata)
 
   if (role === "assistant" && !isTyping && !isStreaming) {
     try {
@@ -119,18 +163,26 @@ export function ChatMessage({ role, content, timestamp, isTyping, loadingText, i
         ) : (
           <div className="space-y-4">
             {textContent && (
-              <div className="prose prose-sm dark:prose-invert max-w-none">
-                <p className="whitespace-pre-wrap text-foreground dark:text-slate-100 leading-relaxed text-sm">
-                  {textContent}
-                  {isStreaming && <span className="typing-cursor ml-0.5">|</span>}
-                </p>
+              <div className="prose prose-sm dark:prose-invert max-w-none text-foreground dark:text-slate-100 leading-relaxed text-sm">
+                <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                  {textContent + (isStreaming ? " |" : "")}
+                </ReactMarkdown>
               </div>
             )}
             
-            {parsedData && parsedData.schemes && Array.isArray(parsedData.schemes) && (
+            {((parsedData && parsedData.metadata?.nlu_payload) || (metadata && metadata?.nlu_payload)) && (
+               <div className="mt-4 mb-4">
+                 <ProfileCompleteness 
+                   presentFields={Object.keys(((parsedData?.metadata?.nlu_payload || metadata?.nlu_payload || {}).entities || {})).filter(k => ((parsedData?.metadata?.nlu_payload || metadata?.nlu_payload || {}).entities || {})[k] !== null && k !== 'goal' && k !== 'field_of_interest')}
+                   missingFields={((parsedData?.metadata?.nlu_payload || metadata?.nlu_payload || {}).missing_fields || [])}
+                 />
+               </div>
+            )}
+            
+            {((parsedData && parsedData.metadata?.schemes) || (metadata && metadata?.schemes)) && Array.isArray(((parsedData?.metadata?.schemes || metadata?.schemes) || [])) && (
               <div className="mt-4">
                 <SchemeRecommendationList 
-                  schemes={parsedData.schemes.map((s: any, idx: number) => ({
+                  schemes={((parsedData?.metadata?.schemes || metadata?.schemes) || []).map((s: any, idx: number) => ({
                     ...s,
                     // Give it a stable ID if missing so React keys work in SchemeCard without causing re-mount loops
                     id: s.id || s.name || s.title || `chat-scheme-${idx}`
@@ -139,11 +191,17 @@ export function ChatMessage({ role, content, timestamp, isTyping, loadingText, i
                 />
               </div>
             )}
+
+            {((parsedData && parsedData.metadata?.debug_info) || (metadata && metadata?.debug_info)) && (
+              <div className="mt-6">
+                <DeveloperDebugPanel debugInfo={((parsedData?.metadata?.debug_info || metadata?.debug_info) || {})} />
+              </div>
+            )}
           </div>
         )}
 
         {!isTyping && role === "assistant" && (
-          <div className="flex items-center gap-2 opacity-0 transition-opacity group-hover:opacity-100">
+          <div className="flex items-center gap-2 opacity-0 transition-opacity group-hover:opacity-100 mt-2">
             <Button
               variant="ghost"
               size="sm"
@@ -162,9 +220,54 @@ export function ChatMessage({ role, content, timestamp, isTyping, loadingText, i
                 </>
               )}
             </Button>
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={handleShare}
+              className="h-7 gap-1.5 text-xs text-muted-foreground hover:text-foreground"
+            >
+              <Share2 className="h-3 w-3" />
+            </Button>
+            {onAction && (
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => onAction(query)}
+                className="h-7 gap-1.5 text-xs text-muted-foreground hover:text-foreground"
+              >
+                <RefreshCw className="h-3 w-3" />
+              </Button>
+            )}
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={handlePositiveFeedback}
+              disabled={feedbackSubmitted}
+              className={`h-7 gap-1.5 text-xs ${feedbackSubmitted ? 'text-primary' : 'text-muted-foreground hover:text-foreground'}`}
+            >
+              <ThumbsUp className="h-3 w-3" />
+            </Button>
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => setShowFeedback(true)}
+              className="h-7 gap-1.5 text-xs text-muted-foreground hover:text-foreground"
+            >
+              <ThumbsDown className="h-3 w-3" />
+            </Button>
           </div>
         )}
       </div>
+      {showFeedback && (
+        <FeedbackModal 
+          onClose={() => {
+            setShowFeedback(false)
+            setFeedbackSubmitted(true)
+          }} 
+          query={query} 
+          response={content} 
+        />
+      )}
     </div>
   )
 }

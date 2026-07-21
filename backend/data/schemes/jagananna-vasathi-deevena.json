@@ -111,5 +111,8 @@
     ],
     "website": "https://jnanabhumi.ap.gov.in",
     "status": "Active",
-    "state": "Andhra Pradesh"
+    "state": "Andhra Pradesh",
+    "priority_score": 8,
+    "occupation_categories": ["Student"],
+    "gender": ["All"]
 }
