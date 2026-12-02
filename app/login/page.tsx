@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react"
+import { useState, useRef, useEffect } from "react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { Button } from "@/components/ui/button"
@@ -15,6 +15,20 @@ import { GovGuideLogo } from "@/components/govguide-logo"
 
 function mapAuthError(error: any): string {
   const code = error?.code || error?.message || "";
+  if (
+    code.includes("auth/popup-closed-by-user") ||
+    code.includes("auth/cancelled-popup-request") ||
+    code.includes("popup-closed") ||
+    code.includes("user-cancelled")
+  ) {
+    return "Google sign-in was cancelled.";
+  }
+  if (code.includes("auth/popup-blocked")) {
+    return "Popup was blocked by your browser. Please allow popups for this site.";
+  }
+  if (code.includes("Google") || code.includes("google")) {
+    return "Google sign-in could not be completed. Please try again.";
+  }
   if (
     code.includes("Unknown email") || 
     code.includes("auth/user-not-found") || 
@@ -40,13 +54,23 @@ export default function LoginPage() {
   const router = useRouter()
   const [showPassword, setShowPassword] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
+  const [isGoogleLoading, setIsGoogleLoading] = useState(false)
   const [error, setError] = useState("")
   const [failedAttempts, setFailedAttempts] = useState(0)
+  const isSigningInRef = useRef(false)
   const [formData, setFormData] = useState({
     email: "",
     password: "",
     rememberMe: false,
   })
+
+  useEffect(() => {
+    // Prefetch destination route to eliminate navigation delay after auth
+    router.prefetch("/chat")
+    // Pre-warm Firebase Auth in background so popup opens without chunk delay
+    import("@/frontend/firebase").catch(() => {})
+    import("firebase/auth").catch(() => {})
+  }, [router])
 
   const getDelay = (attempts: number) => {
     if (attempts === 0) return 0;
@@ -94,51 +118,75 @@ export default function LoginPage() {
   }
 
   const handleGoogleLogin = async () => {
-    setIsLoading(true)
-    setError("")
+    // Synchronous guard prevents double clicks within millisecond windows
+    if (isSigningInRef.current || isLoading || isGoogleLoading) return;
+    isSigningInRef.current = true;
+    setIsGoogleLoading(true);
+    setError("");
+
     try {
+      const { authProfiler } = await import("@/lib/authProfiler");
+      authProfiler.startFlow();
+
+      // Stage 2: Popup initialization starts
+      authProfiler.recordStage("popupStartTime");
       const { auth, googleProvider } = await import("@/frontend/firebase");
       const { signInWithPopup } = await import("firebase/auth");
 
+      // Stage 3 & 4: Google authentication completes & UserCredential returned
       const result = await signInWithPopup(auth, googleProvider);
+      authProfiler.recordStage("googleAuthCompleteTime");
       const firebaseUser = result.user;
 
       if (!firebaseUser.email) {
         throw new Error("Google account does not have an email address.");
       }
 
-      // Call backend google auth endpoint
+      // Stage 5: Firebase ID token obtained
+      let idToken: string | undefined;
+      try {
+        idToken = await firebaseUser.getIdToken();
+      } catch (tokenErr) {
+        console.warn("Failed to get Firebase ID token, using UID fallback", tokenErr);
+      }
+      authProfiler.recordStage("idTokenObtainedTime");
+
+      // Stage 6: Backend authentication request starts
+      authProfiler.recordStage("backendRequestStartTime");
+      const { apiService } = await import("@/services/api");
       let loginResult;
       try {
-        const response = await fetch("http://127.0.0.1:5000/api/auth/google", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            email: firebaseUser.email,
-            name: firebaseUser.displayName || "Google User"
-          }),
-        });
-
-        loginResult = await response.json();
-        if (!response.ok) {
-          throw new Error(loginResult.error || "Google login failed on backend");
-        }
+        loginResult = await apiService.googleLogin(
+          firebaseUser.email,
+          firebaseUser.displayName || "Google User",
+          firebaseUser.uid,
+          idToken
+        );
       } catch (err: any) {
         console.warn("Backend Google login error, falling back to local credentials", err);
         // Fallback: Mock login on backend failure so application still works
         loginResult = {
           token: "mock_google_token_" + Math.random().toString(36).substring(7),
           user: {
-            id: firebaseUser.email,
+            id: firebaseUser.uid,
             name: firebaseUser.displayName || "Google User",
             email: firebaseUser.email
           }
         };
       }
 
-      // Store token and user data
+      // Stage 9: Frontend receives backend response
+      authProfiler.recordStage("backendResponseTime");
+      if (loginResult?.debug_timing) {
+        authProfiler.recordStage("backendDiagnostics", {
+          tokenVerificationMs: loginResult.debug_timing.token_verification_ms,
+          firestoreLookupMs: loginResult.debug_timing.firestore_lookup_ms,
+          jwtGenerationMs: loginResult.debug_timing.jwt_generation_ms,
+          totalBackendMs: loginResult.debug_timing.total_backend_ms,
+        });
+      }
+
+      // Stage 10: Auth state becomes ready
       localStorage.setItem("token", loginResult.token);
       localStorage.setItem("user", JSON.stringify(loginResult.user));
 
@@ -146,14 +194,19 @@ export default function LoginPage() {
       const userId = loginResult.user._id || loginResult.user.id || loginResult.user.email;
       onUserAuthChange(String(userId));
 
-      // Dispatch custom event
+      // Dispatch custom event to sync Navbar and other components
       window.dispatchEvent(new Event("authUpdated"));
+      authProfiler.recordStage("authStateReadyTime");
 
-      router.push("/chat")
+      // Stage 11: Router navigation starts
+      authProfiler.recordStage("navigationStartTime");
+      authProfiler.finishFlow("/chat");
+      router.push("/chat");
     } catch (err: any) {
       setError(mapAuthError(err));
     } finally {
-      setIsLoading(false)
+      isSigningInRef.current = false;
+      setIsGoogleLoading(false);
     }
   }
 
@@ -250,7 +303,7 @@ export default function LoginPage() {
                 </Label>
               </div>
 
-              <Button type="submit" className="w-full gap-2" disabled={isLoading}>
+              <Button type="submit" className="w-full gap-2" disabled={isLoading || isGoogleLoading}>
                 {isLoading ? (
                   "Signing in..."
                 ) : (
@@ -272,9 +325,15 @@ export default function LoginPage() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
-                <Button variant="outline" type="button" onClick={handleGoogleLogin} disabled={isLoading}>
-                  <svg className="mr-2 h-4 w-4" viewBox="0 0 24 24">
+              <div className="space-y-2">
+                <Button
+                  variant="outline"
+                  type="button"
+                  onClick={handleGoogleLogin}
+                  disabled={isLoading || isGoogleLoading}
+                  className="w-full flex items-center justify-center gap-2 py-5 font-medium border-border hover:bg-muted/50 transition-colors"
+                >
+                  <svg className="h-4 w-4" viewBox="0 0 24 24">
                     <path
                       d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
                       fill="#4285F4"
@@ -292,11 +351,7 @@ export default function LoginPage() {
                       fill="#EA4335"
                     />
                   </svg>
-                  Google
-                </Button>
-                <Button variant="outline" type="button" disabled={true}>
-                  <Smartphone className="mr-2 h-4 w-4" />
-                  DigiLocker
+                  {isGoogleLoading ? "Signing in with Google..." : "Continue with Google"}
                 </Button>
               </div>
             </form>

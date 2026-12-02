@@ -1,5 +1,4 @@
-import { initializeApp } from "firebase/app";
-import { getFirestore } from "firebase/firestore";
+import { initializeApp, getApps, getApp } from "firebase/app";
 import { getAuth, GoogleAuthProvider } from "firebase/auth";
 
 const firebaseConfig = {
@@ -11,8 +10,10 @@ const firebaseConfig = {
   appId: "1:686170159804:web:81243155ac67f0cc96aeb9"
 };
 
-const app = initializeApp(firebaseConfig);
+// Singleton Firebase App instance prevents duplicate initialization errors and overhead
+const app = getApps().length > 0 ? getApp() : initializeApp(firebaseConfig);
 
-export const db = getFirestore(app);
 export const auth = getAuth(app);
 export const googleProvider = new GoogleAuthProvider();
+// Frontend routes database queries through backend REST API; db is exported for legacy safety
+export const db = null;

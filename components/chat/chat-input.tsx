@@ -3,7 +3,8 @@
 import { useState, useRef, useEffect } from "react"
 import { Button } from "@/components/ui/button"
 import { Textarea } from "@/components/ui/textarea"
-import { Send, Mic, Square } from "lucide-react"
+import { Send, Square } from "lucide-react"
+import VoiceControl from "./VoiceControl"
 import { cn } from "@/lib/utils"
 
 type SpeechRecognitionLike = {
@@ -26,14 +27,18 @@ declare global {
 }
 
 interface ChatInputProps {
-  onSend: (message: string) => void
+  onSend: (message: string) => void | Promise<void>
+  onStop?: () => void
   isLoading?: boolean
+  isGenerating?: boolean
   disabled?: boolean
 }
 
-export function ChatInput({ onSend, isLoading, disabled }: ChatInputProps) {
+export function ChatInput({ onSend, onStop, isLoading, isGenerating, disabled }: ChatInputProps) {
   const [message, setMessage] = useState("")
   const [isListening, setIsListening] = useState(false)
+  const [isProcessing, setIsProcessing] = useState(false)
+  const [isSpeaking, setIsSpeaking] = useState(false)
   const textareaRef = useRef<HTMLTextAreaElement>(null)
   const recognitionRef = useRef<SpeechRecognitionLike | null>(null)
   const finalTranscriptRef = useRef("")
@@ -47,7 +52,8 @@ export function ChatInput({ onSend, isLoading, disabled }: ChatInputProps) {
 
   const handleSubmit = (overrideMessage?: string) => {
     const outgoingMessage = (overrideMessage ?? message).trim()
-    if (outgoingMessage && !isLoading && !disabled) {
+    // Allow submit even while generating — page.tsx will abort the current request and start a new one
+    if (outgoingMessage && !disabled) {
       onSend(outgoingMessage)
       setMessage("")
       finalTranscriptRef.current = ""
@@ -60,7 +66,10 @@ export function ChatInput({ onSend, isLoading, disabled }: ChatInputProps) {
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === "Enter" && !e.shiftKey) {
       e.preventDefault()
-      handleSubmit()
+      // If generating and Stop is wired, Enter does not submit (use Send button or wait)
+      if (!isGenerating) {
+        handleSubmit()
+      }
     }
   }
 
@@ -128,12 +137,19 @@ export function ChatInput({ onSend, isLoading, disabled }: ChatInputProps) {
       recognitionRef.current = null
     }
 
-    recognition.onend = () => {
+    recognition.onend = async () => {
       const finalMessage = finalTranscriptRef.current.trim()
       setIsListening(false)
       recognitionRef.current = null
       if (finalMessage) {
-        handleSubmit(finalMessage)
+        setIsProcessing(true)
+        try {
+          const result = onSend(finalMessage)
+          if (result && typeof (result as any).then === 'function') await result
+        } finally {
+          // brief processing minimum to show spinner
+          setTimeout(() => setIsProcessing(false), 300)
+        }
       }
     }
 
@@ -147,6 +163,18 @@ export function ChatInput({ onSend, isLoading, disabled }: ChatInputProps) {
     }
   }, [])
 
+  useEffect(() => {
+    // monitor speechSynthesis speaking state
+    let id: number | null = null
+    const poll = () => {
+      const speaking = typeof window !== 'undefined' && !!(window.speechSynthesis && window.speechSynthesis.speaking)
+      setIsSpeaking(speaking)
+      id = window.setTimeout(poll, 200)
+    }
+    poll()
+    return () => { if (id) clearTimeout(id) }
+  }, [])
+
   return (
     <div className="border-t border-border bg-background p-4">
       <div className="mx-auto max-w-3xl">
@@ -156,44 +184,38 @@ export function ChatInput({ onSend, isLoading, disabled }: ChatInputProps) {
             value={message}
             onChange={(e) => setMessage(e.target.value)}
             onKeyDown={handleKeyDown}
-            placeholder="Ask about government schemes..."
-            disabled={disabled || isLoading}
+            placeholder={isGenerating ? "Generating response… type your next question" : "Ask about government schemes..."}
+            disabled={disabled}
             className="min-h-[44px] max-h-[200px] flex-1 resize-none border-0 bg-transparent p-2 text-sm focus-visible:ring-0 focus-visible:ring-offset-0"
             rows={1}
           />
           
           <div className="flex shrink-0 items-center gap-1">
-            <Button
-              type="button"
-              variant="ghost"
-              size="icon"
-              onClick={toggleVoice}
-              disabled={disabled || isLoading}
-              className={cn(
-                "h-9 w-9",
-                isListening && "bg-destructive/10 text-destructive"
-              )}
-            >
-              {isListening ? (
-                <Square className="h-4 w-4" />
-              ) : (
-                <Mic className="h-4 w-4" />
-              )}
-              <span className="sr-only">
-                {isListening ? "Stop listening" : "Voice input"}
-              </span>
-            </Button>
+            <VoiceControl isListening={isListening} onToggle={toggleVoice} isProcessing={isProcessing} isSpeaking={isSpeaking} />
 
-            <Button
-              type="button"
-              size="icon"
-              onClick={() => handleSubmit()}
-              disabled={!message.trim() || isLoading || disabled}
-              className="h-9 w-9"
-            >
-              <Send className="h-4 w-4" />
-              <span className="sr-only">Send message</span>
-            </Button>
+            {isGenerating ? (
+              <Button
+                type="button"
+                size="icon"
+                onClick={onStop}
+                className="h-9 w-9 bg-destructive text-destructive-foreground hover:bg-destructive/90"
+                title="Stop generating"
+              >
+                <Square className="h-4 w-4 fill-current" />
+                <span className="sr-only">Stop generating</span>
+              </Button>
+            ) : (
+              <Button
+                type="button"
+                size="icon"
+                onClick={() => handleSubmit()}
+                disabled={!message.trim() || disabled}
+                className="h-9 w-9"
+              >
+                <Send className="h-4 w-4" />
+                <span className="sr-only">Send message</span>
+              </Button>
+            )}
           </div>
         </div>
 

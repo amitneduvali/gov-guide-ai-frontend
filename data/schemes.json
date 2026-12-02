@@ -2756,7 +2756,12 @@
     "website": "https://www.drntrvaidyaseva.ap.gov.in",
     "status": "Active",
     "state": "Andhra Pradesh",
-    "title": "Dr. NTR Vaidya Seva"
+    "title": "Dr. NTR Vaidya Seva",
+    "category": [
+      "Healthcare",
+      "Health Insurance",
+      "Medical Assistance"
+    ]
   },
   {
     "id": "indira-gandhi-national-old-age-pension-scheme",
@@ -3450,7 +3455,12 @@
     "website": "https://jnanabhumi.ap.gov.in",
     "status": "Active",
     "state": "Andhra Pradesh",
-    "title": "Jagananna Vasathi Deevena (Post Matric Scholarships - Maintenance Charges)"
+    "title": "Jagananna Vasathi Deevena (Post Matric Scholarships - Maintenance Charges)",
+    "category": [
+      "Education",
+      "Scholarship",
+      "Student Welfare"
+    ]
   },
   {
     "id": "jagananna-vidya-deevena",
@@ -5784,7 +5794,12 @@
     "last_updated": "2026-06-24",
     "id": "one-stop-centre-sakhi-mission-shakti-mwcd-support-scheme",
     "title": "One Stop Centre Scheme (Sakhi)",
-    "slug": "one-stop-centre-sakhi-mission-shakti-mwcd-support-scheme"
+    "slug": "one-stop-centre-sakhi-mission-shakti-mwcd-support-scheme",
+    "category": [
+      "Women",
+      "Women Welfare",
+      "Social Welfare"
+    ]
   },
   {
     "id": "paramparagat-krishi-vikas-yojana",

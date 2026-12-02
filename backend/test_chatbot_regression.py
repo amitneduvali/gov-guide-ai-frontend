@@ -2,6 +2,7 @@ import unittest
 import json
 import sys
 import os
+import re
 from unittest.mock import patch, MagicMock
 
 # Add backend directory to path
@@ -9,9 +10,12 @@ sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 
 from app import create_app
 from services.ai_provider import RecoverableAIError
+from services.session_service import SessionService
 from models.scheme_model import SchemeModel
-from chatbot.engine import AIUsageMetrics, find_matching_scheme
+from chatbot.metrics import AIUsageMetrics
+from services.scheme_matcher import find_matching_scheme
 from chatbot.gemini_service import GeminiService
+from middleware.rate_limiter import RATE_LIMIT_STORE
 from config import Config
 
 def flatten_profile(profile):
@@ -40,7 +44,12 @@ class TestChatbotRegression(unittest.TestCase):
         cls.gemini_service = GeminiService()
         cls.gemini_service.model = None
         cls.app = create_app()
+        cls.app.config["DEBUG_AI_PIPELINE"] = True
         cls.client = cls.app.test_client()
+        RATE_LIMIT_STORE.clear()
+
+    def setUp(self):
+        RATE_LIMIT_STORE.clear()
 
     def _skip_if_external_ai_unavailable(self):
         if not self.external_ai_enabled:
@@ -380,6 +389,367 @@ class TestChatbotRegression(unittest.TestCase):
         # Sanitizer should preserve only explicit fields.
         sanitized = ProfileSanitizer.sanitize_extracted_entities({"education_level": {"value": "Graduate"}}, query_vague)
         self.assertEqual(sanitized, {})
+
+    def test_short_comma_separated_profile_answer(self):
+        from services.profile_extractor import ProfileExtractor
+        from services.profile_sanitizer import ProfileSanitizer
+
+        query_profile = "Male,OBC,BTech"
+        extracted = ProfileExtractor.extract_profile(query_profile)
+        sanitized = ProfileSanitizer.sanitize_extracted_entities(extracted, query_profile)
+
+        self.assertEqual(sanitized.get("gender"), "Male")
+        self.assertEqual(sanitized.get("category"), "OBC")
+        self.assertEqual(sanitized.get("education_level"), "Graduate")
+        self.assertNotIn("occupation", sanitized)
+        self.assertNotIn("age", sanitized)
+        self.assertNotIn("state", sanitized)
+
+    def test_chat_controller_profile_update_with_comma_separated_response(self):
+        from services.profile_extractor import ProfileExtractor
+        from services.profile_sanitizer import ProfileSanitizer
+
+        session_id = "anonymous_multi_turn_profile"
+        initial_profile = {
+            "state": "Andhra Pradesh",
+            "income": 120000
+        }
+        first_query = "I am a student of age 19 what schemes can I apply"
+        second_query = "Male,OBC,BTech"
+
+        nlu_payload_first = {
+            "intent": "recommendation",
+            "confidence": 0.95,
+            "entities": {
+                "age": None,
+                "gender": None,
+                "education": None,
+                "income": None,
+                "state": None,
+                "category": None,
+                "occupation": None,
+                "goal": "scholarship",
+                "field_of_interest": None
+            },
+            "missing_fields": ["gender", "category", "education"],
+            "conversation_updates": {"priority": None},
+            "requires_vector_search": False,
+            "requires_rule_engine": False,
+            "requires_ranking": False
+        }
+
+        nlu_payload_second = {
+            "intent": "recommendation",
+            "confidence": 0.95,
+            "entities": {
+                "age": None,
+                "gender": None,
+                "education": None,
+                "income": None,
+                "state": None,
+                "category": None,
+                "occupation": None,
+                "goal": "scholarship",
+                "field_of_interest": None
+            },
+            "missing_fields": [],
+            "conversation_updates": {"priority": None},
+            "requires_vector_search": True,
+            "requires_rule_engine": True,
+            "requires_ranking": True
+        }
+
+        def ask_gemini(prompt, *args, **kwargs):
+            if "User Query:" in prompt:
+                match = re.search(r"User Query: '(.+?)'", prompt)
+                query = match.group(1) if match else ""
+                if query == first_query:
+                    return json.dumps(nlu_payload_first)
+                if query == second_query:
+                    return json.dumps(nlu_payload_second)
+            raise AssertionError(f"Unexpected Gemini prompt: {prompt}")
+
+        def extract_profile_with_llm(query):
+            if query == first_query:
+                return {
+                    "age": {"value": 19, "confidence": 0.95, "method": "llm"},
+                    "occupation": {"value": "Student", "confidence": 0.95, "method": "llm"}
+                }
+            if query == second_query:
+                return {
+                    "gender": {"value": "Male", "confidence": 0.95, "method": "llm"},
+                    "category": {"value": "OBC", "confidence": 0.95, "method": "llm"},
+                    "education_level": {"value": "BTech", "confidence": 0.95, "method": "llm"}
+                }
+            raise AssertionError(f"Unexpected profile extraction query: {query}")
+
+        with patch("services.ai_provider.ask_gemini", side_effect=ask_gemini), \
+             patch("chatbot.gemini_service.GeminiService.extract_profile_with_llm", side_effect=extract_profile_with_llm), \
+             patch("chatbot.retrieval.vector_service.VectorService.search", return_value=[self.all_schemes[0]]):
+            response1 = self.client.post('/api/chat/', json={"message": first_query, "profile": initial_profile, "session_id": session_id})
+            self.assertEqual(response1.status_code, 200)
+            data1 = response1.get_json().get('data', {})
+            message1 = json.loads(data1.get('response', '{}')).get('message', '')
+            self.assertIn('What is your gender?', message1)
+            self.assertIn('What is your social category?', message1)
+            self.assertIn('What is your current education level?', message1)
+
+            session_state = SessionService.get_session(session_id)
+            self.assertEqual(session_state['main_profile']['state'], 'Andhra Pradesh')
+            self.assertEqual(session_state['main_profile']['income'], 120000)
+            self.assertEqual(session_state['main_profile']['age'], '19')
+            self.assertEqual(session_state['main_profile']['occupation'], 'Student')
+            self.assertEqual(sorted(SessionService.get_session(session_id)['main_profile'].keys()), sorted(['state', 'income', 'age', 'occupation']))
+
+            missing_after_first = [field for field in ['gender', 'category', 'education_level'] if field in ['gender', 'category', 'education_level']]
+            self.assertEqual(missing_after_first, ['gender', 'category', 'education_level'])
+
+            response2 = self.client.post('/api/chat/', json={"message": second_query, "session_id": session_id})
+            self.assertEqual(response2.status_code, 200)
+            data2 = response2.get_json().get('data', {})
+            message2 = json.loads(data2.get('response', '{}')).get('message', '')
+            self.assertNotIn('What is your gender?', message2)
+            self.assertNotIn('What is your social category?', message2)
+            self.assertNotIn('What is your current education level?', message2)
+            self.assertTrue(data2.get('metadata', {}).get('debug_info', {}).get('vector_search_executed'))
+            self.assertFalse(data2.get('metadata', {}).get('debug_info', {}).get('rule_engine_skipped'))
+            self.assertEqual(data2.get('profile', {}).get('gender'), 'Male')
+            self.assertEqual(data2.get('profile', {}).get('category'), 'OBC')
+            self.assertEqual(data2.get('profile', {}).get('education_level'), 'Graduate')
+            self.assertEqual(data2.get('profile', {}).get('state'), 'Andhra Pradesh')
+            self.assertEqual(data2.get('profile', {}).get('income'), 120000)
+
+    def test_profile_merging_with_short_response_variations(self):
+        from services.profile_extractor import ProfileExtractor
+        from services.profile_sanitizer import ProfileSanitizer
+
+        first_query = "I am a student of age 19 what schemes can I apply"
+        response_variants = [
+            "Male OBC BTech",
+            "Male;OBC;BTech",
+            "Male / OBC / BTech"
+        ]
+
+        def ask_gemini(prompt, *args, **kwargs):
+            if "User Query:" in prompt:
+                match = re.search(r"User Query: '(.+?)'", prompt)
+                query = match.group(1) if match else ""
+                if query == first_query:
+                    payload = {
+                        "intent": "recommendation",
+                        "confidence": 0.95,
+                        "entities": {
+                            "age": None,
+                            "gender": None,
+                            "education": None,
+                            "income": None,
+                            "state": None,
+                            "category": None,
+                            "occupation": None,
+                            "goal": "scholarship",
+                            "field_of_interest": None
+                        },
+                        "missing_fields": ["gender", "category", "education"],
+                        "conversation_updates": {"priority": None},
+                        "requires_vector_search": False,
+                        "requires_rule_engine": False,
+                        "requires_ranking": False
+                    }
+                    return json.dumps(payload)
+                if query in response_variants:
+                    payload = {
+                        "intent": "recommendation",
+                        "confidence": 0.95,
+                        "entities": {
+                            "age": None,
+                            "gender": None,
+                            "education": None,
+                            "income": None,
+                            "state": None,
+                            "category": None,
+                            "occupation": None,
+                            "goal": "scholarship",
+                            "field_of_interest": None
+                        },
+                        "missing_fields": [],
+                        "conversation_updates": {"priority": None},
+                        "requires_vector_search": True,
+                        "requires_rule_engine": True,
+                        "requires_ranking": True
+                    }
+                    return json.dumps(payload)
+            raise AssertionError(f"Unexpected Gemini prompt: {prompt}")
+
+        def extract_profile_with_llm(query):
+            if query == first_query:
+                return {
+                    "age": {"value": 19, "confidence": 0.95, "method": "llm"},
+                    "occupation": {"value": "Student", "confidence": 0.95, "method": "llm"}
+                }
+            if query in response_variants:
+                return {
+                    "gender": {"value": "Male", "confidence": 0.95, "method": "llm"},
+                    "category": {"value": "OBC", "confidence": 0.95, "method": "llm"},
+                    "education_level": {"value": "BTech", "confidence": 0.95, "method": "llm"}
+                }
+            raise AssertionError(f"Unexpected profile extraction query: {query}")
+
+        for idx, answer in enumerate(response_variants):
+            session_id = f"anonymous_short_response_variant_{idx}"
+            with patch("services.ai_provider.ask_gemini", side_effect=ask_gemini), \
+                 patch("chatbot.gemini_service.GeminiService.extract_profile_with_llm", side_effect=extract_profile_with_llm), \
+                 patch("chatbot.retrieval.vector_service.VectorService.search", return_value=[self.all_schemes[0]]):
+                response1 = self.client.post('/api/chat/', json={"message": first_query, "profile": {"state": "Andhra Pradesh", "income": 120000}, "session_id": session_id})
+                self.assertEqual(response1.status_code, 200)
+                response2 = self.client.post('/api/chat/', json={"message": answer, "session_id": session_id})
+                self.assertEqual(response2.status_code, 200)
+                data2 = response2.get_json().get('data', {})
+                message2 = json.loads(data2.get('response', '{}')).get('message', '')
+                self.assertNotIn('What is your gender?', message2)
+                self.assertNotIn('What is your social category?', message2)
+                self.assertNotIn('What is your current education level?', message2)
+                self.assertEqual(data2.get('profile', {}).get('gender'), 'Male')
+                self.assertEqual(data2.get('profile', {}).get('category'), 'OBC')
+                self.assertEqual(data2.get('profile', {}).get('education_level'), 'Graduate')
+
+        session_id = "anonymous_short_response_split"
+        queries = ["Male", "OBC", "BTech"]
+
+        def ask_gemini_split(prompt, *args, **kwargs):
+            if "User Query:" in prompt:
+                match = re.search(r"User Query: '(.+?)'", prompt)
+                query = match.group(1) if match else ""
+                if query == first_query:
+                    payload = {
+                        "intent": "recommendation",
+                        "confidence": 0.95,
+                        "entities": {
+                            "age": None,
+                            "gender": None,
+                            "education": None,
+                            "income": None,
+                            "state": None,
+                            "category": None,
+                            "occupation": None,
+                            "goal": "scholarship",
+                            "field_of_interest": None
+                        },
+                        "missing_fields": ["gender", "category", "education"],
+                        "conversation_updates": {"priority": None},
+                        "requires_vector_search": False,
+                        "requires_rule_engine": False,
+                        "requires_ranking": False
+                    }
+                    return json.dumps(payload)
+                if query == "Male":
+                    payload = {
+                        "intent": "recommendation",
+                        "confidence": 0.95,
+                        "entities": {
+                            "age": None,
+                            "gender": None,
+                            "education": None,
+                            "income": None,
+                            "state": None,
+                            "category": None,
+                            "occupation": None,
+                            "goal": "scholarship",
+                            "field_of_interest": None
+                        },
+                        "missing_fields": ["category", "education"],
+                        "conversation_updates": {"priority": None},
+                        "requires_vector_search": False,
+                        "requires_rule_engine": False,
+                        "requires_ranking": False
+                    }
+                    return json.dumps(payload)
+                if query == "OBC":
+                    payload = {
+                        "intent": "recommendation",
+                        "confidence": 0.95,
+                        "entities": {
+                            "age": None,
+                            "gender": None,
+                            "education": None,
+                            "income": None,
+                            "state": None,
+                            "category": None,
+                            "occupation": None,
+                            "goal": "scholarship",
+                            "field_of_interest": None
+                        },
+                        "missing_fields": ["education"],
+                        "conversation_updates": {"priority": None},
+                        "requires_vector_search": False,
+                        "requires_rule_engine": False,
+                        "requires_ranking": False
+                    }
+                    return json.dumps(payload)
+                if query == "BTech":
+                    payload = {
+                        "intent": "recommendation",
+                        "confidence": 0.95,
+                        "entities": {
+                            "age": None,
+                            "gender": None,
+                            "education": None,
+                            "income": None,
+                            "state": None,
+                            "category": None,
+                            "occupation": None,
+                            "goal": "scholarship",
+                            "field_of_interest": None
+                        },
+                        "missing_fields": [],
+                        "conversation_updates": {"priority": None},
+                        "requires_vector_search": True,
+                        "requires_rule_engine": True,
+                        "requires_ranking": True
+                    }
+                    return json.dumps(payload)
+            raise AssertionError(f"Unexpected Gemini prompt: {prompt}")
+
+        def extract_profile_with_llm_split(query):
+            if query == first_query:
+                return {
+                    "age": {"value": 19, "confidence": 0.95, "method": "llm"},
+                    "occupation": {"value": "Student", "confidence": 0.95, "method": "llm"}
+                }
+            if query == "Male":
+                return {"gender": {"value": "Male", "confidence": 0.95, "method": "llm"}}
+            if query == "OBC":
+                return {"category": {"value": "OBC", "confidence": 0.95, "method": "llm"}}
+            if query == "BTech":
+                return {"education_level": {"value": "BTech", "confidence": 0.95, "method": "llm"}}
+            raise AssertionError(f"Unexpected profile extraction query: {query}")
+
+        with patch("services.ai_provider.ask_gemini", side_effect=ask_gemini_split), \
+             patch("chatbot.gemini_service.GeminiService.extract_profile_with_llm", side_effect=extract_profile_with_llm_split), \
+             patch("chatbot.retrieval.vector_service.VectorService.search", return_value=[self.all_schemes[0]]):
+            response1 = self.client.post('/api/chat/', json={"message": first_query, "profile": {"state": "Andhra Pradesh", "income": 120000}, "session_id": session_id})
+            self.assertEqual(response1.status_code, 200)
+
+            response_male = self.client.post('/api/chat/', json={"message": "Male", "session_id": session_id})
+            self.assertEqual(response_male.status_code, 200)
+            message_male = json.loads(response_male.get_json().get('data', {}).get('response', '{}')).get('message', '')
+            self.assertIn('What is your social category?', message_male)
+
+            response_obc = self.client.post('/api/chat/', json={"message": "OBC", "session_id": session_id})
+            self.assertEqual(response_obc.status_code, 200)
+            message_obc = json.loads(response_obc.get_json().get('data', {}).get('response', '{}')).get('message', '')
+            self.assertIn('What is your current education level?', message_obc)
+
+            response_btech = self.client.post('/api/chat/', json={"message": "BTech", "session_id": session_id})
+            self.assertEqual(response_btech.status_code, 200)
+            data_btech = response_btech.get_json().get('data', {})
+            message_btech = json.loads(data_btech.get('response', '{}')).get('message', '')
+            self.assertNotIn('What is your gender?', message_btech)
+            self.assertNotIn('What is your social category?', message_btech)
+            self.assertNotIn('What is your current education level?', message_btech)
+            self.assertEqual(data_btech.get('profile', {}).get('gender'), 'Male')
+            self.assertEqual(data_btech.get('profile', {}).get('category'), 'OBC')
+            self.assertEqual(data_btech.get('profile', {}).get('education_level'), 'Graduate')
+            self.assertTrue(data_btech.get('metadata', {}).get('debug_info', {}).get('vector_search_executed'))
 
     def test_chat_greeting_and_cache_behavior(self):
         self._skip_if_external_ai_unavailable()

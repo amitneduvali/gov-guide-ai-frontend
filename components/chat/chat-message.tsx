@@ -1,12 +1,13 @@
 "use client"
 
-import { cn } from "@/lib/utils"
+import { cn, getDisplaySchemeName } from "@/lib/utils"
 import { GovGuideLogo } from "@/components/govguide-logo"
 import { User, Copy, Check, ArrowRight, ShieldCheck } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { useState, useEffect } from "react"
 import { AssistantAvatar } from "@/components/assistant-avatar"
 import { SchemeRecommendationList } from "@/components/scheme-recommendation-list"
+import BestMatch from "@/components/best-match"
 import { getUserProfile } from "@/lib/utils"
 import { FeedbackModal } from "@/components/feedback-modal"
 import { ThumbsDown, ThumbsUp, RefreshCw, Share2 } from "lucide-react"
@@ -33,6 +34,19 @@ export function ChatMessage({ role, content, timestamp, isTyping, loadingText, i
   const [profile, setProfile] = useState<any>(null)
   const [showFeedback, setShowFeedback] = useState(false)
   const [feedbackSubmitted, setFeedbackSubmitted] = useState<boolean>(false)
+  const [isDevMode, setIsDevMode] = useState<boolean>(false)
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      try {
+        const searchParams = new URLSearchParams(window.location.search)
+        const debugParam = searchParams.get("debug") === "true" || searchParams.get("dev") === "true"
+        const storageDebug = localStorage.getItem("govguide_debug_mode") === "true"
+        const envDebug = process.env.NEXT_PUBLIC_DEV_DEBUG === "true"
+        setIsDevMode(debugParam || storageDebug || envDebug)
+      } catch (e) {}
+    }
+  }, [])
 
   useEffect(() => {
     if (role === 'user' && typeof window !== "undefined") {
@@ -86,7 +100,7 @@ export function ChatMessage({ role, content, timestamp, isTyping, loadingText, i
   const userName = profile?.name?.trim() || "You"
   const userInitial = userName !== "You" ? userName.charAt(0).toUpperCase() : null
 
-  let parsedData = null
+  let parsedData: any = null
   let textContent = content
   const effectiveMetadata = metadata || (parsedData?.metadata)
 
@@ -102,7 +116,28 @@ export function ChatMessage({ role, content, timestamp, isTyping, loadingText, i
       const parsed = JSON.parse(cleanContent)
       if (parsed && typeof parsed === "object") {
          parsedData = parsed
-         textContent = parsed.message || ""
+         // SAFETY: `message` must always be a displayable string.
+         // Guard against backend accidentally returning a nested object or array.
+         const rawMessage = parsed.message
+         if (typeof rawMessage === "string") {
+           textContent = rawMessage
+         } else if (rawMessage !== null && rawMessage !== undefined && typeof rawMessage === "object") {
+           // Extract human-readable text from common nested keys rather than stringifying
+           const nested = rawMessage as Record<string, unknown>
+           textContent = (
+             (typeof nested.message === "string" ? nested.message : null) ??
+             (typeof nested.summary === "string" ? nested.summary : null) ??
+             (typeof nested.content === "string" ? nested.content : null) ??
+             ""
+           )
+           // Last-resort: log a warning but never render raw JSON as chat text
+           if (!textContent) {
+             console.warn("[ChatMessage] received non-string message field; suppressing raw JSON display", rawMessage)
+             textContent = "I found some results for you. Please see the scheme cards below."
+           }
+         } else {
+           textContent = ""
+         }
       }
     } catch (e) {
       // Fallback to normal text rendering
@@ -179,20 +214,35 @@ export function ChatMessage({ role, content, timestamp, isTyping, loadingText, i
                </div>
             )}
             
-            {((parsedData && parsedData.metadata?.schemes) || (metadata && metadata?.schemes)) && Array.isArray(((parsedData?.metadata?.schemes || metadata?.schemes) || [])) && (
+            {((parsedData && parsedData.metadata) || (metadata)) && (
               <div className="mt-4">
-                <SchemeRecommendationList 
-                  schemes={((parsedData?.metadata?.schemes || metadata?.schemes) || []).map((s: any, idx: number) => ({
-                    ...s,
-                    // Give it a stable ID if missing so React keys work in SchemeCard without causing re-mount loops
-                    id: s.id || s.name || s.title || `chat-scheme-${idx}`
-                  }))} 
-                  onViewDetails={onAction ? (scheme) => onAction(`Tell me about ${scheme.name}`) : undefined}
-                />
+                {parsedData?.metadata?.best_match || metadata?.best_match ? (
+                  <BestMatch
+                    best_match={parsedData?.metadata?.best_match || metadata?.best_match}
+                    alternatives={parsedData?.metadata?.alternatives || metadata?.alternatives}
+                    profile_gaps={parsedData?.metadata?.profile_gaps || metadata?.profile_gaps}
+                    onViewDetails={onAction ? (scheme: any) => onAction(`Tell me about ${getDisplaySchemeName(scheme)}`) : undefined}
+                  />
+                ) : null}
+
+                {((parsedData && parsedData.metadata?.schemes) || (metadata && metadata?.schemes)) && Array.isArray(((parsedData?.metadata?.schemes || metadata?.schemes) || [])) && (
+                  <div className="mt-4">
+                    <SchemeRecommendationList 
+                      schemes={((parsedData?.metadata?.schemes || metadata?.schemes) || []).map((s: any, idx: number) => ({
+                        ...s,
+                        id: s.id || s.scheme_name || s.title || `chat-scheme-${idx}`
+                      }))} 
+                      onViewDetails={onAction ? (scheme: any) => onAction(`Tell me about ${getDisplaySchemeName(scheme)}`) : undefined}
+                      bestMatch={parsedData?.metadata?.best_match || metadata?.best_match}
+                      alternatives={parsedData?.metadata?.alternatives || metadata?.alternatives}
+                      profileGaps={parsedData?.metadata?.profile_gaps || metadata?.profile_gaps}
+                    />
+                  </div>
+                )}
               </div>
             )}
 
-            {((parsedData && parsedData.metadata?.debug_info) || (metadata && metadata?.debug_info)) && (
+            {isDevMode && ((parsedData && parsedData.metadata?.debug_info) || (metadata && metadata?.debug_info)) && (
               <div className="mt-6">
                 <DeveloperDebugPanel debugInfo={((parsedData?.metadata?.debug_info || metadata?.debug_info) || {})} />
               </div>

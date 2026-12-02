@@ -144,7 +144,7 @@ export function clearRecentSearches(): void {
   }
 }
 
-export function saveUserProfile(profile: Record<string, unknown>): void {
+export function saveUserProfile(profile: Record<string, unknown> | null): void {
   if (typeof window === 'undefined') return
   try {
     setScopedItem(STORAGE_KEYS.profile, JSON.stringify(profile))
@@ -169,4 +169,35 @@ export function clearUserProfile(): void {
   if (typeof window === 'undefined') return
   removeScopedItem(STORAGE_KEYS.profile)
   window.dispatchEvent(new Event('profileUpdated'))
+}
+
+/**
+ * Get the user-friendly display name for a scheme.
+ * Tries multiple properties in order of preference:
+ * 1. scheme_name (backend standard field)
+ * 2. title (fallback)
+ * 3. name (legacy)
+ * 4. abbreviation (last resort)
+ * 5. "Unknown Scheme" (final fallback)
+ */
+export function getDisplaySchemeName(scheme: any): string {
+  if (!scheme) return 'Unknown Scheme'
+  
+  if (scheme.scheme_name && String(scheme.scheme_name).trim()) {
+    return String(scheme.scheme_name).trim()
+  }
+  
+  if (scheme.title && String(scheme.title).trim()) {
+    return String(scheme.title).trim()
+  }
+  
+  if (scheme.name && String(scheme.name).trim()) {
+    return String(scheme.name).trim()
+  }
+  
+  if (scheme.abbreviation && String(scheme.abbreviation).trim()) {
+    return String(scheme.abbreviation).trim()
+  }
+  
+  return 'Unknown Scheme'
 }

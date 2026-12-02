@@ -449,14 +449,14 @@ export default function HomePage() {
             </div>
 
             <div className="flex overflow-x-auto pb-8 snap-x snap-mandatory hide-scrollbar gap-6">
-              {popularSchemes.map((scheme, i) => (
+              {popularSchemes.map((scheme: any, i) => (
                 <Card key={i} className="snap-center shrink-0 w-[300px] md:w-[350px] bg-card border-border hover:shadow-lg transition-shadow rounded-3xl overflow-hidden cursor-pointer group">
                   <div className="h-2 bg-gradient-to-r from-primary to-primary/50 w-0 group-hover:w-full transition-all duration-500"></div>
                   <CardContent className="p-6">
-                    <h3 className="text-2xl font-bold mb-2 group-hover:text-primary transition-colors">{scheme.title}</h3>
+                    <h3 className="text-2xl font-bold mb-2 group-hover:text-primary transition-colors">{scheme.title || scheme.scheme_name || 'Unknown Scheme'}</h3>
                     <p className="text-muted-foreground mb-6 line-clamp-3 h-[72px]">{scheme.desc}</p>
                     <div className="flex flex-wrap gap-2 mb-6">
-                      {scheme.tags.map(tag => (
+                      {scheme.tags.map((tag: string) => (
                         <Badge key={tag} variant="secondary" className="bg-primary/5 text-primary">{tag}</Badge>
                       ))}
                     </div>

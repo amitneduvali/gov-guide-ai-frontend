@@ -174,49 +174,99 @@ class AuthController:
 
     @staticmethod
     def google_login():
-        data = request.get_json()
+        import time
+        t_start = time.perf_counter()
+        data = request.get_json() or {}
         email = data.get('email')
         name = data.get('name')
+        uid = data.get('uid')
+        id_token = data.get('idToken') or data.get('id_token')
         
         if not email or not name:
             raise APIError("Email and name are required", 400)
+
+        # Stage 7: Flask token verification if Firebase ID token is provided
+        t_verify_start = time.perf_counter()
+        if id_token:
+            try:
+                from firebase_admin import auth as firebase_auth
+                decoded = firebase_auth.verify_id_token(id_token)
+                if decoded and decoded.get("uid"):
+                    uid = decoded["uid"]
+            except Exception as ve:
+                if Config.DEBUG_AI_PIPELINE:
+                    print(f"[Auth] Firebase token verify note: {ve}")
+        t_verify_end = time.perf_counter()
             
+        t_db_start = time.perf_counter()
         try:
-            user = UserModel.find_by_email(email)
+            # Check by UID first (fast direct lookup O(1) without collection scan)
+            user = UserModel.find_by_uid(uid, fast=True) if uid else None
             if not user:
-                # Create a new user doc in Firestore
+                # Check by email (fast direct lookup O(1))
+                user = UserModel.find_by_email(email, fast=True)
+                if user and uid:
+                    UserModel.link_google_account(user["_id"], uid)
+
+            # Fallback to secondary stream query only if direct key lookups both missed
+            if not user and uid:
+                user = UserModel.find_by_uid(uid)
+            if not user and email:
+                user = UserModel.find_by_email(email)
+                if user and uid:
+                    UserModel.link_google_account(user["_id"], uid)
+
+            if not user:
+                # Create a new user doc in Firestore associated with Firebase UID
+                doc_id = uid or email
                 user_data = {
+                    "uid": uid,
+                    "firebase_uid": uid,
                     "name": name,
                     "email": email,
-                    "password": b"",  # Empty password for Google users
+                    "password": b"",  # No password stored for Google OAuth users
+                    "profile": {},
                     "saved_schemes": [],
                     "created_at": datetime.datetime.utcnow()
                 }
                 UserModel.create_user(user_data)
-                user_id_str = email
-                audit_logger.info(f"GOOGLE_SIGNUP_SUCCESS: {email} from IP {AuthController._get_client_ip()}")
+                user_id_str = str(doc_id)
+                audit_logger.info(f"GOOGLE_SIGNUP_SUCCESS: {email} (UID: {uid}) from IP {AuthController._get_client_ip()}")
             else:
-                user_id_str = str(user["_id"])
+                user_id_str = str(user.get("_id", uid or email))
         except Exception as e:
             print(f"Google login database error: {e}")
-            user_id_str = email
+            user_id_str = str(uid or email)
+        t_db_end = time.perf_counter()
             
         audit_logger.info(f"GOOGLE_LOGIN_SUCCESS: {email} from IP {AuthController._get_client_ip()}")
             
-        # Generate token (24h by default for google login unless extended)
+        # Generate token (7 days for google login session)
+        t_jwt_start = time.perf_counter()
         token = jwt.encode({
             'user_id': user_id_str,
             'exp': datetime.datetime.utcnow() + datetime.timedelta(days=7)
         }, Config.JWT_SECRET, algorithm="HS256")
+        t_jwt_end = time.perf_counter()
+        t_total = time.perf_counter()
+
+        debug_timing = {
+            "token_verification_ms": round((t_verify_end - t_verify_start) * 1000, 2),
+            "firestore_lookup_ms": round((t_db_end - t_db_start) * 1000, 2),
+            "jwt_generation_ms": round((t_jwt_end - t_jwt_start) * 1000, 2),
+            "total_backend_ms": round((t_total - t_start) * 1000, 2)
+        }
         
         return jsonify({
             "status": "success",
             "token": token,
             "user": {
                 "id": user_id_str,
+                "uid": uid,
                 "name": name,
                 "email": email
-            }
+            },
+            "debug_timing": debug_timing
         }), 200
 
     @staticmethod

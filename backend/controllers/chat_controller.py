@@ -8,6 +8,7 @@ from services.profile_extractor import ProfileExtractor
 from services.profile_sanitizer import ProfileSanitizer
 from services.session_service import SessionService
 from services.voice_service import VoiceService
+from config import Config
 
 gemini_service = GeminiService()
 from chatbot.agents.decision_controller import DecisionController
@@ -107,7 +108,8 @@ class ChatController:
                 {
                     "main_profile": {},
                     "temporary_profile": {},
-                    "active_scope": "main"
+                    "active_scope": "main",
+                    "requested_category": None
                 }
             )
             # Clear user profile in Firestore if logged in
@@ -241,6 +243,19 @@ class ChatController:
             session_state["main_profile"] = merge_profiles(session_state.get("main_profile", {}), clean_extracted)
             merged_profile = session_state["main_profile"]
 
+        # Category session memory & intent precedence
+        from services.category_service import CategoryService
+        query_cat = CategoryService.normalize_category(user_query)
+        if query_cat:
+            session_state["requested_category"] = query_cat
+        elif not session_state.get("requested_category"):
+            resolved = CategoryService.resolve_category(user_profile=merged_profile)
+            if resolved:
+                session_state["requested_category"] = resolved
+
+        if session_state.get("requested_category"):
+            merged_profile["requested_category"] = session_state["requested_category"]
+
         # Generate response from AI using active profile context
         profile_updated = any(is_valid_profile_value(v) for k, v in clean_extracted.items() if k != "is_other_person")
 
@@ -265,12 +280,68 @@ class ChatController:
             }), 503
         print('EXIT decision_controller.process_query')
         print(f"Returning metadata from controller: {decision_resp.get('debug_info', {})}")
-        # Convert the decision dictionary response back to the JSON string format expected by chat_controller.py
+
+        # Check if debug mode is explicitly enabled on the server
+        from flask import current_app
+        is_debug_mode = bool(current_app.config.get("DEBUG_AI_PIPELINE", getattr(Config, "DEBUG_AI_PIPELINE", False)))
+
+        # Clean client-facing metadata: strip internal debug_info unless debug mode is enabled
+        client_metadata = dict(decision_resp) if isinstance(decision_resp, dict) else {}
+        if not is_debug_mode and "debug_info" in client_metadata:
+            client_metadata.pop("debug_info", None)
+
+        # Convert the decision dictionary response back to the JSON string format expected by the
+        # frontend renderer.  `message` MUST always be a plain string — never a dict or list.
+        # When the decision controller returns a structured eligibility/recommendation response,
+        # `data` is now a plain string (the human-readable summary) and `structured` holds the
+        # rich scheme data that is forwarded via `metadata.schemes`.
+        raw_data = decision_resp.get('data', '')
+        raw_message_field = decision_resp.get('message', '')
+
+        # Safely preserve structured recommendation dict for structured_response type,
+        # otherwise coerce to a displayable text string.
+        if decision_resp.get("type") == "structured_response" and isinstance(raw_data, dict):
+            message_text = raw_data
+        elif isinstance(raw_data, str) and raw_data.strip():
+            message_text = raw_data
+        elif isinstance(raw_message_field, str) and raw_message_field.strip():
+            message_text = raw_message_field
+        elif isinstance(raw_data, dict):
+            # Legacy fallback: extract human-readable text from common keys
+            message_text = (
+                raw_data.get('message')
+                or raw_data.get('summary')
+                or raw_data.get('content')
+                or ''
+            )
+            if not isinstance(message_text, str):
+                message_text = ''
+            if not message_text.strip():
+                message_text = decision_resp.get('content', '') or ''
+        else:
+            message_text = decision_resp.get('content', '') or ''
+
+        if not isinstance(message_text, (str, dict)):
+            message_text = str(message_text) if message_text else ''
+
+        # Build enriched client metadata: merge decision-level metadata with structured scheme data
+        structured_payload = decision_resp.get('structured')  # set for structured_response type
+        if structured_payload and isinstance(structured_payload, dict):
+            # Forward scheme cards through metadata.schemes so the frontend SchemeRecommendationList renders them
+            if 'schemes' not in client_metadata or not client_metadata.get('schemes'):
+                client_metadata['schemes'] = structured_payload.get('schemes', [])
+            if 'best_match' not in client_metadata or not client_metadata.get('best_match'):
+                client_metadata['best_match'] = structured_payload.get('best_match')
+            if 'alternatives' not in client_metadata or not client_metadata.get('alternatives'):
+                client_metadata['alternatives'] = structured_payload.get('alternatives', [])
+            if 'profile_gaps' not in client_metadata or not client_metadata.get('profile_gaps'):
+                client_metadata['profile_gaps'] = structured_payload.get('profile_gaps', [])
+
         ai_response_json_str = json.dumps({
-            'message': decision_resp.get('data', '') or decision_resp.get('content', ''),
+            'message': message_text,
             'intent': decision_resp.get('intent', 'general'),
             'type': decision_resp.get('type', 'ai_response'),
-            'metadata': decision_resp
+            'metadata': client_metadata
         })
         
         # Translation pipeline
@@ -280,17 +351,44 @@ class ChatController:
         try:
             resp_data = json.loads(ai_response_json_str)
             original_message = resp_data.get("message", "")
-            
-            if language and language != "en":
-                translated = TranslationService.translate_text(original_message, language, category="chat")
-                resp_data["message"] = translated
-            
-            # If voice, ensure no markdown
+
+            # If voice, ensure we have a speech string suitable for audio synthesis
             if is_voice:
-                clean_msg = resp_data.get("message", "")
+                if isinstance(original_message, dict):
+                    # Construct speech string from structured recommendation fields
+                    if isinstance(original_message.get("message"), str) and original_message.get("message"):
+                        speech_text = original_message["message"]
+                    elif isinstance(original_message.get("summary"), str) and original_message.get("summary"):
+                        speech_text = original_message["summary"]
+                    else:
+                        best = original_message.get("best_match") or {}
+                        best_name = best.get("scheme_name") or best.get("title") or best.get("name")
+                        eligible = original_message.get("eligible_schemes") or original_message.get("schemes") or []
+                        summary = original_message.get("summary") or {}
+                        count = summary.get("eligible_count", len(eligible))
+
+                        if best_name and count > 1:
+                            speech_text = f"I found {count} eligible schemes for your profile. The top recommendation is {best_name}."
+                        elif best_name:
+                            speech_text = f"I found an eligible scheme for your profile: {best_name}."
+                        elif count > 0:
+                            first_name = (eligible[0].get("scheme_name") or eligible[0].get("title") or eligible[0].get("name")) if eligible else "government schemes"
+                            speech_text = f"I found {count} eligible schemes for your profile, including {first_name}."
+                        else:
+                            speech_text = "I evaluated your profile against available schemes, but did not find any immediate matches."
+                    original_message = speech_text
+
+                if language and language != "en":
+                    original_message = TranslationService.translate_text(original_message, language, category="chat")
+
+                clean_msg = original_message if isinstance(original_message, str) else str(original_message)
                 clean_msg = clean_msg.replace("*", "").replace("#", "").replace("`", "")
                 resp_data["message"] = clean_msg
-                
+            else:
+                # Normal chat client: preserve structured data for recommendation cards
+                if language and language != "en" and isinstance(original_message, str):
+                    resp_data["message"] = TranslationService.translate_text(original_message, language, category="chat")
+
             ai_response = json.dumps(resp_data)
         except Exception as e:
             print(f"Error in translation/voice pipeline: {e}")
@@ -325,6 +423,19 @@ class ChatController:
         return jsonify({
             "status": "success",
             "data": history
+        }), 200
+
+    @staticmethod
+    def delete_chat_history(current_user, session_id):
+        if not current_user:
+            raise APIError("Authentication required", 401)
+        if not session_id:
+            raise APIError("session_id is required", 400)
+
+        deleted_count = ChatModel.delete_session_history(str(current_user["_id"]), session_id)
+        return jsonify({
+            "status": "success",
+            "data": {"deleted": deleted_count}
         }), 200
 
     @staticmethod

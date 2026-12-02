@@ -354,15 +354,28 @@ class ResponseBuilder:
         else:
             msg = f"Information for **{name}**:\n\n{desc}"
 
+        process_raw = scheme.get("application_process") or scheme.get("how_to_apply") or {}
+        scheme_item = {
+            "id": scheme.get("id") or scheme.get("slug") or name,
+            "name": name,
+            "scheme_name": name,
+            "title": name,
+            "match_label": "Verified Scheme",
+            "description": desc,
+            "overview": desc,
+            "benefits": "; ".join([b[2:] if isinstance(b, str) and b.startswith("- ") else str(b) for b in benefits_list]) if benefits_list else "Standard benefits",
+            "documents": docs_list,
+            "documents_required": docs_list,
+            "application_process": process_raw,
+            "state": state_str,
+            "link": link,
+            "official_url": link,
+            "official_link": link
+        }
+
         return json.dumps({
             "message": msg.strip(),
-            "schemes": [{
-                "name": name,
-                "match_label": "Verified Scheme",
-                "benefits": "; ".join([b[2:] for b in benefits_list]) if benefits_list else "Standard benefits",
-                "state": state_str,
-                "link": link
-            }]
+            "schemes": [scheme_item]
         }, ensure_ascii=False)
 
     @staticmethod
@@ -497,6 +510,8 @@ class ResponseBuilder:
             "schema_version": ResponseBuilder.SCHEMA_VERSION,
             "evaluated_at": datetime.datetime.utcnow().isoformat() + "Z",
             "profile_complete": profile_complete,
+            "mode": "quick",
+            "intent": "recommendation",
             "schemes": []
         }
         for s in matched_schemes:
@@ -566,8 +581,215 @@ class ResponseBuilder:
             scheme_payload["compatibility_label"] = comp_label
             scheme_payload["score_breakdown"] = breakdown
             scheme_payload["match_percent"] = pct
-            scheme_payload["confidence"] = confidence_pct
+            # Avoid showing meaningless 0% confidence; if confidence_pct is 0 or None, omit it
+            if confidence_pct is not None and confidence_pct > 0:
+                scheme_payload["confidence"] = confidence_pct
             scheme_payload["semantic_similarity"] = semantic_similarity
             scheme_payload["explainability_sources"] = sources
             result["schemes"].append(scheme_payload)
         return result
+
+    @staticmethod
+    def consolidate_next_steps(profile, eligible_schemes):
+        """Consolidate documents, portals, and short action checklist from eligible schemes."""
+        docs = []
+        portals = []
+        for s in eligible_schemes:
+            # collect documents
+            d = s.get("documents_required") or s.get("documents") or s.get("required_documents") or []
+            if isinstance(d, list):
+                docs.extend(d)
+            elif isinstance(d, str):
+                docs.append(d)
+            # collect portal
+            p = s.get("application_url") or s.get("official_url") or s.get("official_link")
+            if p:
+                portals.append({"scheme": s.get("scheme_name"), "portal": p})
+
+        # Deduplicate while preserving order
+        seen = set()
+        consolidated_docs = []
+        for item in docs:
+            key = str(item).strip()
+            if key and key not in seen:
+                seen.add(key)
+                consolidated_docs.append(key)
+
+        # Determine missing documents relative to profile (very conservative: only check known flags)
+        missing = []
+        for doc in consolidated_docs:
+            # If profile contains a crude indicator (not reliable), skip; otherwise list as recommended
+            if "aadhaar" in doc.lower():
+                if not profile.get("aadhaar") and not profile.get("has_aadhaar"):
+                    missing.append("Aadhaar Card")
+            elif "income" in doc.lower():
+                if profile.get("income") is None:
+                    missing.append("Income Certificate")
+            else:
+                # don't assume presence; mark as recommended
+                missing.append(doc)
+
+        return {
+            "next_steps": [
+                {"step": "Verify eligibility", "detail": "Check mandatory conditions using your profile."},
+                {"step": "Prepare documents", "detail": "Collect: " + ", ".join(consolidated_docs) if consolidated_docs else "Check scheme documents."},
+                {"step": "Apply", "detail": "Visit official portals listed below to apply."}
+            ],
+            "documents": consolidated_docs,
+            "missing_documents": list(dict.fromkeys(missing)),
+            "portals": portals
+        }
+
+    @staticmethod
+    def consolidate_next_steps(profile, eligible_schemes):
+        """Consolidate actionable next steps (documents, application links) from eligible schemes.
+        Returns a dict with consolidated documents and recommended actions.
+        """
+        docs_set = []
+        portal_set = []
+        for s in (eligible_schemes or []):
+            docs = s.get('documents') or s.get('documents_required') or s.get('required_documents') or s.get('documents_required')
+            if isinstance(docs, list):
+                for d in docs:
+                    if d and d not in docs_set:
+                        docs_set.append(d)
+            elif isinstance(docs, str) and docs not in docs_set:
+                docs_set.append(docs)
+
+            link = s.get('application_url') or s.get('official_url') or s.get('official_link')
+            if link and link not in portal_set:
+                portal_set.append(link)
+
+        missing_docs = []
+        # Basic detection: if profile lacks common doc-related fields, mark as missing
+        if profile:
+            if not profile.get('income'):
+                missing_docs.append('Income Certificate')
+            if not profile.get('category'):
+                missing_docs.append('Caste / Category Certificate')
+            if not profile.get('age'):
+                missing_docs.append('Age Proof / Birth Certificate')
+
+        next_steps = []
+        next_steps.append({"step": "Eligibility checked", "status": "completed"})
+        if docs_set:
+            next_steps.append({"step": "Prepare documents", "details": docs_set})
+        if missing_docs:
+            next_steps.append({"step": "Missing documents in profile", "details": missing_docs})
+        if portal_set:
+            next_steps.append({"step": "Open official application portals", "details": portal_set})
+
+        return {"documents": docs_set, "missing_documents": missing_docs, "portals": portal_set, "next_steps": next_steps}
+
+    @staticmethod
+    def build_best_match(profile, eligible_schemes, goal=None, max_alternatives=3):
+        """Build a deterministic Best Match payload from already-eligible schemes.
+
+        Rules:
+        - Only schemes present in eligible_schemes (i.e., passed rule engine) are considered.
+        - Rank by `match_percent` if present, then `compatibility_score`, then `priority_score`, then `semantic_similarity`.
+        - Build `why_best` using `reasoning.matched_on` entries (only include items actually present in reasoning).
+        - Provide a short `next_step` derived from available application info.
+        """
+        if not eligible_schemes:
+            return {"best_match": None, "alternatives": [], "profile_gaps": ResponseBuilder._detect_missing_fields(profile)}
+
+        from services.category_service import CategoryService
+        target_category = CategoryService.resolve_category(user_profile=profile) or CategoryService.normalize_category(goal)
+
+        def score_scheme(s):
+            # Prefer match_percent (0-100)
+            pct = s.get("match_percent")
+            if pct is None:
+                pct = s.get("compatibility_score") or s.get("compatibility_score") or 0
+            
+            # Category match has highest priority
+            cat_score = 0
+            if target_category:
+                cat_score = 1000 if CategoryService.scheme_matches_category(s, target_category) else 0
+
+            # tie-breaker: priority_score (higher better) and semantic_similarity
+            priority = s.get("priority_score") or 0
+            semantic = s.get("semantic_similarity") or 0
+            return (cat_score, float(pct), float(priority), float(semantic))
+
+        # sort descending
+        sorted_schemes = sorted(eligible_schemes, key=score_scheme, reverse=True)
+
+        best = sorted_schemes[0]
+        alternatives = sorted_schemes[1:max_alternatives+1]
+
+        # Build why_best from reasoning.matched_on conservatively
+        matched_on = best.get("reasoning", {}).get("matched_on", []) or []
+        why_best = []
+        if target_category and CategoryService.scheme_matches_category(best, target_category):
+            why_best.append(f"Directly matches your requested {target_category} category.")
+        for item in matched_on:
+            text = str(item).strip()
+            if not text:
+                continue
+            key = text.lower()
+            if "income" in key:
+                why_best.append("Your annual income is within the scheme limit.")
+            elif "education" in key or "education level" in key:
+                why_best.append("Your education level matches the scheme requirements.")
+            elif "age" in key:
+                why_best.append("Your age satisfies the scheme's age requirements.")
+            elif "gender" in key:
+                why_best.append("Your gender matches the scheme requirement.")
+            elif "state" in key:
+                why_best.append("You reside in a supported state for this scheme.")
+            elif "occupation" in key:
+                why_best.append("Your occupation matches the target beneficiary group.")
+            elif "social" in key or "category" in key:
+                why_best.append("Your social category meets the scheme criteria.")
+            elif "disability" in key:
+                why_best.append("You meet the scheme's disability requirement.")
+            else:
+                why_best.append(text)
+
+        # Deduplicate why_best while preserving order
+        seen = set()
+        deduped_why = []
+        for w in why_best:
+            if w not in seen:
+                seen.add(w)
+                deduped_why.append(w)
+
+        # Build alternatives payload with short why_match
+        alt_payload = []
+        for a in alternatives:
+            a_matched = a.get("reasoning", {}).get("matched_on", []) or []
+            a_why = []
+            for item in a_matched[:3]:
+                a_why.append(str(item))
+            alt_payload.append({
+                **a,
+                "scheme": a,
+                "match_percent": a.get("match_percent") or a.get("compatibility_score") or None,
+                "why_match": a_why,
+                "short_reason": a_why[0] if a_why else "Matches your profile criteria."
+            })
+
+        # Profile gaps
+        profile_gaps = ResponseBuilder._detect_missing_fields(profile)
+
+        # Next step: prefer documents consolidation
+        docs = best.get("documents_required") or best.get("documents") or best.get("required_documents") or []
+        next_step = "Check required documents"
+        if not docs:
+            if best.get("application_url"):
+                next_step = "Visit official application portal"
+
+        best_payload = {
+            **best,
+            "scheme": best,
+            "match_percent": best.get("match_percent") or best.get("compatibility_score") or None,
+            "compatibility_label": best.get("compatibility_label") or ("Excellent Match" if (best.get("match_percent") or 0) >= 85 else "Good Match"),
+            "why_best": deduped_why,
+            "matched_conditions": matched_on,
+            "benefits": best.get("benefits") or [],
+            "next_step": next_step
+        }
+
+        return {"best_match": best_payload, "alternatives": alt_payload, "profile_gaps": profile_gaps}

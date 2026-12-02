@@ -2,9 +2,14 @@ import logging
 import re
 import time
 
-import google.generativeai as genai
-from google.api_core import exceptions as api_exceptions
+from google import genai
+from google.genai import errors as genai_errors
 from groq import Groq
+
+try:
+    from google.api_core import exceptions as api_exceptions
+except Exception:
+    api_exceptions = None
 
 try:
     import grpc
@@ -39,7 +44,7 @@ TASK_PROVIDER_ROUTE = {
     "reasoning": "groq",
 }
 
-_gemini_configured = False
+_gemini_client = None
 _groq_client = None
 
 
@@ -86,14 +91,18 @@ def language_instruction(language_code):
     )
 
 
+def _get_gemini_client():
+    global _gemini_client
+    if _gemini_client is None:
+        if not Config.GEMINI_API_KEY:
+            raise RuntimeError("Gemini API key is not configured")
+        _gemini_client = genai.Client(api_key=Config.GEMINI_API_KEY)
+    return _gemini_client
+
+
 def _configure_gemini():
-    global _gemini_configured
-    if _gemini_configured:
-        return
-    if not Config.GEMINI_API_KEY:
-        raise RuntimeError("Gemini API key is not configured")
-    genai.configure(api_key=Config.GEMINI_API_KEY)
-    _gemini_configured = True
+    """Backward compatibility helper for initializing Gemini client."""
+    return _get_gemini_client()
 
 
 def _get_groq_client():
@@ -128,13 +137,24 @@ def _usage_from_groq(response):
 
 
 def _is_recoverable_ai_error(error):
-    if isinstance(error, api_exceptions.ResourceExhausted):
+    status_code = getattr(error, "status_code", None) or getattr(error, "code", None)
+    if status_code in {429, 500, 502, 503, 504}:
         return True
-    if isinstance(error, api_exceptions.ServiceUnavailable):
-        return True
-    if isinstance(error, api_exceptions.InternalServerError):
-        return True
-    if isinstance(error, api_exceptions.DeadlineExceeded):
+
+    if isinstance(error, genai_errors.APIError):
+        code = getattr(error, "code", None)
+        if code in {429, 500, 502, 503, 504}:
+            return True
+        status = str(getattr(error, "status", "") or "").upper()
+        if status in {"RESOURCE_EXHAUSTED", "UNAVAILABLE", "INTERNAL", "DEADLINE_EXCEEDED"}:
+            return True
+
+    if api_exceptions is not None and isinstance(error, (
+        getattr(api_exceptions, "ResourceExhausted", ()),
+        getattr(api_exceptions, "ServiceUnavailable", ()),
+        getattr(api_exceptions, "InternalServerError", ()),
+        getattr(api_exceptions, "DeadlineExceeded", ())
+    )):
         return True
 
     if grpc is not None and isinstance(error, grpc.RpcError):
@@ -187,13 +207,15 @@ def _log_ai_call(provider, model, start_time, usage=None, failover=False, succes
 
 def ask_gemini(prompt, session_id=None, conversation_id=None, retry_count=0):
     start_time = time.perf_counter()
-    _configure_gemini()
-    model = genai.GenerativeModel(Config.GEMINI_MODEL)
+    client = _get_gemini_client()
     if Config.DEBUG_AI_PIPELINE:
         logger.info("========== GEMINI API CALL ==========")
         logger.info(f"Query: {prompt}")
     try:
-        response = model.generate_content(prompt)
+        response = client.models.generate_content(
+            model=Config.GEMINI_MODEL,
+            contents=prompt,
+        )
         text = getattr(response, "text", None)
         if not text:
             raise RuntimeError("Gemini returned an empty response")
@@ -214,11 +236,10 @@ def ask_gemini(prompt, session_id=None, conversation_id=None, retry_count=0):
             raise RecoverableAIError(str(e)) from e
         raise
 
+
 def generate_embeddings(text, model="gemini-embedding-2"):
     try:
-        from google import genai as new_genai
-        from config import Config
-        client = new_genai.Client(api_key=Config.GEMINI_API_KEY)
+        client = _get_gemini_client()
         response = client.models.embed_content(
             model=model,
             contents=text
@@ -243,7 +264,7 @@ def ask_groq(prompt, session_id=None, conversation_id=None, retry_count=0):
                 {"role": "user", "content": prompt},
             ],
             temperature=0.4,
-            max_tokens=1024,
+            max_tokens=800,
         )
         text = response.choices[0].message.content if response.choices else None
         if not text:
@@ -301,13 +322,13 @@ def generate_llm_response(prompt, task_type, language=None, session_id=None, con
 
 def list_models():
     """Return a list of model names that support generation. Uses configured Gemini client."""
-    _configure_gemini()
+    client = _get_gemini_client()
     try:
-        models = genai.list_models()
+        models = client.models.list()
         result = []
         for m in models:
-            methods = getattr(m, "supported_generation_methods", None)
-            if methods and "generateContent" in methods:
+            actions = getattr(m, "supported_actions", None) or getattr(m, "supported_generation_methods", None)
+            if actions and any(a in actions for a in ("generateContent", "generate_content")):
                 result.append(getattr(m, "name", None))
         return result
     except Exception as e:

@@ -442,6 +442,7 @@ export interface ChatMessage {
   isTyping?: boolean
   isStreaming?: boolean
   loadingText?: string
+  metadata?: Record<string, unknown>
 }
 
 export interface ChatSession {

@@ -19,8 +19,9 @@ interface DeveloperDebugPanelProps {
 
 export function DeveloperDebugPanel({ debugInfo }: DeveloperDebugPanelProps) {
   const [expanded, setExpanded] = useState(false)
+  const isDevPanelEnabled = process.env.NODE_ENV === 'development' || process.env.NEXT_PUBLIC_SHOW_DEV_PANEL === 'true'
 
-  if (!debugInfo) return null;
+  if (!debugInfo || !isDevPanelEnabled) return null;
 
   const {
     nlu_payload,

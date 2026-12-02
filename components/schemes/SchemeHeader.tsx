@@ -10,6 +10,20 @@ interface SchemeHeaderProps {
   scheme: Scheme
 }
 
+const toSafeArray = (val: any): string[] => {
+  if (!val) return []
+  if (Array.isArray(val)) return val.map((x) => (typeof x === "string" ? x.trim() : String(x).trim())).filter(Boolean)
+  if (typeof val === "string") {
+    const trimmed = val.trim()
+    if (!trimmed) return []
+    if (trimmed.includes(",")) {
+      return trimmed.split(",").map((s) => s.trim()).filter(Boolean)
+    }
+    return [trimmed]
+  }
+  return []
+}
+
 export function SchemeHeader({ scheme }: SchemeHeaderProps) {
   const [profile, setProfile] = useState<any>(null)
 
@@ -18,8 +32,10 @@ export function SchemeHeader({ scheme }: SchemeHeaderProps) {
   }, [])
 
   const qualificationReasons = useMemo(() => {
-    if (!profile) return []
+    if (!profile || !scheme) return []
     const reasons: string[] = []
+    const targetGroups = toSafeArray(scheme.targetGroup)
+    const statesList = toSafeArray(scheme.states)
 
     // 1. Income Check
     if (profile.income && scheme.maxIncome) {
@@ -33,9 +49,9 @@ export function SchemeHeader({ scheme }: SchemeHeaderProps) {
     }
 
     // 2. Gender Check
-    if (profile.gender && scheme.targetGroup) {
+    if (profile.gender && targetGroups.length > 0) {
       const pGen = profile.gender.toLowerCase()
-      const isFemaleScheme = scheme.targetGroup.some(g => g.toLowerCase().includes('women') || g.toLowerCase().includes('girl') || g.toLowerCase().includes('female'))
+      const isFemaleScheme = targetGroups.some(g => g.toLowerCase().includes('women') || g.toLowerCase().includes('girl') || g.toLowerCase().includes('female'))
       if (pGen === 'female' && isFemaleScheme) {
         reasons.push("Female applicant priority")
       } else if (pGen === 'male' && !isFemaleScheme) {
@@ -44,9 +60,9 @@ export function SchemeHeader({ scheme }: SchemeHeaderProps) {
     }
 
     // 3. Occupation Check
-    if (profile.occupation) {
+    if (profile.occupation && targetGroups.length > 0) {
       const pOcc = profile.occupation.toLowerCase()
-      const targets = scheme.targetGroup.map(t => t.toLowerCase())
+      const targets = targetGroups.map(t => t.toLowerCase())
       const isFarmerScheme = targets.some(t => t.includes('farmer') || t.includes('agriculture') || t.includes('rural') || t.includes('kisan'))
       const isStudentScheme = targets.some(t => t.includes('student') || t.includes('youth') || t.includes('child') || t.includes('sc/st/obc') || t.includes('scholarship'))
       
@@ -62,17 +78,20 @@ export function SchemeHeader({ scheme }: SchemeHeaderProps) {
     // 4. Category Check
     if (profile.category) {
       const pCat = profile.category.toLowerCase()
-      const categoryMatches = scheme.category?.toLowerCase() === pCat || 
-                               scheme.targetGroup.some(t => t.toLowerCase().includes(pCat))
+      const categoryMatches = (scheme.category && scheme.category.toLowerCase() === pCat) || 
+                               targetGroups.some(t => t.toLowerCase().includes(pCat))
       if (categoryMatches) {
         reasons.push(`${profile.category} social category`)
       }
     }
 
     // 5. State Check
-    if (profile.state && scheme.states) {
+    if (profile.state && statesList.length > 0) {
       const pState = profile.state.toLowerCase()
-      const stateMatches = scheme.states.some(s => s.toLowerCase() === pState || s.toLowerCase() === 'all india')
+      const stateMatches = statesList.some(s => {
+        const sLow = s.toLowerCase()
+        return sLow === pState || sLow === 'all' || sLow === 'all india'
+      })
       if (stateMatches) {
         reasons.push(`Resident of ${profile.state}`)
       }
@@ -88,7 +107,7 @@ export function SchemeHeader({ scheme }: SchemeHeaderProps) {
           {scheme.category}
         </Badge>
         <h1 className="text-3xl font-bold tracking-tight md:text-4xl lg:text-5xl">
-          {scheme.name}
+          {scheme.scheme_name || scheme.title || scheme.name || 'Unknown Scheme'}
         </h1>
         <p className="mt-4 text-lg text-muted-foreground leading-relaxed">
           {scheme.shortDescription}

@@ -41,6 +41,8 @@ import { cn } from "@/lib/utils"
 import { onUserLogout } from "@/lib/userStorage"
 import { useTranslation } from "@/lib/i18n"
 import { GovGuideLogo } from "@/components/govguide-logo"
+import { getUserProfile } from "@/lib/utils"
+import WhatIfModal from "@/components/what-if-modal"
 
 const navItems = [
   { href: "/", labelKey: "nav.home", icon: Home },
@@ -121,6 +123,9 @@ export function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <div className="hidden sm:block">
+            <WhatIfModal profile={getUserProfile()} />
+          </div>
           {user ? (
             <div className="hidden sm:block">
               <DropdownMenu>

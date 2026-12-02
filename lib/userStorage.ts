@@ -75,6 +75,11 @@ export function onUserAuthChange(newUserId: string): void {
 
   const previousUserId = localStorage.getItem(STORAGE_KEYS.activeUserId)
 
+  // Prevent duplicate storage migrations and event cascades if user is already active
+  if (previousUserId === newUserId) {
+    return
+  }
+
   if (previousUserId && previousUserId !== newUserId) {
     clearLegacyGlobalKeys()
   }

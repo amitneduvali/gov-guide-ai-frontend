@@ -9,7 +9,7 @@ import { ChatInput } from "@/components/chat/chat-input"
 import { ChatWelcome } from "@/components/chat/chat-welcome"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { GovGuideLogo } from "@/components/govguide-logo"
-import { Menu, Trash2 } from "lucide-react"
+import { Menu, Trash2, ChevronDown } from "lucide-react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { getScopedItem, setScopedItem, removeScopedItem, STORAGE_KEYS } from "@/lib/userStorage"
@@ -17,6 +17,7 @@ import { saveUserProfile, getUserProfile, clearUserProfile } from "@/lib/utils"
 import { apiService } from "@/services/api"
 import { ChatSession } from "@/lib/data"
 import schemes from "@/data/schemes.json"
+import { useToast } from "@/hooks/use-toast"
 
 interface Message {
   id: string
@@ -256,15 +257,26 @@ export default function ChatPage() {
   const [sessions, setSessions] = useState<ChatSession[]>([])
   const [activeSessionId, setActiveSessionId] = useState<string | null>(null)
   const [isLoading, setIsLoading] = useState(false)
+  const [isGenerating, setIsGenerating] = useState(false)
   const [loadingText, setLoadingText] = useState("Thinking...")
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const messagesEndRef = useRef<HTMLDivElement>(null)
+  const scrollAreaRef = useRef<HTMLDivElement>(null)
+  const abortControllerRef = useRef<AbortController | null>(null)
+  const activeRequestIdRef = useRef<string | null>(null)
+  const [isNearBottom, setIsNearBottom] = useState(true)
+  const [showJumpToLatest, setShowJumpToLatest] = useState(false)
 
   const activeMessages = activeSessionId
     ? sessions.find(s => s.id === activeSessionId)?.messages || []
     : []
 
   useEffect(() => {
+    // Stage 12: Record destination page ready and usable if navigated from auth flow
+    import("@/lib/authProfiler").then(({ authProfiler }) => {
+      authProfiler.markDestinationReady();
+    }).catch(() => {});
+
     const token = typeof window !== 'undefined' ? localStorage.getItem("token") : null
 
     const loadLocalStorageSessions = () => {
@@ -413,9 +425,33 @@ export default function ChatPage() {
   }
 
   useEffect(() => {
-    // Smooth scroll to the bottom of the message viewport
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" })
-  }, [activeMessages, isLoading])
+    // Smart auto-scroll: only scroll when user is near bottom
+    if (isNearBottom) {
+      messagesEndRef.current?.scrollIntoView({ behavior: "smooth" })
+    }
+  }, [activeMessages, isLoading, isNearBottom])
+
+  // Scroll-event listener: detect near-bottom vs scrolled-up
+  useEffect(() => {
+    const el = scrollAreaRef.current
+    if (!el) return
+
+    const onScroll = () => {
+      const distanceFromBottom = el.scrollHeight - el.scrollTop - el.clientHeight
+      const nearBottom = distanceFromBottom < 120
+      setIsNearBottom(nearBottom)
+      setShowJumpToLatest(!nearBottom)
+    }
+
+    el.addEventListener("scroll", onScroll, { passive: true })
+    return () => el.removeEventListener("scroll", onScroll)
+  }, [])
+
+  const scrollToBottom = (behavior: ScrollBehavior = "smooth") => {
+    messagesEndRef.current?.scrollIntoView({ behavior })
+    setIsNearBottom(true)
+    setShowJumpToLatest(false)
+  }
 
   const handleNewChat = () => {
     setSessions(prev => prev.filter(s => s.messages.filter(m => m.role === "user").length > 0))
@@ -429,7 +465,14 @@ export default function ChatPage() {
     setSidebarOpen(false)
   }
 
-  const handleDeleteChat = (id: string) => {
+  const { toast } = useToast()
+
+  const isAuthenticated = () => {
+    if (typeof window === 'undefined') return false
+    return Boolean(localStorage.getItem('token'))
+  }
+
+  const handleDeleteChat = async (id: string) => {
     setSessions(prev => {
       const next = prev.filter(s => s.id !== id)
       if (activeSessionId === id) {
@@ -437,6 +480,20 @@ export default function ChatPage() {
       }
       return next
     })
+
+    if (!isAuthenticated()) {
+      return
+    }
+
+    try {
+      const success = await apiService.deleteChatSession(id)
+      if (!success) {
+        toast({ title: "Conversation could not be deleted. Please try again.", variant: 'destructive' })
+      }
+    } catch (err) {
+      console.error('Failed to delete chat history from backend:', err)
+      toast({ title: "Conversation could not be deleted. Please try again.", variant: 'destructive' })
+    }
   }
 
   const updateAssistantMessage = (sessionId: string, messageId: string, updates: Partial<Message>) => {
@@ -452,7 +509,7 @@ export default function ChatPage() {
     }))
   }
 
-  const streamAssistantMessage = async (sessionId: string, messageId: string, finalContent: string, responseMetadata?: any) => {
+  const streamAssistantMessage = async (sessionId: string, messageId: string, finalContent: string, responseMetadata?: any, requestId?: string) => {
     const frames = buildStreamFrames(finalContent)
     updateAssistantMessage(sessionId, messageId, {
       content: "",
@@ -463,9 +520,14 @@ export default function ChatPage() {
     })
 
     for (let index = 0; index < frames.length; index++) {
+      // Stop streaming if this request was superseded or cancelled
+      if (requestId && activeRequestIdRef.current !== requestId) return
       updateAssistantMessage(sessionId, messageId, { content: frames[index] })
       await wait(index < 8 ? 24 : 14)
     }
+
+    // Final check before writing the completed state
+    if (requestId && activeRequestIdRef.current !== requestId) return
 
     updateAssistantMessage(sessionId, messageId, {
       content: finalContent,
@@ -475,7 +537,27 @@ export default function ChatPage() {
     speakAssistantResponse(finalContent)
   }
 
+  const handleStop = () => {
+    // Abort the in-flight network request
+    abortControllerRef.current?.abort()
+    abortControllerRef.current = null
+    // Invalidate the active request so streaming frames stop
+    activeRequestIdRef.current = null
+    setIsGenerating(false)
+    setIsLoading(false)
+  }
+
   const handleSend = async (content: string, metadata?: any) => {
+    // --- Abort any in-flight request before starting a new one ---
+    if (abortControllerRef.current) {
+      abortControllerRef.current.abort()
+      abortControllerRef.current = null
+    }
+    // Create a new unique request ID and AbortController for this submission
+    const requestId = `${Date.now()}_${Math.random().toString(36).slice(2)}`
+    activeRequestIdRef.current = requestId
+    const controller = new AbortController()
+    abortControllerRef.current = controller
     const userMessage: Message = {
       id: Date.now().toString(),
       role: "user",
@@ -561,6 +643,10 @@ export default function ChatPage() {
 
     setLoadingText(loadingMsg)
     setIsLoading(true)
+    setIsGenerating(true)
+    // Always jump to bottom when user submits a new message
+    setIsNearBottom(true)
+    setShowJumpToLatest(false)
     const sessionId = currentSessionId
     const assistantMessageId = `${Date.now()}_assistant_pending`
     const pendingAssistantMessage: Message = {
@@ -768,20 +854,20 @@ export default function ChatPage() {
     const matchedScheme = findMatchingSchemeLocal(cleanQuery, schemes);
 
     const categoryPhrases = [
-      "pension", "scholarship", "farmer", "health", "healthcare", "medical", "hospital", "ayushman", "insurance", "women", "msme", "housing", "loan"
+      "pension", "scholarship", "scholarships", "farmer", "farmers", "agriculture", "health", "healthcare",
+      "medical", "hospital", "ayushman", "insurance", "women", "msme", "housing", "loan",
+      "teacher", "teachers", "teaching", "student", "students", "education", "business", "entrepreneur"
     ];
     let isCategoryQuery = false;
     for (const phrase of categoryPhrases) {
-      if (userMessageLower.includes(phrase)) {
-         const remainder = userMessageLower.replace(phrase, "").replace(/schemes?|yojana|find|search|show|me|all|list/gi, "").trim();
-         if (remainder.length < 4) {
-             isCategoryQuery = true;
-             break;
-         }
+      const regex = new RegExp(`\\b${phrase}\\b`, 'i');
+      if (regex.test(userMessageLower)) {
+        isCategoryQuery = true;
+        break;
       }
     }
 
-    // We only intercept client-side if a scheme is matched AND it is NOT a personal check AND NOT a category query
+    // We only intercept client-side if a specific known scheme is matched AND it is NOT a personal check AND NOT a category query
     if (matchedScheme && !isPersonalCheck && !isCategoryQuery) {
       // Format benefits list
       let benefitsText = "Available as per scheme rules.";
@@ -843,30 +929,18 @@ ${eligibilityText}
 **Required Documents:** ${docsText}`;
       }
 
-      await streamAssistantMessage(sessionId, assistantMessageId, responseText.trim(), undefined)
+      await streamAssistantMessage(sessionId, assistantMessageId, responseText.trim(), undefined, requestId)
       setIsLoading(false)
-      return;
-    }
-
-    // If explicit query for scheme details but not found
-    const isExplicitRequest =
-      userMessageLower.includes("tell me about") ||
-      userMessageLower.includes("what is") ||
-      userMessageLower.includes("explain") ||
-      userMessageLower.includes("details on") ||
-      userMessageLower.includes("info about") ||
-      userMessageLower.includes("about") ||
-      (userMessageLower.includes("scheme") && !isPersonalCheck) ||
-      (userMessageLower.includes("yojana") && !isPersonalCheck);
-
-    if (isExplicitRequest && !matchedScheme && !isCategoryQuery) {
-      await streamAssistantMessage(sessionId, assistantMessageId, "Sorry, I couldn't identify the scheme. Try another name.")
-      setIsLoading(false)
+      setIsGenerating(false)
       return;
     }
 
     try {
-      const responseData = await apiService.sendMessage(content, metadata)
+      const responseData = await apiService.sendMessage(content, metadata, controller.signal)
+
+      // If this request was superseded by a newer one, discard the response
+      if (activeRequestIdRef.current !== requestId) return
+
       const responseText = responseData.response
 
       if (responseData.profile) {
@@ -898,13 +972,36 @@ ${eligibilityText}
         }
       }
 
-      await streamAssistantMessage(sessionId, assistantMessageId, responseText, responseData.metadata)
+      await streamAssistantMessage(sessionId, assistantMessageId, responseText, responseData.metadata, requestId)
     } catch (error) {
-      await streamAssistantMessage(sessionId, assistantMessageId, "Sorry, I am having trouble connecting to my servers. Please try again later.")
+      // AbortError means the user clicked Stop (or submitted a new question) — not a real error
+      if (error instanceof DOMException && error.name === 'AbortError') {
+        // The partial typing indicator message remains; mark it as not streaming
+        updateAssistantMessage(sessionId, assistantMessageId, {
+          isTyping: false,
+          isStreaming: false,
+        })
+        return
+      }
+      // Guard: don't overwrite a newer response with an error from an old request
+      if (activeRequestIdRef.current !== requestId) return
+      await streamAssistantMessage(sessionId, assistantMessageId, "Sorry, I am having trouble connecting to my servers. Please try again later.", undefined, requestId)
     } finally {
-      setIsLoading(false)
+      // Only clear loading state if this is still the active request
+      if (activeRequestIdRef.current === requestId) {
+        setIsLoading(false)
+        setIsGenerating(false)
+        abortControllerRef.current = null
+      }
     }
   }
+
+  // Abort any in-flight request on unmount
+  useEffect(() => {
+    return () => {
+      abortControllerRef.current?.abort()
+    }
+  }, [])
 
   const handleClearChat = () => {
     if (activeSessionId) {
@@ -1009,11 +1106,14 @@ ${eligibilityText}
         </header>
  
         {/* Messages Area */}
-        <div className="flex-1 overflow-y-auto px-4 py-6 scroll-smooth scrollbar-thin scrollbar-thumb-muted-foreground/30 scrollbar-track-transparent">
+        <div
+          ref={scrollAreaRef}
+          className="flex-1 overflow-y-auto px-3 sm:px-6 py-6 pb-12 scrollbar-thin scrollbar-thumb-muted-foreground/30 scrollbar-track-transparent"
+        >
           {activeMessages.length === 0 ? (
             <ChatWelcome onSuggestionClick={handleSend} />
           ) : (
-            <div className="mx-auto max-w-3xl">
+            <div className="mx-auto max-w-4xl xl:max-w-5xl">
               {activeMessages.map((message, index) => (
                 <ChatMessage
                   key={message.id}
@@ -1028,14 +1128,29 @@ ${eligibilityText}
                   metadata={message.metadata}
                 />
               ))}
-              <div ref={messagesEndRef} className="h-4" />
+              <div ref={messagesEndRef} className="h-10" />
             </div>
           )}
         </div>
  
         {/* Input Area */}
-        <ChatInput onSend={handleSend} isLoading={isLoading} />
+        <ChatInput onSend={handleSend} onStop={handleStop} isLoading={isLoading} isGenerating={isGenerating} />
       </div>
+
+      {/* Jump to Latest button */}
+      {showJumpToLatest && (
+        <div className="fixed bottom-28 right-6 z-50">
+          <Button
+            size="sm"
+            variant="secondary"
+            onClick={() => scrollToBottom("smooth")}
+            className="flex items-center gap-1.5 shadow-lg rounded-full px-3 py-2 text-xs font-medium border border-border"
+          >
+            <ChevronDown className="h-3.5 w-3.5" />
+            Jump to latest
+          </Button>
+        </div>
+      )}
 
       {/* Floating Hamburger for Mobile */}
       <div className="fixed bottom-28 left-4 z-40 lg:hidden">

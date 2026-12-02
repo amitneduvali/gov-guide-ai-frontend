@@ -193,7 +193,7 @@ export default function DashboardPage() {
                 </div>
                 <div>
                   <h1 className="text-3xl font-bold tracking-tight">
-                    Welcome, {profile?.name || "Citizen"}
+                    Welcome, {typeof profile?.name === 'string' && profile.name ? profile.name : "Citizen"}
                   </h1>
                   <p className="text-muted-foreground">Here is your central workspace for government benefits.</p>
                 </div>
@@ -206,7 +206,7 @@ export default function DashboardPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
             
             {/* Left Column: Main Content */}
-            <div className="lg:col-span-8 space-y-10">
+            <div className="lg:col-span-8 space-y-10 min-w-0">
               
               {/* Quick Actions */}
               <section>
@@ -271,7 +271,7 @@ export default function DashboardPage() {
                     </Button>
                   </Link>
                 </div>
-                <div className="grid sm:grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {loading ? (
                     Array.from({ length: 4 }).map((_, i) => <Skeleton key={i} className="h-40 w-full rounded-xl" />)
                   ) : recommendedSchemes.length > 0 ? (
@@ -298,7 +298,7 @@ export default function DashboardPage() {
                     <h2 className="text-xl font-bold">Trending Schemes</h2>
                   </div>
                 </div>
-                <div className="grid sm:grid-cols-3 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
                   {loading ? (
                     Array.from({ length: 3 }).map((_, i) => <Skeleton key={i} className="h-40 w-full rounded-xl" />)
                   ) : (
@@ -414,7 +414,7 @@ export default function DashboardPage() {
                   </div>
                 </div>
                 {savedSchemes.length > 0 ? (
-                  <div className="grid sm:grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {savedSchemes.map(scheme => (
                       <SchemeCard key={scheme.id} scheme={scheme} variant="compact" />
                     ))}
@@ -433,7 +433,7 @@ export default function DashboardPage() {
             </div>
 
             {/* Right Column: Sidebar */}
-            <div className="lg:col-span-4 space-y-8">
+            <div className="lg:col-span-4 space-y-8 min-w-0">
 
               {/* Profile Summary & Small Stats */}
               <Card className="overflow-hidden border-border/60 shadow-sm">
@@ -484,7 +484,7 @@ export default function DashboardPage() {
                     pinnedSchemes.map(scheme => (
                       <div key={scheme.id} className="flex justify-between items-center p-3 rounded-lg border border-border/40 bg-muted/10 hover:bg-muted/30 transition-colors cursor-pointer" onClick={() => router.push(`/scheme/${scheme.id}`)}>
                         <div className="min-w-0 flex-1">
-                          <p className="text-sm font-semibold line-clamp-1">{scheme.title}</p>
+                          <p className="text-sm font-semibold line-clamp-1">{scheme.scheme_name || scheme.title || scheme.name || 'Unknown Scheme'}</p>
                           <p className="text-xs text-muted-foreground line-clamp-1 mt-0.5">{scheme.description}</p>
                         </div>
                         <ExternalLink className="h-3 w-3 text-muted-foreground ml-3 shrink-0" />

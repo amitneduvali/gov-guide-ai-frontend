@@ -12,6 +12,11 @@
     ],
     "ministry": "Government of Andhra Pradesh",
     "department": "Higher Education Department",
+    "category": [
+        "Education",
+        "Scholarship",
+        "Student Welfare"
+    ],
     "scheme_type": [
         "Scholarship",
         "Education",

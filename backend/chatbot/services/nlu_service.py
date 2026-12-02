@@ -15,8 +15,8 @@ class NLUService:
         
         CRITICAL RULE: Extract only information explicitly stated by the user. NEVER infer, guess, or assume age, gender, occupation, income, education, state, caste, disability, or any other profile field. If a value is not explicitly mentioned in the User Query or Current Profile, you MUST return null for that field.
 
-        {
-          "intent": "recommendation" | "eligibility" | "scheme_search" | "general" | "clarification",
+                {
+                    "intent": "recommendation" | "eligibility" | "scheme_search" | "documents" | "application" | "benefits" | "compare" | "general" | "clarification",
           "confidence": <float between 0.0 and 1.0>,
           "entities": {
               "age": <int or null>,
@@ -33,9 +33,9 @@ class NLUService:
           "conversation_updates": {
               "priority": <string or null>
           },
-          "requires_vector_search": <bool>,
-          "requires_rule_engine": <bool>,
-          "requires_ranking": <bool>
+                    "requires_vector_search": <bool>,
+                    "requires_rule_engine": <bool>,
+                    "requires_ranking": <bool>
         }
         
         DO NOT include markdown block markers (```json) in your output. Just return raw JSON.

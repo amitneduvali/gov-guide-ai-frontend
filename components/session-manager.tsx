@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/dialog"
 import { Button } from "@/components/ui/button"
 import { AlertCircle } from "lucide-react"
+import { API_BASE_URL } from "@/services/api"
 
 // 30 minutes in milliseconds
 const IDLE_TIMEOUT_MS = 30 * 60 * 1000
@@ -28,7 +29,7 @@ export function SessionManager() {
     try {
       // Backend logout request for audit logging
       const email = localStorage.getItem("user") ? JSON.parse(localStorage.getItem("user")!).email : "unknown"
-      fetch("http://127.0.0.1:5000/api/auth/logout", {
+      fetch(`${API_BASE_URL}/auth/logout`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email })

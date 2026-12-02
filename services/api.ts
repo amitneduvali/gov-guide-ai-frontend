@@ -1,6 +1,6 @@
 import { getScopedItem, getCurrentUserId, scopedKey, STORAGE_KEYS, onUserLogout } from '@/lib/userStorage';
 
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:5000/api';
+export const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:5000/api';
 
 // Simple in-memory cache for API responses
 const apiCache: Record<string, { data: any; expiry: number }> = {};
@@ -41,7 +41,7 @@ export const apiService = {
    * @param message The user's input message
    * @returns The AI generated response
    */
-  async sendMessage(message: string, metadata?: any) {
+  async sendMessage(message: string, metadata?: any, signal?: AbortSignal) {
     try {
       let sessionId = 'anonymous_default';
       if (typeof window !== 'undefined') {
@@ -134,10 +134,15 @@ export const apiService = {
         payload.profile = userProfile;
       }
 
-      const response = await fetch(`${API_BASE_URL}/chat/`, {
+      const chatUrl = `${API_BASE_URL}/chat/`;
+      console.log('[API Service] Chat request URL:', chatUrl);
+      console.log('[API Service] Full request payload:', payload);
+
+      const response = await fetch(chatUrl, {
         method: "POST",
         headers,
         body: JSON.stringify(payload),
+        signal,
       });
 
       if (!response.ok) {
@@ -152,6 +157,10 @@ export const apiService = {
         throw new Error('Invalid response format from server');
       }
     } catch (error) {
+      // Don't log or rethrow AbortError as a real error — the caller handles it.
+      if (error instanceof DOMException && error.name === 'AbortError') {
+        throw error;
+      }
       console.error('Error sending message:', error);
       throw error; // Rethrow to let the UI handle the error state
     }
@@ -235,6 +244,38 @@ export const apiService = {
     }
   },
 
+  async deleteChatSession(sessionId: string) {
+    const token = this.getToken();
+    if (!token) {
+      console.warn('deleteChatSession skipped because user is not authenticated');
+      return false;
+    }
+
+    const deleteUrl = `${API_BASE_URL}/chat/history/${encodeURIComponent(sessionId)}`;
+    console.log('[API Service] Delete chat request URL:', deleteUrl);
+
+    try {
+      const response = await fetch(deleteUrl, {
+        method: 'DELETE',
+        mode: 'cors',
+        headers: {
+          'Authorization': `Bearer ${token}`
+        }
+      });
+
+      if (!response.ok) {
+        const text = await response.text();
+        console.error('deleteChatSession failed:', response.status, text);
+        return false;
+      }
+
+      return true;
+    } catch (error) {
+      console.error('Error deleting chat session:', error);
+      return false;
+    }
+  },
+
   async generateTitle(query: string) {
     try {
       const response = await fetch(`${API_BASE_URL}/chat/title`, {
@@ -279,6 +320,29 @@ export const apiService = {
     const result = await response.json();
     if (!response.ok) {
       throw new Error(result.error || 'Login failed');
+    }
+    return result;
+  },
+
+  /**
+   * Logs in or registers a user via Google Auth
+   */
+  async googleLogin(email: string, name: string, uid: string, idToken?: string) {
+    const payload: Record<string, any> = { email, name, uid };
+    if (idToken) {
+      payload.idToken = idToken;
+    }
+    const response = await fetch(`${API_BASE_URL}/auth/google`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(payload),
+    });
+
+    const result = await response.json();
+    if (!response.ok) {
+      throw new Error(result.error || 'Google authentication failed');
     }
     return result;
   },
@@ -448,10 +512,16 @@ export const apiService = {
     const cached = getCached(cacheKey);
     if (cached) return cached;
 
-    const response = await fetch(`${API_BASE_URL}/admin/config/features`);
-    const data = (await response.json()).data || {};
-    setCache(cacheKey, data);
-    return data;
+    try {
+      const response = await fetch(`${API_BASE_URL}/admin/config/features`);
+      if (!response.ok) return {};
+      const data = (await response.json()).data || {};
+      setCache(cacheKey, data);
+      return data;
+    } catch (error) {
+      console.warn("Failed to fetch features from backend:", error);
+      return {};
+    }
   },
 
   async updateFeatures(features: Record<string, boolean>) {

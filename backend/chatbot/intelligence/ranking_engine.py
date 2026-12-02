@@ -5,24 +5,30 @@ class RecommendationEngine:
     """
 
     def __init__(self, weights=None):
-        # Default weights for the scoring algorithm
+        # Default weights with explicit category precedence
         self.weights = weights or {
-            'occupation_match': 0.25,
-            'education_match': 0.15,
-            'income_priority': 0.20,
+            'category_match': 0.35,
+            'occupation_match': 0.15,
+            'education_match': 0.10,
+            'income_priority': 0.15,
             'conversation_priority': 0.15,
-            'semantic_similarity': 0.15,
-            'urgency_score': 0.10
+            'semantic_similarity': 0.10
         }
 
     def compute_score(self, scheme_features: dict) -> float:
         """
         Computes a final weighted score between 0.0 and 1.0 based on features.
+        If category_match is 0.0 (unrelated to requested category), applies strict penalty.
         """
         score = 0.0
         for feature, weight in self.weights.items():
             feature_value = scheme_features.get(feature, 0.0)
             score += feature_value * weight
+
+        # Strict Category Constraint: If user requested a category and this scheme does NOT match it,
+        # severely penalize so it cannot outrank matching schemes.
+        if scheme_features.get('category_match') == 0.0:
+            score *= 0.1
             
         return score
 

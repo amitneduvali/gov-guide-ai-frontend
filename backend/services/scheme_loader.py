@@ -41,6 +41,10 @@ def load_all_schemes():
                 ) as file:
 
                     scheme_data = json.load(file)
+                    if not scheme_data.get("id"):
+                        scheme_data["id"] = scheme_data.get("slug") or scheme_data.get("scheme_id")
+                    if not scheme_data.get("slug"):
+                        scheme_data["slug"] = scheme_data.get("id") or scheme_data.get("scheme_id")
                     schemes.append(scheme_data)
 
             except Exception as e:

@@ -1,5 +1,4 @@
 from database.db import get_db
-from bson import ObjectId
 
 class SchemeModel:
     FALLBACK_SCHEMES = [
@@ -86,6 +85,16 @@ class SchemeModel:
         if SchemeModel._cached_schemes is not None:
             return SchemeModel._cached_schemes
         
+        # Always prioritize comprehensive 72-scheme database from single source of truth
+        try:
+            from services.scheme_loader import load_all_schemes
+            schemes = load_all_schemes()
+            if schemes and len(schemes) >= 70:
+                SchemeModel._cached_schemes = schemes
+                return schemes
+        except Exception as loader_err:
+            print(f"Local scheme loader error: {loader_err}")
+
         schemes = None
         try:
             docs = SchemeModel.get_collection().stream()
@@ -96,23 +105,12 @@ class SchemeModel:
                 schemes_list.append(s)
             
             if not schemes_list:
-                print("No schemes found in Firestore, using local JSON loader fallback.")
-                try:
-                    from services.scheme_loader import load_all_schemes
-                    schemes = load_all_schemes()
-                except Exception as loader_err:
-                    print(f"Local loader error: {loader_err}")
-                    schemes = SchemeModel.FALLBACK_SCHEMES
+                schemes = SchemeModel.FALLBACK_SCHEMES
             else:
                 schemes = schemes_list
         except Exception as e:
-            print(f"Firestore error, using local JSON loader fallback: {e}")
-            try:
-                from services.scheme_loader import load_all_schemes
-                schemes = load_all_schemes()
-            except Exception as loader_err:
-                print(f"Local loader error: {loader_err}")
-                schemes = SchemeModel.FALLBACK_SCHEMES
+            print(f"Firestore error, using fallback schemes: {e}")
+            schemes = SchemeModel.FALLBACK_SCHEMES
         
         SchemeModel._cached_schemes = schemes
         return schemes

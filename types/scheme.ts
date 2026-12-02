@@ -15,6 +15,14 @@ export interface Scheme {
   name: string
   shortDescription: string
   overview: string
+  // Backwards-compatible / convenience fields used across the UI
+  scheme_name?: string
+  scheme_id?: string
+  aliases?: string[]
+  title?: string
+  description?: string
+  desc?: string
+  tags?: string[]
   eligibility: string[]
   benefits: string[]
   category: string
@@ -34,6 +42,8 @@ export interface Scheme {
   applicationMode: "Online" | "Offline" | "Hybrid"
   applyProcess: ApplyStep[]
   matchPercent?: number
+  whyBest?: string[]
+  shortReason?: string
   semantic_similarity?: number
   compatibility_score?: number
   compatibility_label?: string

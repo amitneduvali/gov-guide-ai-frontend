@@ -4,12 +4,10 @@ import os
 load_dotenv()
 import os
 
-print("=" * 40)
-print("Gemini Key Loaded:", bool(os.getenv("GEMINI_API_KEY")))
-print("Gemini Key Length:", len(os.getenv("GEMINI_API_KEY") or ""))
-print("=" * 40)
-# Temporary test
-print("XAI Key Loaded:", os.getenv("XAI_API_KEY") is not None)
+if os.getenv("DEBUG_AI_PIPELINE", "false").lower() == "true":
+    print("=" * 40)
+    print("GovGuide AI pipeline debug mode active")
+    print("=" * 40)
 
 
 from flask import Flask, jsonify
@@ -31,8 +29,15 @@ def create_app():
     app = Flask(__name__)
     app.config.from_object(Config)
 
-    # Enable CORS
-    CORS(app, resources={r"/api/*": {"origins": "*"}})
+    # Enable CORS with Authorization header support for API routes
+    CORS(app, resources={
+        r"/api/*": {
+            "origins": "*",
+            "allow_headers": ["Content-Type", "Authorization"],
+            "expose_headers": ["Content-Type", "Authorization"],
+            "methods": ["GET", "POST", "PUT", "DELETE", "OPTIONS"]
+        }
+    }, supports_credentials=True)
 
     # Initialize Database
     init_db(app)

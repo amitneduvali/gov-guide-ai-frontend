@@ -1,4 +1,6 @@
 {
+    "id": "one-stop-centre-sakhi-mission-shakti-mwcd-support-scheme",
+    "slug": "one-stop-centre-sakhi-mission-shakti-mwcd-support-scheme",
     "scheme_id": "one-stop-centre-sakhi-osc",
     "scheme_name": "One Stop Centre Scheme (Sakhi)",
     "alias": [
@@ -6,6 +8,11 @@
         "Sakhi One Stop Centre"
     ],
     "ministry": "Ministry of Women and Child Development (MWCD)",
+    "category": [
+        "Women",
+        "Women Welfare",
+        "Social Welfare"
+    ],
     "scheme_type": "Centrally Sponsored Scheme (Nirbhaya Fund supported)",
     "mission_framework": {
         "umbrella_program": "Mission Shakti",

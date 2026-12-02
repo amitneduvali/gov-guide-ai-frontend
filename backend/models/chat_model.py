@@ -1,5 +1,4 @@
 from database.db import get_db
-from bson import ObjectId
 from datetime import datetime
 
 class ChatModel:
@@ -69,3 +68,30 @@ class ChatModel:
                     h["timestamp"] = h["timestamp"].isoformat() if hasattr(h["timestamp"], "isoformat") else str(h["timestamp"])
                     history.append(h)
             return history
+
+    @staticmethod
+    def delete_session_history(user_id, session_id):
+        u_id = user_id or "anonymous"
+        try:
+            query = ChatModel.get_collection().where("user_id", "==", u_id).where("session_id", "==", session_id)
+            deleted_count = 0
+            for doc in query.stream():
+                data = doc.to_dict()
+                if data.get("user_id") == u_id and data.get("session_id") == session_id:
+                    ChatModel.get_collection().document(doc.id).delete()
+                    deleted_count += 1
+            return deleted_count
+        except Exception as e:
+            print(f"[Warning] Firestore delete_session_history failed: {e}. Deletion may be incomplete.")
+            try:
+                collection = ChatModel.get_collection()
+                deleted_count = 0
+                for doc in collection.stream():
+                    data = doc.to_dict()
+                    if data.get("user_id") == u_id and data.get("session_id") == session_id:
+                        collection.document(doc.id).delete()
+                        deleted_count += 1
+                return deleted_count
+            except Exception as nested:
+                print(f"[Warning] Mock delete_session_history failed: {nested}")
+                return 0

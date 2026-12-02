@@ -1,4 +1,5 @@
 import re
+from services.normalizer import Normalizer
 
 class ProfileSanitizer:
     PROFILE_FIELDS = {
@@ -35,9 +36,14 @@ class ProfileSanitizer:
         patterns = [
             rf"\b(age|aged)\s*(?:is\s*)?{re.escape(value_text)}\b",
             rf"\b(i am|i'm|i’m)\s*{re.escape(value_text)}\b",
-            rf"\b{re.escape(value_text)}\s*(years? old|yrs? old)\b"
+            rf"\b{re.escape(value_text)}\s*(years? old|yrs? old)\b",
+            rf"(?:^|[,;])\s*{re.escape(value_text)}\s*(?:[,;]|$)"
         ]
-        return any(re.search(pattern, query_text) for pattern in patterns)
+        if any(re.search(pattern, query_text) for pattern in patterns):
+            return True
+        if re.match(rf"^\s*{re.escape(value_text)}\s+(?:male|female|other|transgender|sc|st|obc|general|ews|student|farmer|btech|mtech|graduate)\b", query_text):
+            return True
+        return False
 
     @classmethod
     def _is_explicit_gender(cls, value, query):
@@ -68,13 +74,73 @@ class ProfileSanitizer:
         if value is None:
             return False
         query_text = query.lower()
-        value_text = str(value).strip()
-        if not re.search(r"\b(income|salary|earning|earn|annual income|family income|per annum|per month)\b", query_text):
+
+        val_int = None
+        try:
+            val_int = int(float(str(value).replace(',', '').strip()))
+        except (ValueError, TypeError):
+            parsed = Normalizer.parse_income(str(value))
+            if parsed and parsed.get("value"):
+                try:
+                    val_int = int(parsed["value"])
+                except Exception:
+                    pass
+
+        if val_int is None or val_int < 0 or val_int > 1000000000:
             return False
-        if re.search(re.escape(value_text), query_text):
+
+        # 1. Match via Normalizer.parse_income on the query
+        extracted = Normalizer.parse_income(query)
+        if extracted and extracted.get("value"):
+            try:
+                if int(extracted["value"]) == val_int:
+                    return True
+            except Exception:
+                pass
+
+        # 2. Match exact numeric representation (with or without commas, currency)
+        val_str = str(val_int)
+        if re.search(rf"\b{re.escape(val_str)}\b", query_text):
             return True
-        if re.search(rf"\b(?:rs|inr|₹)\s*{re.escape(value_text)}\b", query_text):
+        if re.search(rf"\b(?:rs\.?|inr|₹)\s*{re.escape(val_str)}\b", query_text):
             return True
+
+        # Check comma-stripped version (matches Indian 2,00,000 or Western 200,000)
+        clean_no_commas = query_text.replace(',', '')
+        if re.search(rf"\b{re.escape(val_str)}\b", clean_no_commas):
+            return True
+
+        # 3. Match natural language lakh representations (e.g. 2 lakh, 2 lakhs, 2 lac, 2.5 lakh)
+        if val_int >= 100000:
+            lakh_val = val_int / 100000
+            lakh_str = f"{lakh_val:.2f}".rstrip('0').rstrip('.')
+            if re.search(rf"\b{re.escape(lakh_str)}\s*(?:lakhs?|lac|lacs?|l)\b", query_text):
+                return True
+
+        # 4. Match natural language thousand representations (e.g. 20k, 20 thousand)
+        if val_int >= 1000:
+            k_val = val_int / 1000
+            k_str = f"{k_val:.2f}".rstrip('0').rstrip('.')
+            if re.search(rf"\b{re.escape(k_str)}\s*(?:k|thousands?)\b", query_text):
+                return True
+
+        # 5. Match monthly annualized expressions (e.g. 20k per month for 240000)
+        if val_int % 12 == 0:
+            m_val = val_int // 12
+            m_str = str(m_val)
+            if re.search(rf"\b{re.escape(m_str)}\s*(?:per\s*month|a\s*month|monthly|p\.m\.|pm)\b", query_text):
+                return True
+            if re.search(rf"\b{re.escape(m_str)}\s*(?:per\s*month|a\s*month|monthly|p\.m\.|pm)\b", clean_no_commas):
+                return True
+            if m_val >= 1000:
+                m_k_str = f"{m_val/1000:.2f}".rstrip('0').rstrip('.')
+                if re.search(rf"\b{re.escape(m_k_str)}\s*(?:k|thousands?)\s*(?:per\s*month|a\s*month|monthly|p\.m\.|pm)\b", query_text):
+                    return True
+            if m_val >= 100000:
+                m_l_str = f"{m_val/100000:.2f}".rstrip('0').rstrip('.')
+                if re.search(rf"\b{re.escape(m_l_str)}\s*(?:lakhs?|lac|lacs?|l)\s*(?:per\s*month|a\s*month|monthly|p\.m\.|pm)\b", query_text):
+                    return True
+
         return False
 
     @classmethod
@@ -89,7 +155,9 @@ class ProfileSanitizer:
         # allow phrases like "as a student" or "as a farmer"
         if re.search(rf"\b(as a|as an)\s+{re.escape(occupation)}\b", query_text):
             return True
-        # Allow occupation inference from support context for specific occupations.
+        if occupation == "unemployed":
+            if re.search(r"\b(unemployed|no job|looking for (?:a )?job|job seeker|need (?:a )?job|without (?:a )?job)\b", query_text):
+                return True
         if occupation == "farmer":
             if re.search(rf"\b(farming|farmer|agriculture|cultivator)\b.*\b(support|assistance|help|subsidy|loan|program|scheme)\b", query_text):
                 return True
@@ -140,22 +208,101 @@ class ProfileSanitizer:
         return False
 
     @classmethod
+    def _is_short_profile_response(cls, field, query, value):
+        if not query or value is None:
+            return False
+
+        query_text = query.strip()
+        if len(query_text) > 80 or "?" in query_text:
+            return False
+
+        if re.search(r"\b(what|when|where|why|how|who|which|can|do|does|am i|is it|are there|help|need|tell|show)\b", query_text.lower()):
+            return False
+
+        tokens = [tok.strip() for tok in re.split(r'[\s,;]+' , query_text) if tok.strip()]
+        if not tokens:
+            return False
+
+        value_text = str(value).strip().lower()
+        if value_text in [tok.lower() for tok in tokens]:
+            return True
+
+        # If the extracted value is a canonical normalized form, allow matching against token aliases.
+        for token in tokens:
+            token_lower = token.lower()
+            if field in ["education", "education_level"]:
+                normalized = Normalizer.normalize_education(token)
+            elif field == "category":
+                normalized = Normalizer.normalize_category(token)
+            elif field == "gender":
+                normalized = Normalizer.normalize_gender(token)
+            elif field == "occupation":
+                normalized = Normalizer.normalize_occupation(token)
+            elif field == "state":
+                normalized = Normalizer.normalize_state(token)
+            else:
+                normalized = None
+
+            if normalized and normalized.get("value", "").strip().lower() == value_text:
+                return True
+
+        return False
+
+    @classmethod
     def _is_explicit_field(cls, field, value, query):
         if field == "age":
-            return cls._is_explicit_age(value, query)
-        if field == "gender":
-            return cls._is_explicit_gender(value, query)
-        if field == "state":
-            return cls._is_explicit_state(value, query)
-        if field == "income":
-            return cls._is_explicit_income(value, query)
-        if field == "occupation":
-            return cls._is_explicit_occupation(value, query)
+            explicit = cls._is_explicit_age(value, query)
+        elif field == "gender":
+            explicit = cls._is_explicit_gender(value, query)
+        elif field == "state":
+            explicit = cls._is_explicit_state(value, query)
+        elif field == "income":
+            explicit = cls._is_explicit_income(value, query)
+        elif field == "occupation":
+            explicit = cls._is_explicit_occupation(value, query)
+        elif field in ["education", "education_level"]:
+            explicit = cls._is_explicit_education(value, query)
+        elif field == "category":
+            explicit = cls._is_explicit_category(value, query)
+        else:
+            explicit = False
+
+        if explicit:
+            return True
+
+        # Accept short explicit profile answers that contain only profile values
+        return cls._is_short_profile_response(field, query, value)
+
+    @classmethod
+    def _canonicalize_field(cls, field, value):
+        if value is None:
+            return value
+
         if field in ["education", "education_level"]:
-            return cls._is_explicit_education(value, query)
-        if field == "category":
-            return cls._is_explicit_category(value, query)
-        return False
+            normalized = Normalizer.normalize_education(str(value))
+        elif field == "category":
+            normalized = Normalizer.normalize_category(str(value))
+        elif field == "gender":
+            normalized = Normalizer.normalize_gender(str(value))
+        elif field == "occupation":
+            normalized = Normalizer.normalize_occupation(str(value))
+        elif field == "state":
+            normalized = Normalizer.normalize_state(str(value))
+        elif field == "income":
+            try:
+                return int(float(str(value).replace(',', '').strip()))
+            except (ValueError, TypeError):
+                parsed = Normalizer.parse_income(str(value))
+                if parsed and parsed.get("value"):
+                    try:
+                        return int(parsed["value"])
+                    except Exception:
+                        pass
+            return value
+        else:
+            return value
+
+        return normalized["value"] if normalized else value
 
     @classmethod
     def sanitize_extracted_entities(cls, entities, query, current_profile=None):
@@ -175,11 +322,11 @@ class ProfileSanitizer:
 
             explicit = cls._is_explicit_field(field, raw_value, query)
             if explicit:
-                # Preserve structured entity objects for chat controller merge
+                canonical_value = cls._canonicalize_field(field, raw_value)
                 if isinstance(entity, dict):
-                    sanitized[field] = {**entity, "value": raw_value}
+                    sanitized[field] = {**entity, "value": canonical_value}
                 else:
-                    sanitized[field] = raw_value
+                    sanitized[field] = canonical_value
             else:
                 # Ignore non-explicit profile fields entirely
                 continue

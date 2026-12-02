@@ -12,6 +12,11 @@
     ],
     "ministry": "Government of Andhra Pradesh",
     "department": "Dr. NTR Vaidya Seva Health Care Trust",
+    "category": [
+        "Healthcare",
+        "Health Insurance",
+        "Medical Assistance"
+    ],
     "scheme_type": [
         "Health Insurance",
         "Healthcare",

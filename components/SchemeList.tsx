@@ -91,7 +91,7 @@ export default function SchemeList() {
     let result = normalizedSchemes.filter((scheme) => {
       // 1. Search text filter
       const matchesSearch = 
-        scheme.name.toLowerCase().includes(debouncedSearch.toLowerCase()) ||
+        (scheme.scheme_name || scheme.name || '').toLowerCase().includes(debouncedSearch.toLowerCase()) ||
         scheme.shortDescription.toLowerCase().includes(debouncedSearch.toLowerCase()) ||
         scheme.ministry.toLowerCase().includes(debouncedSearch.toLowerCase());
       
@@ -115,7 +115,8 @@ export default function SchemeList() {
       let matchesState = true
       if (profileFilters.state !== "All India") {
         const sLower = profileFilters.state.toLowerCase()
-        const schemeStates = (scheme.states || []).map(s => s.toLowerCase())
+        const rawStates = Array.isArray(scheme.states) ? scheme.states : typeof scheme.states === 'string' ? [scheme.states] : []
+        const schemeStates = rawStates.map(s => s.toLowerCase())
         const isAllState = schemeStates.includes("all") || schemeStates.includes("all india") || schemeStates.includes("any") || schemeStates.length === 0
         if (!isAllState && !schemeStates.includes(sLower)) {
           matchesState = false
@@ -424,7 +425,7 @@ export default function SchemeList() {
           </div>
         ) : (
           <>
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2 2xl:grid-cols-3">
               <AnimatePresence>
                 {displayedSchemes.map((scheme, index) => (
                   <motion.div

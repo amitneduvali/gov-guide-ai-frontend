@@ -10,5 +10,6 @@ chat_bp = Blueprint('chat', __name__)
 chat_bp.route('/', methods=['POST'])(rate_limit(max_requests=10, window_seconds=60)(optional_token(ChatController.handle_chat)))
 
 chat_bp.route('/history', methods=['GET'])(token_required(ChatController.get_chat_history))
+chat_bp.delete('/history/<session_id>')(token_required(ChatController.delete_chat_history))
 
 chat_bp.route('/title', methods=['POST'])(optional_token(ChatController.generate_title))

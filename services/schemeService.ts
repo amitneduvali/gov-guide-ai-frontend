@@ -1,15 +1,61 @@
 import { Scheme, ApplyStep, FAQ } from "@/types/scheme"
 import rawSchemes from "@/data/schemes.json"
+import { API_BASE_URL } from "./api"
 
 export type { Scheme }
+
+export interface EligibilityEvaluationResult {
+  eligibleSchemes: Scheme[]
+  rejectedSchemes: Scheme[]
+  bestMatch?: any
+  alternatives?: any[]
+  profileGaps?: any[]
+  summary: {
+    schemesInDatabase: number
+    retrievedByAi: number
+    passedEligibility: number
+    rejected: number
+    finalRecommendations: number
+  }
+}
+
+export function ensureStringList(val: any, fallback: string[] = []): string[] {
+  if (!val) return fallback;
+  if (Array.isArray(val)) {
+    const arr = val.map((x) => (typeof x === "string" ? x.trim() : String(x).trim())).filter(Boolean);
+    return arr.length > 0 ? arr : fallback;
+  }
+  if (typeof val === "string") {
+    const trimmed = val.trim();
+    if (!trimmed) return fallback;
+    if (trimmed.includes(",")) {
+      return trimmed.split(",").map((s) => s.trim()).filter(Boolean);
+    }
+    return [trimmed];
+  }
+  return fallback;
+}
 
 /**
  * Normalizes rich and diverse JSON scheme data from different files 
  * into a single unified TypeScript `Scheme` interface.
  */
 export function normalizeScheme(raw: any): Scheme {
+  if (!raw) return {} as Scheme;
+  if (raw.scheme && typeof raw.scheme === "object") {
+    raw = {
+      ...raw.scheme,
+      match_percent: raw.match_percent ?? raw.scheme.match_percent,
+      why_best: raw.why_best ?? raw.scheme.why_best,
+      why_match: raw.why_match ?? raw.scheme.why_match,
+      short_reason: (raw.why_match && raw.why_match.length > 0) ? raw.why_match[0] : (raw.short_reason ?? raw.scheme.short_reason),
+      reasoning: raw.reasoning ?? raw.scheme.reasoning,
+      benefits: (raw.benefits && raw.benefits.length > 0) ? raw.benefits : raw.scheme.benefits
+    };
+  }
   const name = raw.scheme_name || raw.title || raw.name || "Unknown Scheme";
-  const slug = raw.slug || raw.id || name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+  const cleanNameSlug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+  const slug = raw.slug || raw.id || raw.scheme_id || cleanNameSlug;
 
   // Extract description and overview
   const shortDescription = raw.description || raw.overview || "";
@@ -72,10 +118,14 @@ export function normalizeScheme(raw: any): Scheme {
 
   // Normalize category
   let category = "General";
-  if (Array.isArray(raw.category)) {
+  if (Array.isArray(raw.category) && raw.category.length > 0) {
     category = raw.category[0] || "General";
-  } else if (typeof raw.category === 'string') {
+  } else if (typeof raw.category === 'string' && raw.category.trim()) {
     category = raw.category;
+  } else if (Array.isArray(raw.scheme_type) && raw.scheme_type.length > 0) {
+    category = raw.scheme_type[0] || "General";
+  } else if (typeof raw.scheme_type === 'string' && raw.scheme_type.trim()) {
+    category = raw.scheme_type;
   }
 
   // Normalize documents
@@ -138,8 +188,10 @@ export function normalizeScheme(raw: any): Scheme {
   }
 
   return {
-    id: raw.id || raw._id || slug,
+    id: raw.id || raw.scheme_id || raw._id || slug,
     slug,
+    scheme_id: raw.scheme_id,
+    aliases: ensureStringList(raw.aliases || raw.alias, []),
     name,
     shortDescription,
     overview,
@@ -147,11 +199,11 @@ export function normalizeScheme(raw: any): Scheme {
     benefits,
     category,
     ministry: raw.ministry || "Ministry of Welfare",
-    targetGroup: raw.target_beneficiaries || raw.targetGroup || ["All Citizens"],
+    targetGroup: ensureStringList(raw.target_beneficiaries || raw.targetGroup, ["All Citizens"]),
     maxIncome: raw.income_limit || raw.maxIncome,
     minAge: raw.eligibility?.age_limit?.minimum_age || raw.minAge,
     maxAge: raw.eligibility?.age_limit?.maximum_age || raw.maxAge,
-    states: raw.state || raw.states || ["All India"],
+    states: ensureStringList(raw.state || raw.states, ["All India"]),
     documents,
     faq,
     officialUrl: (() => {
@@ -171,6 +223,8 @@ export function normalizeScheme(raw: any): Scheme {
     applicationMode: raw.application_mode ? (Array.isArray(raw.application_mode) ? raw.application_mode[0] : raw.application_mode) : "Online",
     applyProcess,
     matchPercent: raw.match_percent,
+    whyBest: raw.why_best,
+    shortReason: raw.short_reason,
     reasoning: raw.reasoning
   };
 }
@@ -189,10 +243,17 @@ export const schemeService = {
 
   async getSchemeBySlug(slug: string): Promise<Scheme | undefined> {
     const schemes = rawSchemes.map(normalizeScheme);
-    const targetSlug = slug.toLowerCase().replace(/_/g, '-');
-    return schemes.find((scheme) =>
-      scheme.slug.toLowerCase().replace(/_/g, '-') === targetSlug
-    );
+    const targetSlug = slug.toLowerCase().replace(/_/g, '-').replace(/(^-|-$)/g, '');
+    return schemes.find((scheme) => {
+      const sSlug = (scheme.slug || "").toLowerCase().replace(/_/g, '-').replace(/(^-|-$)/g, '');
+      const sId = (scheme.id || "").toLowerCase().replace(/_/g, '-').replace(/(^-|-$)/g, '');
+      const sSchemeId = ((scheme as any).scheme_id || "").toLowerCase().replace(/_/g, '-').replace(/(^-|-$)/g, '');
+      const sNameSlug = (scheme.name || "").toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+      const aliasMatch = (scheme.aliases || []).some(
+        (a) => a.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') === targetSlug
+      );
+      return sSlug === targetSlug || sId === targetSlug || sSchemeId === targetSlug || sNameSlug === targetSlug || aliasMatch;
+    });
   },
 
   /**
@@ -210,9 +271,12 @@ export const schemeService = {
    * or matches backend rules exactly.
    */
   async checkEligibility(profileData: any): Promise<Scheme[]> {
-    // First, try fetching from Flask API. If Flask fails, do a robust client-side evaluation.
+    return (await this.checkEligibilityDetailed(profileData)).eligibleSchemes
+  },
+
+  async checkEligibilityDetailed(profileData: any): Promise<EligibilityEvaluationResult> {
     try {
-      const response = await fetch('http://127.0.0.1:5000/api/schemes/check-eligibility', {
+      const response = await fetch(`${API_BASE_URL}/schemes/check-eligibility`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -223,9 +287,14 @@ export const schemeService = {
           gender: profileData.gender,
           state: profileData.state,
           occupation: profileData.occupation,
-          income: profileData.income,
+          income: profileData.income || profileData.annualIncome || profileData.familyIncome || "",
           category: profileData.category,
-          education: profileData.education
+          education: profileData.education,
+          disability: profileData.disability,
+          minority: profileData.minority,
+          goal: profileData.goal || profileData.goalText || "",
+          requested_category: profileData.requested_category || profileData.goal || "",
+          goalText: profileData.goalText || ""
         })
       });
 
@@ -237,29 +306,57 @@ export const schemeService = {
       if (result.status === 'success' && result.data) {
         const localSchemes = rawSchemes.map(normalizeScheme);
         const backendSchemes = Array.isArray(result.data.schemes) ? result.data.schemes : [];
-        return backendSchemes.map((item: any, index: number) => {
+        const backendRejectedSchemes = Array.isArray(result.data.rejected_schemes) ? result.data.rejected_schemes : [];
+        const mergeWithLocal = (item: any, isRejected: boolean = false): Scheme => {
           const normalizedItem = normalizeScheme(item);
           const localMatch = localSchemes.find(
             (m) =>
               m.id === normalizedItem.id ||
+              m.slug === normalizedItem.slug ||
+              (m as any).scheme_id === normalizedItem.id ||
+              (m as any).scheme_id === (normalizedItem as any).scheme_id ||
               m.name.toLowerCase() === normalizedItem.name.toLowerCase()
           );
           const merged = {
             ...normalizedItem,
             ...(localMatch || {}),
-            matchPercent: item.match_percent ?? item.matchPercent ?? item.compatibility_score ?? 0,
+            matchPercent: item.match_percent ?? item.matchPercent ?? item.compatibility_score ?? normalizedItem.matchPercent ?? 0,
             semantic_similarity: item.semantic_similarity ?? item.semanticSimilarity ?? item.semantic_match ?? item.semanticMatch ?? undefined,
             explainability_sources: item.explainability_sources ?? item.explainabilitySources ?? [],
-            reasoning: item.reasoning ?? {},
-            confidence: item.confidence ?? item.compatibility_score ?? item.match_percent ?? item.matchPercent ?? undefined
+            reasoning: item.reasoning ?? (isRejected ? { rejection_reasons: item.rejection_reasons ?? [] } : normalizedItem.reasoning ?? {}),
+            confidence: item.confidence ?? item.compatibility_score ?? item.match_percent ?? normalizedItem.confidence ?? undefined
           };
           return {
+            ...normalizedItem,
             ...merged,
             overview: localMatch?.overview || normalizedItem.overview || item.description,
             applyProcess: localMatch?.applyProcess || normalizedItem.applyProcess || [],
             faq: localMatch?.faq || normalizedItem.faq || []
-          };
-        });
+          } as Scheme;
+        };
+
+        const deduplicateById = (arr: Scheme[]): Scheme[] => {
+          const seen = new Set<string>();
+          return arr.filter((item) => {
+            if (!item.id || seen.has(item.id)) return false;
+            seen.add(item.id);
+            return true;
+          });
+        };
+
+        const eligibleSchemes = deduplicateById(backendSchemes.map((item: any) => mergeWithLocal(item, false)));
+        const rejectedSchemes = deduplicateById(backendRejectedSchemes.map((item: any) => mergeWithLocal(item, true)));
+        const summary = {
+          schemesInDatabase: rawSchemes.length,
+          retrievedByAi: eligibleSchemes.length + rejectedSchemes.length,
+          passedEligibility: eligibleSchemes.length,
+          rejected: rejectedSchemes.length,
+          finalRecommendations: eligibleSchemes.length
+        };
+        const bestMatch = result.data.best_match ? mergeWithLocal(result.data.best_match, false) : null;
+        const alternatives = deduplicateById((result.data.alternatives || []).map((s: any) => mergeWithLocal(s, false)));
+        const profileGaps = result.data.profile_gaps || [];
+        return { eligibleSchemes, rejectedSchemes, bestMatch, alternatives, profileGaps, summary };
       }
     } catch (error: any) {
       if (error && error.message && error.message.includes("Server error")) {
@@ -274,7 +371,8 @@ export const schemeService = {
     const userGender = profileData.gender ? profileData.gender.toLowerCase() : null;
     const userState = profileData.state ? profileData.state.toLowerCase() : null;
     const userOccupation = profileData.occupation ? profileData.occupation.toLowerCase() : null;
-    const userIncome = parseInt(profileData.income) !== undefined && profileData.income !== "" ? parseInt(profileData.income) : null;
+    const rawIncome = profileData.income ?? profileData.annualIncome ?? profileData.familyIncome
+    const userIncome = parseInt(rawIncome) !== undefined && rawIncome !== "" ? parseInt(rawIncome) : null;
     const userCategory = profileData.category ? profileData.category.toUpperCase() : null;
     const userEducation = profileData.education ? profileData.education.toLowerCase() : null;
 
@@ -296,6 +394,7 @@ export const schemeService = {
 
     const allSchemesRaw = rawSchemes;
     const matchedSchemes: Scheme[] = [];
+    const rejectedSchemes: Scheme[] = [];
 
     for (const rawSchemeObj of allSchemesRaw) {
       const rawScheme = rawSchemeObj as any;
@@ -541,6 +640,17 @@ export const schemeService = {
 
     // Sort by compatibility score
     matchedSchemes.sort((a, b) => (b.matchPercent || 0) - (a.matchPercent || 0));
-    return matchedSchemes;
+    const eligibleSchemes = matchedSchemes;
+    return {
+      eligibleSchemes,
+      rejectedSchemes,
+      summary: {
+        schemesInDatabase: rawSchemes.length,
+        retrievedByAi: eligibleSchemes.length + rejectedSchemes.length,
+        passedEligibility: eligibleSchemes.length,
+        rejected: rejectedSchemes.length,
+        finalRecommendations: eligibleSchemes.length
+      }
+    };
   }
 }

@@ -1,5 +1,4 @@
 from database.db import get_db
-from bson import ObjectId
 
 class UserModel:
     @staticmethod
@@ -9,11 +8,13 @@ class UserModel:
     @staticmethod
     def create_user(user_data):
         try:
-            # We'll use the email as the document ID for easier lookups
+            # We can use the uid or email as the document ID
+            uid = user_data.get("uid") or user_data.get("firebase_uid")
             email = user_data.get("email")
-            if email:
-                UserModel.get_collection().document(email).set(user_data)
-                return type('obj', (object,), {'inserted_id': email})
+            doc_id = uid or email
+            if doc_id:
+                UserModel.get_collection().document(str(doc_id)).set(user_data)
+                return type('obj', (object,), {'inserted_id': str(doc_id)})
             else:
                 _, doc_ref = UserModel.get_collection().add(user_data)
                 return type('obj', (object,), {'inserted_id': doc_ref.id})
@@ -23,12 +24,55 @@ class UserModel:
             return MockResult()
 
     @staticmethod
-    def find_by_email(email):
+    def find_by_uid(uid, fast=False):
+        if not uid:
+            return None
+        try:
+            doc = UserModel.get_collection().document(str(uid)).get()
+            if doc.exists:
+                user = doc.to_dict()
+                user["_id"] = doc.id
+                return user
+            if fast:
+                return None
+            # Fallback query if saved under email with firebase_uid field
+            docs = UserModel.get_collection().where("firebase_uid", "==", str(uid)).limit(1).stream()
+            for d in docs:
+                user = d.to_dict()
+                user["_id"] = doc.id if hasattr(doc, "id") else d.id
+                return user
+            return None
+        except Exception:
+            return None
+
+    @staticmethod
+    def link_google_account(user_id, uid):
+        try:
+            UserModel.get_collection().document(str(user_id)).update({
+                "firebase_uid": str(uid)
+            })
+            return True
+        except Exception as e:
+            print(f"Error linking Google account: {e}")
+            return False
+
+    @staticmethod
+    def find_by_email(email, fast=False):
+        if not email:
+            return None
         try:
             doc = UserModel.get_collection().document(email).get()
             if doc.exists:
                 user = doc.to_dict()
                 user["_id"] = doc.id
+                return user
+            if fast:
+                return None
+            # Also query where email matches
+            docs = UserModel.get_collection().where("email", "==", email).limit(1).stream()
+            for d in docs:
+                user = d.to_dict()
+                user["_id"] = d.id
                 return user
             return None
         except Exception:
