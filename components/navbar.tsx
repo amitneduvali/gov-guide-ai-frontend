@@ -43,6 +43,7 @@ import { useTranslation } from "@/lib/i18n"
 import { GovGuideLogo } from "@/components/govguide-logo"
 import { getUserProfile } from "@/lib/utils"
 import WhatIfModal from "@/components/what-if-modal"
+import { apiService } from "@/services/api"
 
 const navItems = [
   { href: "/", labelKey: "nav.home", icon: Home },
@@ -75,6 +76,7 @@ export function Navbar() {
     }
 
     checkAuth()
+    apiService.warmupBackend()
     window.addEventListener("authUpdated", checkAuth)
     return () => {
       window.removeEventListener("authUpdated", checkAuth)

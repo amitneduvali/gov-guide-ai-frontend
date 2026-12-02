@@ -5,6 +5,8 @@ export const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1
 // Simple in-memory cache for API responses
 const apiCache: Record<string, { data: any; expiry: number }> = {};
 const CACHE_TTL_MS = 1000 * 60 * 5; // 5 minutes
+let lastWarmupAt = 0;
+const WARMUP_COOLDOWN_MS = 60_000; // 1 minute
 
 function getCached(key: string) {
   const cached = apiCache[key];
@@ -36,6 +38,23 @@ export interface ChatResponse {
 }
 
 export const apiService = {
+  /**
+   * Sends a lightweight background ping to wake a sleeping backend instance (e.g. Render free tier).
+   * Throttled so it runs at most once per minute and never throws.
+   */
+  warmupBackend() {
+    if (typeof window === 'undefined') return;
+    const now = Date.now();
+    if (now - lastWarmupAt < WARMUP_COOLDOWN_MS) return;
+    lastWarmupAt = now;
+    try {
+      const healthUrl = API_BASE_URL.replace(/\/api\/?$/, '/');
+      fetch(healthUrl, { method: 'GET', mode: 'no-cors' }).catch(() => {});
+    } catch {
+      // Ignore background warmup failures
+    }
+  },
+
   /**
    * Sends a message to the AI Chatbot backend
    * @param message The user's input message

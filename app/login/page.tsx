@@ -1,5 +1,5 @@
 "use client";
-import { useState, useRef, useEffect } from "react"
+import { useState, useRef } from "react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { Button } from "@/components/ui/button"
@@ -12,6 +12,7 @@ import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Bot, Mail, Lock, Eye, EyeOff, ArrowRight, Smartphone, AlertCircle } from "lucide-react"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { GovGuideLogo } from "@/components/govguide-logo"
+import { useAuthPrewarm } from "@/hooks/use-auth-prewarm"
 
 function mapAuthError(error: any): string {
   const code = error?.code || error?.message || "";
@@ -58,19 +59,12 @@ export default function LoginPage() {
   const [error, setError] = useState("")
   const [failedAttempts, setFailedAttempts] = useState(0)
   const isSigningInRef = useRef(false)
+  const isSlowWakeup = useAuthPrewarm(isGoogleLoading)
   const [formData, setFormData] = useState({
     email: "",
     password: "",
     rememberMe: false,
   })
-
-  useEffect(() => {
-    // Prefetch destination route to eliminate navigation delay after auth
-    router.prefetch("/chat")
-    // Pre-warm Firebase Auth in background so popup opens without chunk delay
-    import("@/frontend/firebase").catch(() => {})
-    import("firebase/auth").catch(() => {})
-  }, [router])
 
   const getDelay = (attempts: number) => {
     if (attempts === 0) return 0;
@@ -351,7 +345,11 @@ export default function LoginPage() {
                       fill="#EA4335"
                     />
                   </svg>
-                  {isGoogleLoading ? "Signing in with Google..." : "Continue with Google"}
+                  {isGoogleLoading
+                    ? isSlowWakeup
+                      ? "Waking server, almost there..."
+                      : "Signing in with Google..."
+                    : "Continue with Google"}
                 </Button>
               </div>
             </form>

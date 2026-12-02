@@ -208,11 +208,11 @@ class AuthController:
                 if user and uid:
                     UserModel.link_google_account(user["_id"], uid)
 
-            # Fallback to secondary stream query only if direct key lookups both missed
+            # Fallback to secondary stream query only if direct key lookups both missed (skip duplicate doc get)
             if not user and uid:
-                user = UserModel.find_by_uid(uid)
+                user = UserModel.find_by_uid(uid, skip_direct=True)
             if not user and email:
-                user = UserModel.find_by_email(email)
+                user = UserModel.find_by_email(email, skip_direct=True)
                 if user and uid:
                     UserModel.link_google_account(user["_id"], uid)
 

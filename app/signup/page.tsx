@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useRef, useEffect } from "react"
+import { useState, useRef } from "react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { Button } from "@/components/ui/button"
@@ -13,6 +13,7 @@ import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Bot, Mail, Lock, Eye, EyeOff, ArrowRight, User, Smartphone, AlertCircle } from "lucide-react"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { GovGuideLogo } from "@/components/govguide-logo"
+import { useAuthPrewarm } from "@/hooks/use-auth-prewarm"
 
 function mapAuthError(error: any): string {
   const code = error?.code || error?.message || "";
@@ -58,6 +59,7 @@ export default function SignupPage() {
   const [isGoogleLoading, setIsGoogleLoading] = useState(false)
   const [error, setError] = useState("")
   const isSigningInRef = useRef(false)
+  const isSlowWakeup = useAuthPrewarm(isGoogleLoading)
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -65,14 +67,6 @@ export default function SignupPage() {
     confirmPassword: "",
     agreeTerms: false,
   })
-
-  useEffect(() => {
-    // Prefetch destination route to eliminate navigation delay after auth
-    router.prefetch("/chat")
-    // Pre-warm Firebase Auth in background so popup opens without chunk delay
-    import("@/frontend/firebase").catch(() => {})
-    import("firebase/auth").catch(() => {})
-  }, [router])
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -394,7 +388,11 @@ export default function SignupPage() {
                       fill="#EA4335"
                     />
                   </svg>
-                  {isGoogleLoading ? "Signing in with Google..." : "Continue with Google"}
+                  {isGoogleLoading
+                    ? isSlowWakeup
+                      ? "Waking server, almost there..."
+                      : "Signing in with Google..."
+                    : "Continue with Google"}
                 </Button>
               </div>
             </form>

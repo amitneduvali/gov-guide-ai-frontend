@@ -24,22 +24,23 @@ class UserModel:
             return MockResult()
 
     @staticmethod
-    def find_by_uid(uid, fast=False):
+    def find_by_uid(uid, fast=False, skip_direct=False):
         if not uid:
             return None
         try:
-            doc = UserModel.get_collection().document(str(uid)).get()
-            if doc.exists:
-                user = doc.to_dict()
-                user["_id"] = doc.id
-                return user
+            if not skip_direct:
+                doc = UserModel.get_collection().document(str(uid)).get()
+                if doc.exists:
+                    user = doc.to_dict()
+                    user["_id"] = doc.id
+                    return user
             if fast:
                 return None
             # Fallback query if saved under email with firebase_uid field
             docs = UserModel.get_collection().where("firebase_uid", "==", str(uid)).limit(1).stream()
             for d in docs:
                 user = d.to_dict()
-                user["_id"] = doc.id if hasattr(doc, "id") else d.id
+                user["_id"] = d.id
                 return user
             return None
         except Exception:
@@ -57,15 +58,16 @@ class UserModel:
             return False
 
     @staticmethod
-    def find_by_email(email, fast=False):
+    def find_by_email(email, fast=False, skip_direct=False):
         if not email:
             return None
         try:
-            doc = UserModel.get_collection().document(email).get()
-            if doc.exists:
-                user = doc.to_dict()
-                user["_id"] = doc.id
-                return user
+            if not skip_direct:
+                doc = UserModel.get_collection().document(email).get()
+                if doc.exists:
+                    user = doc.to_dict()
+                    user["_id"] = doc.id
+                    return user
             if fast:
                 return None
             # Also query where email matches
