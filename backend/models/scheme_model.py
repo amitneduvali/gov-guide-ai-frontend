@@ -79,6 +79,17 @@ class SchemeModel:
         return get_db().collection("schemes")
 
     _cached_schemes = None
+    _schemes_by_id = None
+
+    @staticmethod
+    def _build_index(schemes):
+        index = {}
+        for s in schemes or []:
+            for key_name in ("id", "slug", "scheme_id"):
+                val = s.get(key_name)
+                if val:
+                    index[str(val)] = s
+        return index
 
     @staticmethod
     def get_all_schemes():
@@ -91,6 +102,7 @@ class SchemeModel:
             schemes = load_all_schemes()
             if schemes and len(schemes) >= 70:
                 SchemeModel._cached_schemes = schemes
+                SchemeModel._schemes_by_id = SchemeModel._build_index(schemes)
                 return schemes
         except Exception as loader_err:
             print(f"Local scheme loader error: {loader_err}")
@@ -113,34 +125,31 @@ class SchemeModel:
             schemes = SchemeModel.FALLBACK_SCHEMES
         
         SchemeModel._cached_schemes = schemes
+        SchemeModel._schemes_by_id = SchemeModel._build_index(schemes)
         return schemes
 
     @staticmethod
     def get_scheme_by_id(scheme_id):
+        # Fast O(1) in-memory lookup before falling back to Firestore
+        try:
+            if SchemeModel._schemes_by_id is None:
+                SchemeModel.get_all_schemes()
+            if SchemeModel._schemes_by_id and scheme_id in SchemeModel._schemes_by_id:
+                scheme = SchemeModel._schemes_by_id[scheme_id].copy()
+                scheme["_id"] = scheme.get("id") or scheme.get("slug") or scheme_id
+                return scheme
+        except Exception:
+            pass
+
         try:
             doc = SchemeModel.get_collection().document(scheme_id).get()
             if doc.exists:
                 scheme = doc.to_dict()
                 scheme["_id"] = doc.id
                 return scheme
-            # Fallback to local files if document not found in Firestore
-            try:
-                for s in SchemeModel.get_all_schemes():
-                    if s.get("id") == scheme_id or s.get("slug") == scheme_id:
-                        s["_id"] = s.get("id")
-                        return s
-            except:
-                pass
-            return None
-        except:
-            try:
-                for s in SchemeModel.get_all_schemes():
-                    if s.get("id") == scheme_id or s.get("slug") == scheme_id:
-                        s["_id"] = s.get("id")
-                        return s
-            except:
-                pass
-            return None
+        except Exception:
+            pass
+        return None
 
     @staticmethod
     def search_schemes(query):

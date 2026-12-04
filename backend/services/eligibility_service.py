@@ -263,12 +263,23 @@ class EligibilityService:
             raw_category_values = scheme.get("category")
             scheme_categories = EligibilityService._normalized_scheme_value(raw_category_values if raw_category_values is not None else [])
             scheme_occs = EligibilityService._normalized_scheme_value(scheme.get("occupation_categories", []))
-            if not scheme_categories and not scheme_occs:
-                scheme_categories = ["all"]
+            open_occ_tokens = {"all", "any", "general public", "all citizens", "citizens"}
+            occupation_domain_tokens = {
+                "farmer", "farmers", "agriculture", "student", "students", "scholarship",
+                "business", "msme", "startup", "entrepreneur", "entrepreneurs", "unemployed"
+            }
             if scheme_occs:
-                is_all_occ = "all" in scheme_occs or "any" in scheme_occs
+                is_all_occ = any(tok in scheme_occs for tok in open_occ_tokens)
+            elif scheme_categories:
+                # Only treat category as an occupation constraint when it names an occupation group,
+                # not for open welfare domains like Healthcare, Housing, or Social Welfare.
+                is_all_occ = (
+                    "all" in scheme_categories
+                    or "any" in scheme_categories
+                    or not any(cat in occupation_domain_tokens for cat in scheme_categories)
+                )
             else:
-                is_all_occ = "all" in scheme_categories or "any" in scheme_categories
+                is_all_occ = True
             user_occ = normalized_user.get("occupation")
             if not is_all_occ:
                 if not user_occ:

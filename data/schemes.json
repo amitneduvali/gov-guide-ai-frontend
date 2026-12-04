@@ -84,7 +84,7 @@
     "education_levels": [
       "Not Applicable"
     ],
-    "income_limit": 30000,
+    "income_limit": 360000,
     "age_min": null,
     "age_max": null,
     "minimum_marks_required": null,
@@ -253,7 +253,8 @@
     "application_url": "https://www.adipscheme.in",
     "portal_name": "ADIP Portal / CSC",
     "priority_score": 8,
-    "title": "Assistance to Disabled Persons for Purchase/Fitting of Aids and Appliances (ADIP Scheme)"
+    "title": "Assistance to Disabled Persons for Purchase/Fitting of Aids and Appliances (ADIP Scheme)",
+    "disability_required": true
   },
   {
     "id": "pragati-scholarship-scheme-for-girl-students-technical-diploma",
@@ -271,7 +272,7 @@
     ],
     "scheme_under": "All India Council for Technical Education (AICTE)",
     "description": "The Pragati Scholarship Scheme is a Central Sector Scholarship implemented by AICTE under the Ministry of Education to provide financial assistance to meritorious girl students pursuing AICTE-approved technical diploma courses.",
-    "overview": "The scheme aims to empower girl students by supporting their technical education through an annual scholarship of \u20b950,000. The scholarship can be used for payment of tuition fees, purchase of books, computers, software, equipment, stationery and other educational expenses. A maximum of two girl children per family are eligible.",
+    "overview": "The scheme aims to empower girl students by supporting their technical education through an annual scholarship of ₹50,000. The scholarship can be used for payment of tuition fees, purchase of books, computers, software, equipment, stationery and other educational expenses. A maximum of two girl children per family are eligible.",
     "ministry": "Ministry of Education",
     "department": "All India Council for Technical Education (AICTE)",
     "scheme_type": "Central Sector Scheme",
@@ -338,7 +339,7 @@
       {
         "title": "Annual Scholarship",
         "amount": 50000,
-        "description": "Financial assistance of \u20b950,000 per annum."
+        "description": "Financial assistance of ₹50,000 per annum."
       },
       {
         "title": "Duration",
@@ -356,7 +357,7 @@
     "eligibility": [
       "Applicant must be a girl student.",
       "Applicant must be admitted in the first year of an AICTE-approved diploma course or second year through lateral entry.",
-      "Annual family income from all sources should not exceed \u20b98,00,000.",
+      "Annual family income from all sources should not exceed ₹8,00,000.",
       "Maximum two girl children per family are eligible.",
       "Students from all States are eligible subject to scheme guidelines. Students from the 13 North Eastern States and Union Territories mentioned in the guidelines receive scholarships without slot restrictions."
     ],
@@ -429,7 +430,7 @@
     "faq": [
       {
         "question": "How much scholarship is provided under Pragati?",
-        "answer": "\u20b950,000 per annum."
+        "answer": "₹50,000 per annum."
       },
       {
         "question": "Who can apply?",
@@ -437,7 +438,7 @@
       },
       {
         "question": "What is the maximum family income allowed?",
-        "answer": "\u20b98,00,000 per annum."
+        "answer": "₹8,00,000 per annum."
       },
       {
         "question": "Can I receive another scholarship simultaneously?",
@@ -534,7 +535,7 @@
       {
         "title": "Annual Scholarship Assistance",
         "amount": 50000,
-        "description": "\u20b950,000 per annum as a lump sum amount for tuition fees, books, stationery, computer, software, and educational expenses."
+        "description": "₹50,000 per annum as a lump sum amount for tuition fees, books, stationery, computer, software, and educational expenses."
       },
       {
         "title": "Degree Student Support",
@@ -551,7 +552,7 @@
       "Applicant must be an orphan, OR",
       "Applicant must be a ward whose either or both parents died due to COVID-19, OR",
       "Applicant must be a ward of Armed Forces or Central Paramilitary Forces martyred in action.",
-      "Annual family income should not exceed \u20b98,00,000.",
+      "Annual family income should not exceed ₹8,00,000.",
       "Applicant must be studying in an AICTE-approved institution and course.",
       "Applicant must be pursuing a Degree or Diploma course in regular mode.",
       "Applicant may be studying in 1st, 2nd, 3rd, or 4th year.",
@@ -626,7 +627,7 @@
       },
       {
         "question": "What is the scholarship amount?",
-        "answer": "Eligible students receive \u20b950,000 per year."
+        "answer": "Eligible students receive ₹50,000 per year."
       },
       {
         "question": "Can students receiving another scholarship apply?",
@@ -646,7 +647,7 @@
   {
     "id": "aicte-saksham-scholarship-degree",
     "slug": "aicte-saksham-scholarship-degree",
-    "scheme_name": "AICTE \u2013 Saksham Scholarship Scheme for Specially-Abled Students (Degree)",
+    "scheme_name": "AICTE – Saksham Scholarship Scheme for Specially-Abled Students (Degree)",
     "abbreviation": "SAKSHAM",
     "aliases": [
       "Saksham Scholarship",
@@ -659,7 +660,7 @@
     ],
     "scheme_under": "All India Council for Technical Education (AICTE)",
     "description": "A scholarship scheme by AICTE under the Ministry of Education to encourage and financially support specially-abled students pursuing degree-level technical education in AICTE-approved institutions.",
-    "overview": "The AICTE Saksham Scholarship Scheme provides financial assistance of \u20b950,000 per annum to specially-abled students pursuing degree-level technical education. The scholarship helps cover tuition fees, computers, books, stationery, software and other educational expenses through Direct Benefit Transfer (DBT).",
+    "overview": "The AICTE Saksham Scholarship Scheme provides financial assistance of ₹50,000 per annum to specially-abled students pursuing degree-level technical education. The scholarship helps cover tuition fees, computers, books, stationery, software and other educational expenses through Direct Benefit Transfer (DBT).",
     "ministry": "Ministry of Education",
     "department": "All India Council for Technical Education (AICTE)",
     "scheme_type": "Central Government",
@@ -722,7 +723,7 @@
       {
         "title": "Annual Scholarship",
         "amount": 50000,
-        "description": "\u20b950,000 per annum for every year of study."
+        "description": "₹50,000 per annum for every year of study."
       },
       {
         "title": "Maximum Duration",
@@ -745,7 +746,7 @@
       "Applicant must be admitted to the first year of a degree course or second year through lateral entry.",
       "Institution must be AICTE-approved.",
       "Applicant must have a disability of at least 40%.",
-      "Annual family income from all sources should not exceed \u20b98,00,000.",
+      "Annual family income from all sources should not exceed ₹8,00,000.",
       "A valid income certificate issued by the competent authority must be submitted."
     ],
     "renewal_conditions": [
@@ -824,7 +825,7 @@
       },
       {
         "question": "How much scholarship is provided?",
-        "answer": "\u20b950,000 per annum."
+        "answer": "₹50,000 per annum."
       },
       {
         "question": "What is the maximum duration of scholarship?",
@@ -832,7 +833,7 @@
       },
       {
         "question": "Is there an income limit?",
-        "answer": "Yes. Annual family income should not exceed \u20b98 lakh."
+        "answer": "Yes. Annual family income should not exceed ₹8 lakh."
       },
       {
         "question": "Can students receiving another scholarship apply?",
@@ -843,12 +844,12 @@
     "application_url": "https://scholarships.gov.in",
     "portal_name": "National Scholarship Portal (NSP)",
     "priority_score": 8,
-    "title": "AICTE \u2013 Saksham Scholarship Scheme for Specially-Abled Students (Degree)"
+    "title": "AICTE – Saksham Scholarship Scheme for Specially-Abled Students (Degree)"
   },
   {
     "id": "aicte-saksham-scholarship-diploma",
     "slug": "aicte-saksham-scholarship-diploma",
-    "scheme_name": "AICTE \u2013 Saksham Scholarship Scheme for Specially-Abled Students (Diploma)",
+    "scheme_name": "AICTE – Saksham Scholarship Scheme for Specially-Abled Students (Diploma)",
     "abbreviation": "SAKSHAM",
     "aliases": [
       "Saksham Scholarship",
@@ -861,7 +862,7 @@
     ],
     "scheme_under": "All India Council for Technical Education (AICTE)",
     "description": "A scholarship scheme by AICTE under the Ministry of Education to support specially-abled students pursuing diploma-level technical education in AICTE-approved institutions.",
-    "overview": "The Saksham Scholarship Scheme provides financial assistance of \u20b950,000 per annum to specially-abled students pursuing diploma education in AICTE-approved institutions. The scholarship supports tuition fees, purchase of books, computers, stationery, software and other educational expenses through Direct Benefit Transfer (DBT).",
+    "overview": "The Saksham Scholarship Scheme provides financial assistance of ₹50,000 per annum to specially-abled students pursuing diploma education in AICTE-approved institutions. The scholarship supports tuition fees, purchase of books, computers, stationery, software and other educational expenses through Direct Benefit Transfer (DBT).",
     "ministry": "Ministry of Education",
     "department": "All India Council for Technical Education (AICTE)",
     "scheme_type": "Central Government",
@@ -922,7 +923,7 @@
       {
         "title": "Annual Scholarship",
         "amount": 50000,
-        "description": "\u20b950,000 per annum for every year of study."
+        "description": "₹50,000 per annum for every year of study."
       },
       {
         "title": "Maximum Duration",
@@ -945,7 +946,7 @@
       "Applicant must be admitted to the first year of a diploma course or second year through lateral entry.",
       "Institution must be AICTE-approved.",
       "Applicant must have a disability of at least 40%.",
-      "Annual family income from all sources should not exceed \u20b98,00,000.",
+      "Annual family income from all sources should not exceed ₹8,00,000.",
       "Valid income certificate issued by the competent authority must be submitted."
     ],
     "renewal_conditions": [
@@ -1024,11 +1025,11 @@
       },
       {
         "question": "How much scholarship is provided?",
-        "answer": "\u20b950,000 per annum."
+        "answer": "₹50,000 per annum."
       },
       {
         "question": "Is there an income limit?",
-        "answer": "Yes. Annual family income must not exceed \u20b98 lakh."
+        "answer": "Yes. Annual family income must not exceed ₹8 lakh."
       },
       {
         "question": "Can students receiving another scholarship apply?",
@@ -1043,7 +1044,7 @@
     "application_url": "https://scholarships.gov.in",
     "portal_name": "National Scholarship Portal (NSP)",
     "priority_score": 8,
-    "title": "AICTE \u2013 Saksham Scholarship Scheme for Specially-Abled Students (Diploma)"
+    "title": "AICTE – Saksham Scholarship Scheme for Specially-Abled Students (Diploma)"
   },
   {
     "id": "atal-pension-yojana",
@@ -1059,7 +1060,7 @@
       "Unorganized Sector Pension"
     ],
     "description": "A Government of India pension scheme providing guaranteed monthly pension to eligible subscribers after the age of 60.",
-    "overview": "Atal Pension Yojana is a retirement savings scheme for bank account holders aged 18\u201340 years who are not income tax payers. Subscribers contribute periodically until age 60 and receive a guaranteed monthly pension.",
+    "overview": "Atal Pension Yojana is a retirement savings scheme for bank account holders aged 18–40 years who are not income tax payers. Subscribers contribute periodically until age 60 and receive a guaranteed monthly pension.",
     "ministry": "Ministry of Finance",
     "department": "Department of Financial Services",
     "scheme_type": "Central Government",
@@ -1114,7 +1115,7 @@
     "benefits": [
       {
         "title": "Guaranteed Pension",
-        "description": "Guaranteed monthly pension of \u20b91,000, \u20b92,000, \u20b93,000, \u20b94,000 or \u20b95,000 after age 60."
+        "description": "Guaranteed monthly pension of ₹1,000, ₹2,000, ₹3,000, ₹4,000 or ₹5,000 after age 60."
       },
       {
         "title": "Spouse Pension",
@@ -1131,7 +1132,7 @@
     ],
     "eligibility": [
       "Indian savings bank/post office account holder.",
-      "Age 18\u201340 years.",
+      "Age 18–40 years.",
       "Must contribute until age 60.",
       "Must not be an income tax payer (for enrolments from 1 Oct 2022 onwards)."
     ],
@@ -1212,7 +1213,7 @@
       },
       {
         "question": "Can I join after 40 years?",
-        "answer": "No. Entry age is restricted to 18\u201340 years."
+        "answer": "No. Entry age is restricted to 18–40 years."
       }
     ],
     "official_url": "https://www.npscra.nsdl.co.in/",
@@ -1246,7 +1247,7 @@
     "launch_date": "2018-09-23",
     "last_updated": "2026-05-31",
     "description": "National health assurance scheme providing cashless hospitalization coverage to eligible families across India.",
-    "overview": "Ayushman Bharat - Pradhan Mantri Jan Arogya Yojana (PM-JAY) provides cashless health insurance coverage of up to \u20b95 lakh per family per year for secondary and tertiary hospitalization through empanelled hospitals across India.",
+    "overview": "Ayushman Bharat - Pradhan Mantri Jan Arogya Yojana (PM-JAY) provides cashless health insurance coverage of up to ₹5 lakh per family per year for secondary and tertiary hospitalization through empanelled hospitals across India.",
     "category": [
       "Healthcare",
       "Insurance",
@@ -1317,7 +1318,7 @@
       {
         "title": "Annual Health Coverage",
         "amount": 500000,
-        "description": "Cashless hospitalization coverage of up to \u20b95,00,000 per family per year."
+        "description": "Cashless hospitalization coverage of up to ₹5,00,000 per family per year."
       },
       {
         "title": "Comprehensive Medical Treatment",
@@ -1442,7 +1443,7 @@
     "faq": [
       {
         "question": "How much health coverage is provided under PM-JAY?",
-        "answer": "Eligible families receive cashless hospitalization coverage of up to \u20b95 lakh per family per year."
+        "answer": "Eligible families receive cashless hospitalization coverage of up to ₹5 lakh per family per year."
       },
       {
         "question": "Are pre-existing diseases covered?",
@@ -1558,7 +1559,7 @@
       "Applicant must belong to a notified minority community.",
       "Student must study in Class 9 to 12.",
       "Minimum 50% marks in previous examination.",
-      "Annual family income should not exceed \u20b92,00,000.",
+      "Annual family income should not exceed ₹2,00,000.",
       "Student should not be receiving another central scholarship."
     ],
     "exclusions": [
@@ -1628,7 +1629,7 @@
       },
       {
         "question": "What is the income limit?",
-        "answer": "Annual family income must not exceed \u20b92,00,000."
+        "answer": "Annual family income must not exceed ₹2,00,000."
       }
     ],
     "official_url": "https://scholarships.gov.in/",
@@ -1817,28 +1818,28 @@
       {
         "title": "Graduation Scholarship",
         "amount": 12000,
-        "description": "\u20b912,000 per annum for the first three years of graduation courses."
+        "description": "₹12,000 per annum for the first three years of graduation courses."
       },
       {
         "title": "Post Graduation Scholarship",
         "amount": 20000,
-        "description": "\u20b920,000 per annum for postgraduate studies."
+        "description": "₹20,000 per annum for postgraduate studies."
       },
       {
         "title": "Integrated Professional Courses",
         "amount": 20000,
-        "description": "\u20b920,000 per annum during the 4th and 5th year of integrated professional courses."
+        "description": "₹20,000 per annum during the 4th and 5th year of integrated professional courses."
       },
       {
         "title": "Technical Courses",
-        "description": "Students pursuing technical courses receive \u20b912,000 annually for first three years and \u20b920,000 in the fourth year."
+        "description": "Students pursuing technical courses receive ₹12,000 annually for first three years and ₹20,000 in the fourth year."
       }
     ],
     "eligibility": [
       "Applicant must be above the 80th percentile in Class 12 Board Examination.",
       "Applicant must be pursuing a regular degree course.",
       "Applicant must be studying in a recognized college or institution.",
-      "Annual family income should not exceed \u20b94,50,000.",
+      "Annual family income should not exceed ₹4,50,000.",
       "Applicant must possess an Aadhaar-seeded bank account.",
       "For renewal, student must secure at least 50% marks annually.",
       "For renewal, student must maintain minimum 75% attendance."
@@ -1895,7 +1896,7 @@
     "faq": [
       {
         "question": "What is the income limit?",
-        "answer": "Annual family income should not exceed \u20b94,50,000."
+        "answer": "Annual family income should not exceed ₹4,50,000."
       },
       {
         "question": "Can diploma students apply?",
@@ -1922,7 +1923,7 @@
     "ministry": "Ministry of Micro, Small and Medium Enterprises (MSME), Government of India",
     "implementing_agency": "Credit Guarantee Fund Trust for Micro and Small Enterprises (CGTMSE)",
     "launch_year": 2000,
-    "updated_ceiling": "Up to \u20b910 Crore per eligible borrower",
+    "updated_ceiling": "Up to ₹10 Crore per eligible borrower",
     "category": [
       "Micro Enterprises",
       "Small Enterprises",
@@ -1947,7 +1948,7 @@
       ],
       "requirements": [
         "Valid Udyam Registration Number (URN)",
-        "PAN card (mandatory above \u20b95 lakh loans)",
+        "PAN card (mandatory above ₹5 lakh loans)",
         "GST registration (if applicable)",
         "Business plan or Detailed Project Report (DPR)",
         "Financial statements for existing businesses"
@@ -1965,7 +1966,7 @@
         }
       },
       "key_benefits": [
-        "Collateral-free credit up to \u20b910 crore",
+        "Collateral-free credit up to ₹10 crore",
         "No third-party guarantee required",
         "Supports working capital and term loans",
         "Encourages bank lending to MSMEs",
@@ -1998,7 +1999,7 @@
       "Credit guarantee support to banks",
       "Supports MSME growth and expansion",
       "Encourages startup and small business financing",
-      "Risk coverage up to \u20b910 crore"
+      "Risk coverage up to ₹10 crore"
     ],
     "limitations": [
       "Agriculture activities not covered",
@@ -2469,7 +2470,7 @@
     ],
     "scheme_under": "Ministry of Rural Development (MoRD), Government of India",
     "description": "A rural skill development and placement-linked training scheme that aims to improve the employability of poor rural youth by providing industry-relevant skill training, placement assistance, and long-term career support.",
-    "overview": "Deen Dayal Upadhyaya Grameen Kaushalya Yojana (DDU-GKY) is a flagship skill development program of the Ministry of Rural Development that targets rural poor youth aged 15\u201335 years. The scheme provides free skill training across multiple sectors, placement assistance, post-placement support, and career progression services to ensure sustainable employment with regular wages at or above minimum wage levels.",
+    "overview": "Deen Dayal Upadhyaya Grameen Kaushalya Yojana (DDU-GKY) is a flagship skill development program of the Ministry of Rural Development that targets rural poor youth aged 15–35 years. The scheme provides free skill training across multiple sectors, placement assistance, post-placement support, and career progression services to ensure sustainable employment with regular wages at or above minimum wage levels.",
     "ministry": "Ministry of Rural Development",
     "department": "",
     "scheme_type": "Central Government",
@@ -2622,7 +2623,7 @@
       },
       {
         "question": "Who is eligible?",
-        "answer": "Rural youth aged 15\u201335 years belonging to poor households identified through government inclusion criteria."
+        "answer": "Rural youth aged 15–35 years belonging to poor households identified through government inclusion criteria."
       },
       {
         "question": "Does the scheme provide placement?",
@@ -2668,20 +2669,20 @@
       "Andhra Pradesh",
       "Cashless Treatment"
     ],
-    "description": "Dr. NTR Vaidya Seva is the flagship cashless health insurance scheme of the Government of Andhra Pradesh. Formerly known as YSR Aarogyasri, the scheme provides eligible families with cashless treatment for secondary and tertiary healthcare through empanelled government and private hospitals. It offers annual health coverage of up to \u20b925 lakh per family and includes post-treatment support under Aarogya Aasara.",
+    "description": "Dr. NTR Vaidya Seva is the flagship cashless health insurance scheme of the Government of Andhra Pradesh. Formerly known as YSR Aarogyasri, the scheme provides eligible families with cashless treatment for secondary and tertiary healthcare through empanelled government and private hospitals. It offers annual health coverage of up to ₹25 lakh per family and includes post-treatment support under Aarogya Aasara.",
     "benefits": [
-      "Cashless healthcare coverage up to \u20b925 lakh per family per year.",
+      "Cashless healthcare coverage up to ₹25 lakh per family per year.",
       "Coverage for more than 3,250 medical and surgical procedures.",
       "Treatment available at empanelled government and private hospitals.",
       "Covers consultation, diagnostics, surgeries, ICU charges, medicines and hospital stay.",
-      "Free follow-up consultations and medicines for 10\u201330 days after discharge.",
+      "Free follow-up consultations and medicines for 10–30 days after discharge.",
       "Aarogya Aasara provides financial assistance during recovery after major surgeries."
     ],
     "eligibility": {
       "residence": [
         "Must be a permanent resident of Andhra Pradesh."
       ],
-      "income_limit": "Annual family income should not exceed \u20b95 lakh.",
+      "income_limit": "Annual family income should not exceed ₹5 lakh.",
       "ration_card": [
         "Must possess a valid Rice Card or White Ration Card."
       ],
@@ -2730,7 +2731,7 @@
       "Passport Size Photograph (if required)"
     ],
     "coverage": {
-      "maximum_cover": "\u20b925,00,000 per family per year",
+      "maximum_cover": "₹25,00,000 per family per year",
       "hospital_type": [
         "Government Hospitals",
         "Empanelled Private Hospitals"
@@ -2761,7 +2762,20 @@
       "Healthcare",
       "Health Insurance",
       "Medical Assistance"
-    ]
+    ],
+    "gender": [
+      "All"
+    ],
+    "social_categories": [
+      "All"
+    ],
+    "education_levels": [
+      "Not Applicable"
+    ],
+    "occupation_categories": [
+      "All"
+    ],
+    "income_limit": 500000
   },
   {
     "id": "indira-gandhi-national-old-age-pension-scheme",
@@ -2828,12 +2842,12 @@
       {
         "title": "Monthly Pension (60-79 Years)",
         "amount": 200,
-        "description": "Central assistance of \u20b9200 per month."
+        "description": "Central assistance of ₹200 per month."
       },
       {
         "title": "Monthly Pension (80+ Years)",
         "amount": 500,
-        "description": "Central assistance of \u20b9500 per month."
+        "description": "Central assistance of ₹500 per month."
       },
       {
         "title": "State Top-up",
@@ -2939,7 +2953,7 @@
       },
       {
         "question": "What is the pension amount?",
-        "answer": "\u20b9200/month for ages 60\u201379 and \u20b9500/month for ages 80 and above from Central Government, with possible State top-up."
+        "answer": "₹200/month for ages 60–79 and ₹500/month for ages 80 and above from Central Government, with possible State top-up."
       }
     ],
     "official_url": "https://nsap.nic.in/",
@@ -3025,17 +3039,17 @@
       {
         "title": "Annual Scholarship",
         "amount": 60000,
-        "description": "\u20b95,000 per month totaling \u20b960,000 annually."
+        "description": "₹5,000 per month totaling ₹60,000 annually."
       },
       {
         "title": "Summer Research Mentorship Grant",
         "amount": 20000,
-        "description": "\u20b920,000 per year for undertaking summer research projects under active researchers."
+        "description": "₹20,000 per year for undertaking summer research projects under active researchers."
       },
       {
         "title": "Total Annual Support",
         "amount": 80000,
-        "description": "Total scholarship support of \u20b980,000 per annum."
+        "description": "Total scholarship support of ₹80,000 per annum."
       }
     ],
     "eligible_subjects": [
@@ -3132,7 +3146,7 @@
     "faq": [
       {
         "question": "What is the scholarship amount?",
-        "answer": "The scholarship provides total annual support of \u20b980,000 including scholarship and mentorship grant."
+        "answer": "The scholarship provides total annual support of ₹80,000 including scholarship and mentorship grant."
       },
       {
         "question": "What is the duration of the scholarship?",
@@ -3248,12 +3262,12 @@
       {
         "title": "General Degree Course Scholarship",
         "amount": 5400,
-        "description": "\u20b95,400 per month for students pursuing general degree courses."
+        "description": "₹5,400 per month for students pursuing general degree courses."
       },
       {
         "title": "Professional and Technical Course Scholarship",
         "amount": 7800,
-        "description": "\u20b97,800 per month for students pursuing technical, professional, medical and paramedical courses."
+        "description": "₹7,800 per month for students pursuing technical, professional, medical and paramedical courses."
       },
       {
         "title": "Scholarship Availability",
@@ -3266,7 +3280,7 @@
     ],
     "eligibility": [
       "Applicant must be a domicile of any North Eastern Region state.",
-      "Parental annual income from all sources should not exceed \u20b94,50,000.",
+      "Parental annual income from all sources should not exceed ₹4,50,000.",
       "Applicant must have passed Class 12 or equivalent in the preceding academic year.",
       "Applicant must have secured admission in the first year of a recognized undergraduate degree course.",
       "Institution must possess a valid AISHE code.",
@@ -3287,7 +3301,7 @@
       "Students already receiving another undergraduate scholarship are not eligible.",
       "Students admitted through management quota are not eligible.",
       "Students pursuing diploma courses are not eligible.",
-      "Applicants whose parental income exceeds \u20b94,50,000 are not eligible."
+      "Applicants whose parental income exceeds ₹4,50,000 are not eligible."
     ],
     "documents_required": [
       "Domicile Certificate",
@@ -3376,9 +3390,9 @@
     ],
     "description": "Jagananna Vasathi Deevena, now administered as the Post Matric Scholarships (Maintenance Charges - MTF) scheme, provides financial assistance for hostel, food, and maintenance expenses of economically weaker students pursuing higher education in Andhra Pradesh. The assistance is transferred directly to the mother's Aadhaar-linked bank account through Direct Benefit Transfer (DBT).",
     "benefits": [
-      "ITI students receive \u20b910,000 per year.",
-      "Polytechnic students receive \u20b915,000 per year.",
-      "Degree, B.Tech, PG and higher education students receive \u20b920,000 per year.",
+      "ITI students receive ₹10,000 per year.",
+      "Polytechnic students receive ₹15,000 per year.",
+      "Degree, B.Tech, PG and higher education students receive ₹20,000 per year.",
       "Maintenance support for hostel and food expenses.",
       "Direct Benefit Transfer (DBT) to the mother's Aadhaar-linked bank account.",
       "Disbursement generally made in two installments every academic year."
@@ -3399,7 +3413,7 @@
         "Minority",
         "Differently Abled"
       ],
-      "income_limit": "Annual family income should not exceed \u20b92.5 lakh.",
+      "income_limit": "Annual family income should not exceed ₹2.5 lakh.",
       "attendance": "Minimum 75% attendance is required.",
       "land_limit": [
         "Less than 10 acres of wet land OR",
@@ -3558,7 +3572,7 @@
     ],
     "eligibility": [
       "Applicant must be a native resident of Andhra Pradesh.",
-      "Annual family income should not exceed \u20b92,50,000.",
+      "Annual family income should not exceed ₹2,50,000.",
       "Applicant must belong to eligible social categories.",
       "Student must be enrolled in an eligible higher education course.",
       "Applicable for ITI, Polytechnic, Degree, Engineering, Medical and Professional courses.",
@@ -4431,7 +4445,7 @@
       {
         "title": "Annual Scholarship",
         "amount": 12000,
-        "description": "\u20b912,000 per annum (\u20b91,000 per month) from Class IX to Class XII."
+        "description": "₹12,000 per annum (₹1,000 per month) from Class IX to Class XII."
       },
       {
         "title": "Fresh Scholarships",
@@ -4445,7 +4459,7 @@
     ],
     "eligibility": [
       "Applicant must be a student studying in Class VIII.",
-      "Parental annual income from all sources must not exceed \u20b93,50,000.",
+      "Parental annual income from all sources must not exceed ₹3,50,000.",
       "Applicant must secure at least 55% marks in Class VII examination (50% for SC/ST students).",
       "Applicant must be studying as a regular student in a Government, Government-aided, or local body school.",
       "Applicant must qualify the State Level NMMSS examination consisting of Mental Ability Test (MAT) and Scholastic Aptitude Test (SAT).",
@@ -4522,11 +4536,11 @@
       },
       {
         "question": "What is the scholarship amount under NMMSS?",
-        "answer": "\u20b912,000 per year (\u20b91,000 per month) is provided from Class IX to Class XII."
+        "answer": "₹12,000 per year (₹1,000 per month) is provided from Class IX to Class XII."
       },
       {
         "question": "What is the parental income limit?",
-        "answer": "The annual parental income must not exceed \u20b93,50,000."
+        "answer": "The annual parental income must not exceed ₹3,50,000."
       },
       {
         "question": "Are students of Kendriya Vidyalayas eligible?",
@@ -4558,7 +4572,7 @@
     ],
     "scheme_under": "Micro Units Development and Refinance Agency (MUDRA) Ltd.",
     "description": "Micro-credit scheme providing collateral-free business loans to non-corporate and non-farm micro enterprises across India.",
-    "overview": "Pradhan Mantri Mudra Yojana (PMMY) is a flagship scheme of the Government of India that facilitates micro-credit up to \u20b920 lakh to income-generating micro enterprises engaged in non-farm sectors such as manufacturing, trading, services, and allied agricultural activities including poultry, dairy, beekeeping and similar activities. Financial assistance is provided through eligible Member Lending Institutions (MLIs).",
+    "overview": "Pradhan Mantri Mudra Yojana (PMMY) is a flagship scheme of the Government of India that facilitates micro-credit up to ₹20 lakh to income-generating micro enterprises engaged in non-farm sectors such as manufacturing, trading, services, and allied agricultural activities including poultry, dairy, beekeeping and similar activities. Financial assistance is provided through eligible Member Lending Institutions (MLIs).",
     "ministry": "Ministry of Finance",
     "scheme_type": "Central Government",
     "status": "Active",
@@ -4630,40 +4644,40 @@
       {
         "name": "Shishu",
         "loan_limit": 50000,
-        "description": "Loans up to \u20b950,000 for starting micro enterprises."
+        "description": "Loans up to ₹50,000 for starting micro enterprises."
       },
       {
         "name": "Kishore",
         "loan_limit": 500000,
-        "description": "Loans above \u20b950,000 and up to \u20b95 lakh for growing businesses."
+        "description": "Loans above ₹50,000 and up to ₹5 lakh for growing businesses."
       },
       {
         "name": "Tarun",
         "loan_limit": 1000000,
-        "description": "Loans above \u20b95 lakh and up to \u20b910 lakh for established businesses."
+        "description": "Loans above ₹5 lakh and up to ₹10 lakh for established businesses."
       },
       {
         "name": "Tarun Plus",
         "loan_limit": 2000000,
-        "description": "Loans up to \u20b920 lakh for entrepreneurs who have successfully repaid previous Tarun loans."
+        "description": "Loans up to ₹20 lakh for entrepreneurs who have successfully repaid previous Tarun loans."
       }
     ],
     "benefits": [
       {
         "title": "Shishu Loan",
-        "description": "Loans up to \u20b950,000 for starting micro enterprises."
+        "description": "Loans up to ₹50,000 for starting micro enterprises."
       },
       {
         "title": "Kishore Loan",
-        "description": "Loans above \u20b950,000 and up to \u20b95 lakh for expanding businesses."
+        "description": "Loans above ₹50,000 and up to ₹5 lakh for expanding businesses."
       },
       {
         "title": "Tarun Loan",
-        "description": "Loans above \u20b95 lakh and up to \u20b910 lakh for established enterprises."
+        "description": "Loans above ₹5 lakh and up to ₹10 lakh for established enterprises."
       },
       {
         "title": "Tarun Plus Loan",
-        "description": "Loans up to \u20b920 lakh for entrepreneurs who have successfully repaid previous Tarun loans."
+        "description": "Loans up to ₹20 lakh for entrepreneurs who have successfully repaid previous Tarun loans."
       },
       {
         "title": "Collateral-Free Credit",
@@ -4790,7 +4804,7 @@
       },
       {
         "question": "What is the maximum loan amount available?",
-        "answer": "Eligible borrowers can receive up to \u20b920 lakh under the Tarun Plus category."
+        "answer": "Eligible borrowers can receive up to ₹20 lakh under the Tarun Plus category."
       },
       {
         "question": "Who decides the interest rate?",
@@ -4910,7 +4924,7 @@
       {
         "title": "Government Stipend Support",
         "amount": 1500,
-        "description": "Government provides 25% of the stipend up to \u20b91,500 per month through Direct Benefit Transfer."
+        "description": "Government provides 25% of the stipend up to ₹1,500 per month through Direct Benefit Transfer."
       },
       {
         "title": "On-the-Job Training",
@@ -4999,7 +5013,7 @@
     "faq": [
       {
         "question": "What is the maximum Government stipend support?",
-        "answer": "The Government provides 25% of the stipend up to \u20b91,500 per month."
+        "answer": "The Government provides 25% of the stipend up to ₹1,500 per month."
       },
       {
         "question": "What is the minimum age to apply?",
@@ -5285,12 +5299,12 @@
       {
         "title": "Monthly Stipend",
         "amount": 1000,
-        "description": "\u20b91,000 monthly stipend provided via DBT subject to 80% attendance."
+        "description": "₹1,000 monthly stipend provided via DBT subject to 80% attendance."
       },
       {
         "title": "Books and Stationery Support",
         "amount": 1000,
-        "description": "Free books and stationery worth \u20b91,000 for the entire course duration."
+        "description": "Free books and stationery worth ₹1,000 for the entire course duration."
       }
     ],
     "eligibility": [
@@ -5298,7 +5312,7 @@
       "Applicant must be unemployed.",
       "Applicant must be registered with Employment Exchange.",
       "Applicant must have passed 10+2 or equivalent qualification.",
-      "Annual family income must not exceed \u20b93,00,000."
+      "Annual family income must not exceed ₹3,00,000."
     ],
     "renewal_conditions": [
       "Continuation of benefits depends on maintaining required attendance (minimum 80%) and continued participation in training programs."
@@ -5307,7 +5321,7 @@
       "Applicants not belonging to SC/ST category are not eligible.",
       "Employed candidates are not eligible.",
       "Applicants not registered with Employment Exchange are not eligible.",
-      "Applicants exceeding income limit of \u20b93,00,000 are not eligible."
+      "Applicants exceeding income limit of ₹3,00,000 are not eligible."
     ],
     "documents_required": [
       "Caste Certificate (SC/ST)",
@@ -5346,11 +5360,11 @@
       },
       {
         "question": "What is the stipend amount?",
-        "answer": "\u20b91,000 per month is provided subject to attendance requirements."
+        "answer": "₹1,000 per month is provided subject to attendance requirements."
       },
       {
         "question": "Is there any income limit?",
-        "answer": "Yes, annual family income must not exceed \u20b93,00,000."
+        "answer": "Yes, annual family income must not exceed ₹3,00,000."
       },
       {
         "question": "What training is provided?",
@@ -5616,13 +5630,13 @@
       "Andhra Pradesh"
     ],
     "benefits": [
-      "\u20b94,000 per month for eligible senior citizens.",
-      "\u20b94,000 per month for eligible widows.",
-      "\u20b94,000 per month for eligible single women.",
-      "\u20b96,000 per month for persons with disability (40% or above).",
-      "\u20b910,000 per month for fully disabled beneficiaries.",
-      "\u20b910,000 per month for CKDU patients undergoing dialysis.",
-      "\u20b915,000 per month for bedridden beneficiaries.",
+      "₹4,000 per month for eligible senior citizens.",
+      "₹4,000 per month for eligible widows.",
+      "₹4,000 per month for eligible single women.",
+      "₹6,000 per month for persons with disability (40% or above).",
+      "₹10,000 per month for fully disabled beneficiaries.",
+      "₹10,000 per month for CKDU patients undergoing dialysis.",
+      "₹15,000 per month for bedridden beneficiaries.",
       "Direct Benefit Transfer (DBT) into Aadhaar-linked bank accounts."
     ],
     "eligibility": {
@@ -5635,8 +5649,8 @@
         "Single Women Pension: 50 years or above."
       ],
       "income": [
-        "Rural household income should not exceed \u20b910,000 per month.",
-        "Urban household income should not exceed \u20b912,000 per month."
+        "Rural household income should not exceed ₹10,000 per month.",
+        "Urban household income should not exceed ₹12,000 per month."
       ],
       "other": [
         "Must possess a valid White Ration Card/Rice Card.",
@@ -5685,7 +5699,7 @@
       },
       {
         "question": "How much pension is provided?",
-        "answer": "The pension ranges from \u20b94,000 to \u20b915,000 per month depending on the beneficiary category."
+        "answer": "The pension ranges from ₹4,000 to ₹15,000 per month depending on the beneficiary category."
       },
       {
         "question": "How is the pension paid?",
@@ -5875,12 +5889,12 @@
       {
         "title": "Cluster-Based Financial Assistance",
         "amount": 1495030,
-        "description": "Financial assistance of \u20b914,95,030 per cluster of 20 hectares for 3 years for organic farming conversion and activities."
+        "description": "Financial assistance of ₹14,95,030 per cluster of 20 hectares for 3 years for organic farming conversion and activities."
       },
       {
         "title": "Per Farmer Support",
         "amount": 50000,
-        "description": "Assistance up to \u20b950,000 per farmer per hectare (maximum 1 hectare per farmer)."
+        "description": "Assistance up to ₹50,000 per farmer per hectare (maximum 1 hectare per farmer)."
       },
       {
         "title": "PGS Certification Support",
@@ -6064,7 +6078,7 @@
       {
         "title": "Training",
         "amount": 500,
-        "description": "\u20b9500 per day stipend during training"
+        "description": "₹500 per day stipend during training"
       },
       {
         "title": "Toolkit Incentive",
@@ -6073,11 +6087,11 @@
       },
       {
         "title": "Credit Support",
-        "description": "Collateral-free loans of \u20b91 lakh then \u20b92 lakh at concessional interest"
+        "description": "Collateral-free loans of ₹1 lakh then ₹2 lakh at concessional interest"
       },
       {
         "title": "Digital Transactions",
-        "description": "\u20b91 per eligible transaction up to 100 per month"
+        "description": "₹1 per eligible transaction up to 100 per month"
       },
       {
         "title": "Marketing Support",
@@ -6271,19 +6285,19 @@
       {
         "title": "Manufacturing Project Support",
         "amount": 5000000,
-        "description": "Maximum project cost eligible for subsidy in manufacturing sector is \u20b950 lakh."
+        "description": "Maximum project cost eligible for subsidy in manufacturing sector is ₹50 lakh."
       },
       {
         "title": "Service Project Support",
         "amount": 2000000,
-        "description": "Maximum project cost eligible for subsidy in business/service sector is \u20b920 lakh."
+        "description": "Maximum project cost eligible for subsidy in business/service sector is ₹20 lakh."
       }
     ],
     "eligibility": [
       "Applicant must be at least 18 years old.",
       "No income ceiling is prescribed under the scheme.",
-      "For manufacturing projects above \u20b910 lakh, applicant must have passed at least Class 8.",
-      "For service/business projects above \u20b95 lakh, applicant must have passed at least Class 8.",
+      "For manufacturing projects above ₹10 lakh, applicant must have passed at least Class 8.",
+      "For service/business projects above ₹5 lakh, applicant must have passed at least Class 8.",
       "Assistance is available only for new projects under PMEGP.",
       "Existing units that have already availed subsidy under any Government scheme are not eligible."
     ],
@@ -6677,10 +6691,10 @@
       "Kisan Samman Nidhi",
       "Pradhan Mantri Kisan",
       "PM Kisan Yojana",
-      "PM \u0915\u093f\u0938\u093e\u0928"
+      "PM किसान"
     ],
     "description": "Income support scheme providing direct financial assistance to eligible landholding farmer families across India.",
-    "overview": "Pradhan Mantri Kisan Samman Nidhi (PM-KISAN) is a Central Sector Scheme implemented by the Ministry of Agriculture and Farmers Welfare to provide income support to landholding farmer families. Eligible farmers receive \u20b96,000 annually through Direct Benefit Transfer (DBT) to support agricultural inputs, crop health, and household needs.",
+    "overview": "Pradhan Mantri Kisan Samman Nidhi (PM-KISAN) is a Central Sector Scheme implemented by the Ministry of Agriculture and Farmers Welfare to provide income support to landholding farmer families. Eligible farmers receive ₹6,000 annually through Direct Benefit Transfer (DBT) to support agricultural inputs, crop health, and household needs.",
     "ministry": "Ministry of Agriculture and Farmers Welfare",
     "department": "Department of Agriculture and Farmers Welfare",
     "scheme_type": "Central Government",
@@ -6736,12 +6750,12 @@
       {
         "title": "Annual Income Support",
         "amount": 6000,
-        "description": "\u20b96,000 per year is transferred directly to eligible farmer families through Direct Benefit Transfer (DBT)."
+        "description": "₹6,000 per year is transferred directly to eligible farmer families through Direct Benefit Transfer (DBT)."
       },
       {
         "title": "Three Installments",
         "amount": 2000,
-        "description": "The benefit is paid in three equal installments of \u20b92,000 every four months."
+        "description": "The benefit is paid in three equal installments of ₹2,000 every four months."
       }
     ],
     "eligibility": [
@@ -6760,7 +6774,7 @@
       "Former and present holders of constitutional posts are not eligible.",
       "Former and present Ministers, State Ministers, MPs, MLAs, MLCs, Mayors, and District Panchayat Chairpersons are not eligible.",
       "Serving or retired officers and employees of Central or State Government departments, PSUs, autonomous bodies, and local bodies are not eligible, except Multi Tasking Staff, Class IV, and Group D employees.",
-      "Retired pensioners receiving a monthly pension of \u20b910,000 or more are not eligible, except Multi Tasking Staff, Class IV, and Group D employees.",
+      "Retired pensioners receiving a monthly pension of ₹10,000 or more are not eligible, except Multi Tasking Staff, Class IV, and Group D employees.",
       "Income tax payers are not eligible.",
       "Professionals such as Doctors, Engineers, Lawyers, Chartered Accountants, and Architects engaged in professional practice are not eligible."
     ],
@@ -6841,7 +6855,7 @@
     "faq": [
       {
         "question": "What benefit is provided under PM-KISAN?",
-        "answer": "Eligible farmer families receive \u20b96,000 annually in three equal installments of \u20b92,000."
+        "answer": "Eligible farmer families receive ₹6,000 annually in three equal installments of ₹2,000."
       },
       {
         "question": "Who is eligible for PM-KISAN?",
@@ -6968,7 +6982,7 @@
       "Applicant must be permanently settled in the concerned State or Union Territory.",
       "Applicant must have passed matriculation, higher secondary or equivalent examination.",
       "Applicant must be studying in a recognized institution.",
-      "Annual family income should not exceed \u20b92,50,000.",
+      "Annual family income should not exceed ₹2,50,000.",
       "Students pursuing correspondence or online courses are also eligible.",
       "Applicant must not receive another scholarship or stipend simultaneously."
     ],
@@ -7072,7 +7086,7 @@
       },
       {
         "question": "What is the income limit?",
-        "answer": "Annual family income should not exceed \u20b92,50,000."
+        "answer": "Annual family income should not exceed ₹2,50,000."
       },
       {
         "question": "Can correspondence students apply?",
@@ -7168,7 +7182,7 @@
       {
         "title": "Academic Allowance",
         "amount": 4000,
-        "description": "A consolidated academic allowance of \u20b94,000 per annum."
+        "description": "A consolidated academic allowance of ₹4,000 per annum."
       },
       {
         "title": "Direct Benefit Transfer",
@@ -7180,7 +7194,7 @@
       "Applicant must belong to OBC, EBC, or DNT category through a valid certificate.",
       "Applicant must be studying full-time in Class IX or Class X.",
       "Applicant must study in a Government School.",
-      "Annual family income from all sources should not exceed \u20b92,50,000.",
+      "Annual family income from all sources should not exceed ₹2,50,000.",
       "Applicant should not hold another educational scholarship for Class IX or X."
     ],
     "exclusions": [
@@ -7271,7 +7285,7 @@
     "faq": [
       {
         "question": "What is the scholarship amount?",
-        "answer": "Eligible students receive \u20b94,000 per annum as academic allowance."
+        "answer": "Eligible students receive ₹4,000 per annum as academic allowance."
       },
       {
         "question": "Who can apply?",
@@ -7279,7 +7293,7 @@
       },
       {
         "question": "What is the income limit?",
-        "answer": "Annual family income should not exceed \u20b92,50,000."
+        "answer": "Annual family income should not exceed ₹2,50,000."
       },
       {
         "question": "Can students studying in private schools apply?",
@@ -7391,11 +7405,11 @@
       {
         "title": "Book Allowance",
         "amount": 1500,
-        "description": "Annual book allowance of \u20b91,500."
+        "description": "Annual book allowance of ₹1,500."
       },
       {
         "title": "Disability Allowance",
-        "description": "Annual disability allowance ranging from \u20b92,000 to \u20b94,000 depending on disability category."
+        "description": "Annual disability allowance ranging from ₹2,000 to ₹4,000 depending on disability category."
       },
       {
         "title": "Financial Support",
@@ -7407,7 +7421,7 @@
       "Applicant must have a benchmark disability of 40% or more.",
       "Applicant must be studying Class 11, Class 12, Polytechnic, Diploma, Bachelor's Degree, Master's Degree or equivalent post-matric course.",
       "Course must be pursued in a recognized institution in India.",
-      "Annual family income must not exceed \u20b92,50,000.",
+      "Annual family income must not exceed ₹2,50,000.",
       "Applicant must not be receiving any other Government scholarship.",
       "Not more than two children from the same family can receive the scholarship unless the second child is a twin."
     ],
@@ -7419,7 +7433,7 @@
     "exclusions": [
       "Students receiving another Government scholarship or stipend.",
       "Students with disability below 40%.",
-      "Annual family income above \u20b92.5 lakh.",
+      "Annual family income above ₹2.5 lakh.",
       "Students repeating the same class are not eligible for scholarship for that year.",
       "False information or forged documents may lead to recovery of scholarship with interest and blacklisting."
     ],
@@ -7478,7 +7492,7 @@
       },
       {
         "question": "What is the maximum family income allowed?",
-        "answer": "The annual family income should not exceed \u20b92,50,000."
+        "answer": "The annual family income should not exceed ₹2,50,000."
       },
       {
         "question": "Can I receive another government scholarship along with this one?",
@@ -7581,7 +7595,7 @@
       {
         "title": "Tuition Fee Assistance",
         "amount": 500,
-        "description": "\u20b950 per month for 10 months."
+        "description": "₹50 per month for 10 months."
       },
       {
         "title": "Examination Fee Coverage",
@@ -7593,7 +7607,7 @@
       "Applicant must belong to BC, MBC, or DNC category.",
       "Student must study in 11th or 12th standard.",
       "Student must study in English medium school.",
-      "For BC students, annual parental income should not exceed \u20b91,00,000.",
+      "For BC students, annual parental income should not exceed ₹1,00,000.",
       "For BC students, no graduate should exist in the family."
     ],
     "exclusions": [
@@ -7642,7 +7656,7 @@
       },
       {
         "question": "Is there an income limit?",
-        "answer": "Yes, BC students must have annual parental income below \u20b91,00,000."
+        "answer": "Yes, BC students must have annual parental income below ₹1,00,000."
       },
       {
         "question": "Is the scheme available online?",
@@ -7733,17 +7747,17 @@
       {
         "title": "Housing Assistance",
         "amount": 120000,
-        "description": "\u20b91.20 lakh per house in plain areas."
+        "description": "₹1.20 lakh per house in plain areas."
       },
       {
         "title": "Housing Assistance (Hilly Areas)",
         "amount": 130000,
-        "description": "\u20b91.30 lakh per house in hilly states, difficult areas and IAP districts."
+        "description": "₹1.30 lakh per house in hilly states, difficult areas and IAP districts."
       },
       {
         "title": "Housing Loan",
         "amount": 70000,
-        "description": "Institutional loan up to \u20b970,000 at subsidized interest."
+        "description": "Institutional loan up to ₹70,000 at subsidized interest."
       },
       {
         "title": "Toilet Assistance",
@@ -7772,8 +7786,8 @@
       "Primitive Tribal Groups are automatically included.",
       "Legally released bonded labourers are automatically included.",
       "Priority is given to households with zero, one or two-room kutcha houses.",
-      "Additional priority is given to households with no adult member aged 16\u201359 years.",
-      "Additional priority is given to female-headed households with no adult male aged 16\u201359 years.",
+      "Additional priority is given to households with no adult member aged 16–59 years.",
+      "Additional priority is given to female-headed households with no adult male aged 16–59 years.",
       "Additional priority is given to households with no literate adult above 25 years.",
       "Additional priority is given to households with disabled members and no able-bodied adult.",
       "Additional priority is given to landless households dependent on manual labour."
@@ -7783,10 +7797,10 @@
       "Households having more than two rooms.",
       "Households owning a motorized two, three or four-wheeler or fishing boat.",
       "Households owning mechanized agricultural equipment.",
-      "Households holding Kisan Credit Card with credit limit of \u20b950,000 or above.",
+      "Households holding Kisan Credit Card with credit limit of ₹50,000 or above.",
       "Households with any Government employee.",
       "Households operating Government registered non-agricultural enterprises.",
-      "Households with any member earning more than \u20b910,000 per month.",
+      "Households with any member earning more than ₹10,000 per month.",
       "Income tax payers.",
       "Professional tax payers.",
       "Households owning a refrigerator.",
@@ -7858,15 +7872,15 @@
       },
       {
         "question": "How much financial assistance is provided?",
-        "answer": "\u20b91.20 lakh is provided in plain areas and \u20b91.30 lakh in hilly, difficult and IAP areas."
+        "answer": "₹1.20 lakh is provided in plain areas and ₹1.30 lakh in hilly, difficult and IAP areas."
       },
       {
         "question": "Can beneficiaries get a loan?",
-        "answer": "Yes. Eligible beneficiaries can avail institutional finance up to \u20b970,000 at concessional interest."
+        "answer": "Yes. Eligible beneficiaries can avail institutional finance up to ₹70,000 at concessional interest."
       },
       {
         "question": "Is toilet construction covered?",
-        "answer": "Yes. Up to \u20b912,000 assistance is available through convergence with Swachh Bharat Mission-Gramin."
+        "answer": "Yes. Up to ₹12,000 assistance is available through convergence with Swachh Bharat Mission-Gramin."
       },
       {
         "question": "Are LPG connections provided?",
@@ -7980,7 +7994,7 @@
       {
         "title": "Interest Subsidy",
         "amount": 180000,
-        "description": "Interest subsidy of up to \u20b91.80 lakh on eligible housing loans under the Interest Subsidy Scheme."
+        "description": "Interest subsidy of up to ₹1.80 lakh on eligible housing loans under the Interest Subsidy Scheme."
       },
       {
         "title": "Beneficiary-Led Construction",
@@ -8056,7 +8070,7 @@
         {
           "step": 2,
           "title": "Purchase Form",
-          "description": "Purchase the application form by paying \u20b925 plus GST."
+          "description": "Purchase the application form by paying ₹25 plus GST."
         },
         {
           "step": 3,
@@ -8093,15 +8107,15 @@
       },
       {
         "question": "Is there any application fee?",
-        "answer": "For offline applications through CSCs, the application form costs \u20b925 plus applicable GST."
+        "answer": "For offline applications through CSCs, the application form costs ₹25 plus applicable GST."
       },
       {
         "question": "What is the maximum subsidy available?",
-        "answer": "Eligible beneficiaries can receive an interest subsidy of up to \u20b91.80 lakh under the Interest Subsidy Scheme."
+        "answer": "Eligible beneficiaries can receive an interest subsidy of up to ₹1.80 lakh under the Interest Subsidy Scheme."
       },
       {
         "question": "Which income groups are covered?",
-        "answer": "EWS (up to \u20b93 lakh), LIG (\u20b93\u20136 lakh), MIG-I (\u20b96\u201312 lakh) and MIG-II (\u20b912\u201318 lakh)."
+        "answer": "EWS (up to ₹3 lakh), LIG (₹3–6 lakh), MIG-I (₹6–12 lakh) and MIG-II (₹12–18 lakh)."
       }
     ],
     "official_url": "https://pmay-urban.gov.in/",
@@ -8194,12 +8208,12 @@
       {
         "title": "RuPay Debit Card",
         "amount": 200000,
-        "description": "Free RuPay Debit Card with accidental insurance cover up to \u20b92 lakh."
+        "description": "Free RuPay Debit Card with accidental insurance cover up to ₹2 lakh."
       },
       {
         "title": "Overdraft Facility",
         "amount": 10000,
-        "description": "Eligible account holders can avail overdraft facility up to \u20b910,000."
+        "description": "Eligible account holders can avail overdraft facility up to ₹10,000."
       },
       {
         "title": "Access to Financial Services",
@@ -8271,11 +8285,11 @@
       },
       {
         "question": "Does PMJDY provide accident insurance?",
-        "answer": "Yes. Eligible RuPay Debit Card holders receive accidental insurance cover up to \u20b92 lakh."
+        "answer": "Yes. Eligible RuPay Debit Card holders receive accidental insurance cover up to ₹2 lakh."
       },
       {
         "question": "Is overdraft facility available?",
-        "answer": "Yes. Eligible beneficiaries can avail an overdraft facility up to \u20b910,000."
+        "answer": "Yes. Eligible beneficiaries can avail an overdraft facility up to ₹10,000."
       },
       {
         "question": "Can minors open an account?",
@@ -8311,7 +8325,7 @@
     ],
     "scheme_under": "Jan Suraksha Schemes",
     "description": "A Government-backed one-year renewable life insurance scheme providing life cover against death due to any reason.",
-    "overview": "Pradhan Mantri Jeevan Jyoti Bima Yojana (PMJJBY) is a one-year renewable life insurance scheme offered through participating banks and post offices and administered by LIC and other participating life insurance companies. It provides life insurance coverage of \u20b92 lakh for death due to any reason at an affordable annual premium.",
+    "overview": "Pradhan Mantri Jeevan Jyoti Bima Yojana (PMJJBY) is a one-year renewable life insurance scheme offered through participating banks and post offices and administered by LIC and other participating life insurance companies. It provides life insurance coverage of ₹2 lakh for death due to any reason at an affordable annual premium.",
     "ministry": "Ministry of Finance",
     "department": "Department of Financial Services",
     "scheme_type": "Central Government",
@@ -8374,12 +8388,12 @@
       {
         "title": "Life Insurance Cover",
         "amount": 200000,
-        "description": "Provides life insurance cover of \u20b92,00,000 in case of death due to any reason."
+        "description": "Provides life insurance cover of ₹2,00,000 in case of death due to any reason."
       },
       {
         "title": "Affordable Premium",
         "amount": 436,
-        "description": "Annual premium of \u20b9436 auto-debited from the subscriber's bank or post office account."
+        "description": "Annual premium of ₹436 auto-debited from the subscriber's bank or post office account."
       },
       {
         "title": "Renewable Coverage",
@@ -8467,11 +8481,11 @@
     "faq": [
       {
         "question": "What is the insurance cover under PMJJBY?",
-        "answer": "The scheme provides life insurance cover of \u20b92 lakh for death due to any reason."
+        "answer": "The scheme provides life insurance cover of ₹2 lakh for death due to any reason."
       },
       {
         "question": "What is the annual premium?",
-        "answer": "The annual premium is \u20b9436 and is auto-debited from the bank or post office account."
+        "answer": "The annual premium is ₹436 and is auto-debited from the bank or post office account."
       },
       {
         "question": "Can NRIs join PMJJBY?",
@@ -8503,7 +8517,7 @@
     ],
     "scheme_under": "Ministry of Skill Development and Entrepreneurship (MSDE), Government of India",
     "description": "A government skill development scheme under Skill India that provides short-term, industry-relevant, NSQF-aligned training with on-the-job training, certification, and placement support to improve employability of Indian youth.",
-    "overview": "Pradhan Mantri Kaushal Vikas Yojana 4.0 - Short-Term Training (PMKVY 4.0 STT) is a flagship initiative of the Ministry of Skill Development and Entrepreneurship aimed at providing free skill training to Indian youth, including school dropouts, unemployed individuals, and those seeking upskilling or reskilling. The scheme offers 300\u2013600 hours of training, on-the-job training, certification, insurance coverage, and post-training placement support through Skill India Digital and affiliated training centres.",
+    "overview": "Pradhan Mantri Kaushal Vikas Yojana 4.0 - Short-Term Training (PMKVY 4.0 STT) is a flagship initiative of the Ministry of Skill Development and Entrepreneurship aimed at providing free skill training to Indian youth, including school dropouts, unemployed individuals, and those seeking upskilling or reskilling. The scheme offers 300–600 hours of training, on-the-job training, certification, insurance coverage, and post-training placement support through Skill India Digital and affiliated training centres.",
     "ministry": "Ministry of Skill Development and Entrepreneurship",
     "department": "National Skill Development Corporation (NSDC)",
     "scheme_type": "Central Government",
@@ -8572,7 +8586,7 @@
       {
         "title": "Free Skill Training",
         "amount": null,
-        "description": "Provides 300\u2013600 hours of NSQF-aligned industry-relevant training across multiple job roles."
+        "description": "Provides 300–600 hours of NSQF-aligned industry-relevant training across multiple job roles."
       },
       {
         "title": "On-the-Job Training (OJT)",
@@ -8663,7 +8677,7 @@
       },
       {
         "question": "Who can apply?",
-        "answer": "Indian youth aged 15\u201345 years including unemployed individuals, dropouts, and reskilling candidates."
+        "answer": "Indian youth aged 15–45 years including unemployed individuals, dropouts, and reskilling candidates."
       },
       {
         "question": "Is training free?",
@@ -8694,7 +8708,7 @@
       "Kisan Maandhan Yojana"
     ],
     "description": "A voluntary and contributory pension scheme providing old-age protection and social security to Small and Marginal Farmers (SMFs).",
-    "overview": "Pradhan Mantri Kisan Maandhan Yojana is a Central Government pension scheme for Small and Marginal Farmers owning cultivable land up to 2 hectares. Eligible farmers between 18 and 40 years contribute monthly, receive an equal matching contribution from the Government of India, and are entitled to a minimum assured pension of \u20b93,000 per month after attaining 60 years of age.",
+    "overview": "Pradhan Mantri Kisan Maandhan Yojana is a Central Government pension scheme for Small and Marginal Farmers owning cultivable land up to 2 hectares. Eligible farmers between 18 and 40 years contribute monthly, receive an equal matching contribution from the Government of India, and are entitled to a minimum assured pension of ₹3,000 per month after attaining 60 years of age.",
     "ministry": "Ministry of Agriculture and Farmers Welfare",
     "department": "Department of Agriculture & Farmers Welfare",
     "scheme_type": "Central Government",
@@ -8751,7 +8765,7 @@
       {
         "title": "Monthly Pension",
         "amount": 3000,
-        "description": "Minimum assured pension of \u20b93,000 per month after attaining 60 years."
+        "description": "Minimum assured pension of ₹3,000 per month after attaining 60 years."
       },
       {
         "title": "Family Pension",
@@ -8839,7 +8853,7 @@
     "faq": [
       {
         "question": "What is Pradhan Mantri Kisan Maandhan Yojana (PM-KMY)?",
-        "answer": "PM-KMY is a voluntary and contributory pension scheme providing a minimum assured pension of \u20b93,000 per month to eligible Small and Marginal Farmers after attaining 60 years of age."
+        "answer": "PM-KMY is a voluntary and contributory pension scheme providing a minimum assured pension of ₹3,000 per month to eligible Small and Marginal Farmers after attaining 60 years of age."
       },
       {
         "question": "Who is eligible to join PM-KMY?",
@@ -8847,7 +8861,7 @@
       },
       {
         "question": "What pension benefit is provided?",
-        "answer": "Eligible subscribers receive a minimum assured pension of \u20b93,000 per month after attaining 60 years."
+        "answer": "Eligible subscribers receive a minimum assured pension of ₹3,000 per month after attaining 60 years."
       },
       {
         "question": "How much contribution is required from farmers?",
@@ -9047,7 +9061,7 @@
       "PM-SYM Pension"
     ],
     "description": "A voluntary and contributory pension scheme providing old-age protection to unorganised workers through guaranteed monthly pension after attaining 60 years of age.",
-    "overview": "Pradhan Mantri Shram Yogi Maan-dhan is a Central Government pension scheme for unorganised workers with monthly income up to \u20b915,000. Eligible subscribers contribute monthly based on age, receive an equal matching contribution from the Government of India, and are entitled to a minimum assured pension of \u20b93,000 per month after attaining 60 years of age.",
+    "overview": "Pradhan Mantri Shram Yogi Maan-dhan is a Central Government pension scheme for unorganised workers with monthly income up to ₹15,000. Eligible subscribers contribute monthly based on age, receive an equal matching contribution from the Government of India, and are entitled to a minimum assured pension of ₹3,000 per month after attaining 60 years of age.",
     "ministry": "Ministry of Labour and Employment",
     "department": "Ministry of Labour and Employment",
     "scheme_type": "Central Government",
@@ -9113,7 +9127,7 @@
       {
         "title": "Monthly Pension",
         "amount": 3000,
-        "description": "Minimum assured pension of \u20b93,000 per month after attaining 60 years."
+        "description": "Minimum assured pension of ₹3,000 per month after attaining 60 years."
       },
       {
         "title": "Matching Government Contribution",
@@ -9131,7 +9145,7 @@
     "eligibility": [
       "Applicant must be an unorganised worker.",
       "Applicant must be between 18 and 40 years of age.",
-      "Monthly income should not exceed \u20b915,000.",
+      "Monthly income should not exceed ₹15,000.",
       "Must possess a Savings Bank or Jan Dhan Account with IFSC.",
       "Must possess an Aadhaar number.",
       "Must have a mobile number."
@@ -9179,11 +9193,11 @@
     "faq": [
       {
         "question": "Who can apply for PM-SYM?",
-        "answer": "Any unorganised worker aged 18 to 40 years with monthly income up to \u20b915,000 can apply."
+        "answer": "Any unorganised worker aged 18 to 40 years with monthly income up to ₹15,000 can apply."
       },
       {
         "question": "How much pension is provided?",
-        "answer": "Subscribers receive a minimum assured pension of \u20b93,000 per month after attaining 60 years."
+        "answer": "Subscribers receive a minimum assured pension of ₹3,000 per month after attaining 60 years."
       },
       {
         "question": "Does the Government contribute?",
@@ -9238,15 +9252,15 @@
     "benefits": [
       {
         "type": "Accidental Death",
-        "amount": "\u20b92,00,000"
+        "amount": "₹2,00,000"
       },
       {
         "type": "Total Permanent Disability",
-        "amount": "\u20b92,00,000"
+        "amount": "₹2,00,000"
       },
       {
         "type": "Partial Permanent Disability",
-        "amount": "\u20b91,00,000"
+        "amount": "₹1,00,000"
       }
     ],
     "eligibility": {
@@ -9272,7 +9286,7 @@
       "Insurance cover terminates on attaining 70 years of age.",
       "Cover terminates if the bank/post office account is closed.",
       "Cover lapses if there is insufficient balance for premium auto-debit.",
-      "If enrolled through multiple bank accounts, insurance benefit is restricted to one cover of \u20b92 lakh."
+      "If enrolled through multiple bank accounts, insurance benefit is restricted to one cover of ₹2 lakh."
     ],
     "application_process": {
       "mode": [
@@ -9297,7 +9311,7 @@
       "Nominee Details"
     ],
     "financial_details": {
-      "annual_premium": "\u20b920 per year",
+      "annual_premium": "₹20 per year",
       "payment_mode": "Auto debit from savings bank/post office account",
       "coverage_period": "1 June to 31 May (renewable annually)"
     },
@@ -9424,16 +9438,16 @@
       {
         "title": "Monthly Incentive",
         "amount": 20000,
-        "description": "Incentive up to \u20b920,000 per month at 20% of monthly purchases subject to stocking requirements."
+        "description": "Incentive up to ₹20,000 per month at 20% of monthly purchases subject to stocking requirements."
       },
       {
         "title": "Special One-Time Incentive",
         "amount": 200000,
-        "description": "One-time incentive of \u20b92,00,000 for women entrepreneurs, SC, ST, PwD, ex-servicemen, aspirational districts, North-Eastern states, island territories, and Himalayan regions."
+        "description": "One-time incentive of ₹2,00,000 for women entrepreneurs, SC, ST, PwD, ex-servicemen, aspirational districts, North-Eastern states, island territories, and Himalayan regions."
       },
       {
         "title": "Janaushadhi Suvidha Sanitary Napkins",
-        "description": "Sanitary napkins available at \u20b91 per pad through Jan Aushadhi Kendras."
+        "description": "Sanitary napkins available at ₹1 per pad through Jan Aushadhi Kendras."
       }
     ],
     "eligibility": [
@@ -9526,7 +9540,7 @@
         {
           "step": 4,
           "title": "Pay Application Fee",
-          "description": "Pay the non-refundable application fee of \u20b95,000 unless exempted under eligible categories."
+          "description": "Pay the non-refundable application fee of ₹5,000 unless exempted under eligible categories."
         }
       ]
     },
@@ -9541,7 +9555,7 @@
       },
       {
         "question": "How much incentive is provided?",
-        "answer": "Eligible Kendras can receive incentives up to \u20b920,000 per month and special one-time incentives up to \u20b92,00,000."
+        "answer": "Eligible Kendras can receive incentives up to ₹20,000 per month and special one-time incentives up to ₹2,00,000."
       },
       {
         "question": "Are generic medicines effective?",
@@ -9566,8 +9580,8 @@
     ],
     "description": "Pradhan Mantri Ujjwala Yojana 2.0 (PMUY) was launched by the Ministry of Petroleum and Natural Gas to provide free LPG connections to women from poor households. The scheme promotes clean cooking fuel and reduces health risks caused by traditional cooking methods using firewood, coal, and cow-dung cakes.",
     "benefits": [
-      "\u20b91600 financial assistance for 14.2 kg cylinder connection",
-      "\u20b91150 financial assistance for 5 kg cylinder connection",
+      "₹1600 financial assistance for 14.2 kg cylinder connection",
+      "₹1150 financial assistance for 5 kg cylinder connection",
       "Free first LPG refill",
       "Free stove/hotplate",
       "Security deposit covered",
@@ -9759,7 +9773,7 @@
       "Student"
     ],
     "benefits": [
-      "\u20b950,000 per annum scholarship",
+      "₹50,000 per annum scholarship",
       "Support for tuition fees",
       "Support for books, stationery, software, and equipment",
       "Financial assistance for up to 4 years"
@@ -9768,7 +9782,7 @@
       "Applicant must be a girl student",
       "Applicant must be admitted to the first or second year through lateral entry in a technical degree course",
       "Institution must be AICTE approved",
-      "Annual family income should not exceed \u20b98,00,000",
+      "Annual family income should not exceed ₹8,00,000",
       "Only two girl children per family are eligible"
     ],
     "exclusions": [
@@ -9822,7 +9836,7 @@
     "faq": [
       {
         "question": "What is the scholarship amount?",
-        "answer": "The scholarship amount is \u20b950,000 per annum."
+        "answer": "The scholarship amount is ₹50,000 per annum."
       },
       {
         "question": "Who can apply for the scheme?",
@@ -9830,7 +9844,7 @@
       },
       {
         "question": "What is the income limit?",
-        "answer": "Annual family income should not exceed \u20b98,00,000."
+        "answer": "Annual family income should not exceed ₹8,00,000."
       },
       {
         "question": "Can students apply offline?",
@@ -9905,7 +9919,7 @@
       "Student"
     ],
     "benefits": [
-      "\u20b950,000 per annum scholarship",
+      "₹50,000 per annum scholarship",
       "Support for college fees",
       "Support for books, stationery, software, and equipment",
       "Financial assistance for up to 3 years"
@@ -9914,7 +9928,7 @@
       "Applicant must be a girl student",
       "Applicant must be pursuing first year or second year diploma through lateral entry",
       "Institution must be AICTE approved",
-      "Annual family income should not exceed \u20b98,00,000",
+      "Annual family income should not exceed ₹8,00,000",
       "Only two girl children per family are eligible"
     ],
     "exclusions": [
@@ -9970,7 +9984,7 @@
     "faq": [
       {
         "question": "What is the scholarship amount?",
-        "answer": "The scholarship amount is \u20b950,000 per annum."
+        "answer": "The scholarship amount is ₹50,000 per annum."
       },
       {
         "question": "Who can apply for the scholarship?",
@@ -9978,7 +9992,7 @@
       },
       {
         "question": "What is the income limit?",
-        "answer": "Annual family income should not exceed \u20b98,00,000."
+        "answer": "Annual family income should not exceed ₹8,00,000."
       },
       {
         "question": "Can students apply offline?",
@@ -10068,12 +10082,12 @@
       {
         "title": "Class 6 to 8 Tuition Fee Assistance",
         "amount": 200,
-        "description": "\u20b920 per month for 10 months."
+        "description": "₹20 per month for 10 months."
       },
       {
         "title": "Class 9 to 10 Tuition Fee Assistance",
         "amount": 250,
-        "description": "\u20b925 per month for 10 months."
+        "description": "₹25 per month for 10 months."
       },
       {
         "title": "Class 10 Examination Fee Coverage",
@@ -10084,7 +10098,7 @@
       "Applicant must be a resident of Tamil Nadu.",
       "Applicant must belong to BC, MBC, or DNC category.",
       "Student must study between 6th and 10th standard.",
-      "For BC students, annual parental income should not exceed \u20b91,00,000.",
+      "For BC students, annual parental income should not exceed ₹1,00,000.",
       "For BC students, no graduate should exist in the family."
     ],
     "exclusions": [
@@ -10133,7 +10147,7 @@
       },
       {
         "question": "Is there an income limit?",
-        "answer": "Yes, BC students must have annual parental income below \u20b91,00,000."
+        "answer": "Yes, BC students must have annual parental income below ₹1,00,000."
       },
       {
         "question": "Is the scheme available online?",
@@ -10366,8 +10380,8 @@
     "description": "This intervention under the RAMP scheme supports MSMEs in Dadra & Nagar Haveli and Daman & Diu by reimbursing the cost of Energy and Water Audits conducted by recognized agencies. The initiative promotes resource efficiency, cost savings, and sustainability among MSMEs by encouraging scientific assessment of energy and water usage.",
     "benefits": {
       "financial_assistance": {
-        "max_reimbursement": "\u20b91,00,000 per MSME",
-        "coverage": "Actual audit cost or \u20b91 lakh whichever is lower",
+        "max_reimbursement": "₹1,00,000 per MSME",
+        "coverage": "Actual audit cost or ₹1 lakh whichever is lower",
         "eligible_audits": [
           "Energy Audit",
           "Water Audit"
@@ -10445,7 +10459,7 @@
     ],
     "limitations": [
       "Only MSMEs in DNH&DD eligible",
-      "Reimbursement capped at \u20b91 lakh",
+      "Reimbursement capped at ₹1 lakh",
       "Only certified audits accepted",
       "Subject to fund availability",
       "First-come-first-served processing"
@@ -10532,7 +10546,7 @@
     "education_levels": [
       "Not Applicable"
     ],
-    "income_limit": 15000,
+    "income_limit": 180000,
     "age_min": 60,
     "age_max": null,
     "minimum_marks_required": null,
@@ -10570,7 +10584,7 @@
     "eligibility": [
       "Applicant must be an Indian citizen.",
       "Must be 60 years of age or above.",
-      "Must belong to a BPL family or have monthly income up to \u20b915,000.",
+      "Must belong to a BPL family or have monthly income up to ₹15,000.",
       "Must suffer from age-related disability or infirmity requiring assistive devices.",
       "Medical assessment by authorized government medical authorities is mandatory."
     ],
@@ -10580,7 +10594,7 @@
     ],
     "exclusions": [
       "Applicants below 60 years of age.",
-      "Applicants with monthly income above \u20b915,000.",
+      "Applicants with monthly income above ₹15,000.",
       "Applicants without certified age-related disability.",
       "Applicants not meeting economic eligibility criteria."
     ],
@@ -10631,7 +10645,7 @@
       },
       {
         "question": "Who is eligible for the scheme?",
-        "answer": "Senior citizens aged 60 years or above belonging to BPL families or with monthly income up to \u20b915,000."
+        "answer": "Senior citizens aged 60 years or above belonging to BPL families or with monthly income up to ₹15,000."
       },
       {
         "question": "Are the assistive devices free?",
@@ -10740,7 +10754,7 @@
       {
         "title": "Cost Breakdown Support",
         "amount": 300,
-        "description": "Soil sampling and testing services including collection (\u20b940), testing (\u20b9150), awareness (\u20b9110), and card generation."
+        "description": "Soil sampling and testing services including collection (₹40), testing (₹150), awareness (₹110), and card generation."
       },
       {
         "title": "Soil Fertility Optimization",
@@ -10782,7 +10796,7 @@
         {
           "step": 3,
           "title": "Soil Sample Collection",
-          "description": "Soil sample is collected and geo-tagged from farmer\u2019s land."
+          "description": "Soil sample is collected and geo-tagged from farmer’s land."
         },
         {
           "step": 4,
@@ -10823,7 +10837,7 @@
   {
     "id": "saksham-scholarship-degree",
     "slug": "saksham-scholarship-degree",
-    "scheme_name": "AICTE \u2013 Saksham Scholarship Scheme For Specially-Abled Student (Degree)",
+    "scheme_name": "AICTE – Saksham Scholarship Scheme For Specially-Abled Student (Degree)",
     "abbreviation": "Saksham Scholarship",
     "aliases": [
       "AICTE Saksham Degree Scholarship",
@@ -10880,7 +10894,7 @@
       "Student"
     ],
     "benefits": [
-      "\u20b950,000 per annum scholarship",
+      "₹50,000 per annum scholarship",
       "Support for college fees",
       "Support for books, stationery, software, and equipment",
       "Scholarship through Direct Benefit Transfer (DBT)",
@@ -10890,7 +10904,7 @@
       "Applicant must be a specially-abled student with at least 40% disability",
       "Applicant must be admitted in first year degree course or second year through lateral entry",
       "Institution must be AICTE approved",
-      "Annual family income should not exceed \u20b98,00,000"
+      "Annual family income should not exceed ₹8,00,000"
     ],
     "exclusions": [
       "Students failing to get promoted to next class",
@@ -10946,7 +10960,7 @@
     "faq": [
       {
         "question": "What is the scholarship amount?",
-        "answer": "The scholarship amount is \u20b950,000 per annum."
+        "answer": "The scholarship amount is ₹50,000 per annum."
       },
       {
         "question": "Who can apply for the scholarship?",
@@ -10969,12 +10983,12 @@
     "application_url": "https://scholarships.gov.in",
     "portal_name": "National Scholarship Portal",
     "priority_score": 8,
-    "title": "AICTE \u2013 Saksham Scholarship Scheme For Specially-Abled Student (Degree)"
+    "title": "AICTE – Saksham Scholarship Scheme For Specially-Abled Student (Degree)"
   },
   {
     "id": "saksham-scholarship-diploma",
     "slug": "saksham-scholarship-diploma",
-    "scheme_name": "AICTE \u2013 Saksham Scholarship Scheme For Specially-Abled Student (Diploma)",
+    "scheme_name": "AICTE – Saksham Scholarship Scheme For Specially-Abled Student (Diploma)",
     "abbreviation": "Saksham Scholarship",
     "aliases": [
       "AICTE Saksham Diploma Scholarship",
@@ -11030,7 +11044,7 @@
       "Student"
     ],
     "benefits": [
-      "\u20b950,000 per annum scholarship",
+      "₹50,000 per annum scholarship",
       "Support for college fees",
       "Support for books, stationery, software, and equipment",
       "Scholarship through Direct Benefit Transfer (DBT)",
@@ -11040,7 +11054,7 @@
       "Applicant must be a specially-abled student with at least 40% disability",
       "Applicant must be admitted in first year diploma or second year through lateral entry",
       "Institution must be AICTE approved",
-      "Annual family income should not exceed \u20b98,00,000"
+      "Annual family income should not exceed ₹8,00,000"
     ],
     "exclusions": [
       "Students failing to get promoted to next class",
@@ -11095,7 +11109,7 @@
     "faq": [
       {
         "question": "What is the scholarship amount?",
-        "answer": "The scholarship amount is \u20b950,000 per annum."
+        "answer": "The scholarship amount is ₹50,000 per annum."
       },
       {
         "question": "Who can apply for the scholarship?",
@@ -11118,7 +11132,7 @@
     "application_url": "https://scholarships.gov.in",
     "portal_name": "National Scholarship Portal",
     "priority_score": 8,
-    "title": "AICTE \u2013 Saksham Scholarship Scheme For Specially-Abled Student (Diploma)"
+    "title": "AICTE – Saksham Scholarship Scheme For Specially-Abled Student (Diploma)"
   },
   {
     "id": "senior-citizens-savings-scheme",
@@ -11212,7 +11226,7 @@
       {
         "title": "Maximum Investment",
         "amount": 3000000,
-        "description": "Investment up to \u20b930 lakh is permitted under prevailing rules."
+        "description": "Investment up to ₹30 lakh is permitted under prevailing rules."
       },
       {
         "title": "Quarterly Interest Payment",
@@ -11332,7 +11346,7 @@
       },
       {
         "question": "What is the maximum investment limit?",
-        "answer": "Up to \u20b930 lakh as per the latest Government rules."
+        "answer": "Up to ₹30 lakh as per the latest Government rules."
       },
       {
         "question": "Can NRIs invest in SCSS?",
@@ -11371,7 +11385,7 @@
       "Stand Up Mitra"
     ],
     "description": "Scheme by Ministry of Finance to facilitate bank loans for SC/ST and Women entrepreneurs for setting up greenfield enterprises in manufacturing, services, trading, and agriculture allied sectors.",
-    "overview": "Stand-Up India facilitates bank loans ranging from \u20b910 lakh to \u20b91 crore for SC/ST and women entrepreneurs to establish greenfield enterprises in manufacturing, services, trading, and allied agricultural activities.",
+    "overview": "Stand-Up India facilitates bank loans ranging from ₹10 lakh to ₹1 crore for SC/ST and women entrepreneurs to establish greenfield enterprises in manufacturing, services, trading, and allied agricultural activities.",
     "ministry": "Ministry of Finance",
     "scheme_type": "Central Government",
     "status": "Active",
@@ -11439,7 +11453,7 @@
         "title": "Composite Loan",
         "amount_min": 1000000,
         "amount_max": 10000000,
-        "description": "Bank loan ranging from \u20b910 lakh to \u20b91 crore including term loan and working capital."
+        "description": "Bank loan ranging from ₹10 lakh to ₹1 crore including term loan and working capital."
       },
       {
         "title": "RuPay Debit Card",
@@ -11545,7 +11559,7 @@
     "faq": [
       {
         "question": "What is the loan amount available under Stand-Up India?",
-        "answer": "Eligible applicants can receive loans from \u20b910 lakh to \u20b91 crore."
+        "answer": "Eligible applicants can receive loans from ₹10 lakh to ₹1 crore."
       },
       {
         "question": "Who can apply for the scheme?",
@@ -11635,12 +11649,12 @@
     "benefits": [
       {
         "title": "Grant for Prototype Development",
-        "amount": "Up to \u20b920 Lakhs",
+        "amount": "Up to ₹20 Lakhs",
         "description": "Financial assistance for proof of concept, prototype development, product trials, and validation."
       },
       {
         "title": "Market Entry & Scaling Support",
-        "amount": "Up to \u20b950 Lakhs",
+        "amount": "Up to ₹50 Lakhs",
         "description": "Funding via convertible debentures or debt instruments for commercialization and scaling."
       },
       {
@@ -11652,14 +11666,14 @@
     "eligibility": [
       "The startup must be DPIIT-recognized and not older than 2 years at the time of application.",
       "The startup must have a scalable business idea using technology.",
-      "The startup should not have received more than \u20b910 lakh government funding (excluding prizes and infra support).",
+      "The startup should not have received more than ₹10 lakh government funding (excluding prizes and infra support).",
       "Indian promoters must hold at least 51% equity.",
       "The startup must apply through eligible incubators on the Startup India portal."
     ],
     "exclusions": [
       "Startups older than 2 years at the time of application.",
       "Startups without DPIIT recognition.",
-      "Startups already exceeding \u20b910 lakh government support (as per scheme rules)."
+      "Startups already exceeding ₹10 lakh government support (as per scheme rules)."
     ],
     "documents_required": [
       "Certificate of Incorporation",
@@ -11710,7 +11724,7 @@
       },
       {
         "question": "How much funding is available?",
-        "answer": "Up to \u20b920 lakh for PoC/prototype and up to \u20b950 lakh for scaling and commercialization."
+        "answer": "Up to ₹20 lakh for PoC/prototype and up to ₹50 lakh for scaling and commercialization."
       }
     ],
     "official_url": "https://dpiit.gov.in/",
@@ -11921,7 +11935,7 @@
     ],
     "ministry": "Government of Andhra Pradesh",
     "department": "School Education Department",
-    "description": "The Thalliki Vandanam Scheme is an education assistance scheme of the Government of Andhra Pradesh that replaced the Jagananna Amma Vodi Scheme. It provides annual financial assistance of \u20b915,000 per eligible school-going child to encourage school education and reduce dropout rates. The benefit is transferred directly to the mother's Aadhaar-linked bank account through DBT.",
+    "description": "The Thalliki Vandanam Scheme is an education assistance scheme of the Government of Andhra Pradesh that replaced the Jagananna Amma Vodi Scheme. It provides annual financial assistance of ₹15,000 per eligible school-going child to encourage school education and reduce dropout rates. The benefit is transferred directly to the mother's Aadhaar-linked bank account through DBT.",
     "category": [
       "Education",
       "Scholarship",
@@ -11940,9 +11954,9 @@
       "Student"
     ],
     "benefits": [
-      "\u20b915,000 per eligible child every year.",
-      "\u20b913,000 is directly credited to the mother's bank account through DBT.",
-      "\u20b92,000 is retained by the Government towards school maintenance and development.",
+      "₹15,000 per eligible child every year.",
+      "₹13,000 is directly credited to the mother's bank account through DBT.",
+      "₹2,000 is retained by the Government towards school maintenance and development.",
       "Supports students studying from Class 1 to Class 12.",
       "Encourages regular school attendance and reduces dropout rates."
     ],
@@ -11955,8 +11969,8 @@
         "Student must be enrolled in a Government, Government Aided or recognized Private School."
       ],
       "income": [
-        "Rural household monthly income should not exceed \u20b910,000.",
-        "Urban household monthly income should not exceed \u20b912,000."
+        "Rural household monthly income should not exceed ₹10,000.",
+        "Urban household monthly income should not exceed ₹12,000."
       ],
       "other": [
         "Minimum 75% attendance is mandatory.",
@@ -12009,7 +12023,7 @@
       },
       {
         "question": "How much assistance is provided?",
-        "answer": "\u20b915,000 per eligible child every academic year."
+        "answer": "₹15,000 per eligible child every academic year."
       },
       {
         "question": "Is there an online application?",
@@ -12044,7 +12058,7 @@
     ],
     "scheme_under": "Ministry of Social Justice and Empowerment",
     "description": "A scholarship scheme for Scheduled Caste students pursuing full-time studies beyond Class 12 in notified institutions.",
-    "overview": "The Top Class Education for Scheduled Caste Students Scheme supports meritorious SC students pursuing higher education in notified institutions by providing full tuition fee support, living expenses, books and stationery allowance, and one-time computer assistance. The annual family income of the applicant must not exceed \u20b98 lakh.",
+    "overview": "The Top Class Education for Scheduled Caste Students Scheme supports meritorious SC students pursuing higher education in notified institutions by providing full tuition fee support, living expenses, books and stationery allowance, and one-time computer assistance. The annual family income of the applicant must not exceed ₹8 lakh.",
     "ministry": "Ministry of Social Justice and Empowerment",
     "scheme_type": "Central Government",
     "status": "Active",
@@ -12111,27 +12125,27 @@
     ],
     "minority_eligible": false,
     "disability_eligible": true,
-    "quick_summary": "Scholarship for Scheduled Caste students pursuing higher education with annual family income up to \u20b98 lakh.",
+    "quick_summary": "Scholarship for Scheduled Caste students pursuing higher education with annual family income up to ₹8 lakh.",
     "max_benefit_amount": 245000,
     "application_deadline": "",
     "benefits": [
       {
         "title": "Tuition Fee Support",
-        "description": "Full tuition fee and non-refundable charges. Ceiling of \u20b92,00,000 per annum per student for private sector institutions."
+        "description": "Full tuition fee and non-refundable charges. Ceiling of ₹2,00,000 per annum per student for private sector institutions."
       },
       {
         "title": "Commercial Pilot Training Support",
-        "description": "Full tuition fee and non-refundable charges up to \u20b93,72,000 per annum for Commercial Pilot Training and Type Rating Courses."
+        "description": "Full tuition fee and non-refundable charges up to ₹3,72,000 per annum for Commercial Pilot Training and Type Rating Courses."
       },
       {
         "title": "Living Expenses",
         "amount": 36000,
-        "description": "\u20b93,000 per month per student."
+        "description": "₹3,000 per month per student."
       },
       {
         "title": "Books and Stationery",
         "amount": 5000,
-        "description": "\u20b95,000 per annum per student."
+        "description": "₹5,000 per annum per student."
       },
       {
         "title": "Computer/Laptop Assistance",
@@ -12143,7 +12157,7 @@
       "Applicant must be a Scheduled Caste (SC) student.",
       "Applicant must be pursuing studies beyond Class 12.",
       "Applicant must be admitted to a full-time course in a notified institution.",
-      "Annual family income from all sources must not exceed \u20b98,00,000."
+      "Annual family income from all sources must not exceed ₹8,00,000."
     ],
     "renewal_conditions": [
       "Scholarship will continue till completion of the course subject to satisfactory academic performance."
@@ -12206,7 +12220,7 @@
       },
       {
         "question": "What is the maximum annual family income allowed?",
-        "answer": "The annual family income must not exceed \u20b98,00,000."
+        "answer": "The annual family income must not exceed ₹8,00,000."
       },
       {
         "question": "Can more than two siblings from a family receive benefits?",
@@ -12295,12 +12309,12 @@
       {
         "title": "Day Scholar Scholarship",
         "amount": 2250,
-        "description": "\u20b9225 per month for 10 months."
+        "description": "₹225 per month for 10 months."
       },
       {
         "title": "Hosteller Scholarship",
         "amount": 5250,
-        "description": "\u20b9525 per month for 10 months."
+        "description": "₹525 per month for 10 months."
       },
       {
         "title": "Day Scholar Books Grant",
@@ -12341,7 +12355,7 @@
     "eligibility": [
       "Applicant must be studying in Class 9 or Class 10.",
       "Applicant must belong to a Scheduled Tribe community.",
-      "Annual family income should not exceed \u20b92,50,000.",
+      "Annual family income should not exceed ₹2,50,000.",
       "Applicant should be studying in a Government School or a Government-recognized school.",
       "Applicant should not be receiving another Government scholarship."
     ],
@@ -12351,7 +12365,7 @@
     ],
     "exclusions": [
       "Students belonging to non-ST categories.",
-      "Students whose family income exceeds \u20b92,50,000 annually.",
+      "Students whose family income exceeds ₹2,50,000 annually.",
       "Students already receiving another Government scholarship."
     ],
     "documents_required": [
@@ -12404,7 +12418,7 @@
       },
       {
         "question": "What is the family income limit?",
-        "answer": "The annual family income must not exceed \u20b92,50,000."
+        "answer": "The annual family income must not exceed ₹2,50,000."
       },
       {
         "question": "Can students receiving another Government scholarship apply?",
@@ -12485,7 +12499,7 @@
       "Student"
     ],
     "benefits": [
-      "One-time financial assistance of \u20b91.5 lakh for setting up village-level soil testing lab",
+      "One-time financial assistance of ₹1.5 lakh for setting up village-level soil testing lab",
       "Affordable soil testing services for farmers",
       "Customized soil nutrient recommendations",
       "Employment generation for rural youth",
@@ -12538,7 +12552,7 @@
     "faq": [
       {
         "question": "What is the financial assistance provided under the scheme?",
-        "answer": "A one-time financial assistance of \u20b91.5 lakh is provided."
+        "answer": "A one-time financial assistance of ₹1.5 lakh is provided."
       },
       {
         "question": "Who can establish a village-level soil testing lab?",
@@ -12581,7 +12595,7 @@
       "conditions": [
         "Women may be single, widowed, divorced, separated, or married but living away from immediate family",
         "Job trainees allowed up to 30% of capacity (subject to vacancy)",
-        "Income limit: \u20b950,000/month in metro cities, \u20b935,000/month in other areas",
+        "Income limit: ₹50,000/month in metro cities, ₹35,000/month in other areas",
         "Accompanying children allowed: girls up to 18 years, boys up to 5 years"
       ],
       "priority_groups": [
@@ -12593,7 +12607,7 @@
     "benefits": [
       "Safe and secure hostel accommodation",
       "Affordable rent linked to income",
-      "Day-care / cr\u00e8che facilities for children",
+      "Day-care / crèche facilities for children",
       "Supportive living environment for working women",
       "Improved access to urban employment opportunities"
     ],
@@ -12611,7 +12625,7 @@
     "facilities_mandated": [
       "24/7 security and supervision",
       "In-house mess/canteen facility",
-      "Cr\u00e8che / childcare center",
+      "Crèche / childcare center",
       "Common recreation area",
       "Sanitation and hygiene infrastructure"
     ],

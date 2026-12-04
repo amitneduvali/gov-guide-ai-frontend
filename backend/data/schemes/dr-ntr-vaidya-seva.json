@@ -119,5 +119,18 @@
     ],
     "website": "https://www.drntrvaidyaseva.ap.gov.in",
     "status": "Active",
-    "state": "Andhra Pradesh"
+    "state": "Andhra Pradesh",
+    "gender": [
+        "All"
+    ],
+    "social_categories": [
+        "All"
+    ],
+    "education_levels": [
+        "Not Applicable"
+    ],
+    "occupation_categories": [
+        "All"
+    ],
+    "income_limit": 500000
 }

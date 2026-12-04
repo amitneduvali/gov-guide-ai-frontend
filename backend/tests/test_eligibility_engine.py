@@ -85,3 +85,30 @@ def test_farmer_is_rejected_from_student_only_scheme():
 
     assert result["eligible_schemes"] == []
     assert any("Occupation mismatch" in item["rejection_reasons"] for item in result["rejected_schemes"])
+
+
+def test_open_healthcare_scheme_without_occupation_categories_matches_student():
+    profile = {"age": 60, "gender": "male", "state": "Andhra Pradesh", "occupation": "Student", "income": 100000, "category": "OBC", "disability": "no"}
+    schemes = [{
+        "id": "dr-ntr-vaidya-seva",
+        "scheme_name": "Dr. NTR Vaidya Seva",
+        "status": "Active",
+        "category": ["Healthcare", "Health Insurance", "Medical Assistance"],
+        "state": "Andhra Pradesh",
+        "income_limit": 500000,
+    }]
+
+    result = EligibilityService.evaluate_schemes(profile, schemes)
+
+    assert len(result["eligible_schemes"]) == 1
+    assert result["eligible_schemes"][0]["id"] == "dr-ntr-vaidya-seva"
+
+
+def test_general_public_occupation_allows_any_occupation():
+    profile = {"age": 60, "gender": "male", "state": "Andhra Pradesh", "occupation": "Student", "income": 100000, "category": "OBC", "disability": "no"}
+    schemes = [_scheme(id="dialysis", scheme_name="PM Dialysis", occupation_categories=["Patients", "General Public"])]
+
+    result = EligibilityService.evaluate_schemes(profile, schemes)
+
+    assert len(result["eligible_schemes"]) == 1
+    assert result["eligible_schemes"][0]["id"] == "dialysis"

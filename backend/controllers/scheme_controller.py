@@ -116,14 +116,9 @@ class SchemeController:
             if cat_filtered:
                 candidate_schemes = cat_filtered
 
-        # 2. Authoritative deterministic EligibilityService evaluation
-        try:
-            eligible_schemes = EligibilityService.check_eligibility(user_profile, candidate_schemes)
-        except Exception:
-            evaluation_result = EligibilityService.evaluate_schemes(user_profile, candidate_schemes)
-            eligible_schemes = evaluation_result.get("eligible_schemes", [])
-
+        # 2. Authoritative deterministic EligibilityService evaluation (single pass)
         evaluation_result = EligibilityService.evaluate_schemes(user_profile, candidate_schemes)
+        eligible_schemes = evaluation_result.get("eligible_schemes", [])
         rejected_schemes = evaluation_result.get("rejected_schemes", [])
         
         try:

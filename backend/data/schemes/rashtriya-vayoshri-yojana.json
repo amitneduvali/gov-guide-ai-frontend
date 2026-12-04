@@ -64,7 +64,7 @@
     "education_levels": [
         "Not Applicable"
     ],
-    "income_limit": 15000,
+    "income_limit": 180000,
     "age_min": 60,
     "age_max": null,
     "minimum_marks_required": null,
